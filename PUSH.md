@@ -13,11 +13,15 @@ workflow".
 
 ## 1. Create the repo and push
 
-    cd /downloads/projects/dozly-clps/project
-    git init -b main
-    git add -A
-    git -c user.name="render" -c user.email="render@example.com" commit -m "Kael episode 1 render"
+The folder is already a git repo with the work committed (branch `master`, two commits), so this is all that is needed:
+
+    cd project
+    git log --oneline | head -2      # expect the two commits, nothing to commit
     gh repo create kael-ep1-render --public --source=. --remote=origin --push
+
+If you ever need to rebuild the history from scratch instead:
+
+    git init -b main && git add -A && git -c user.name="render" -c user.email="render@example.com" commit -m "Kael episode 1" 
 
 Check what actually went up before spending runner time:
 
