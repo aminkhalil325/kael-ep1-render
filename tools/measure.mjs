@@ -1,0 +1,23 @@
+// node tools/measure.mjs <a> <b> [concurrency]  -> timed continuous range render; prints s/frame
+import path from 'node:path';
+import fs from 'node:fs';
+import { bundle } from '@remotion/bundler';
+import { selectComposition, renderMedia } from '@remotion/renderer';
+const [a, b, conc] = process.argv.slice(2);
+const root = path.resolve(import.meta.dirname, '..');
+const bundleDir = path.join(root, 'out/bundle');
+const GL = process.env.GL || 'swangle';
+const T0 = Date.now();
+const log = (...x) => console.log(((Date.now() - T0) / 1000).toFixed(1) + 's', ...x);
+let serveUrl = bundleDir;
+if (!fs.existsSync(path.join(bundleDir, 'index.html'))) serveUrl = await bundle({ entryPoint: path.join(root, 'src/index.ts'), outDir: bundleDir });
+log('bundled');
+const inputProps = { noAudio: true, noCaptions: true };
+const comp = process.env.COMP || 'Village';
+const composition = await selectComposition({ serveUrl, id: comp, inputProps, chromiumOptions: { gl: GL } });
+log('composition', comp, composition.width + 'x' + composition.height);
+const out = path.join(root, 'out', `measure_${comp}_${a}-${b}.mp4`);
+await renderMedia({ serveUrl, composition, codec: 'h264', crf: 23, frameRange: [Number(a), Number(b)], outputLocation: out, inputProps, muted: true, chromiumOptions: { gl: GL }, concurrency: Number(conc || 1), timeoutInMilliseconds: 900000 });
+const n = Number(b) - Number(a) + 1, dt = (Date.now() - T0) / 1000;
+log(`wrote ${out}`);
+console.log(`RESULT frames=${n} seconds=${dt.toFixed(1)} per_frame=${(dt / n).toFixed(2)}s projected_480f_min=${(dt / n * 480 / 60).toFixed(1)}`);

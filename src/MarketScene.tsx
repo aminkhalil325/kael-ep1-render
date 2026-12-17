@@ -1,0 +1,167 @@
+// Episode 1, scene 2 composition: the market and the red-flag caravan (16-30 s, 14 s = 420 frames).
+// Camera: low by the cart wheels, pan to the guard stepping down, a close on the coin in the dirt, then a near-frontal
+// two-shot of the father and Kael. Cast and acting are first pass; the set is the one built in market.tsx.
+import React from 'react';
+import * as THREE from 'three';
+import { useThree } from '@react-three/fiber';
+import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
+import { AbsoluteFill, useCurrentFrame } from 'remotion';
+import { ThreeCanvas } from '@remotion/three';
+import { V3, clamp } from './cues';
+import { Actor } from './cast';
+import { charTexture, setFrame, setLook, CW, CH, PX, OY as CANVAS_OY, FEET, CharSpec } from './draw';
+import { HERO_KAEL } from './chars';
+import { setRimLights, lightSide } from './rimcard';
+import { LitCard, LightPost, setCardLights, CardLight } from './lightkit';
+import { MarketSet } from './market';
+import { VPAL, vGround, VLand, VSky, Dust } from './village';
+import { timingOf, sceneByN } from './episode/timeline';
+
+export const MFPS = 30;
+export const MDUR = 14;
+
+const EP2 = 16;
+const vo = (n: number) => Math.max(0, (timingOf(n)?.start ?? EP2) - EP2);
+const SDUR = sceneByN(2).end - sceneByN(2).start;
+
+// a village father: plain work clothes, dark hair, weathered face; a caravan guard: clean armour with a fire sigil
+const FATHER: CharSpec = {
+  coat: '#7A6248', trousers: '#4A4038', accent: '#D8C6A2', outfit: 'overalls', boots: false,
+  hairStyle: 'side', hairCol: '#2E2620', eyes: 'dot', mouth: 'line', brow: 0.05, headRot: 0.06, headDY: 2,
+  armL: 0.3, armR: 0.3, legL: 0.05, legR: -0.05, bendL: 20, bendR: 20, headShape: 'squircle', headTilt: -0.03, bodyShape: 'barrel',
+};
+const GUARD: CharSpec = {
+  coat: '#8E2A22', trousers: '#3A3038', accent: '#C9A24A', outfit: 'uniform', boots: true,
+  hairStyle: 'slick', hairCol: '#2A2226', eyes: 'half', mouth: 'line', brow: 0.3, headRot: -0.08, headDY: -2,
+  armL: 0.3, armR: 0.3, legL: 0.05, legR: -0.05, bendL: 20, bendR: 20, headShape: 'egg', headTilt: 0.02, bodyShape: 'barrel',
+};
+
+const KAEL: V3 = [-2.0, vGround(-2.0, -3.6), -3.6];
+const DAD: V3 = [-2.75, vGround(-2.75, -4.5), -4.5];
+const GRD: V3 = [1.9, vGround(1.9, -12.4), -12.4];
+const VEND: V3 = [-3.0, vGround(-3.0, -5.9), -5.9];
+
+type Key = { t: number; p: V3; l: V3; f: number; ap?: number; fd?: number; cut?: boolean };
+const KEYS: Key[] = [
+  // shot 1: low tracking with the caravan wheels as it comes in (lines 8-9)
+  { t: 0.0, p: [0.65, 0.48, -6.6], l: [1.30, 0.55, -11.2], f: 46, ap: 10, fd: 5.0 },
+  { t: vo(10), p: [0.85, 0.50, -8.2], l: [1.55, 0.58, -12.4], f: 46, ap: 10, fd: 4.4 },
+  // shot 2: the crowd pulling its sacks aside to open the road (line 9)
+  { t: vo(9), cut: true, p: [0.20, 0.78, -4.00], l: [0.90, 0.62, -8.50], f: 44, ap: 11, fd: 3.4 },
+  // shot 3: eighteen degree pan to the guard stepping down (line 10)
+  { t: vo(10), cut: true, p: [0.90, 1.00, -9.60], l: [1.45, 1.15, -12.2], f: 48, ap: 11, fd: 3.0 },
+  { t: vo(11), p: [0.85, 1.02, -9.55], l: [1.90, 1.18, -12.4], f: 48, ap: 11, fd: 2.9 },
+  // shot 3: cut close on the coin touching the dirt (line 11)
+  { t: vo(11), cut: true, p: [-0.70, 0.55, -3.60], l: [-1.20, 0.20, -4.60], f: 40, ap: 12, fd: 1.1 },
+  { t: vo(12), p: [-0.74, 0.53, -3.66], l: [-1.20, 0.20, -4.60], f: 39, ap: 12, fd: 1.0 },
+  // shot 5: near-frontal close-up of his father and Kael (line 12)
+  { t: vo(12), cut: true, p: [-0.90, 1.35, -2.40], l: [-2.40, 1.20, -4.00], f: 46, ap: 11, fd: 2.2 },
+  // shot 6: his father says the line, looking at the guard, not the lens (line 13)
+  { t: vo(13), cut: true, p: [-1.10, 1.35, -2.90], l: [-2.50, 1.28, -4.30], f: 44, ap: 11, fd: 1.8 },
+  // shot 7: Kael did not understand, but he kept the sentence (line 14)
+  { t: vo(14), cut: true, p: [-1.50, 1.30, -2.50], l: [-2.00, 1.25, -3.70], f: 42, ap: 11, fd: 1.4 },
+  { t: SDUR, p: [-1.56, 1.28, -2.44], l: [-2.00, 1.24, -3.70], f: 41, ap: 12, fd: 1.3 },
+];
+const segStart = (t: number) => { let s = 0; for (let i = 0; i < KEYS.length; i++) if (KEYS[i].cut && t >= KEYS[i].t) s = i; return s; };
+const herm = (t: number, get: (k: Key) => number) => {
+  const s0 = segStart(t);
+  if (t <= KEYS[s0].t) return get(KEYS[s0]);
+  if (s0 >= KEYS.length - 1) return get(KEYS[s0]);
+  let i = s0; while (i < KEYS.length - 2 && t > KEYS[i + 1].t) i++;
+  const a = KEYS[i], b = KEYS[i + 1], u = clamp((t - a.t) / (b.t - a.t)), e = u * u * (3 - 2 * u);
+  return get(a) + (get(b) - get(a)) * e;
+};
+export const mCam = (t: number) => {
+  const p: V3 = [herm(t, (k) => k.p[0]), herm(t, (k) => k.p[1]), herm(t, (k) => k.p[2])];
+  const l: V3 = [herm(t, (k) => k.l[0]), herm(t, (k) => k.l[1]), herm(t, (k) => k.l[2])];
+  return { p, l, f: herm(t, (k) => k.f), ap: herm(t, (k) => k.ap ?? 10), fd: herm(t, (k) => k.fd ?? 6) };
+};
+
+const sunDir = (): V3 => [Math.sin(VPAL.az) * Math.cos(VPAL.elev), Math.sin(VPAL.elev), Math.cos(VPAL.az) * Math.cos(VPAL.elev)];
+const sunTarget = new THREE.Object3D();
+
+const Setup: React.FC<{ t: number }> = ({ t }) => {
+  const { gl, scene, camera } = useThree();
+  gl.toneMapping = THREE.ACESFilmicToneMapping; gl.toneMappingExposure = VPAL.exp;
+  gl.shadowMap.enabled = true; gl.shadowMap.type = THREE.PCFSoftShadowMap;
+  React.useMemo(() => { const pm = new THREE.PMREMGenerator(gl); scene.environment = pm.fromScene(new RoomEnvironment(), 0.04).texture; }, [gl, scene]);
+  scene.environmentIntensity = 0.15;
+  const c = mCam(t), cam = camera as THREE.PerspectiveCamera;
+  cam.position.set(...c.p); cam.up.set(0, 1, 0); cam.lookAt(...c.l); cam.near = 0.05; cam.far = 6000; cam.fov = c.f; cam.updateProjectionMatrix();
+  return null;
+};
+
+const Char: React.FC<{ a: Actor; cam: V3 }> = ({ a, cam }) => {
+  const s = a.s ?? 1;
+  const side = lightSide(a.pos, cam, 1.4 * s);
+  const tex = charTexture(side ? { ...a.spec, shadeSide: (side > 0 ? -1 : 1) as 1 | -1 } : a.spec);
+  const w = (CW / PX) * s, h = (CH / PX) * s;
+  const feet = ((CH - (CANVAS_OY + FEET)) / PX) * s;
+  return <LitCard id={a.id} tex={tex} base={a.pos} w={w} h={h} yOff={-feet} pivot={1.0 * s} roll={a.roll ?? 0} cam={cam} shadow={true} texPx={[CW, CH]} tilt={0} />;
+};
+
+let BLOB: THREE.Texture | null = null;
+const blobTex = () => {
+  if (BLOB) return BLOB;
+  const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d')!;
+  const gr = g.createRadialGradient(64, 64, 0, 64, 64, 64);
+  gr.addColorStop(0, 'rgba(0,0,0,0.85)'); gr.addColorStop(0.45, 'rgba(0,0,0,0.5)'); gr.addColorStop(1, 'rgba(0,0,0,0)');
+  g.fillStyle = gr; g.fillRect(0, 0, 128, 128); BLOB = new THREE.CanvasTexture(c); return BLOB;
+};
+
+export const MarketScene: React.FC<{ t: number; frame: number }> = ({ t, frame }) => {
+  setFrame(frame);
+  setLook('locked', false);
+  const c = mCam(t), sd = sunDir();
+  const camV = new THREE.Vector3(...c.p), lookV = new THREE.Vector3(...c.l);
+  const dist = camV.distanceTo(lookV);
+  const look = lookV.clone().sub(camV).normalize().multiplyScalar(Math.min(dist, 40)).add(camV);
+  const sDist = 300, halfView = Math.tan(((c.f * Math.PI) / 180) / 2) * Math.min(dist, 60);
+  const sc = clamp(halfView * 1.7 + 3, 4, 60);
+  const actors: Actor[] = [
+    { id: 'kael_2', pos: KAEL, facing: 1, ground: true, spec: { ...HERO_KAEL, headDY: (HERO_KAEL.headDY ?? 0) + 0.8 * Math.sin(t * 2.1) } },
+    { id: 'dad_2', pos: DAD, facing: 1, ground: true, s: 1.14, spec: { ...FATHER, headDY: (FATHER.headDY ?? 0) + 0.7 * Math.sin(t * 1.9 + 1) } },
+    { id: 'guard_2', pos: GRD, facing: -1, ground: true, s: 1.08, spec: GUARD },
+    { id: 'vendor_2', pos: VEND, facing: 1, ground: true, s: 1.06, spec: { ...FATHER, coat: '#8A7256', hairCol: '#6A6258', brow: -0.3 } },
+  ];
+  const card: CardLight[] = [{ dir: sd, col: VPAL.sun, i: VPAL.sunI * 1.12, rim: 0 }];
+  setCardLights(card, { amb: VPAL.amb, ambI: VPAL.ambI, at: KAEL, level: 1.3 / VPAL.exp });
+  setRimLights([{ dir: sd, col: VPAL.sun, s: VPAL.sunI * 0.15, shadow: false }]);
+  return (
+    <>
+      <Setup t={t} />
+      <color attach="background" args={[VPAL.fog]} />
+      <fog attach="fog" args={[VPAL.fog, VPAL.fogNear, VPAL.fogFar]} />
+      <hemisphereLight args={[VPAL.hemiTop, VPAL.hemiBot, VPAL.hemi]} />
+      <primitive object={sunTarget} position={[look.x, look.y, look.z]} />
+      <directionalLight target={sunTarget} position={[look.x + sd[0] * sDist, look.y + sd[1] * sDist, look.z + sd[2] * sDist]}
+        intensity={VPAL.sunI * 1.12} color={VPAL.sun} castShadow
+        shadow-mapSize-width={2048} shadow-mapSize-height={2048} shadow-normalBias={0.02}
+        shadow-camera-left={-sc} shadow-camera-right={sc} shadow-camera-top={sc} shadow-camera-bottom={-sc}
+        shadow-camera-near={sDist - 150} shadow-camera-far={sDist + 150} shadow-bias={-0.0004} shadow-radius={2.5} />
+      <VSky t={t} cam={c.p} />
+      <VLand />
+      <MarketSet t={t} />
+      <Dust t={t} />
+      {actors.map((a) => <Char key={a.id} a={a} cam={c.p} />)}
+      {actors.map((a) => (
+        <mesh key={'c' + a.id} position={[a.pos[0], a.pos[1] + 0.012, a.pos[2]]} rotation={[-Math.PI / 2, 0, 0]} renderOrder={2}>
+          <planeGeometry args={[0.62 * (a.s ?? 1), 0.34 * (a.s ?? 1)]} />
+          <meshBasicMaterial map={blobTex()} color="#1A0E38" transparent opacity={0.6} depthWrite={false} />
+        </mesh>
+      ))}
+      <LightPost fd={c.fd} ap={c.ap} bloom={0.16} expo={VPAL.exp} metal={1.0} />
+    </>
+  );
+};
+
+export const MarketVideo: React.FC = () => {
+  const frame = useCurrentFrame();
+  return (
+    <AbsoluteFill style={{ backgroundColor: '#10141c' }}>
+      <ThreeCanvas width={1080} height={1920} dpr={1} gl={{ antialias: false, preserveDrawingBuffer: true }} camera={{ fov: 40, position: [0, 2, 6] }} shadows>
+        <MarketScene t={frame / MFPS} frame={frame} />
+      </ThreeCanvas>
+    </AbsoluteFill>
+  );
+};

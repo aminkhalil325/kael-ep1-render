@@ -1,0 +1,44 @@
+{
+  "_readme": "Amin's identity for the master-animated-shorts skill. Look, light, motion, camera and captions are locked. Head shape is the skill's wide bean (reads round on screen) per Amin 16 Dec.",
+  "channel": {
+    "name": "dozly_clps",
+    "handle": "dozly_clps"
+  },
+  "host": {
+    "use_host": true,
+    "name": "Kael",
+    "role": "The recurring hero of every episode. Side and background characters change per story; he never does.",
+    "head_shape": "wide bean",
+    "head_tilt_deg": 3,
+    "hero_marker": "yellow hair and a red shirt (fixed in every episode)",
+    "costume": "plain red shirt with a cream collar and dark buttons; brown trousers; bare feet of the body plan",
+    "colors": {
+      "head": "#FCF9F4",
+      "body": "#C8402F",
+      "accent": "#B5342A",
+      "line": "#160C0E"
+    },
+    "default_expression": "friendly, open, a little shy (dot eyes, small smile)",
+    "signature_expression": "hurt but determined (half eyes, flat mouth, chin up)"
+  },
+  "voice": {
+    "provider": "other (our own Achird voice, generated in-house)",
+    "voice_name": "Achird",
+    "voice_id": "",
+    "model": "",
+    "accent": "Egyptian Arabic",
+    "persona": "young adult male, energetic and fast, telling a friend a story",
+    "language": "Arabic (Egypt)",
+    "commercial_use_confirmed": false,
+    "pace_words_per_second": 2.7
+  },
+  "format": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30
+  },
+  "workspace": {
+    "projects_folder": "/downloads/projects/dozly-clps/project",
+    "renders_folder": "/downloads/projects/dozly-clps/project/out"
+  }
+}

@@ -1,0 +1,14 @@
+# dependencies
+node_modules/
+
+# render output and anything big
+out/
+*.mp4
+*.mov
+
+# but keep the audio the render needs
+!public/audio/**
+!public/**
+
+# OS noise
+.DS_Store

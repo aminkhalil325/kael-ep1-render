@@ -1,0 +1,229 @@
+// Episode 1, scenes 7 and 8, on the same set: at the gate (91-106 s, lines 39-43) and the first test with the king
+// watching (106-120 s, lines 44-45). Two compositions, one set, one light.
+import React from 'react';
+import { AbsoluteFill, useCurrentFrame } from 'remotion';
+import { ThreeCanvas } from '@remotion/three';
+import * as THREE from 'three';
+import { useThree } from '@react-three/fiber';
+import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
+import { V3, clamp } from './cues';
+import { Actor } from './cast';
+import { charTexture, setFrame, setLook, CW, CH, PX, OY as CANVAS_OY, FEET, CharSpec } from './draw';
+import { HERO_KAEL, HERO_KAEL_HURT } from './chars';
+import { setRimLights, lightSide } from './rimcard';
+import { LitCard, LightPost, setCardLights, CardLight } from './lightkit';
+import { VPAL, vGround } from './village';
+import { GateSet } from './gate';
+import { timingOf, sceneByN } from './episode/timeline';
+
+export const GFPS = 30;
+export const GDUR = 15;      // scene 7: 91-106 s
+export const TDUR = 14;      // scene 8: 106-120 s
+const EP7 = 91, EP8 = 106;
+
+const g = (x: number, z: number) => vGround(x, z);
+const KAEL: V3 = [0.5, g(0.5, -0.35), -0.35];
+const GUARD: V3 = [0.55, g(0.55, -1.5), -1.5];
+const STUDENT: V3 = [1.75, g(1.75, -0.55), -0.55];
+
+const GUARD_SPEC: CharSpec = {
+  ...HERO_KAEL, coat: '#4A4E58', trousers: '#2E3238', accent: '#C9A23A', hairCol: '#3A3630',
+  eyes: 'half', mouth: 'line', brow: 0.2, look: 0.25, headTilt: 0,
+};
+const STUDENT_SPEC: CharSpec = {
+  ...HERO_KAEL, coat: '#D2683A', trousers: '#4A2A22', accent: '#F0B060', hairCol: '#8A2E1E',
+  eyes: 'half', mouth: 'smirk', brow: -0.3, look: -0.1, headTilt: -0.08,
+};
+
+type Key = { t: number; p: V3; l: V3; f: number; ap?: number; fd?: number; cut?: boolean };
+const herm = (keys: Key[], t: number, get: (k: Key) => number) => {
+  let s0 = 0;
+  for (let i = 0; i < keys.length; i++) if (keys[i].cut && t >= keys[i].t) s0 = i;
+  if (t <= keys[s0].t) return get(keys[s0]);
+  if (s0 >= keys.length - 1) return get(keys[s0]);
+  let i = s0; while (i < keys.length - 2 && t > keys[i + 1].t) i++;
+  const a = keys[i], b = keys[i + 1], u = clamp((t - a.t) / (b.t - a.t)), e = u * u * (3 - 2 * u);
+  return get(a) + (get(b) - get(a)) * e;
+};
+const camOf = (keys: Key[], t: number) => {
+  const p: V3 = [herm(keys, t, (k) => k.p[0]), herm(keys, t, (k) => k.p[1]), herm(keys, t, (k) => k.p[2])];
+  const l: V3 = [herm(keys, t, (k) => k.l[0]), herm(keys, t, (k) => k.l[1]), herm(keys, t, (k) => k.l[2])];
+  return { p, l, f: herm(keys, t, (k) => k.f), ap: herm(keys, t, (k) => k.ap ?? 10), fd: herm(keys, t, (k) => k.fd ?? 3) };
+};
+
+const vo7 = (n: number) => Math.max(0, (timingOf(n)?.start ?? EP7) - EP7);
+const vo8 = (n: number) => Math.max(0, (timingOf(n)?.start ?? EP8) - EP8);
+const SDUR7 = sceneByN(7).end - sceneByN(7).start;
+const SDUR8 = sceneByN(8).end - sceneByN(8).start;
+
+// scene 7: he climbs the steps, a student laughs at the red shirt, he grips his stone, the guard asks who he is
+const KEYS7: Key[] = [
+  // shot 1: low-angle push-in on the three towers
+  { t: 0.0, p: [0.30, 0.55, 6.20], l: [0.10, 9.00, -2.0], f: 40, ap: 12, fd: 14 },
+  { t: 2.4, p: [0.25, 0.62, 4.90], l: [0.10, 8.20, -2.0], f: 42, ap: 12, fd: 11 },
+  // shot 2: medium profile of him walking to the gate (line 39)
+  { t: vo7(39), cut: true, p: [1.95, 1.30, 0.55], l: [0.50, 1.20, -0.60], f: 46, ap: 11, fd: 2.6 },
+  { t: vo7(40), p: [1.70, 1.28, 0.35], l: [0.50, 1.18, -0.55], f: 46, ap: 11, fd: 2.4 },
+  // shot 3: close on the guard stopping him (line 41)
+  { t: vo7(41), cut: true, p: [0.30, 1.46, 0.65], l: [0.55, 1.44, -1.50], f: 44, ap: 11, fd: 1.8 },
+  { t: vo7(42), p: [0.28, 1.44, 0.55], l: [0.55, 1.42, -1.50], f: 44, ap: 11, fd: 1.7 },
+  // shot 4: back to Kael answering (line 42)
+  { t: vo7(42), cut: true, p: [1.15, 1.42, 1.05], l: [0.55, 1.36, -0.30], f: 46, ap: 11, fd: 2.2 },
+  // shot 5: the guard looks down at the stone (line 43)
+  { t: vo7(43), cut: true, p: [0.62, 1.15, 0.95], l: [0.52, 0.90, -0.70], f: 44, ap: 12, fd: 2.0 },
+  { t: SDUR7, p: [0.60, 1.12, 0.85], l: [0.52, 0.88, -0.70], f: 43, ap: 12, fd: 1.9 },
+];
+// scene 8: his palm opens, the stone shakes, the queue goes quiet, the camera climbs to the king
+const KEYS8: Key[] = [
+  // shot 1: macro push-in 10% on the stone in his palm (line 44)
+  { t: 0.0, p: [0.52, 1.05, 0.75], l: [0.50, 0.98, -0.45], f: 38, ap: 11, fd: 1.1 },
+  { t: 3.2, p: [0.51, 1.02, 0.58], l: [0.50, 0.96, -0.45], f: 36, ap: 11, fd: 1.0 },
+  // shot 2: rack focus up to the guard's eye
+  { t: 3.4, cut: true, p: [0.50, 1.42, 0.95], l: [0.55, 1.46, -1.45], f: 42, ap: 11, fd: 1.6 },
+  { t: 6.4, p: [0.48, 1.41, 0.85], l: [0.55, 1.45, -1.45], f: 42, ap: 11, fd: 1.5 },
+  // shot 3: long tilt-up from the gate to the gallery (line 45)
+  { t: 6.6, cut: true, p: [0.30, 1.20, 4.60], l: [0.30, 3.20, -1.40], f: 44, ap: 12, fd: 6.0 },
+  { t: 10.4, p: [0.28, 1.30, 4.30], l: [0.30, 20.9, -1.20], f: 44, ap: 12, fd: 10.0 },
+  // shot 4: calm frontal close-up of the king on the gallery
+  { t: 10.6, cut: true, p: [0.30, 21.40, 2.60], l: [0.20, 21.00, -1.00], f: 40, ap: 12, fd: 4.0 },
+  { t: SDUR8, p: [0.28, 21.35, 2.30], l: [0.20, 21.00, -1.00], f: 39, ap: 12, fd: 3.6 },
+];
+
+const sunDir = (): V3 => [Math.sin(VPAL.az) * Math.cos(VPAL.elev), Math.sin(VPAL.elev), Math.cos(VPAL.az) * Math.cos(VPAL.elev)];
+const sunTarget = new THREE.Object3D();
+
+const Setup: React.FC<{ c: { p: V3; l: V3; f: number } }> = ({ c }) => {
+  const { gl, scene, camera } = useThree();
+  gl.toneMapping = THREE.ACESFilmicToneMapping; gl.toneMappingExposure = VPAL.exp;
+  gl.shadowMap.enabled = true; gl.shadowMap.type = THREE.PCFSoftShadowMap;
+  React.useMemo(() => { const pm = new THREE.PMREMGenerator(gl); scene.environment = pm.fromScene(new RoomEnvironment(), 0.04).texture; }, [gl, scene]);
+  scene.environmentIntensity = 0.15;
+  const cam = camera as THREE.PerspectiveCamera;
+  cam.position.set(...c.p); cam.up.set(0, 1, 0); cam.lookAt(...c.l); cam.near = 0.05; cam.far = 6000; cam.fov = c.f; cam.updateProjectionMatrix();
+  return null;
+};
+
+const Char: React.FC<{ a: Actor; cam: V3 }> = ({ a, cam }) => {
+  const s = a.s ?? 1;
+  const side = lightSide(a.pos, cam, 1.4 * s);
+  const tex = charTexture(side ? { ...a.spec, shadeSide: (side > 0 ? -1 : 1) as 1 | -1 } : a.spec);
+  const w = (CW / PX) * s, h = (CH / PX) * s;
+  const feet = ((CH - (CANVAS_OY + FEET)) / PX) * s;
+  return <LitCard id={a.id} tex={tex} base={a.pos} w={w} h={h} yOff={-feet} pivot={1.0 * s} roll={a.roll ?? 0} cam={cam} shadow={true} texPx={[CW, CH]} tilt={0} />;
+};
+
+let BLOB: THREE.Texture | null = null;
+const blobTex = () => {
+  if (BLOB) return BLOB;
+  const c = document.createElement('canvas'); c.width = c.height = 128; const g2 = c.getContext('2d')!;
+  const gr = g2.createRadialGradient(64, 64, 0, 64, 64, 64);
+  gr.addColorStop(0, 'rgba(0,0,0,0.85)'); gr.addColorStop(0.45, 'rgba(0,0,0,0.5)'); gr.addColorStop(1, 'rgba(0,0,0,0)');
+  g2.fillStyle = gr; g2.fillRect(0, 0, 128, 128); BLOB = new THREE.CanvasTexture(c); return BLOB;
+};
+
+// the king on his gallery: a dark figure with a gold crown, far above, only ever seen from below
+const King: React.FC<{ lit: number }> = ({ lit }) => {
+  const cloth = tm2('#2A2438');
+  const gold = tm2('#C9A23A');
+  return (
+    <group position={[0.2, 20.9, -1.0]}>
+      <mesh material={cloth} position={[0, 0.95, 0]} castShadow><capsuleGeometry args={[0.34, 1.0, 6, 10]} /></mesh>
+      <mesh material={cloth} position={[0, 1.75, 0]} castShadow><sphereGeometry args={[0.26, 16, 14]} /></mesh>
+      <mesh material={gold} position={[0, 2.0, 0]} castShadow><cylinderGeometry args={[0.2, 0.24, 0.12, 10]} /></mesh>
+      {[-0.12, 0, 0.12].map((x, i) => (
+        <mesh key={i} material={gold} position={[x, 2.1, 0]}><coneGeometry args={[0.04, 0.12, 8]} /></mesh>
+      ))}
+      <pointLight position={[0, 1.4, 0.6]} intensity={1.4 * lit} distance={5} color="#FFD9A0" />
+    </group>
+  );
+};
+const _mats = new Map<string, THREE.MeshStandardMaterial>();
+const tm2 = (col: string) => {
+  const k = 'king' + col;
+  let m = _mats.get(k);
+  if (!m) { m = new THREE.MeshStandardMaterial({ color: col, roughness: 0.8 }); _mats.set(k, m); }
+  return m;
+};
+
+const SceneBody: React.FC<{ t: number; keys: Key[]; actors: Actor[]; kingLit: number }> = ({ t, keys, actors, kingLit }) => {
+  const c = camOf(keys, t), sd = sunDir();
+  const camV = new THREE.Vector3(...c.p), lookV = new THREE.Vector3(...c.l);
+  const dist = camV.distanceTo(lookV);
+  const look = lookV.clone().sub(camV).normalize().multiplyScalar(Math.min(dist, 40)).add(camV);
+  const sDist = 300, halfView = Math.tan(((c.f * Math.PI) / 180) / 2) * Math.min(dist, 60);
+  const sc = clamp(halfView * 1.7 + 3, 4, 60);
+  const card: CardLight[] = [{ dir: sd, col: VPAL.sun, i: VPAL.sunI * 1.12, rim: 0 }];
+  setCardLights(card, { amb: VPAL.amb, ambI: VPAL.ambI, at: KAEL, level: 1.3 / VPAL.exp });
+  setRimLights([{ dir: sd, col: VPAL.sun, s: VPAL.sunI * 0.15, shadow: false }]);
+  return (
+    <>
+      <Setup c={c} />
+      <color attach="background" args={[VPAL.fog]} />
+      <fog attach="fog" args={[VPAL.fog, VPAL.fogNear, VPAL.fogFar]} />
+      <hemisphereLight args={[VPAL.hemiTop, VPAL.hemiBot, VPAL.hemi]} />
+      <primitive object={sunTarget} position={[look.x, look.y, look.z]} />
+      <directionalLight target={sunTarget} position={[look.x + sd[0] * sDist, look.y + sd[1] * sDist, look.z + sd[2] * sDist]}
+        intensity={VPAL.sunI * 1.12} color={VPAL.sun} castShadow
+        shadow-mapSize-width={2048} shadow-mapSize-height={2048} shadow-normalBias={0.02}
+        shadow-camera-left={-sc} shadow-camera-right={sc} shadow-camera-top={sc} shadow-camera-bottom={-sc}
+        shadow-camera-near={sDist - 150} shadow-camera-far={sDist + 150} shadow-bias={-0.0004} shadow-radius={2.5} />
+      <GateSet t={t} cam={c.p} />
+      <King lit={kingLit} />
+      {actors.map((a) => <Char key={a.id} a={a} cam={c.p} />)}
+      {actors.map((a) => (
+        <mesh key={'c' + a.id} position={[a.pos[0], a.pos[1] + 0.012, a.pos[2]]} rotation={[-Math.PI / 2, 0, 0]} renderOrder={2}>
+          <planeGeometry args={[0.62 * (a.s ?? 1), 0.34 * (a.s ?? 1)]} />
+          <meshBasicMaterial map={blobTex()} color="#1A0E38" transparent opacity={0.6} depthWrite={false} />
+        </mesh>
+      ))}
+      <LightPost fd={c.fd} ap={c.ap} bloom={0.16} expo={VPAL.exp} metal={1.0} />
+    </>
+  );
+};
+
+export const GateScene: React.FC<{ t: number; frame: number }> = ({ t, frame }) => {
+  setFrame(frame); setLook('locked', false);
+  const laugh = clamp((t - Math.max(0, (timingOf(39)?.start ?? EP7) - EP7)) / 0.7);
+  const grip = clamp((t - Math.max(0, (timingOf(40)?.start ?? EP7) - EP7)) / 0.6);
+  const actors: Actor[] = [
+    { id: 'kael_7', pos: KAEL, facing: 1, ground: true,
+      spec: { ...(grip > 0.2 ? HERO_KAEL_HURT : HERO_KAEL), headDY: (HERO_KAEL.headDY ?? 0) + 0.7 * Math.sin(t * 2.1), look: 0.3 + 0.3 * grip } },
+    { id: 'guard_7', pos: GUARD, facing: -1, ground: true, s: 1.12, spec: { ...GUARD_SPEC, headDY: (GUARD_SPEC.headDY ?? 0) + 0.5 * Math.sin(t * 1.7) } },
+    { id: 'student_7', pos: STUDENT, facing: -1, ground: true, s: 1.0, spec: { ...STUDENT_SPEC, headDY: (STUDENT_SPEC.headDY ?? 0) + 0.6 * Math.sin(t * 2.4), headRot: -0.08 - 0.1 * laugh } },
+  ];
+  return <SceneBody t={t} keys={KEYS7} actors={actors} kingLit={0.3} />;
+};
+
+export const TestScene: React.FC<{ t: number; frame: number }> = ({ t, frame }) => {
+  setFrame(frame); setLook('locked', false);
+  const shake = clamp((t - Math.max(0, (timingOf(44)?.start ?? EP8) - EP8)) / 1.4);
+  const watch = clamp((t - Math.max(0, (timingOf(45)?.start ?? EP8) - EP8)) / 1.2);
+  const actors: Actor[] = [
+    { id: 'kael_8', pos: KAEL, facing: 1, ground: true,
+      spec: { ...HERO_KAEL, headDY: (HERO_KAEL.headDY ?? 0) + 0.7 * Math.sin(t * 2.1) + 0.6 * Math.sin(t * 26) * shake, brow: -0.1 + 0.45 * shake, look: 0.4 } },
+    { id: 'guard_8', pos: [GUARD[0], GUARD[1], GUARD[2] + 0.5], facing: -1, ground: true, s: 1.12, spec: { ...GUARD_SPEC, brow: 0.2 + 0.3 * shake } },
+  ];
+  return <SceneBody t={t} keys={KEYS8} actors={actors} kingLit={0.4 + 0.6 * watch} />;
+};
+
+export const GateVideo: React.FC = () => {
+  const frame = useCurrentFrame();
+  return (
+    <AbsoluteFill style={{ backgroundColor: '#10141c' }}>
+      <ThreeCanvas width={1080} height={1920} dpr={1} gl={{ antialias: false, preserveDrawingBuffer: true }} camera={{ fov: 40, position: [0, 2, 6] }} shadows>
+        <GateScene t={frame / GFPS} frame={frame} />
+      </ThreeCanvas>
+    </AbsoluteFill>
+  );
+};
+
+export const TestVideo: React.FC = () => {
+  const frame = useCurrentFrame();
+  return (
+    <AbsoluteFill style={{ backgroundColor: '#10141c' }}>
+      <ThreeCanvas width={1080} height={1920} dpr={1} gl={{ antialias: false, preserveDrawingBuffer: true }} camera={{ fov: 40, position: [0, 2, 6] }} shadows>
+        <TestScene t={frame / GFPS} frame={frame} />
+      </ThreeCanvas>
+    </AbsoluteFill>
+  );
+};

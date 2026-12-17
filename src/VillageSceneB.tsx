@@ -1,0 +1,306 @@
+// Episode 1, scene 1, master cut: the shots his document asks for (0-16 s, lines 1-7).
+//   shot 1  push-in 10% on the drawing of the academy gate in his mother's hands (line 1)
+//   shot 2  cut to the village, tracking beside Kael from the well toward the workshop (lines 3-4)
+//   shot 3  cut to him lifting the bucket off the well and setting it down (line 4)
+//   shot 4  cut to a close-up of his mother and the paper (lines 5-6)
+//   shot 5  rack focus off the paper to Kael's face (line 7)
+// The older one-move version stays in VillageScene.tsx as the fallback cut, untouched: its 200 rendered frames are
+// still valid for it. This file is the cut that matches the document.
+import React, { useMemo } from 'react';
+import { AbsoluteFill, useCurrentFrame } from 'remotion';
+import { ThreeCanvas } from '@remotion/three';
+import * as THREE from 'three';
+import { useThree } from '@react-three/fiber';
+import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
+import { V3, clamp } from './cues';
+import { Actor } from './cast';
+import { charTexture, setFrame, setLook, CW, CH, PX, OY as CANVAS_OY, FEET, CharSpec } from './draw';
+import { HERO_KAEL } from './chars';
+import { setRimLights, lightSide } from './rimcard';
+import { LitCard, LightPost, setCardLights, CardLight } from './lightkit';
+import { VPAL, vGround, VSky, VLand, VGrass, Dust, LensProps, FarHills, FarRoofs, Smoke, MudHouse, Well, Workshop, Barrels, Awning, Pots, ClothLine } from './village';
+import { timingOf, sceneByN } from './episode/timeline';
+
+export const VBFPS = 30;
+export const VBDUR = 16;
+const vo = (n: number) => timingOf(n)?.start ?? 0;
+const SDUR = sceneByN(1).end - sceneByN(1).start;   // follows whichever window is active
+
+const KAEL: V3 = [1.35, vGround(1.35, -1.2), -1.2];
+const MOTHER: V3 = [2.55, vGround(2.55, -3.4), -3.4];
+const PAPER: V3 = [2.30, 1.16, -3.18];
+const WELL: V3 = [3.3, vGround(3.3, -4.2), -4.2];
+const KAEL_WELL: V3 = [2.75, vGround(2.75, -3.75), -3.75];
+const KAEL_ROCK: V3 = [-1.05, vGround(-1.05, -5.2), -5.2];
+const DAD: V3 = [0.62, vGround(0.62, -5.45), -5.45];
+const FATHER_SPEC: CharSpec = {
+  ...HERO_KAEL, coat: '#7A6A52', trousers: '#3A3228', accent: '#8E7A5A', hairCol: '#6A6258',
+  eyes: 'half', mouth: 'line', brow: 0.12, look: 0.25, headTilt: -0.03,
+};
+// one strike: a slow wind-up from the shoulder, a fast fall, a hold. wrist follows after the head lands.
+const strike = (t: number) => {
+  const c = 1.15, u = (t % c) / c;
+  if (u < 0.62) return -0.55 * (u / 0.62);
+  if (u < 0.74) return -0.55 + 1.75 * ((u - 0.62) / 0.12);
+  return 1.2 - 0.05 * ((u - 0.74) / 0.26);
+};
+
+const MOTHER_SPEC: CharSpec = {
+  ...HERO_KAEL, coat: '#6E5A78', trousers: '#3E3448', accent: '#C9A23A', scarf: '#B9834E', hairCol: '#4A3A2A',
+  eyes: 'arc', mouth: 'line', brow: -0.1, look: 0.15,
+};
+
+// the drawing: a child's-eye view of the academy gate on old paper, done in ink
+const drawingTex = () => {
+  const W = 420, H = 560;
+  const c = document.createElement('canvas'); c.width = W; c.height = H;
+  const g = c.getContext('2d')!;
+  g.fillStyle = '#E6D8B8'; g.fillRect(0, 0, W, H);
+  for (let i = 0; i < 1400; i++) {
+    g.fillStyle = `rgba(120,96,64,${0.02 + Math.random() * 0.05})`;
+    g.fillRect(Math.random() * W, Math.random() * H, 2 + Math.random() * 5, 1 + Math.random() * 2);
+  }
+  g.strokeStyle = '#3A2A1E'; g.lineWidth = 6; g.lineCap = 'round';
+  // the gate: two piers and an arch
+  g.beginPath(); g.moveTo(120, 400); g.lineTo(120, 210); g.quadraticCurveTo(210, 120, 300, 210); g.lineTo(300, 400); g.stroke();
+  g.beginPath(); g.moveTo(150, 400); g.lineTo(150, 235); g.quadraticCurveTo(210, 168, 270, 235); g.lineTo(270, 400); g.stroke();
+  // three towers above, as a child would draw them
+  [[150, 120, 26], [210, 96, 30], [270, 120, 26]].forEach(([x, y, r]) => {
+    g.beginPath(); g.rect(x - r / 2, y - 70, r, 70); g.stroke();
+    g.beginPath(); g.moveTo(x - r / 2 - 6, y - 70); g.lineTo(x, y - 96); g.lineTo(x + r / 2 + 6, y - 70); g.stroke();
+  });
+  // ground line and a few stars
+  g.beginPath(); g.moveTo(60, 400); g.lineTo(360, 400); g.stroke();
+  for (let i = 0; i < 9; i++) {
+    const x = 70 + Math.random() * 280, y = 40 + Math.random() * 60;
+    g.beginPath(); g.moveTo(x - 6, y); g.lineTo(x + 6, y); g.moveTo(x, y - 6); g.lineTo(x, y + 6); g.stroke();
+  }
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
+};
+
+// the paper in her hands, tilted toward the camera
+const Paper: React.FC<{ p: V3 }> = ({ p }) => {
+  const tex = useMemo(() => drawingTex(), []);
+  const m = useMemo(() => new THREE.MeshStandardMaterial({ map: tex, roughness: 0.95, side: THREE.DoubleSide }), [tex]);
+  return (
+    <group position={p} rotation={[-0.32, -0.42, 0.04]}>
+      <mesh material={m} castShadow receiveShadow><planeGeometry args={[0.30, 0.40]} /></mesh>
+    </group>
+  );
+};
+
+// the well bucket, on its rope, hanging at the lip: heavy, and it swings a little when it is set down
+const Bucket: React.FC<{ p: V3; sway: number }> = ({ p, sway }) => {
+  const iron = useMemo(() => new THREE.MeshStandardMaterial({ color: '#4A4A50', roughness: 0.6, metalness: 0.4 }), []);
+  const wood = useMemo(() => new THREE.MeshStandardMaterial({ color: '#7A5A3A', roughness: 0.9 }), []);
+  const rope = useMemo(() => new THREE.MeshStandardMaterial({ color: '#C9B08A', roughness: 1 }), []);
+  return (
+    <group position={p} rotation={[0, 0, sway]}>
+      <mesh material={wood} position={[0, 0.15, 0]} castShadow receiveShadow><cylinderGeometry args={[0.14, 0.11, 0.28, 12]} /></mesh>
+      <mesh material={iron} position={[0, 0.29, 0]}><torusGeometry args={[0.14, 0.012, 6, 14]} /></mesh>
+      <mesh material={rope} position={[0, 0.75, 0]}><cylinderGeometry args={[0.008, 0.008, 0.9, 6]} /></mesh>
+    </group>
+  );
+};
+
+// the short hammer, swung from the shoulder with the wrist following through
+const Hammer: React.FC<{ p: V3; yaw: number; swing: number }> = ({ p, yaw, swing }) => {
+  const iron = useMemo(() => new THREE.MeshStandardMaterial({ color: '#4A4A50', roughness: 0.5, metalness: 0.7 }), []);
+  const wood = useMemo(() => new THREE.MeshStandardMaterial({ color: '#8A6A44', roughness: 0.9 }), []);
+  return (
+    <group position={p} rotation={[0, yaw, 0]}>
+      <group rotation={[swing, 0, 0]}>
+        <mesh material={wood} position={[0, 0.22, 0]} castShadow><cylinderGeometry args={[0.022, 0.026, 0.44, 8]} /></mesh>
+        <mesh material={iron} position={[0, 0.46, 0]} rotation={[0, 0, Math.PI / 2]} castShadow><boxGeometry args={[0.09, 0.09, 0.2]} /></mesh>
+      </group>
+    </group>
+  );
+};
+
+// the block of rock he is working on, half dressed, with chips round its foot
+const RockBlock: React.FC<{ p: V3; yaw: number }> = ({ p, yaw }) => {
+  const stone = useMemo(() => new THREE.MeshStandardMaterial({ color: '#B3A493', roughness: 0.92 }), []);
+  const chip = useMemo(() => new THREE.MeshStandardMaterial({ color: '#A8998A', roughness: 0.95 }), []);
+  return (
+    <group position={p} rotation={[0, yaw, 0]}>
+      <mesh material={stone} position={[0, 0.34, 0]} rotation={[0, 0.3, 0]} castShadow receiveShadow><boxGeometry args={[0.82, 0.66, 0.7]} /></mesh>
+      {[[-0.5, 0.05, 0.2], [0.46, 0.04, -0.16], [0.1, 0.03, 0.44], [-0.3, 0.03, -0.4]].map(([x, y, z], i) => (
+        <mesh key={i} material={chip} position={[x, y, z]} rotation={[i, i * 0.7, 0]} castShadow><dodecahedronGeometry args={[0.07, 0]} /></mesh>
+      ))}
+    </group>
+  );
+};
+
+// ---------------------------------------------------------------- the village as scene 1's master cut lays it out
+// The one difference from the locked set: the workshop stands beside the well, as his text has it ("two steps from the
+// well to the workshop"), instead of twelve metres down the lane. Village keeps the original set untouched.
+export const VillageSetB: React.FC<{ t: number; cam: V3 }> = ({ t, cam }) => (
+  <>
+    <VSky t={t} cam={cam} />
+    <VLand />
+    <VGrass />
+    <Dust t={t} />
+    <LensProps t={t} />
+    <FarHills />
+    <FarRoofs t={t} />
+    <Smoke t={t} />
+    <MudHouse p={[-5.2, 0, 1.0]} yaw={Math.PI / 2 - 0.08} w={5.0} d={3.6} h={3.0} ladder tint="#A9744A" doorCol="#23406E" />
+    <MudHouse p={[5.3, 0, -1.0]} yaw={-Math.PI / 2 + 0.1} w={5.6} d={3.8} h= {3.3} tint="#C79A68" doorCol="#23406E" />
+    <MudHouse p={[-5.4, 0, -8.5]} yaw={Math.PI / 2 - 0.12} w={4.6} d={3.4} h={2.8} tint="#F0E3CD" doorCol="#23406E" />
+    <MudHouse p={[5.6, 0, -10.5]} yaw={-Math.PI / 2 + 0.06} w={5.0} d={3.6} h={3.2} door={false} tint="#B07E52" />
+    <MudHouse p={[-5.6, 0, -17.5]} yaw={Math.PI / 2 + 0.1} w={4.4} d={3.2} h={2.6} tint="#CE9E70" />
+    <MudHouse p={[5.4, 0, -20.0]} yaw={-Math.PI / 2 - 0.08} w={4.8} d={3.4} h={3.0} tint="#B8875A" />
+    <Well p={[3.3, vGround(3.3, -4.2), -4.2]} t={t} />
+    {/* the workshop, now beside the well */}
+    <Workshop p={[0.15, vGround(0.15, -5.7), -5.7]} yaw={1.30} />
+    <RockBlock p={[-0.35, vGround(-0.35, -5.15), -5.15]} yaw={0.35} />
+    <Barrels p={[-2.6, vGround(-2.6, -11.2), -11.2]} />
+    <Awning p={[-3.05, vGround(-3.05, -7.2), -7.2]} />
+    <Pots p={[-3.9, vGround(-3.9, -9.4), -9.4]} />
+    <ClothLine p={[-4.4, 0, -6.4]} t={t} />
+  </>
+);
+
+type Key = { t: number; p: V3; l: V3; f: number; ap?: number; fd?: number; cut?: boolean };
+const KEYS: Key[] = [
+  // shot 1: push-in 10% on the drawing (line 1)
+  { t: 0.0, p: [2.02, 1.26, -2.62], l: [2.30, 1.16, -3.18], f: 44, ap: 9, fd: 0.9 },
+  { t: vo(2), p: [2.14, 1.22, -2.78], l: [2.30, 1.16, -3.18], f: 42, ap: 9, fd: 0.8 },
+  // shot 2: cut to a wide of the lane, him small in it (line 2: he was still far from it)
+  { t: vo(2), cut: true, p: [0.20, 1.62, 9.50], l: [1.00, 1.15, -2.50], f: 50, ap: 9, fd: 7.5 },
+  // shot 3: cut to the village, tracking with him from the well toward the workshop (line 3)
+  { t: vo(3), cut: true, p: [0.60, 1.50, 6.00], l: [1.20, 1.20, -2.00], f: 52, ap: 9, fd: 6.0 },
+  { t: vo(4), p: [0.35, 1.36, 2.40], l: [1.35, 1.15, -1.40], f: 50, ap: 11, fd: 3.2 },
+  // shot 3: cut to him lifting the bucket off the well and setting it down (line 4)
+  { t: vo(4), cut: true, p: [2.30, 0.95, -2.55], l: [2.85, 0.42, -3.95], f: 42, ap: 11, fd: 1.2 },
+  { t: vo(4) + 0.85, p: [2.42, 0.92, -2.70], l: [2.88, 0.36, -3.98], f: 41, ap: 11, fd: 1.1 },
+  // shot 4: cut to the workshop beside the well: his father strikes, Kael pushes the rock (line 4)
+  { t: vo(4) + 0.85, cut: true, p: [1.55, 1.30, -3.20], l: [0.20, 1.00, -5.30], f: 46, ap: 11, fd: 2.6 },
+  { t: vo(5) + 0.9, p: [1.05, 1.12, -3.90], l: [0.15, 0.95, -5.35], f: 44, ap: 11, fd: 2.0 },
+  // shot 5: cut to his mother and the paper (lines 5-6)
+  { t: vo(5) + 0.9, cut: true, p: [1.62, 1.26, -2.20], l: [2.48, 1.20, -3.30], f: 46, ap: 10, fd: 1.6 },
+  // shot 6: her face as she tells him about the shining city (line 6)
+  { t: vo(6), cut: true, p: [1.78, 1.30, -2.52], l: [2.50, 1.32, -3.36], f: 42, ap: 10, fd: 1.2 },
+  { t: vo(7), p: [1.70, 1.24, -2.26], l: [2.44, 1.18, -3.30], f: 45, ap: 10, fd: 1.5 },
+  // shot 7: rack focus off the paper to Kael's face (line 7)
+  { t: vo(7), cut: true, p: [1.70, 1.30, -2.30], l: [1.35, 1.32, -1.20], f: 44, ap: 11, fd: 1.4 },
+  { t: SDUR, p: [1.76, 1.30, -2.34], l: [1.36, 1.31, -1.20], f: 40, ap: 11, fd: 1.2 },
+];
+
+const segStart = (t: number) => { let s = 0; for (let i = 0; i < KEYS.length; i++) if (KEYS[i].cut && t >= KEYS[i].t) s = i; return s; };
+const herm = (t: number, get: (k: Key) => number) => {
+  const s0 = segStart(t);
+  if (t <= KEYS[s0].t) return get(KEYS[s0]);
+  if (s0 >= KEYS.length - 1) return get(KEYS[s0]);
+  let i = s0; while (i < KEYS.length - 2 && t > KEYS[i + 1].t) i++;
+  const a = KEYS[i], b = KEYS[i + 1], u = clamp((t - a.t) / (b.t - a.t)), e = u * u * (3 - 2 * u);
+  return get(a) + (get(b) - get(a)) * e;
+};
+export const vbCam = (t: number) => {
+  const p: V3 = [herm(t, (k) => k.p[0]), herm(t, (k) => k.p[1]), herm(t, (k) => k.p[2])];
+  const l: V3 = [herm(t, (k) => k.l[0]), herm(t, (k) => k.l[1]), herm(t, (k) => k.l[2])];
+  return { p, l, f: herm(t, (k) => k.f), ap: herm(t, (k) => k.ap ?? 10), fd: herm(t, (k) => k.fd ?? 3) };
+};
+
+const sunDir = (): V3 => [Math.sin(VPAL.az) * Math.cos(VPAL.elev), Math.sin(VPAL.elev), Math.cos(VPAL.az) * Math.cos(VPAL.elev)];
+const sunTarget = new THREE.Object3D();
+
+const Setup: React.FC<{ t: number }> = ({ t }) => {
+  const { gl, scene, camera } = useThree();
+  gl.toneMapping = THREE.ACESFilmicToneMapping; gl.toneMappingExposure = VPAL.exp;
+  gl.shadowMap.enabled = true; gl.shadowMap.type = THREE.PCFSoftShadowMap;
+  React.useMemo(() => { const pm = new THREE.PMREMGenerator(gl); scene.environment = pm.fromScene(new RoomEnvironment(), 0.04).texture; }, [gl, scene]);
+  scene.environmentIntensity = 0.15;
+  const c = vbCam(t), cam = camera as THREE.PerspectiveCamera;
+  cam.position.set(...c.p); cam.up.set(0, 1, 0); cam.lookAt(...c.l); cam.near = 0.05; cam.far = 6000; cam.fov = c.f; cam.updateProjectionMatrix();
+  return null;
+};
+
+const Char: React.FC<{ a: Actor; cam: V3 }> = ({ a, cam }) => {
+  const s = a.s ?? 1;
+  const side = lightSide(a.pos, cam, 1.4 * s);
+  const tex = charTexture(side ? { ...a.spec, shadeSide: (side > 0 ? -1 : 1) as 1 | -1 } : a.spec);
+  const w = (CW / PX) * s, h = (CH / PX) * s;
+  const feet = ((CH - (CANVAS_OY + FEET)) / PX) * s;
+  return <LitCard id={a.id} tex={tex} base={a.pos} w={w} h={h} yOff={-feet} pivot={1.0 * s} roll={a.roll ?? 0} cam={cam} shadow={true} texPx={[CW, CH]} tilt={0} />;
+};
+
+let BLOB: THREE.Texture | null = null;
+const blobTex = () => {
+  if (BLOB) return BLOB;
+  const c = document.createElement('canvas'); c.width = c.height = 128; const g2 = c.getContext('2d')!;
+  const gr = g2.createRadialGradient(64, 64, 0, 64, 64, 64);
+  gr.addColorStop(0, 'rgba(0,0,0,0.85)'); gr.addColorStop(0.45, 'rgba(0,0,0,0.5)'); gr.addColorStop(1, 'rgba(0,0,0,0)');
+  g2.fillStyle = gr; g2.fillRect(0, 0, 128, 128); BLOB = new THREE.CanvasTexture(c); return BLOB;
+};
+
+export const VillageSceneB: React.FC<{ t: number; frame: number }> = ({ t, frame }) => {
+  setFrame(frame);
+  setLook('locked', false);
+  const c = vbCam(t), sd = sunDir();
+  const camV = new THREE.Vector3(...c.p), lookV = new THREE.Vector3(...c.l);
+  const dist = camV.distanceTo(lookV);
+  const look = lookV.clone().sub(camV).normalize().multiplyScalar(Math.min(dist, 40)).add(camV);
+  const sDist = 300, halfView = Math.tan(((c.f * Math.PI) / 180) / 2) * Math.min(dist, 60);
+  const sc = clamp(halfView * 1.7 + 3, 4, 60);
+  const atRock = t >= vo(4) + 0.85 && t < vo(5) + 0.9;
+  const atWell = t >= vo(4) && t < vo(4) + 0.85;
+  const kaelPos: V3 = atRock ? KAEL_ROCK : atWell ? KAEL_WELL : KAEL;
+  const swing = strike(t);
+  const actors: Actor[] = [
+    { id: 'kael_1b', pos: kaelPos, facing: 1, ground: true,
+      spec: { ...HERO_KAEL, headDY: (HERO_KAEL.headDY ?? 0) + 0.8 * Math.sin(t * 2.1),
+        armL: atRock ? 0.95 : HERO_KAEL.armL, armR: atRock ? 0.95 : HERO_KAEL.armR,
+        brow: atRock ? 0.15 : HERO_KAEL.brow } },
+    { id: 'dad_1b', pos: DAD, facing: -1, ground: true, s: 1.12,
+      spec: { ...FATHER_SPEC, headDY: (FATHER_SPEC.headDY ?? 0) + 0.5 * Math.sin(t * 1.7),
+        armR: 0.35 + 1.15 * Math.max(0, swing), armL: 0.3, bendR: 20 + 20 * Math.max(0, swing) } },
+    // his mother: mending, needle in one hand and the cloth in the other; on line 5 her eyes come up to him
+    { id: 'mom_1b', pos: MOTHER, facing: -1, ground: true, s: 1.06,
+      spec: { ...MOTHER_SPEC, propR: 'needle', propL: 'cloth',
+        headDY: (MOTHER_SPEC.headDY ?? 0) + 0.6 * Math.sin(t * 1.9 + 1),
+        look: 0.15 + 0.4 * Math.min(1, Math.max(0, (t - vo(5)) / 0.6)),
+        headRot: 0.05 - 0.1 * Math.min(1, Math.max(0, (t - vo(5)) / 0.6)),
+        armR: 0.55, armL: 0.75 } },
+  ];
+  const card: CardLight[] = [{ dir: sd, col: VPAL.sun, i: VPAL.sunI * 1.12, rim: 0 }];
+  setCardLights(card, { amb: VPAL.amb, ambI: VPAL.ambI, at: KAEL, level: 1.3 / VPAL.exp });
+  setRimLights([{ dir: sd, col: VPAL.sun, s: VPAL.sunI * 0.15, shadow: false }]);
+  return (
+    <>
+      <Setup t={t} />
+      <color attach="background" args={[VPAL.fog]} />
+      <fog attach="fog" args={[VPAL.fog, VPAL.fogNear, VPAL.fogFar]} />
+      <hemisphereLight args={[VPAL.hemiTop, VPAL.hemiBot, VPAL.hemi]} />
+      <primitive object={sunTarget} position={[look.x, look.y, look.z]} />
+      <directionalLight target={sunTarget} position={[look.x + sd[0] * sDist, look.y + sd[1] * sDist, look.z + sd[2] * sDist]}
+        intensity={VPAL.sunI * 1.12} color={VPAL.sun} castShadow
+        shadow-mapSize-width={2048} shadow-mapSize-height={2048} shadow-normalBias={0.02}
+        shadow-camera-left={-sc} shadow-camera-right={sc} shadow-camera-top={sc} shadow-camera-bottom={-sc}
+        shadow-camera-near={sDist - 150} shadow-camera-far={sDist + 150} shadow-bias={-0.0004} shadow-radius={2.5} />
+      <VillageSetB t={t} cam={c.p} />
+      <Paper p={PAPER} />
+      <Bucket p={[WELL[0] - 0.55, WELL[1] + 0.02, WELL[2] + 0.45]} sway={0.06 * Math.sin(t * 2.6)} />
+      <Hammer p={[DAD[0] - 0.30, DAD[1] + 0.62, DAD[2] + 0.10]} yaw={-0.5} swing={swing} />
+      {actors.map((a) => <Char key={a.id} a={a} cam={c.p} />)}
+      {actors.map((a) => (
+        <mesh key={'c' + a.id} position={[a.pos[0], a.pos[1] + 0.012, a.pos[2]]} rotation={[-Math.PI / 2, 0, 0]} renderOrder={2}>
+          <planeGeometry args={[0.62 * (a.s ?? 1), 0.34 * (a.s ?? 1)]} />
+          <meshBasicMaterial map={blobTex()} color="#1A0E38" transparent opacity={0.6} depthWrite={false} />
+        </mesh>
+      ))}
+      <LightPost fd={c.fd} ap={c.ap} bloom={0.16} expo={VPAL.exp} metal={1.0} />
+    </>
+  );
+};
+
+export const VillageVideoB: React.FC = () => {
+  const frame = useCurrentFrame();
+  return (
+    <AbsoluteFill style={{ backgroundColor: '#10141c' }}>
+      <ThreeCanvas width={1080} height={1920} dpr={1} gl={{ antialias: false, preserveDrawingBuffer: true }} camera={{ fov: 40, position: [0, 2, 6] }} shadows>
+        <VillageSceneB t={frame / VBFPS} frame={frame} />
+      </ThreeCanvas>
+    </AbsoluteFill>
+  );
+};
