@@ -1,4 +1,4 @@
-// Episode 1, scene 2 composition: the market and the red-flag caravan (16-30 s, 14 s = 420 frames).
+// Episode 1, scene 2 composition: the market and the red-flag caravan (14 s = 420 frames).
 // Camera: low by the cart wheels, pan to the guard stepping down, a close on the coin in the dirt, then a near-frontal
 // two-shot of the father and Kael. Cast and acting are first pass; the set is the one built in market.tsx.
 import React from 'react';
@@ -15,11 +15,11 @@ import { setRimLights, lightSide } from './rimcard';
 import { LitCard, LightPost, setCardLights, CardLight } from './lightkit';
 import { MarketSet } from './market';
 import { VPAL, vGround, VLand, VSky, Dust } from './village';
-import { timingOf, sceneByN } from './episode/timeline';
+import { timingOf, sceneByN, sceneDur } from './episode/timeline';
 import { Probe, setProbeAnchors } from './probe';
 
 export const MFPS = 30;
-export const MDUR = 14;
+export const MDUR = sceneDur(2);
 
 const EP2 = sceneByN(2).start;   // follows whichever window is active (plan 16 s, take 28.62 s)
 const vo = (n: number) => Math.max(0, (timingOf(n)?.start ?? EP2) - EP2);

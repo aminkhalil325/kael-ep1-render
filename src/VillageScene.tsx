@@ -1,6 +1,7 @@
 // Episode 1, scene 1 composition: the village lane, warm morning, Kael at the well.
 // Camera: a low push-in down the lane that becomes a slow tracking move beside him (the skill's "camera never stops").
 import React from 'react';
+import { sceneDur } from './episode/timeline';
 import { AbsoluteFill, useCurrentFrame } from 'remotion';
 import { ThreeCanvas } from '@remotion/three';
 import * as THREE from 'three';
@@ -15,7 +16,7 @@ import { LitCard, LightPost, setCardLights, CardLight } from './lightkit';
 import { VillageSet, VPAL, vGround } from './village';
 
 export const VFPS = 30;
-export const VDUR = 16;                        // scene 1 runs 0-16 s
+export const VDUR = sceneDur(1);
 
 // where Kael stands: by the well, a step out into the lane
 const KAEL: V3 = [1.35, vGround(1.35, -1.2), -1.2];

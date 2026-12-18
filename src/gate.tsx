@@ -1,4 +1,4 @@
-// Episode 1, scenes 7 and 8 (91-120 s): the academy gate and the first test in front of it.
+// Episode 1, scenes 7 and 8: the academy gate and the first test in front of it.
 // One set serves both scenes: the gate wall, the steps, the queue, and the tower the king watches from.
 import React, { useMemo } from 'react';
 import * as THREE from 'three';

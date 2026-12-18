@@ -1,4 +1,4 @@
-// Episode 1, scene 3 composition: the square, the sealed announcement, three students (30-51 s, lines 15-24).
+// Episode 1, scene 3 composition: the square, the sealed announcement, three students (lines 15-24).
 // Camera: starts on the wax seal, pulls back to the board, finds the two students showing off, then Kael at the
 // back of the line, then up to the king's plaque. One continuous move, no cut inside the scene.
 import React from 'react';
@@ -15,11 +15,11 @@ import { setRimLights, lightSide } from './rimcard';
 import { LitCard, LightPost, setCardLights, CardLight } from './lightkit';
 import { VPAL, vGround, VSky, FarHills, Dust } from './village';
 import { SquareFloor, SquareWall, NoticeBoard, KingPlaque, Lantern, Crowd } from './square';
-import { timingOf, sceneByN } from './episode/timeline';
+import { timingOf, sceneByN, sceneDur } from './episode/timeline';
 import { Probe, setProbeAnchors } from './probe';
 
 export const SFPS = 30;
-export const SDUR = 21;                        // scene 3 runs 30-51 s in the episode
+export const SDUR = sceneDur(3);
 
 const g = (x: number, z: number) => vGround(x, z);
 const KAEL: V3 = [1.05, g(1.05, -1.9), -1.9];

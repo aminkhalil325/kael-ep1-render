@@ -1,4 +1,4 @@
-// Episode 1, scene 3 (30-51 s, lines 15-24): the square where the sealed announcement is read.
+// Episode 1, scene 3 (lines 15-24): the square where the sealed announcement is read.
 // Same locked look and the same morning light as the village: the palette comes from VPAL, so nothing here
 // invents a second look. Pieces only for now; the camera keys and the cast live in SquareScene.tsx.
 import React, { useMemo } from 'react';

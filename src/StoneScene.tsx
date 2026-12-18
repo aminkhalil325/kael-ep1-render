@@ -1,4 +1,4 @@
-// Episode 1, scene 5 composition: the first stone moves (65-77 s, lines 30-34).
+// Episode 1, scene 5 composition: the first stone moves (lines 30-34).
 // Camera: on Kael at the pile, down to the grit, holds on the stone as it moves, back up to his face, then finds his
 // father at the wall. One continuous move. Only dust and small stones: nothing bigger than a fist, nothing airborne.
 import React from 'react';
@@ -15,11 +15,11 @@ import { setRimLights, lightSide } from './rimcard';
 import { LitCard, LightPost, setCardLights, CardLight } from './lightkit';
 import { VPAL, vGround, VSky, FarHills, Dust } from './village';
 import { YardSet, StoneHeap, MovingStone } from './yard';
-import { timingOf, sceneByN } from './episode/timeline';
+import { timingOf, sceneByN, sceneDur } from './episode/timeline';
 import { Probe, setProbeAnchors } from './probe';
 
 export const KFPS = 30;
-export const KDUR = 12;                       // scene 5 runs 65-77 s in the episode
+export const KDUR = sceneDur(5);
 const EP = sceneByN(5).start;     // follows whichever window is active (plan 65 s, take 104.59 s)
 const vo = (n: number) => Math.max(0, (timingOf(n)?.start ?? EP) - EP);
 const SDUR = sceneByN(5).end - sceneByN(5).start;

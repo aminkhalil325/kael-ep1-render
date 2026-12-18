@@ -1,4 +1,4 @@
-// Episode 1, scene 2: the Earth-kingdom market (16-30 s, lines 8-14). A narrow dirt market with wooden stalls, flour
+// Episode 1, scene 2: the Earth-kingdom market (lines 8-14). A narrow dirt market with wooden stalls, flour
 // sacks, a brass scale, a stone road down the middle, and the Fire caravan coming in under red banners.
 // Pieces only for now: the camera keys and the cast go in next, once the set renders clean.
 import React, { useMemo } from 'react';

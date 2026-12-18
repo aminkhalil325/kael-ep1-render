@@ -1,4 +1,4 @@
-// Episode 1, scene 6 (77-91 s, lines 35-38): the road to the city. Kael travels among the other kingdoms' caravans:
+// Episode 1, scene 6 (lines 35-38): the road to the city. Kael travels among the other kingdoms' caravans:
 // ice in crates, fire in glass lanterns, and the academy on its hill growing ahead with three towers.
 import React, { useMemo } from 'react';
 import * as THREE from 'three';

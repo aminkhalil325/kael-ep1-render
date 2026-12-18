@@ -1,4 +1,4 @@
-// Episode 1, scene 4 (51-65 s, lines 25-29): the price of the trip. Kael comes home with the announcement; his father
+// Episode 1, scene 4 (lines 25-29): the price of the trip. Kael comes home with the announcement; his father
 // reads it and looks at his tools; in the morning the tools are out for sale and his mother has packed a food bag.
 // Same locked look and light as the village; the palette is VPAL, nothing new is invented here.
 import React from 'react';

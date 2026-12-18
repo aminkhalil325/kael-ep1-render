@@ -1,4 +1,4 @@
-// The episode as one 120 s timeline. Each scene keeps its own composition (so a scene can still be rendered and
+// The episode as one timeline. Each scene keeps its own composition (so a scene can still be rendered and
 // reviewed on its own); this file only decides which scene is on screen at an episode frame, and lays the
 // captions, the journey bar and the sound on top of it.
 import React from 'react';

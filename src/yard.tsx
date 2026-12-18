@@ -1,4 +1,4 @@
-// Episode 1, scene 5 (65-77 s, lines 30-34): the yard where a small stone moves for the first time.
+// Episode 1, scene 5 (lines 30-34): the yard where a small stone moves for the first time.
 // Only dust and small stones in episode 1 (the document's rule): nothing here is bigger than a fist, and nothing flies.
 import React, { useMemo } from 'react';
 import * as THREE from 'three';

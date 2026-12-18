@@ -1,4 +1,4 @@
-// Episode 1, scene 4 composition: the price of the trip (51-65 s, lines 25-29).
+// Episode 1, scene 4 composition: the price of the trip (lines 25-29).
 // Camera: over Kael's shoulder as his father reads, down to the tools on the bench, across to the bag in his mother's
 // hands, then a wide that holds the three of them. One move, no cut.
 import React from 'react';
@@ -16,11 +16,11 @@ import { LitCard, LightPost, setCardLights, CardLight } from './lightkit';
 import { VPAL, vGround, VSky, FarHills, Dust } from './village';
 import { HomeYard } from './home';
 import { MarketTableSet, MARKET_AT } from './marketTable';
-import { timingOf, sceneByN } from './episode/timeline';
+import { timingOf, sceneByN, sceneDur } from './episode/timeline';
 import { Probe, setProbeAnchors } from './probe';
 
 export const HFPS = 30;
-export const HDUR = 14;                       // scene 4 runs 51-65 s in the episode
+export const HDUR = sceneDur(4);
 const EP = sceneByN(4).start;                 // the episode second this scene starts on (plan 51 s, take 86.78 s)
 const vo = (n: number) => Math.max(0, (timingOf(n)?.start ?? EP) - EP);
 const SDUR = sceneByN(4).end - sceneByN(4).start;

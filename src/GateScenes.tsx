@@ -1,5 +1,5 @@
-// Episode 1, scenes 7 and 8, on the same set: at the gate (91-106 s, lines 39-43) and the first test with the king
-// watching (106-120 s, lines 44-45). Two compositions, one set, one light.
+// Episode 1, scenes 7 and 8, on the same set: at the gate (lines 39-43) and the first test with the king
+// watching (lines 44-45). Two compositions, one set, one light.
 import React from 'react';
 import { AbsoluteFill, useCurrentFrame } from 'remotion';
 import { ThreeCanvas } from '@remotion/three';
@@ -14,12 +14,12 @@ import { setRimLights, lightSide } from './rimcard';
 import { LitCard, LightPost, setCardLights, CardLight } from './lightkit';
 import { VPAL, vGround } from './village';
 import { GateSet } from './gate';
-import { timingOf, sceneByN } from './episode/timeline';
+import { timingOf, sceneByN, sceneDur } from './episode/timeline';
 import { Probe, setProbeAnchors } from './probe';
 
 export const GFPS = 30;
-export const GDUR = 15;      // scene 7: 91-106 s
-export const TDUR = 14;      // scene 8: 106-120 s
+export const GDUR = sceneDur(7);
+export const TDUR = sceneDur(8);
 const EP7 = sceneByN(7).start, EP8 = sceneByN(8).start;   // follow the active window (plan 91/106 s, take 136.77/155.68 s)
 
 const g = (x: number, z: number) => vGround(x, z);

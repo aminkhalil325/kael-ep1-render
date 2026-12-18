@@ -1,12 +1,12 @@
-// The episode's clock. Amin's document fixes the eight scene windows (16+14+21+14+12+14+15+14 = 120 s);
-// everything else here is derived from those numbers, so a scene length can never drift from his cut.
+// The episode's clock. The eight scene windows live in windows.ts and everything here is derived from them,
+// so a scene length can never drift from the active cut.
 import { LINES, VO, wordCount } from './lines';
 import { WINDOWS, TOTAL_SECONDS, WINDOW_SET } from './windows';
 import { MEASURED_LINES } from './measured';
 
 export const FPS = 30;
-export const EPISODE_SECONDS = TOTAL_SECONDS;          // 120 from his document, 183.64 from the recorded take
-export const EPISODE_FRAMES = Math.round(EPISODE_SECONDS * FPS);   // 3600 his, 5509 take
+export const EPISODE_SECONDS = TOTAL_SECONDS;
+export const EPISODE_FRAMES = Math.round(EPISODE_SECONDS * FPS);
 export { WINDOW_SET };
 
 export type Scene = {
@@ -30,6 +30,9 @@ export const SCENES: Scene[] = WINDOWS.map((w) => ({
 }));
 
 export const sceneByN = (n: number) => SCENES[n - 1];
+
+/** How long a scene runs in the active cut, in seconds. The only length a scene composition should use. */
+export const sceneDur = (n: number) => sceneByN(n).end - sceneByN(n).start;
 
 /** Which scene is on screen at this episode frame. */
 export const sceneAtFrame = (frame: number): Scene => {

@@ -21,7 +21,7 @@ const SCENES = [
   { n: 4, id: 'Home', frame: 200, name: 'price', why: 'the tools laid out on their cloth' },
   { n: 5, id: 'Stone', frame: 165, name: 'stone', why: 'the stone moving toward his hand' },
   { n: 6, id: 'Road', frame: 300, name: 'road', why: 'the city and the academy on the hill' },
-  { n: 7, id: 'Gate', frame: 200, name: 'gate', why: 'the guard at the gate' },
+  { n: 7, id: 'Gate', frame: 200, name: 'gate', why: 'Kael at the gate, tight, the step across the bottom' },
   { n: 8, id: 'Test', frame: 250, name: 'test', why: 'the tilt up to the king' },
 ];
 

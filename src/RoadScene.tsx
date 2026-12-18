@@ -1,4 +1,4 @@
-// Episode 1, scene 6 composition: the road to the city (77-91 s, lines 35-38).
+// Episode 1, scene 6 composition: the road to the city (lines 35-38).
 // Camera: walks with Kael, past the ice crates, past the fire lantern, then tilts up to the city on its hill and
 // comes back to him. One move.
 import React from 'react';
@@ -15,11 +15,11 @@ import { setRimLights, lightSide } from './rimcard';
 import { LitCard, LightPost, setCardLights, CardLight } from './lightkit';
 import { VPAL, vGround } from './village';
 import { RoadSet } from './road';
-import { timingOf, sceneByN } from './episode/timeline';
+import { timingOf, sceneByN, sceneDur } from './episode/timeline';
 import { Probe, setProbeAnchors } from './probe';
 
 export const RFPS = 30;
-export const RDUR = 14;                       // scene 6 runs 77-91 s in the episode
+export const RDUR = sceneDur(6);
 const EP = sceneByN(6).start;     // follows whichever window is active (plan 77 s, take 123.79 s)
 const vo = (n: number) => Math.max(0, (timingOf(n)?.start ?? EP) - EP);
 const SDUR = sceneByN(6).end - sceneByN(6).start;

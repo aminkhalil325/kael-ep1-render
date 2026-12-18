@@ -1,4 +1,4 @@
-// Episode 1, scene 1, master cut: the shots his document asks for (0-16 s, lines 1-7).
+// Episode 1, scene 1, master cut: the shots his document asks for (lines 1-7).
 //   shot 1  push-in 10% on the drawing of the academy gate in his mother's hands (line 1)
 //   shot 2  cut to the village, tracking beside Kael from the well toward the workshop (lines 3-4)
 //   shot 3  cut to him lifting the bucket off the well and setting it down (line 4)
@@ -19,11 +19,11 @@ import { HERO_KAEL } from './chars';
 import { setRimLights, lightSide } from './rimcard';
 import { LitCard, LightPost, setCardLights, CardLight } from './lightkit';
 import { VPAL, vGround, VSky, VLand, VGrass, Dust, LensProps, FarHills, FarRoofs, Smoke, MudHouse, Well, Workshop, Barrels, Awning, Pots, ClothLine } from './village';
-import { timingOf, sceneByN } from './episode/timeline';
+import { timingOf, sceneByN, sceneDur } from './episode/timeline';
 import { Probe, setProbeAnchors } from './probe';
 
 export const VBFPS = 30;
-export const VBDUR = 16;
+export const VBDUR = sceneDur(1);
 const vo = (n: number) => timingOf(n)?.start ?? 0;
 const SDUR = sceneByN(1).end - sceneByN(1).start;   // follows whichever window is active
 

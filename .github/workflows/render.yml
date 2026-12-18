@@ -1,8 +1,9 @@
 name: render-episode
 
 # Renders Kael episode 1 in chunks on GitHub's runners, then stitches them into one mp4.
-# A single job cannot do it: 4953 frames of software-rendered WebGL is far past the 6 hour job limit,
+# A single job cannot do it: the whole film of software-rendered WebGL is far past the 6 hour job limit,
 # so the frame range is split across a matrix and the last job concatenates the pieces.
+# No frame count lives in this file: the clock comes from src/episode/timeline.generated.json.
 
 on:
   workflow_dispatch:
@@ -11,10 +12,6 @@ on:
         description: 'Frames per chunk job'
         required: false
         default: '310'
-
-env:
-  TOTAL_FRAMES: '4958'      # 165.25 s at 30 fps, the take cut (see src/episode/windows.ts)
-  CHUNKS: '16'
 
 jobs:
   chunk:
@@ -51,12 +48,16 @@ jobs:
       - name: chrome headless shell
         run: npx remotion browser ensure
 
+      - name: the clock is generated and current
+        run: node tools/gen_timeline.mjs --check
+
       - name: render chunk
         env:
           GL: swangle
           CONCURRENCY: '4'
         run: |
           PER=${{ github.event.inputs.chunk_frames }}
+          TOTAL_FRAMES=$(node -p "JSON.parse(require('fs').readFileSync('src/episode/timeline.generated.json','utf8')).totalFrames")
           FROM=$(( ${{ matrix.chunk }} * PER ))
           LAST=$(( TOTAL_FRAMES - 1 ))
           TO=$(( FROM + PER - 1 ))
@@ -97,13 +98,14 @@ jobs:
           merge-multiple: true
           path: chunks
 
+      - name: the clock is generated and current
+        run: node tools/gen_timeline.mjs --check
+
       - name: concatenate in frame order
         run: |
           ls -la chunks
           : > list.txt
-          for i in $(seq 0 15); do
-            f="chunks/chunk_${i}.mp4"
-            if [ ! -f "$f" ]; then echo "missing $f"; exit 1; fi
+          for f in $(ls chunks/chunk_*.mp4 | sort -V); do
             echo "file '$(pwd)/$f'" >> list.txt
           done
           cat list.txt
@@ -129,8 +131,11 @@ jobs:
             echo "== audio at ${1}s for ${2}s"
             ffmpeg -v info -ss "$1" -t "$2" -i episode1_final.mp4 -af volumedetect -f null - 2>&1 | grep -E "mean_volume|max_volume"
           done
-          # and the picture must be the length we cut: 4958 frames at 30 fps
-          ffprobe -v error -count_frames -select_streams v:0 -show_entries stream=nb_read_frames -of csv=p=0 episode1_final.mp4
+          # and the picture must be exactly the length the clock says
+          WANT=$(node -p "JSON.parse(require('fs').readFileSync('src/episode/timeline.generated.json','utf8')).totalFrames")
+          GOT=$(ffprobe -v error -count_frames -select_streams v:0 -show_entries stream=nb_read_frames -of csv=p=0 episode1_final.mp4)
+          echo "frames: got $GOT, clock says $WANT"
+          test "$GOT" = "$WANT"
 
       - uses: actions/upload-artifact@v4
         with:
