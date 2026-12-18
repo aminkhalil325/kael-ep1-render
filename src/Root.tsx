@@ -15,6 +15,7 @@ import { AbsoluteFill, useCurrentFrame } from 'remotion';
 import { ThreeCanvas } from '@remotion/three';
 import { VillageSceneB as VillageScene1, VBFPS as S1FPS, VBDUR as S1DUR } from './VillageSceneB';
 import { castS1, bucketS1, bucketStateS1 } from './kael/s1';
+import { S1Captions } from './kael/captions';
 import { Probe } from './probe';
 import { vbCam } from './VillageSceneB';
 
@@ -27,6 +28,7 @@ const Scene1Video: React.FC = () => {
         <Probe cam={vbCam} dur={S1DUR} name="s1" />
         <VillageScene1 t={frame / S1FPS} frame={frame} cast={castS1} bucketAt={bucketS1} bucketState={bucketStateS1} />
       </ThreeCanvas>
+      <S1Captions t={frame / S1FPS} />
     </AbsoluteFill>
   );
 };
