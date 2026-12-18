@@ -49,10 +49,10 @@ const CHANGE_PLAN: Omit<CueChange, 'at' | 'frame' | 'scene'>[] = [
   { id: 'c06', kind: 'effect', slot: 'audio/sfx/coin-and-wick.mp3', gain: 0.55, change: 'the coin rings once in the dirt, then the wick catches inside the glass lantern' },
   { id: 'c07', kind: 'music', slot: 'audio/music/theme-square-cold.mp3', gain: 0.26, change: 'the strings thin out under the king portrait and the tournament line' },
   { id: 'c08', kind: 'ambience', slot: 'audio/amb/home.mp3', gain: 0.45, change: 'the room: a fire, cloth folded, metal going down on wood, no crowd' },
-  { id: 'c09', kind: 'music', slot: 'audio/music/theme-home.mp3', gain: 0.26, change: 'the theme on oud alone for the goodbye, the quietest moment in the episode' },
-  { id: 'c10', kind: 'effect', slot: 'audio/sfx/stone-friction.mp3', gain: 0.6, change: 'stone dragging on dirt in the yard, then a second one, and wind under it' },
-  { id: 'c11', kind: 'music', slot: 'audio/music/theme-road.mp3', gain: 0.34, change: 'the road: wheels and hooves, the theme at a walking tempo with a frame drum' },
-  { id: 'c12', kind: 'music', slot: 'audio/music/theme-king.mp3', gain: 0.34, change: 'the gate square, a hinge, then a held note under the king with no resolution' },
+  { id: 'c09', kind: 'music', slot: 'audio/music/theme-home.mp3', gain: 0.26, change: 'the yard: wind and grit under the first stone, a held low string that does not resolve' },
+  { id: 'c10', kind: 'effect', slot: 'audio/sfx/stone-friction.mp3', gain: 0.6, change: 'the road: wheels and hooves, the theme at a walking tempo with a frame drum, the first forward motion' },
+  { id: 'c11', kind: 'music', slot: 'audio/music/theme-road.mp3', gain: 0.34, change: 'the gate square: many feet, a hinge, strings wide and cold' },
+  { id: 'c12', kind: 'music', slot: 'audio/music/theme-king.mp3', gain: 0.34, change: 'a held note under the king with no resolution, and the pebble shaking in his palm' },
 ];
 
 // one change every ~10 s, snapped to the nearest line start so nothing lands mid-word

@@ -17,10 +17,10 @@ instrument drops, an effect lands.
 | c06 | 1512 | 50.40 s | 10.1 s | 3 | effect | the coin rings once in the dirt, then the wick catches inside the glass lantern |
 | c07 | 1801 | 60.05 s | 9.6 s | 3 | music | the strings thin out under the king portrait and the tournament line |
 | c08 | 2130 | 71.01 s | 11.0 s | 4 | ambience | the room: a fire, cloth folded, metal going down on wood, no crowd |
-| c09 | 2441 | 81.38 s | 10.4 s | 5 | music | the theme on oud alone for the goodbye, the quietest moment in the episode |
-| c10 | 2735 | 91.18 s | 9.8 s | 6 | effect | stone dragging on dirt in the yard, then a second one, and wind under it |
-| c11 | 3052 | 101.72 s | 10.5 s | 7 | music | the road: wheels and hooves, the theme at a walking tempo with a frame drum |
-| c12 | 3347 | 111.57 s | 9.8 s | 7 | music | the gate square, a hinge, then a held note under the king with no resolution |
+| c09 | 2441 | 81.38 s | 10.4 s | 5 | music | the yard: wind and grit under the first stone, a held low string that does not resolve |
+| c10 | 2735 | 91.18 s | 9.8 s | 6 | effect | the road: wheels and hooves, the theme at a walking tempo with a frame drum, the first forward motion |
+| c11 | 3052 | 101.72 s | 10.5 s | 7 | music | the gate square: many feet, a hinge, strings wide and cold |
+| c12 | 3347 | 111.57 s | 9.8 s | 7 | music | a held note under the king with no resolution, and the pebble shaking in his palm |
 
 ## What does not exist yet
 
