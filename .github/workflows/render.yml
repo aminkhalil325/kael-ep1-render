@@ -83,6 +83,14 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      # the runner image does not ship ffmpeg: without this the stitch job dies with "ffmpeg: command not found"
+      - name: ffmpeg
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends ffmpeg
+          ffmpeg -version | head -1
+          ffprobe -version | head -1
+
       - uses: actions/download-artifact@v4
         with:
           pattern: 'chunk-*'
