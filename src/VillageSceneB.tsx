@@ -184,18 +184,18 @@ const KEYS: Key[] = [
   // shot 3: cut to him lifting the bucket off the well and setting it down (line 4).
   // His hands and the handle stay in frame for the whole grip, carry and set-down (frames 396-466), so this
   // shot holds until the bucket is down instead of cutting away at 12.66 s and leaving the action off camera.
-  { t: vo(4), cut: true, p: [0.98, 1.16, -2.70], l: [2.70, 0.70, -3.55], f: 48, ap: 11, fd: 1.5 },
-  { t: BUCKET_CUT, p: [1.14, 1.10, -2.62], l: [2.66, 0.64, -3.50], f: 46, ap: 11, fd: 1.4 },
+  { t: vo(4), cut: true, p: [1.02, 1.32, -2.50], l: [2.72, 0.74, -3.58], f: 50, ap: 11, fd: 1.5 },
+  { t: BUCKET_CUT, p: [1.20, 1.26, -2.44], l: [2.68, 0.68, -3.52], f: 48, ap: 11, fd: 1.4 },
   // shot 4: cut to the workshop: his father strikes and holds his lean, Kael pushes the rock (line 4).
   // The camera sits off the workshop post that was eating the left third; his father is the look target, so he
   // is centred in the frame and the shed reads behind him.
-  { t: BUCKET_CUT, cut: true, p: [2.08, 1.24, -3.66], l: [0.62, 1.02, -5.45], f: 45, ap: 11, fd: 2.4 },
-  { t: vo(5) + 0.9, p: [1.66, 1.10, -4.12], l: [0.60, 0.98, -5.42], f: 43, ap: 11, fd: 2.0 },
+  { t: BUCKET_CUT, cut: true, p: [-2.35, 1.42, -6.75], l: [0.62, 1.05, -5.45], f: 42, ap: 11, fd: 3.4 },
+  { t: vo(5) + 0.9, p: [-2.05, 1.34, -6.35], l: [0.60, 1.00, -5.42], f: 40, ap: 11, fd: 3.0 },
   // shot 5: cut to his mother and the paper (lines 5-6)
-  { t: vo(5) + 0.9, cut: true, p: [1.62, 1.26, -2.20], l: [2.48, 1.20, -3.30], f: 46, ap: 10, fd: 1.6 },
+  { t: vo(5) + 0.9, cut: true, p: [1.55, 1.30, -0.80], l: [3.05, 1.10, -1.62], f: 44, ap: 10, fd: 1.7 },
   // shot 6: her face as she tells him about the shining city (line 6)
-  { t: vo(6), cut: true, p: [1.78, 1.30, -2.52], l: [2.50, 1.32, -3.36], f: 42, ap: 10, fd: 1.2 },
-  { t: vo(7), p: [1.70, 1.24, -2.26], l: [2.44, 1.18, -3.30], f: 45, ap: 10, fd: 1.5 },
+  { t: vo(6), cut: true, p: [1.42, 1.34, -0.72], l: [3.05, 1.28, -1.62], f: 40, ap: 10, fd: 1.85 },
+  { t: vo(7), p: [1.26, 1.32, -0.58], l: [3.05, 1.26, -1.62], f: 38, ap: 10, fd: 1.95 },
   // shot 7: rack focus off the paper to Kael's face (line 7)
   { t: vo(7), cut: true, p: [1.70, 1.30, -2.30], l: [1.35, 1.32, -1.20], f: 44, ap: 11, fd: 1.4 },
   { t: vo(7) + 3.4, p: [1.60, 1.28, -2.08], l: [1.35, 1.31, -1.20], f: 42, ap: 11, fd: 1.2 },
