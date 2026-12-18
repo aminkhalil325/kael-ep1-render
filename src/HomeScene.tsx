@@ -20,7 +20,7 @@ import { timingOf, sceneByN } from './episode/timeline';
 
 export const HFPS = 30;
 export const HDUR = 14;                       // scene 4 runs 51-65 s in the episode
-const EP = 51;                                // the episode second this scene starts on
+const EP = sceneByN(4).start;                 // the episode second this scene starts on (plan 51 s, take 86.78 s)
 const vo = (n: number) => Math.max(0, (timingOf(n)?.start ?? EP) - EP);
 const SDUR = sceneByN(4).end - sceneByN(4).start;
 

@@ -60,7 +60,7 @@ export const GateTower: React.FC<{ p: V3 }> = ({ p }) => {
       {/* a gallery and its parapet */}
       <mesh material={stone} position={[0, 20.4, -1.4]} castShadow><cylinderGeometry args={[5.2, 5.2, 0.5, 16]} /></mesh>
       <mesh material={stone} position={[0, 21.0, -1.4]}><cylinderGeometry args={[5.2, 5.2, 0.9, 16, 1, true]} /></mesh>
-      <mesh material={glassM} position={[0, 25.2, -1.4]} castShadow><coneGeometry args={[5.0, 6.4, 14]} /></mesh>
+      <mesh material={glassM} position={[0, 27.0, -1.4]} castShadow><coneGeometry args={[5.0, 6.4, 14]} /></mesh>
     </group>
   );
 };

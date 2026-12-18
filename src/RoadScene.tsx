@@ -19,7 +19,7 @@ import { timingOf, sceneByN } from './episode/timeline';
 
 export const RFPS = 30;
 export const RDUR = 14;                       // scene 6 runs 77-91 s in the episode
-const EP = 77;
+const EP = sceneByN(6).start;     // follows whichever window is active (plan 77 s, take 123.79 s)
 const vo = (n: number) => Math.max(0, (timingOf(n)?.start ?? EP) - EP);
 const SDUR = sceneByN(6).end - sceneByN(6).start;
 

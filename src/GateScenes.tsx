@@ -19,7 +19,7 @@ import { timingOf, sceneByN } from './episode/timeline';
 export const GFPS = 30;
 export const GDUR = 15;      // scene 7: 91-106 s
 export const TDUR = 14;      // scene 8: 106-120 s
-const EP7 = 91, EP8 = 106;
+const EP7 = sceneByN(7).start, EP8 = sceneByN(8).start;   // follow the active window (plan 91/106 s, take 136.77/155.68 s)
 
 const g = (x: number, z: number) => vGround(x, z);
 const KAEL: V3 = [0.5, g(0.5, -0.35), -0.35];
@@ -85,11 +85,11 @@ const KEYS8: Key[] = [
   { t: 3.4, cut: true, p: [0.50, 1.34, 0.95], l: [0.55, 1.22, -1.45], f: 42, ap: 11, fd: 1.6 },
   { t: 6.4, p: [0.48, 1.33, 0.85], l: [0.55, 1.21, -1.45], f: 42, ap: 11, fd: 1.5 },
   // shot 3: long tilt-up from the gate to the gallery (line 45)
-  { t: 6.6, cut: true, p: [0.30, 1.20, 4.60], l: [0.30, 3.20, -1.40], f: 44, ap: 12, fd: 6.0 },
-  { t: 8.2, p: [0.28, 1.30, 4.30], l: [0.30, 20.9, -1.20], f: 44, ap: 12, fd: 10.0 },
-  // shot 4: calm frontal close-up of the king on the gallery
-  { t: 8.2, cut: true, p: [0.30, 21.40, 2.60], l: [0.20, 21.00, -1.00], f: 40, ap: 12, fd: 4.0 },
-  { t: SDUR8, p: [0.28, 21.35, 2.30], l: [0.20, 21.00, -1.00], f: 39, ap: 12, fd: 3.6 },
+  { t: 6.6, cut: true, p: [0.30, 1.20, 4.60], l: [0.30, 3.20, 1.90], f: 44, ap: 12, fd: 6.0 },
+  { t: 8.2, p: [0.28, 1.30, 4.30], l: [0.20, 22.30, 1.90], f: 44, ap: 12, fd: 10.0 },
+  // shot 4: calm frontal close-up of the king, lens out in front of the tower with a clear line to his face
+  { t: 8.2, cut: true, p: [0.30, 21.90, 8.20], l: [0.20, 22.15, 1.90], f: 24, ap: 12, fd: 6.4 },
+  { t: SDUR8, p: [0.28, 21.96, 7.80], l: [0.20, 22.13, 1.90], f: 23, ap: 12, fd: 6.0 },
 ];
 
 const sunDir = (): V3 => [Math.sin(VPAL.az) * Math.cos(VPAL.elev), Math.sin(VPAL.elev), Math.cos(VPAL.az) * Math.cos(VPAL.elev)];
@@ -129,7 +129,7 @@ const King: React.FC<{ lit: number }> = ({ lit }) => {
   const cloth = tm2('#2A2438');
   const gold = tm2('#C9A23A');
   return (
-    <group position={[0.2, 20.9, -1.0]}>
+    <group position={[0.2, 20.65, 1.90]}>
       <mesh material={cloth} position={[0, 0.95, 0]} castShadow><capsuleGeometry args={[0.34, 1.0, 6, 10]} /></mesh>
       <mesh material={cloth} position={[0, 1.75, 0]} castShadow><sphereGeometry args={[0.26, 16, 14]} /></mesh>
       <mesh material={gold} position={[0, 2.0, 0]} castShadow><cylinderGeometry args={[0.2, 0.24, 0.12, 10]} /></mesh>

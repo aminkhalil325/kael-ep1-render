@@ -43,7 +43,7 @@ const CLERK_SPEC: CharSpec = {
   eyes: 'half', mouth: 'line', brow: 0.15, look: 0.3,
 };
 
-const EP = 30;
+const EP = sceneByN(3).start;     // follows whichever window is active (plan 30 s, take 51.75 s)
 const vo = (n: number) => Math.max(0, (timingOf(n)?.start ?? EP) - EP);
 const SLEN = sceneByN(3).end - sceneByN(3).start;
 
@@ -51,8 +51,8 @@ const SLEN = sceneByN(3).end - sceneByN(3).start;
 type Key = { t: number; p: V3; l: V3; f: number; ap?: number; fd?: number; cut?: boolean };
 const KEYS: Key[] = [
   // shot 1: macro push-in on the wax seal (line 15)
-  { t: 0.0, p: [-1.70, 1.63, -5.62], l: [-2.10, 1.58, -6.6], f: 40, ap: 10, fd: 1.2 },
-  { t: vo(16), p: [-1.86, 1.61, -5.36], l: [-2.10, 1.57, -6.6], f: 45, ap: 10, fd: 1.3 },
+  { t: 0.0, p: [-1.80, 1.62, -3.55], l: [-2.10, 1.50, -6.6], f: 40, ap: 10, fd: 3.1 },
+  { t: vo(16), p: [-1.92, 1.60, -4.10], l: [-2.10, 1.50, -6.6], f: 44, ap: 10, fd: 2.6 },
   // shot 2: tilt across the three marks (line 16)
   { t: vo(16), cut: true, p: [-1.30, 1.52, -4.70], l: [-2.05, 1.78, -6.6], f: 50, ap: 10, fd: 2.4 },
   { t: vo(18), p: [-1.28, 1.50, -4.66], l: [-2.05, 1.32, -6.6], f: 50, ap: 10, fd: 2.4 },
