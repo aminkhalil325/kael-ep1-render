@@ -31,6 +31,6 @@ jobs:
         run: |
           git config user.name "kael-frames"
           git config user.email "actions@users.noreply.github.com"
-          git add render-out
+          git add -f render-out
           git commit -m "render-out: the scene 1 encode, temporary, repo is deleted after this" || exit 0
           git push origin HEAD:main
