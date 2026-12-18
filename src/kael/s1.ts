@@ -15,7 +15,7 @@ const ease = (x: number) => { const u = clamp(x); return u * u * (3 - 2 * u); };
 // the marks, one copy, shared with the set
 export const MARKS = {
   kaelStart: [1.35, 0, -1.2] as V3,
-  kaelWell: [2.75, 0, -3.75] as V3,
+  kaelWell: [2.45, 0, -2.80] as V3,   // at the well's near rim on the lane side: 2.75,-3.75 was inside the stone ring
   kaelRock: [-1.05, 0, -5.2] as V3,
   dad: [0.62, 0, -5.45] as V3,
   mother: [3.05, 0, -1.62] as V3,   // at her own door per his document: mending on the doorstep, not beside the well
