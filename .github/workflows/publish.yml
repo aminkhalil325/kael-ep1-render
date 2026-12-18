@@ -1,0 +1,41 @@
+name: publish
+
+# Fetch one artifact from a finished run and commit it under render-out/, so the file can be read without a token.
+# Dispatch with the run id, for example 50314455779. The folder is temporary: delete it in a follow-up commit as
+# soon as the file is in hand.
+
+permissions:
+  contents: write
+  actions: read
+
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: 'run id to fetch the scene1 artifact from'
+        required: true
+      artifact:
+        description: 'artifact name'
+        required: false
+        default: 'scene1'
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: fetch the artifact
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          mkdir -p render-out
+          gh run download "${{ inputs.run_id }}" --repo "${{ github.repository }}" --name "${{ inputs.artifact }}" -D render-out
+          ls -la render-out
+      - name: commit it
+        run: |
+          git config user.name "kael-frames"
+          git config user.email "actions@users.noreply.github.com"
+          git add render-out
+          git commit -m "render-out: temporary copy of the scene 1 encode" || exit 0
+          git push origin HEAD:main
