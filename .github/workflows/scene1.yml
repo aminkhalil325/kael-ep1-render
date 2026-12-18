@@ -1,0 +1,87 @@
+name: scene1
+
+# Renders scene 1 from the cast table in four chunks, then stitches them. Scene 1 is 859 frames at 30 fps.
+on:
+  workflow_dispatch:
+
+env:
+  CHUNK: '215'
+
+jobs:
+  chunk:
+    name: scene1 chunk ${{ matrix.chunk }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    strategy:
+      fail-fast: false
+      matrix:
+        chunk: [0, 1, 2, 3]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+      - name: system libraries and fonts
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            libnss3 libatk1.0-0 libatk-bridge2.0-0 libcups2 libdrm2 libgbm-dev \
+            libgtk-3-0 libasound2t64 libxkbcommon0 libxcomposite1 libxdamage1 \
+            libxfixes3 libxrandr2 libpango-1.0-0 libcairo2 libatspi2.0-0 || true
+          sudo apt-get install -y --no-install-recommends fonts-noto-core fonts-kacst fonts-dejavu-core || true
+          fc-cache -f || true
+      - run: npm ci
+      - run: npx remotion browser ensure
+      - name: the clock is generated and current
+        run: node tools/gen_timeline.mjs --check
+      - name: render chunk
+        env:
+          GL: swangle
+        run: |
+          PER=${{ env.CHUNK }}
+          TOTAL=$(node -p "JSON.parse(require('fs').readFileSync('src/episode/timeline.generated.json','utf8')).scenes[0].frames")
+          FROM=$(( ${{ matrix.chunk }} * PER ))
+          LAST=$(( TOTAL - 1 ))
+          TO=$(( FROM + PER - 1 ))
+          if [ "$TO" -gt "$LAST" ]; then TO=$LAST; fi
+          echo "chunk ${{ matrix.chunk }}: frames $FROM-$TO of $TOTAL"
+          mkdir -p out
+          npx remotion render Scene1 "out/scene1_${{ matrix.chunk }}.mp4" --frames="$FROM-$TO" --concurrency=1 --gl=swangle
+      - uses: actions/upload-artifact@v4
+        with:
+          name: scene1-chunk-${{ matrix.chunk }}
+          path: out/scene1_${{ matrix.chunk }}.mp4
+          retention-days: 2
+          if-no-files-found: error
+
+  stitch:
+    name: stitch scene 1
+    needs: chunk
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: ffmpeg
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends ffmpeg
+          ffmpeg -version | head -1
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: 'scene1-chunk-*'
+          merge-multiple: true
+          path: chunks
+      - name: concatenate
+        run: |
+          : > list.txt
+          for f in $(ls chunks/scene1_*.mp4 | sort -V); do echo "file '$(pwd)/$f'" >> list.txt; done
+          cat list.txt
+          ffmpeg -y -f concat -safe 0 -i list.txt -c copy scene1.mp4
+          ffprobe -v error -count_frames -select_streams v:0 -show_entries stream=nb_read_frames -show_entries format=duration,size -of default=nw=1 scene1.mp4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: scene1
+          path: scene1.mp4
+          retention-days: 2
+          if-no-files-found: error

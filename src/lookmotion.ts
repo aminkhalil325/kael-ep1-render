@@ -34,12 +34,21 @@ const blinkAt = (id: string, f: number) => {
 const BLINK = ['half', 'line', 'line', 'half'] as const;
 const OPEN = new Set(['dot', 'ring', 'half']);
 
+/** The same filter, for any cast table: a scene passes its own function instead of the film-wide one. */
+export function castLookOf(fn: (t: number, cam: V3) => Actor[], t: number, cam: V3): Actor[] {
+  return lookOf(fn, t, cam);
+}
+
 export function castLook(t: number, cam: V3): Actor[] {
+  return lookOf(castAt, t, cam);
+}
+
+function lookOf(castFn: (t: number, cam: V3) => Actor[], t: number, cam: V3): Actor[] {
   const f = Math.round(t * FPS);
   const hist: Map<string, Actor>[] = [];
-  for (let k = 0; k < POPN; k++) hist.push(new Map(castAt(t - k / FPS, cam).map((a) => [a.id, a])));
+  for (let k = 0; k < POPN; k++) hist.push(new Map(castFn(t - k / FPS, cam).map((a) => [a.id, a])));
   const ahead: Map<string, Actor>[] = [];
-  for (let k = 1; k <= 4; k++) ahead.push(new Map(castAt(t + k / FPS, cam).map((a) => [a.id, a])));
+  for (let k = 1; k <= 4; k++) ahead.push(new Map(castFn(t + k / FPS, cam).map((a) => [a.id, a])));
   const now = [...hist[0].values()];
   return now.map((a) => {
     const at = (k: number) => hist[k].get(a.id) ?? a;

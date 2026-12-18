@@ -25,8 +25,8 @@ const MOOD: Record<string, F> = {
 };
 const face = (m: string, extra: F = {}): F => ({ ...MOOD[m], ...extra });
 // breathing only: a 1 px rise every ~3 s, nothing else (LOOK_MOTION rule 1)
-const life = (t: number, ph: number, k = 1): F => ({ __life: true, headDY: k * 1.0 * Math.sin(t * 2.1 + ph) } as F);
-const mix = (base: CharSpec, ...fs: F[]): CharSpec => {
+export const life = (t: number, ph: number, k = 1): F => ({ __life: true, headDY: k * 1.0 * Math.sin(t * 2.1 + ph) } as F);
+export const mix = (base: CharSpec, ...fs: F[]): CharSpec => {
   const out = { ...base } as Record<string, unknown>;
   const adds: F[] = [];
   for (const f of fs) { if ((f as Record<string, unknown>).__life) { adds.push(f); continue; } for (const [k, v] of Object.entries(f)) out[k] = v; }
@@ -34,7 +34,7 @@ const mix = (base: CharSpec, ...fs: F[]): CharSpec => {
   return out as CharSpec;
 };
 // the face that is current at t: [start time, mood, extra]
-const beats = (t: number, list: [number, string, F?][]): F => { let cur: F = {}; for (const [a, m, x] of list) if (t >= a) cur = face(m, x ?? {}); return cur; };
+export const beats = (t: number, list: [number, string, F?][]): F => { let cur: F = {}; for (const [a, m, x] of list) if (t >= a) cur = face(m, x ?? {}); return cur; };
 const ease = (x: number) => { const u = clamp(x); return u * u * (3 - 2 * u); };
 // act(t, at, wind, hit): an eased wind-up back to -0.18 over `wind` s ending at `at`, then a fast eased-out move to 1 in `hit` s
 const act = (t: number, at: number, wind = 0.3, hit = 0.14) => t < at - wind ? 0 : t < at ? -0.18 * ease((t - (at - wind)) / wind) : -0.18 + 1.18 * (1 - (1 - clamp((t - at) / hit)) ** 3);

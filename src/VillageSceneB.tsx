@@ -21,6 +21,7 @@ import { LitCard, LightPost, setCardLights, CardLight } from './lightkit';
 import { VPAL, vGround, VSky, VLand, VGrass, Dust, LensProps, FarHills, FarRoofs, Smoke, MudHouse, Well, Workshop, Barrels, Awning, Pots, ClothLine } from './village';
 import { timingOf, sceneByN, sceneDur } from './episode/timeline';
 import { Probe, setProbeAnchors } from './probe';
+import { castLookOf } from './lookmotion';
 
 export const VBFPS = 30;
 export const VBDUR = sceneDur(1);
@@ -245,7 +246,10 @@ const blobTex = () => {
   g2.fillStyle = gr; g2.fillRect(0, 0, 128, 128); BLOB = new THREE.CanvasTexture(c); return BLOB;
 };
 
-export const VillageSceneB: React.FC<{ t: number; frame: number }> = ({ t, frame }) => {
+export type SceneCast = (t: number, cam: V3) => Actor[];
+export type BucketAt = (t: number, actors: Actor[], cam: V3) => V3;
+
+export const VillageSceneB: React.FC<{ t: number; frame: number; cast?: SceneCast; bucketAt?: BucketAt }> = ({ t, frame, cast, bucketAt }) => {
   setFrame(frame);
   setLook('locked', false);
   const c = vbCam(t), sd = sunDir();
@@ -274,7 +278,8 @@ export const VillageSceneB: React.FC<{ t: number; frame: number }> = ({ t, frame
         headRot: 0.05 - 0.1 * Math.min(1, Math.max(0, (t - vo(5)) / 0.6)),
         armR: 0.55, armL: 0.75 } },
   ];
-  setProbeAnchors(actors.map((a) => ({ name: a.id, pos: a.pos as number[] })));
+  const castActors = cast ? castLookOf(cast, t, c.p) : actors;
+  setProbeAnchors(castActors.map((a) => ({ name: a.id, pos: a.pos as number[] })));
 
   const card: CardLight[] = [{ dir: sd, col: VPAL.sun, i: VPAL.sunI * 1.12, rim: 0 }];
   setCardLights(card, { amb: VPAL.amb, ambI: VPAL.ambI, at: KAEL, level: 1.3 / VPAL.exp });
@@ -293,10 +298,10 @@ export const VillageSceneB: React.FC<{ t: number; frame: number }> = ({ t, frame
         shadow-camera-near={sDist - 150} shadow-camera-far={sDist + 150} shadow-bias={-0.0004} shadow-radius={2.5} />
       <VillageSetB t={t} cam={c.p} />
       <Paper p={PAPER} />
-      <Bucket p={[WELL[0] - 0.55, WELL[1] + 0.02, WELL[2] + 0.45]} sway={0.06 * Math.sin(t * 2.6)} />
+      <Bucket p={bucketAt ? bucketAt(t, castActors, c.p) : [WELL[0] - 0.55, WELL[1] + 0.02, WELL[2] + 0.45]} sway={0.06 * Math.sin(t * 2.6)} />
       <Hammer p={[DAD[0] - 0.30, DAD[1] + 0.62, DAD[2] + 0.10]} yaw={-0.5} swing={swing} />
-      {actors.map((a) => <Char key={a.id} a={a} cam={c.p} />)}
-      {actors.map((a) => (
+      {castActors.map((a) => <Char key={a.id} a={a} cam={c.p} />)}
+      {castActors.map((a) => (
         <mesh key={'c' + a.id} position={[a.pos[0], a.pos[1] + 0.012, a.pos[2]]} rotation={[-Math.PI / 2, 0, 0]} renderOrder={2}>
           <planeGeometry args={[0.62 * (a.s ?? 1), 0.34 * (a.s ?? 1)]} />
           <meshBasicMaterial map={blobTex()} color="#1A0E38" transparent opacity={0.6} depthWrite={false} />
