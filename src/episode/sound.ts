@@ -5,7 +5,8 @@
 // - The voiceover is the only thing that carries the story. Music and effects sit under it and get out of its way.
 // - One theme, three weights: the village is warm and small, the market turns uneasy, the gate is wide and cold.
 // - Every effect is attached to something visible in frame. Nothing is scored "for feeling" on its own.
-import { LINE_TIMINGS, SCENES } from './timeline';
+import { LINE_TIMINGS, SCENES, EPISODE_SECONDS } from './timeline';
+const FPS_SND = 30;
 
 export type Bed = {
   id: string;
@@ -31,6 +32,45 @@ export type Cue = {
 const sceneStart = (n: number) => SCENES[n - 1].start;
 const sceneEnd = (n: number) => SCENES[n - 1].end;
 const atLine = (n: number) => LINE_TIMINGS.find((l) => l.n === n)?.start ?? sceneStart(1);
+
+
+// ---------- the cue changes ----------
+// The reference runs about five to six cues a minute, so a change roughly every ten to twelve seconds: eleven or twelve
+// across 121 s, not one bed per scene. Each change below is a thing the ear notices: a theme enters, an instrument
+// drops out, an effect lands. Times are snapped to the nearest line start so no change ever lands mid-word.
+export type CueChange = { id: string; at: number; frame: number; scene: number; kind: 'music' | 'ambience' | 'effect'; slot: string; gain: number; change: string };
+
+const CHANGE_PLAN: Omit<CueChange, 'at' | 'frame' | 'scene'>[] = [
+  { id: 'c01', kind: 'ambience', slot: 'audio/amb/village-morning.mp3', gain: 0.5, change: 'village morning under the drawing: sparrows, water, a goat far off' },
+  { id: 'c02', kind: 'music', slot: 'audio/music/theme-village.mp3', gain: 0.32, change: 'the theme enters on ney alone as he walks into the lane, under the bucket rope' },
+  { id: 'c03', kind: 'effect', slot: 'audio/sfx/bucket-and-hammer.mp3', gain: 0.6, change: 'the hammer lands three times on stone, the third muffled by his lean' },
+  { id: 'c04', kind: 'ambience', slot: 'audio/amb/market.mp3', gain: 0.55, change: 'the market: crowd murmur and cart wheels, the murmur dropping as the caravan passes' },
+  { id: 'c05', kind: 'music', slot: 'audio/music/theme-square.mp3', gain: 0.28, change: 'the square: paper and wax, then strings enter on the words about the academy' },
+  { id: 'c06', kind: 'effect', slot: 'audio/sfx/coin-and-wick.mp3', gain: 0.55, change: 'the coin rings once in the dirt, then the wick catches inside the glass lantern' },
+  { id: 'c07', kind: 'music', slot: 'audio/music/theme-square-cold.mp3', gain: 0.26, change: 'the strings thin out under the king portrait and the tournament line' },
+  { id: 'c08', kind: 'ambience', slot: 'audio/amb/home.mp3', gain: 0.45, change: 'the room: a fire, cloth folded, metal going down on wood, no crowd' },
+  { id: 'c09', kind: 'music', slot: 'audio/music/theme-home.mp3', gain: 0.26, change: 'the theme on oud alone for the goodbye, the quietest moment in the episode' },
+  { id: 'c10', kind: 'effect', slot: 'audio/sfx/stone-friction.mp3', gain: 0.6, change: 'stone dragging on dirt in the yard, then a second one, and wind under it' },
+  { id: 'c11', kind: 'music', slot: 'audio/music/theme-road.mp3', gain: 0.34, change: 'the road: wheels and hooves, the theme at a walking tempo with a frame drum' },
+  { id: 'c12', kind: 'music', slot: 'audio/music/theme-king.mp3', gain: 0.34, change: 'the gate square, a hinge, then a held note under the king with no resolution' },
+];
+
+// one change every ~10 s, snapped to the nearest line start so nothing lands mid-word
+const TARGETS = CHANGE_PLAN.map((_, i) => (i * EPISODE_SECONDS) / CHANGE_PLAN.length);
+const lineStarts = LINE_TIMINGS.map((l) => l.start);
+const sceneOf = (t: number) => SCENES.find((s) => t >= s.start && t < s.end)?.n ?? 8;
+export const CUE_CHANGES: CueChange[] = (() => {
+  let prev = -1;
+  return CHANGE_PLAN.map((c, i) => {
+    const target = TARGETS[i];
+    let best = lineStarts[0], bd = Infinity;
+    for (const t of lineStarts) { const d = Math.abs(t - target); if (d < bd) { bd = d; best = t; } }
+    // only snap when a line start is close, so a cue never drifts into the next scene for a tidy number
+    const at = i === 0 ? 0 : Math.max(bd <= 1.5 ? best : target, prev + 4);
+    prev = at;
+    return { ...c, at: Math.round(at * 100) / 100, frame: Math.round(at * FPS_SND), scene: sceneOf(at) };
+  });
+})();
 
 // ---------- beds ----------
 export const BEDS: Bed[] = [
