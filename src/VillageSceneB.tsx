@@ -193,6 +193,9 @@ const KEYS: Key[] = [
   // the carry and the set-down are one action rather than three crops. The camera leads the move slightly
   // instead of chasing the bucket, and the aim sits high enough to keep his head in frame throughout.
   { t: vo(4), cut: true, p: [2.30, 1.85, 0.30], l: [2.35, 0.85, -3.00], f: 52, ap: 11, fd: 3.4 },
+  // the frame holds dead still through the reach and the grip (grip is frame 396) and only starts to travel once the
+  // hand has closed on the handle, so the grip reads before any camera motion does. Then one slow lateral track.
+  { t: vo(4) + 1.63, p: [2.30, 1.85, 0.30], l: [2.35, 0.85, -3.00], f: 52, ap: 11, fd: 3.4 },
   { t: BUCKET_CUT, p: [1.35, 1.80, 0.45], l: [1.40, 0.80, -3.02], f: 52, ap: 11, fd: 3.5 },
   // shot 4: cut to the workshop: his father strikes and holds his lean, Kael pushes the rock (line 4).
   // The camera sits off the workshop post that was eating the left third; his father is the look target, so he
