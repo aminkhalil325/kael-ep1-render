@@ -42,9 +42,9 @@ const DAD: V3 = [0.62, vGround(0.62, -5.45), -5.45];
 // She is seated: the rig has no seated pose, so the card is dropped 0.45 m and a low bench in front of her hides the
 // join. The bench is what makes it read as sitting rather than as a short woman standing in a doorway.
 const ROOM: V3 = [40, 0, 40];
-const MOM_IN: V3 = [ROOM[0] - 0.1, ROOM[1] - 0.45, ROOM[2] - 1.15];
+const MOM_IN: V3 = [ROOM[0] - 0.1, ROOM[1], ROOM[2] - 1.02];
 const BENCH_AT: V3 = [ROOM[0] - 0.1, ROOM[1] + 0.21, ROOM[2] - 0.55];
-const PAPER_IN: V3 = [ROOM[0] - 0.12, ROOM[1] + 0.62, ROOM[2] - 0.80];
+const PAPER_IN: V3 = [ROOM[0] - 0.05, ROOM[1] + 0.56, ROOM[2] - 0.86];
 const FATHER_SPEC: CharSpec = {
   ...HERO_KAEL, coat: '#7A6A52', trousers: '#3A3228', accent: '#8E7A5A', hairCol: '#6A6258',
   eyes: 'half', mouth: 'line', brow: 0.12, look: 0.25, headTilt: -0.03,
@@ -126,9 +126,15 @@ const Room: React.FC = () => {
         <boxGeometry args={[1.25, 0.06, 0.26]} />
       </mesh>
       {/* the bench: it occludes her legs, which is what lets the dropped card read as seated */}
-      <mesh material={bench} position={[BENCH_AT[0] - ROOM[0], 0.15, BENCH_AT[2] - ROOM[2]]} castShadow receiveShadow>
-        <boxGeometry args={[1.45, 0.30, 0.46]} />
+      {/* a bench, not a box: a seat slab on two end supports, so the space under it is open and her legs show through */}
+      <mesh material={bench} position={[BENCH_AT[0] - ROOM[0], 0.42, BENCH_AT[2] - ROOM[2]]} castShadow receiveShadow>
+        <boxGeometry args={[1.10, 0.07, 0.58]} />
       </mesh>
+      {[-0.44, 0.44].map((dx) => (
+        <mesh key={'bs' + dx} material={bench} position={[BENCH_AT[0] - ROOM[0] + dx, 0.20, BENCH_AT[2] - ROOM[2]]} castShadow receiveShadow>
+          <boxGeometry args={[0.11, 0.40, 0.52]} />
+        </mesh>
+      ))}
     </group>
   );
 };
@@ -247,9 +253,9 @@ const KEYS: Key[] = [
   { t: vo(5) + 0.9, p: [-2.05, 1.34, -6.35], l: [0.60, 1.00, -5.42], f: 40, ap: 11, fd: 3.0 },
   // shot 5: cut to her own place, inside the house, seated and mending (line 5). Not the doorway: the lane is where
   // Kael and his father are, and the document's own principle gives each character their own place.
-  { t: IN0, cut: true, p: [ROOM[0] - 2.55, ROOM[1] + 1.24, ROOM[2] + 2.55], l: [MOM_IN[0] + 0.35, ROOM[1] + 0.98, MOM_IN[2] - 0.25], f: 48, ap: 9, fd: 2.3 },
+  { t: IN0, cut: true, p: [ROOM[0] - 1.95, ROOM[1] + 1.52, ROOM[2] + 3.05], l: [MOM_IN[0] + 0.10, ROOM[1] + 0.62, MOM_IN[2] + 0.18], f: 44, ap: 9, fd: 2.3 },
   // shot 6: her face as she tells him about the shining city (line 6)
-  { t: vo(6), cut: true, p: [ROOM[0] - 1.95, ROOM[1] + 1.16, ROOM[2] + 1.95], l: [MOM_IN[0] + 0.42, ROOM[1] + 0.98, MOM_IN[2] - 0.30], f: 44, ap: 9, fd: 2.1 },
+  { t: vo(6), cut: true, p: [ROOM[0] - 1.45, ROOM[1] + 1.42, ROOM[2] + 2.35], l: [MOM_IN[0] + 0.08, ROOM[1] + 0.66, MOM_IN[2] + 0.16], f: 40, ap: 9, fd: 2.1 },
   // shot 7: the cut back to him: he listened, he never saw (line 7). The rack used to cross a room; now it crosses a cut.
   // shot 7: rack focus off the paper to Kael's face (line 7)
   // shot 7: the rack off the paper to his face. He is at the rock by now, not at his starting mark, so the lens aims
@@ -343,8 +349,8 @@ export const VillageSceneB: React.FC<{ t: number; frame: number; cast?: SceneCas
   const swing = strike(t);
   const inRoom = t >= IN0 && t < vo(7);
   // her own shot, in her own place: seated behind the bench, mending, the drawing on the bench in front of her
-  const momIn: Actor = { id: 'mom_in', pos: MOM_IN, facing: 1, ground: true, s: 1.06, noShadow: true,
-    spec: { ...MOTHER_SPEC, propR: 'needle', propL: 'cloth', look: 0.05,
+  const momIn: Actor = { id: 'mom_in', pos: MOM_IN, facing: 1, ground: true, s: 1.06,
+    spec: { ...MOTHER_SPEC, sitting: true, bodyY: 74, propR: 'needle', propL: 'cloth', look: 0.05,
       headDY: (MOTHER_SPEC.headDY ?? 0) + 0.5 * Math.sin(t * 1.9 + 1),
       headRot: 0.14, armR: 0.62, armL: 0.82, brow: -0.05 } };
   const actors: Actor[] = inRoom ? [momIn] : [

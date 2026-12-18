@@ -26,6 +26,8 @@ export type CharSpec = {
   eyes: Eyes; mouth: Mouth; brow: number; look?: number;
   tint?: string; sweat?: boolean; steam?: boolean; ears?: boolean;
   armL: number; armR: number; legL: number; legR: number;
+  /** seated: thighs forward, shins to the soles, coat over the lap; pair with bodyY to drop the body onto the seat */
+  sitting?: boolean;
   propR?: Prop; propL?: Prop; pack?: string; scarf?: string; blanket?: string; starry?: boolean; chewPh?: number;
   // Albert's kit: the cloud of hair, white brows, walrus mustache, nose, eye bags, tweed jacket, sandals
   hair?: 'albert'; hairPh?: number; float?: number; browCol?: string; walrus?: boolean; nose?: boolean; bags?: boolean;
@@ -728,7 +730,7 @@ function drawCharInner(g: CanvasRenderingContext2D, s: CharSpec) {
     const lx = (x - 128) * (1 - sq * 0.5), ly = (y - 300) * (1 + sq);
     return [128 + bx + lx * Math.cos(lean) - ly * Math.sin(lean), 300 + by0 + lx * Math.sin(lean) + ly * Math.cos(lean)];
   };
-  for (const [hx, a] of (s.mounted || s.tail !== undefined ? [] : [[117, s.legL], [139, s.legR]]) as [number, number][]) {
+  for (const [hx, a] of (s.mounted || s.sitting || s.tail !== undefined ? [] : [[117, s.legL], [139, s.legR]]) as [number, number][]) {
     g.strokeStyle = LINE; g.lineWidth = LOOK === 'locked' ? 8.5 : 7;
     const side = hx < 128 ? -1 : 1;
     const lb = (s.legBend ?? (LOOK === 'locked' ? 7 : 4)) * side;
@@ -1147,6 +1149,38 @@ function drawCharInner(g: CanvasRenderingContext2D, s: CharSpec) {
   }
   if (isDeel(s) && !s.back) mongolOver(g, s, LINE);
   if (s.mounted) seatLeg(g, s, LINE, s.seatDir ?? 1);
+  // seated: thighs forward from the hips, shins down to the soles, and her coat over the lap. The soles stay on the
+  // same floor line as a standing figure, so the card still plants on the ground and only the body drops (bodyY).
+  if (s.sitting) {
+    const by = s.bodyY ?? 0;
+    for (const hx of [117, 139] as number[]) {
+      const [px, py] = bodyT(hx, 300);
+      const side = hx < 128 ? -1 : 1;
+      const kx = px + side * 14, ky = py + 24;
+      const fx = px + side * 20, fy = 432;
+      g.strokeStyle = LINE; g.lineWidth = 30;
+      g.beginPath(); g.moveTo(px, py); g.lineTo(kx, ky); g.stroke();
+      g.strokeStyle = s.trousers; g.lineWidth = 21;
+      g.beginPath(); g.moveTo(px, py); g.lineTo(kx, ky); g.stroke();
+      g.strokeStyle = LINE; g.lineWidth = 24;
+      g.beginPath(); g.moveTo(kx, ky); g.quadraticCurveTo(kx + side * 4, ky + 34, fx, fy); g.stroke();
+      g.strokeStyle = s.trousers; g.lineWidth = 16;
+      g.beginPath(); g.moveTo(kx, ky); g.quadraticCurveTo(kx + side * 4, ky + 34, fx, fy); g.stroke();
+      g.fillStyle = '#3A2A22'; g.strokeStyle = LINE; g.lineWidth = 4;
+      g.beginPath(); g.ellipse(fx + side * 5, fy + 2, 15, 8, 0, 0, 7); g.fill(); g.stroke();
+    }
+    // the lap: her coat falls over the thighs, which is also where the mending sits
+    const ly = 300 + by;
+    g.fillStyle = s.coat; g.strokeStyle = LINE; g.lineWidth = 5;
+    g.beginPath();
+    g.moveTo(94, ly + 6);
+    g.quadraticCurveTo(128, ly + 56, 162, ly + 6);
+    g.lineTo(158, ly - 4);
+    g.quadraticCurveTo(128, ly + 40, 98, ly - 4);
+    g.closePath(); g.fill(); g.stroke();
+    g.strokeStyle = 'rgba(20,14,16,0.22)'; g.lineWidth = 2.5;
+    for (const k of [0.35, 0.62]) { g.beginPath(); g.moveTo(100 + 56 * k, ly + 4); g.quadraticCurveTo(128, ly + 40 * k + 8, 156 - 56 * k, ly + 4); g.stroke(); }
+  }
   if (s.outfit === 'corsican' && !s.back) {
     // puffed chemise sleeves at the shoulders
     for (const [x, k] of [[88, -1], [168, 1]] as [number, number][]) {
