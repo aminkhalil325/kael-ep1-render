@@ -30,6 +30,9 @@ const SDUR = sceneByN(1).end - sceneByN(1).start;   // follows whichever window 
 
 const KAEL: V3 = [1.35, vGround(1.35, -1.2), -1.2];
 const MOTHER: V3 = [2.55, vGround(2.55, -3.4), -3.4];
+// the drawing sits in her left hand, not 1.8 m away in mid-air: a held prop has to touch the hand holding it
+// the drawing is a free-standing prop placed for the opening insert. Putting it in her hand needs shot 1 re-blocked
+// against the hand position (the first attempt rendered an empty frame), so it stays here until that pass.
 const PAPER: V3 = [2.30, 1.16, -3.18];
 const WELL: V3 = [3.3, vGround(3.3, -4.2), -4.2];
 const KAEL_WELL: V3 = [2.75, vGround(2.75, -3.75), -3.75];
@@ -91,16 +94,23 @@ const Paper: React.FC<{ p: V3 }> = ({ p }) => {
   );
 };
 
-// the well bucket, on its rope, hanging at the lip: heavy, and it swings a little when it is set down
-const Bucket: React.FC<{ p: V3; sway: number }> = ({ p, sway }) => {
+// the well bucket: a wooden pail with an iron rim and a standing handle arc. The handle's top is where the hand
+// holds it, so the whole pail turns about that point when it swings, and the well rope lets go of it on the grip.
+const Bucket: React.FC<{ p: V3; sway: number; rope: number }> = ({ p, sway, rope }) => {
   const iron = useMemo(() => new THREE.MeshStandardMaterial({ color: '#4A4A50', roughness: 0.6, metalness: 0.4 }), []);
   const wood = useMemo(() => new THREE.MeshStandardMaterial({ color: '#7A5A3A', roughness: 0.9 }), []);
-  const rope = useMemo(() => new THREE.MeshStandardMaterial({ color: '#C9B08A', roughness: 1 }), []);
+  const ropeM = useMemo(() => new THREE.MeshStandardMaterial({ color: '#C9B08A', roughness: 1 }), []);
+  const h = 0.9 * rope;
   return (
-    <group position={p} rotation={[0, 0, sway]}>
-      <mesh material={wood} position={[0, 0.15, 0]} castShadow receiveShadow><cylinderGeometry args={[0.14, 0.11, 0.28, 12]} /></mesh>
-      <mesh material={iron} position={[0, 0.29, 0]}><torusGeometry args={[0.14, 0.012, 6, 14]} /></mesh>
-      <mesh material={rope} position={[0, 0.75, 0]}><cylinderGeometry args={[0.008, 0.008, 0.9, 6]} /></mesh>
+    <group position={p}>
+      <group position={[0, 0.43, 0]} rotation={[0, 0, sway]}>
+        <group position={[0, -0.43, 0]}>
+          <mesh material={wood} position={[0, 0.15, 0]} castShadow receiveShadow><cylinderGeometry args={[0.14, 0.11, 0.28, 12]} /></mesh>
+          <mesh material={iron} position={[0, 0.29, 0]}><torusGeometry args={[0.14, 0.012, 6, 14]} /></mesh>
+          <mesh material={iron} position={[0, 0.29, 0]}><torusGeometry args={[0.14, 0.013, 6, 14, Math.PI]} /></mesh>
+          {rope > 0.02 && <mesh material={ropeM} position={[0, 0.30 + h / 2, 0]}><cylinderGeometry args={[0.008, 0.008, h, 6]} /></mesh>}
+        </group>
+      </group>
     </group>
   );
 };
@@ -186,21 +196,27 @@ const KEYS: Key[] = [
   // the carry and the set-down are one action rather than three crops. The camera leads the move slightly
   // instead of chasing the bucket, and the aim sits high enough to keep his head in frame throughout.
   { t: vo(4), cut: true, p: [2.30, 1.85, 0.30], l: [2.35, 0.85, -3.00], f: 52, ap: 11, fd: 3.4 },
-  { t: BUCKET_CUT, p: [2.20, 1.80, 0.45], l: [2.20, 0.80, -3.02], f: 52, ap: 11, fd: 3.5 },
+  // the frame holds dead still through the reach and the grip (grip is frame 396) and only starts to travel once the
+  // hand has closed on the handle, so the grip reads before any camera motion does. Then one slow lateral track.
+  { t: vo(4) + 1.63, p: [1.95, 1.90, 0.75], l: [1.95, 0.85, -3.00], f: 52, ap: 11, fd: 3.6 },
+  { t: BUCKET_CUT, p: [1.95, 1.90, 0.75], l: [1.95, 0.85, -3.00], f: 52, ap: 11, fd: 3.6 },
   // shot 4: cut to the workshop: his father strikes and holds his lean, Kael pushes the rock (line 4).
   // The camera sits off the workshop post that was eating the left third; his father is the look target, so he
   // is centred in the frame and the shed reads behind him.
   { t: BUCKET_CUT, cut: true, p: [-2.35, 1.42, -6.75], l: [0.62, 1.05, -5.45], f: 42, ap: 11, fd: 3.4 },
   { t: vo(5) + 0.9, p: [-2.05, 1.34, -6.35], l: [0.60, 1.00, -5.42], f: 40, ap: 11, fd: 3.0 },
   // shot 5: cut to his mother and the paper (lines 5-6)
-  { t: vo(5) + 0.9, cut: true, p: [1.55, 1.30, -0.80], l: [3.05, 1.10, -1.62], f: 44, ap: 10, fd: 1.7 },
+  { t: vo(5) + 0.9, cut: true, p: [0.67, 1.52, -0.32], l: [3.05, 1.40, -1.62], f: 44, ap: 10, fd: 2.7 },
   // shot 6: her face as she tells him about the shining city (line 6)
-  { t: vo(6), cut: true, p: [1.04, 1.45, -0.51], l: [3.05, 1.42, -1.62], f: 40, ap: 10, fd: 2.3 },
-  { t: vo(7), p: [0.86, 1.44, -0.44], l: [3.05, 1.40, -1.62], f: 38, ap: 10, fd: 2.45 },
+  { t: vo(6), cut: true, p: [0.40, 1.50, -0.16], l: [3.05, 1.40, -1.62], f: 40, ap: 10, fd: 3.0 },
+  { t: vo(7), p: [0.23, 1.50, -0.10], l: [3.05, 1.40, -1.62], f: 38, ap: 10, fd: 3.2 },
   // shot 7: rack focus off the paper to Kael's face (line 7)
-  { t: vo(7), cut: true, p: [1.70, 1.30, -2.30], l: [1.35, 1.32, -1.20], f: 44, ap: 11, fd: 1.4 },
-  { t: vo(7) + 3.4, p: [1.60, 1.28, -2.08], l: [1.35, 1.31, -1.20], f: 42, ap: 11, fd: 1.2 },
-  { t: SDUR, p: [1.52, 1.27, -1.92], l: [1.36, 1.31, -1.20], f: 39, ap: 11, fd: 1.0 },
+  // shot 7: the rack off the paper to his face. He is at the rock by now, not at his starting mark, so the lens aims
+  // at where he actually stands: these keys used to point at an empty patch of lane and the last three seconds of
+  // the scene rendered as bare desert.
+  { t: vo(7), cut: true, p: [0.42, 1.49, -2.89], l: [-1.02, 1.36, -5.21], f: 44, ap: 11, fd: 2.7 },
+  { t: vo(7) + 3.4, p: [0.45, 1.49, -2.74], l: [-1.02, 1.36, -5.21], f: 42, ap: 11, fd: 2.9 },
+  { t: SDUR, p: [0.54, 1.49, -2.52], l: [-1.02, 1.36, -5.21], f: 39, ap: 11, fd: 3.1 },
 ];
 
 const segStart = (t: number) => { let s = 0; for (let i = 0; i < KEYS.length; i++) if (KEYS[i].cut && t >= KEYS[i].t) s = i; return s; };
@@ -259,7 +275,7 @@ const blobTex = () => {
 export type SceneCast = (t: number, cam: V3) => Actor[];
 export type BucketAt = (t: number, actors: Actor[], cam: V3) => V3;
 
-export const VillageSceneB: React.FC<{ t: number; frame: number; cast?: SceneCast; bucketAt?: BucketAt }> = ({ t, frame, cast, bucketAt }) => {
+export const VillageSceneB: React.FC<{ t: number; frame: number; cast?: SceneCast; bucketAt?: BucketAt; bucketState?: (t: number) => { sway: number; rope: number } }> = ({ t, frame, cast, bucketAt, bucketState }) => {
   setFrame(frame);
   setLook('locked', false);
   const c = vbCam(t), sd = sunDir();
@@ -270,7 +286,19 @@ export const VillageSceneB: React.FC<{ t: number; frame: number; cast?: SceneCas
   const sc = clamp(halfView * 1.7 + 3, 4, 60);
   const atRock = t >= vo(4) + 0.85 && t < vo(5) + 0.9;
   const atWell = t >= vo(4) && t < vo(4) + 0.85;
-  const kaelPos: V3 = atRock ? KAEL_ROCK : atWell ? KAEL_WELL : KAEL;
+  // [EST] the empty establishing head: the lane is on screen with nobody in it for 0.35 s before he walks in from
+  // behind the well. A new place gets its own image before anyone uses it, and this one costs 11 frames of nothing.
+  const EST = vo(2) + 0.35;
+  const walkingIn = t >= vo(2) && t < vo(3);
+  const walkFrom: V3 = [2.55, vGround(2.55, -4.0), -4.0];
+  const walkU = walkingIn ? Math.min(1, Math.max(0, (t - EST) / Math.max(0.001, vo(3) - EST))) : 1;
+  const walkPos: V3 = [
+    walkFrom[0] + (KAEL[0] - walkFrom[0]) * walkU,
+    vGround(walkFrom[0] + (KAEL[0] - walkFrom[0]) * walkU, walkFrom[2] + (KAEL[2] - walkFrom[2]) * walkU),
+    walkFrom[2] + (KAEL[2] - walkFrom[2]) * walkU,
+  ];
+  const kaelPos: V3 = atRock ? KAEL_ROCK : atWell ? KAEL_WELL : walkingIn ? walkPos : KAEL;
+  const kaelIn = !(t >= vo(2) && t < EST);
   const swing = strike(t);
   const actors: Actor[] = [
     { id: 'kael_1b', pos: kaelPos, facing: 1, ground: true,
@@ -288,7 +316,7 @@ export const VillageSceneB: React.FC<{ t: number; frame: number; cast?: SceneCas
         headRot: 0.05 - 0.1 * Math.min(1, Math.max(0, (t - vo(5)) / 0.6)),
         armR: 0.55, armL: 0.75 } },
   ];
-  const castActors = cast ? castLookOf(cast, t, c.p) : actors;
+  const castActors = (cast ? castLookOf(cast, t, c.p) : actors).filter((a) => kaelIn || a.id !== 'kael_1b');
   setProbeAnchors(castActors.map((a) => ({ name: a.id, pos: a.pos as number[] })));
 
   const card: CardLight[] = [{ dir: sd, col: VPAL.sun, i: VPAL.sunI * 1.12, rim: 0 }];
@@ -307,8 +335,12 @@ export const VillageSceneB: React.FC<{ t: number; frame: number; cast?: SceneCas
         shadow-camera-left={-sc} shadow-camera-right={sc} shadow-camera-top={sc} shadow-camera-bottom={-sc}
         shadow-camera-near={sDist - 150} shadow-camera-far={sDist + 150} shadow-bias={-0.0004} shadow-radius={2.5} />
       <VillageSetB t={t} cam={c.p} />
-      <Paper p={PAPER} />
-      <Bucket p={bucketAt ? bucketAt(t, castActors, c.p) : [WELL[0] - 0.55, WELL[1] + 0.02, WELL[2] + 0.45]} sway={0.06 * Math.sin(t * 2.6)} />
+      {/* the drawing is a prop of the two shots that are about it: the insert on line 1 and her hands on lines 5-6.
+          In the well shot it would hang in the air beside the well, attached to nothing. */}
+      {(t < vo(2) || t >= vo(5) + 0.9) && <Paper p={PAPER} />}
+      <Bucket p={bucketAt ? bucketAt(t, castActors, c.p) : [WELL[0] - 0.55, WELL[1] + 0.02, WELL[2] + 0.45]}
+        sway={bucketState ? bucketState(t).sway : 0.06 * Math.sin(t * 2.6)}
+        rope={bucketState ? bucketState(t).rope : 1} />
       <Hammer p={[DAD[0] - 0.30, DAD[1] + 0.62, DAD[2] + 0.10]} yaw={-0.5} swing={swing} />
       {castActors.map((a) => <Char key={a.id} a={a} cam={c.p} />)}
       {castActors.map((a) => (

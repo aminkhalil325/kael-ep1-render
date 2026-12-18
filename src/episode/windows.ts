@@ -24,7 +24,12 @@ const HIS_SECONDS = [16, 14, 21, 14, 12, 14, 15, 14];
 // the recorded take, trimmed where a pause ran long: his delivery table asks for pauses, so the trim keeps every
 // gap of 0.8 s or more and only removes what ran past it, plus 0.3 s at each file edge. No word is cut.
 // raw files: 30.84 25.08 37.60 21.72 21.76 12.96 22.28 11.40 = 183.64 s
-const TAKE_SECONDS = [28.62, 23.13, 35.03, 17.81, 19.20, 12.98, 18.91, 9.57];   // = 165.25 s, measured on the trimmed files
+const TAKE_SECONDS = [25.04, 23.13, 35.03, 17.81, 19.20, 12.98, 18.91, 9.57];   // = 165.25 s, measured on the trimmed files
+
+// natural: the same recorded take with every gap capped at 0.20 s by a silence remover (-35 dB). No word is cut and
+// nothing is time-stretched, so nobody sounds rushed. Measured with ffprobe on public/audio/vo/nat/*.wav on
+// 19 December 2026. Scenes 1-3 run longer than his split and 6-8 shorter; the total is 120.96 s against his 120.
+const NATURAL_SECONDS = [21.05, 17.38, 27.06, 12.56, 12.89, 10.78, 12.78, 6.45];
 
 const build = (durations: number[]): Window[] => {
   let t = 0;
@@ -37,13 +42,15 @@ const build = (durations: number[]): Window[] => {
 
 export const HIS_WINDOWS = build(HIS_SECONDS);
 export const TAKE_WINDOWS = build(TAKE_SECONDS);
+export const NATURAL_WINDOWS = build(NATURAL_SECONDS);
 
 // THE SWITCH: this one word. 'his' is his document's 120 s cut, 'take' is the 183.64 s recorded take.
 // It is a literal on purpose: webpack does not inline process.env into the render bundle, so an environment
 // variable here would read as undefined at render time and silently leave you on 'his'.
-export type WindowSet = 'his' | 'take';
-export const WINDOW_SET: WindowSet = 'take';
-export const windowsFor = (set: WindowSet): Window[] => (set === 'take' ? TAKE_WINDOWS : HIS_WINDOWS);
+export type WindowSet = 'his' | 'take' | 'natural';
+export const WINDOW_SET: WindowSet = 'natural';
+export const windowsFor = (set: WindowSet): Window[] =>
+  set === 'natural' ? NATURAL_WINDOWS : set === 'take' ? TAKE_WINDOWS : HIS_WINDOWS;
 export const WINDOWS: Window[] = windowsFor(WINDOW_SET);
 export const TOTAL_SECONDS = WINDOWS[WINDOWS.length - 1].end;
 

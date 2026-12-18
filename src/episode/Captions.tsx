@@ -3,6 +3,7 @@
 import React from 'react';
 import { getInputProps } from 'remotion';
 import { captionAt } from './timeline';
+import { useCairo, CAIRO_STACK } from '../kael/cairo';
 
 // Bold and geometric on purpose: a book face at this size reads thin on a phone. Sans Arabic Black is the
 // heaviest weight Noto ships, and the fallbacks stay Arabic-capable.
@@ -10,13 +11,14 @@ import { captionAt } from './timeline';
 // compared on real frames without touching the code.
 export type CaptionStyle = { family: string; weight: number; size: number; stroke: number };
 export const CAPTION_STYLE: CaptionStyle = {
-  family: '"Noto Sans Arabic", "Noto Kufi Arabic", "Noto Naskh Arabic", "Tahoma", sans-serif',
-  weight: 900,
+  family: CAIRO_STACK,
+  weight: 700,
   size: 66,
   stroke: 7,
 };
 
 export const Captions: React.FC<{ t: number }> = ({ t }) => {
+  useCairo();
   const override = (getInputProps() as { captionStyle?: Partial<CaptionStyle> }).captionStyle;
   const style: CaptionStyle = { ...CAPTION_STYLE, ...(override ?? {}) };
   const c = captionAt(t);

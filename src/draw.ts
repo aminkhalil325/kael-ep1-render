@@ -38,6 +38,8 @@ export type CharSpec = {
   puttees?: string; boots?: boolean; dent?: boolean; beans?: number; mud?: boolean; turn?: number; back?: boolean; dizzy?: number; blush?: boolean; hatLift?: number;
   // the auction: a numbered bid paddle, a gold bow tie, hair tufts
   bendL?: number; bendR?: number; legBend?: number; handFront?: boolean;
+  // the shoulder on one side rides up or drops (px, + = down): how a carried weight sits on the body
+  shoulderL?: number; shoulderR?: number;
   // whole-body acting: lean (rad, about the hips; - = toward screen-left), hip shift/dip (px), squash (+ = stretch),
   // head roll about the neck (rad) and head offset (px)
   lean?: number; bodyX?: number; bodyY?: number; sq?: number; headRot?: number; headDX?: number; headDY?: number;
@@ -823,8 +825,8 @@ function drawCharInner(g: CanvasRenderingContext2D, s: CharSpec) {
     g.beginPath(); g.moveTo(172, 222); g.quadraticCurveTo(246, 190, 206, 128); g.stroke();
     [lx, ly, rx, ry] = [50, 124, 206, 124];
   } else {
-    [lx, ly] = limb(g, 90, 220, -s.armL, 80, -(s.bendL ?? (LOOK === 'locked' ? 20 : 8)));
-    [rx, ry] = limb(g, 166, 220, s.armR, 80, s.bendR ?? (LOOK === 'locked' ? 20 : 8));
+    [lx, ly] = limb(g, 90, 220 + (s.shoulderL ?? 0), -s.armL, 80, -(s.bendL ?? (LOOK === 'locked' ? 20 : 8)));
+    [rx, ry] = limb(g, 166, 220 + (s.shoulderR ?? 0), s.armR, 80, s.bendR ?? (LOOK === 'locked' ? 20 : 8));
   }
   if (s.pack) {
     g.fillStyle = s.pack; g.strokeStyle = LINE; g.lineWidth = 7;

@@ -23,7 +23,7 @@ const out = [];
 for (const [scene, file] of Object.entries(files)) {
   const full = path.join(VO, file);
   const dur = probeDur(full);
-  const r = spawnSync('ffmpeg', ['-hide_banner', '-i', full, '-af', 'silencedetect=noise=-33dB:d=0.22', '-f', 'null', '-'], { encoding: 'utf8' });
+  const r = spawnSync('ffmpeg', ['-hide_banner', '-i', full, '-af', 'silencedetect=noise=-33dB:d=0.12', '-f', 'null', '-'], { encoding: 'utf8' });
   const log = (r.stderr || '') + (r.stdout || '');
   const sil = [...log.matchAll(/silence_start: ([\d.]+)[\s\S]*?silence_end: ([\d.]+)/g)].map((m) => ({ a: +m[1], b: +m[2] }));
   const speechStart = sil.length && sil[0].a < 0.02 ? sil[0].b : 0;
@@ -51,7 +51,7 @@ for (const [scene, file] of Object.entries(files)) {
 
 // write the measured table, relative to each scene's start, in the shape timeline.ts wants
 const windowsSrc = fs.readFileSync(path.join(root, 'src/episode/windows.ts'), 'utf8');
-const takeLine = windowsSrc.split('const TAKE_SECONDS = [')[1].split('];')[0].replace(/\/\/.*$/gm, '').trim();
+const takeLine = windowsSrc.split('const NATURAL_SECONDS = [')[1].split('];')[0].replace(/\/\/.*$/gm, '').trim();
 const take = takeLine.replace(/[\[\]]/g, '').split(',').map((x) => parseFloat(x)).filter((x) => !isNaN(x));
 const starts = []; let t = 0; for (const d of take) { starts.push(t); t += d; }
 
