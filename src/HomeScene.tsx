@@ -17,7 +17,7 @@ import { VPAL, vGround, VSky, FarHills, Dust } from './village';
 import { HomeYard } from './home';
 import { MarketTableSet, MARKET_AT } from './marketTable';
 import { timingOf, sceneByN } from './episode/timeline';
-import { Probe } from './probe';
+import { Probe, setProbeAnchors } from './probe';
 
 export const HFPS = 30;
 export const HDUR = 14;                       // scene 4 runs 51-65 s in the episode
@@ -135,6 +135,8 @@ export const HomeScene: React.FC<{ t: number; frame: number }> = ({ t, frame }) 
     { id: 'mom_4m', pos: MOM_M, facing: -1, ground: true, s: 1.06, spec: { ...MOTHER_SPEC, headDY: (MOTHER_SPEC.headDY ?? 0) + 0.6 * Math.sin(t * 1.9 + 2) } },
   ];
   const actors: Actor[] = morning ? marketActors : homeActors;
+  setProbeAnchors(actors.map((a) => ({ name: a.id, pos: a.pos as number[] })));
+
   const card: CardLight[] = [{ dir: sd, col: VPAL.sun, i: VPAL.sunI * 1.12, rim: 0 }];
   setCardLights(card, { amb: VPAL.amb, ambI: VPAL.ambI, at: KAEL, level: 1.3 / VPAL.exp });
   setRimLights([{ dir: sd, col: VPAL.sun, s: VPAL.sunI * 0.15, shadow: false }]);

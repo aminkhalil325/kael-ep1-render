@@ -16,7 +16,7 @@ import { LitCard, LightPost, setCardLights, CardLight } from './lightkit';
 import { VPAL, vGround, VSky, FarHills, Dust } from './village';
 import { YardSet, StoneHeap, MovingStone } from './yard';
 import { timingOf, sceneByN } from './episode/timeline';
-import { Probe } from './probe';
+import { Probe, setProbeAnchors } from './probe';
 
 export const KFPS = 30;
 export const KDUR = 12;                       // scene 5 runs 65-77 s in the episode
@@ -124,6 +124,8 @@ export const StoneScene: React.FC<{ t: number; frame: number }> = ({ t, frame })
     { id: 'dad_5', pos: [DAD[0] - 0.5 * fatherStep, DAD[1], DAD[2] + 0.4 * fatherStep], facing: -1, ground: true, s: 1.14,
       spec: { ...FATHER_SPEC, headDY: (FATHER_SPEC.headDY ?? 0) + 0.5 * Math.sin(t * 1.8 + 1), brow: 0.12 + 0.2 * fatherStop, look: 0.2 + 0.3 * fatherStop } },
   ];
+  setProbeAnchors(actors.map((a) => ({ name: a.id, pos: a.pos as number[] })));
+
   const card: CardLight[] = [{ dir: sd, col: VPAL.sun, i: VPAL.sunI * 1.12, rim: 0 }];
   setCardLights(card, { amb: VPAL.amb, ambI: VPAL.ambI, at: KAEL, level: 1.3 / VPAL.exp });
   setRimLights([{ dir: sd, col: VPAL.sun, s: VPAL.sunI * 0.15, shadow: false }]);

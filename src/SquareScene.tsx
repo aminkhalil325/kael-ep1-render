@@ -16,7 +16,7 @@ import { LitCard, LightPost, setCardLights, CardLight } from './lightkit';
 import { VPAL, vGround, VSky, FarHills, Dust } from './village';
 import { SquareFloor, SquareWall, NoticeBoard, KingPlaque, Lantern, Crowd } from './square';
 import { timingOf, sceneByN } from './episode/timeline';
-import { Probe } from './probe';
+import { Probe, setProbeAnchors } from './probe';
 
 export const SFPS = 30;
 export const SDUR = 21;                        // scene 3 runs 30-51 s in the episode
@@ -152,6 +152,8 @@ export const SquareScene: React.FC<{ t: number; frame: number }> = ({ t, frame }
     { id: 'ice_3', pos: ICE, facing: 1, ground: true, s: 1.0, spec: { ...ICE_STUDENT, headDY: (ICE_STUDENT.headDY ?? 0) + 0.7 * Math.sin(t * 2.3 + 2), headRot: 0.22 } },
     { id: 'fire_3', pos: FIRE, facing: 1, ground: true, s: 1.02, spec: { ...FIRE_STUDENT, headDY: (FIRE_STUDENT.headDY ?? 0) + 0.7 * Math.sin(t * 2.0 + 3) } },
   ];
+  setProbeAnchors(actors.map((a) => ({ name: a.id, pos: a.pos as number[] })));
+
   const card: CardLight[] = [{ dir: sd, col: VPAL.sun, i: VPAL.sunI * 1.12, rim: 0 }];
   setCardLights(card, { amb: VPAL.amb, ambI: VPAL.ambI, at: KAEL, level: 1.3 / VPAL.exp });
   setRimLights([{ dir: sd, col: VPAL.sun, s: VPAL.sunI * 0.15, shadow: false }]);

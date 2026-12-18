@@ -16,7 +16,7 @@ import { LitCard, LightPost, setCardLights, CardLight } from './lightkit';
 import { MarketSet } from './market';
 import { VPAL, vGround, VLand, VSky, Dust } from './village';
 import { timingOf, sceneByN } from './episode/timeline';
-import { Probe } from './probe';
+import { Probe, setProbeAnchors } from './probe';
 
 export const MFPS = 30;
 export const MDUR = 14;
@@ -126,6 +126,8 @@ export const MarketScene: React.FC<{ t: number; frame: number }> = ({ t, frame }
     { id: 'guard_2', pos: GRD, facing: -1, ground: true, s: 1.08, spec: GUARD },
     { id: 'vendor_2', pos: VEND, facing: 1, ground: true, s: 1.06, spec: { ...FATHER, coat: '#8A7256', hairCol: '#6A6258', brow: -0.3 } },
   ];
+  setProbeAnchors(actors.map((a) => ({ name: a.id, pos: a.pos as number[] })));
+
   const card: CardLight[] = [{ dir: sd, col: VPAL.sun, i: VPAL.sunI * 1.12, rim: 0 }];
   setCardLights(card, { amb: VPAL.amb, ambI: VPAL.ambI, at: KAEL, level: 1.3 / VPAL.exp });
   setRimLights([{ dir: sd, col: VPAL.sun, s: VPAL.sunI * 0.15, shadow: false }]);

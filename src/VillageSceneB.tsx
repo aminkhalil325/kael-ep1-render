@@ -20,7 +20,7 @@ import { setRimLights, lightSide } from './rimcard';
 import { LitCard, LightPost, setCardLights, CardLight } from './lightkit';
 import { VPAL, vGround, VSky, VLand, VGrass, Dust, LensProps, FarHills, FarRoofs, Smoke, MudHouse, Well, Workshop, Barrels, Awning, Pots, ClothLine } from './village';
 import { timingOf, sceneByN } from './episode/timeline';
-import { Probe } from './probe';
+import { Probe, setProbeAnchors } from './probe';
 
 export const VBFPS = 30;
 export const VBDUR = 16;
@@ -268,6 +268,8 @@ export const VillageSceneB: React.FC<{ t: number; frame: number }> = ({ t, frame
         headRot: 0.05 - 0.1 * Math.min(1, Math.max(0, (t - vo(5)) / 0.6)),
         armR: 0.55, armL: 0.75 } },
   ];
+  setProbeAnchors(actors.map((a) => ({ name: a.id, pos: a.pos as number[] })));
+
   const card: CardLight[] = [{ dir: sd, col: VPAL.sun, i: VPAL.sunI * 1.12, rim: 0 }];
   setCardLights(card, { amb: VPAL.amb, ambI: VPAL.ambI, at: KAEL, level: 1.3 / VPAL.exp });
   setRimLights([{ dir: sd, col: VPAL.sun, s: VPAL.sunI * 0.15, shadow: false }]);

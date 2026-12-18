@@ -16,7 +16,7 @@ import { LitCard, LightPost, setCardLights, CardLight } from './lightkit';
 import { VPAL, vGround } from './village';
 import { RoadSet } from './road';
 import { timingOf, sceneByN } from './episode/timeline';
-import { Probe } from './probe';
+import { Probe, setProbeAnchors } from './probe';
 
 export const RFPS = 30;
 export const RDUR = 14;                       // scene 6 runs 77-91 s in the episode
@@ -106,6 +106,8 @@ export const RoadScene: React.FC<{ t: number; frame: number }> = ({ t, frame }) 
     { id: 'kael_6', pos: [KAEL[0] - 0.15 * walk, KAEL[1], KAEL[2] + 0.7 * walk], facing: 1, ground: true,
       spec: { ...HERO_KAEL, headDY: (HERO_KAEL.headDY ?? 0) + 0.8 * Math.sin(t * 2.1), headRot: 0.12 + 0.18 * cityUp, look: 0.2 + 0.4 * cityUp } },
   ];
+  setProbeAnchors(actors.map((a) => ({ name: a.id, pos: a.pos as number[] })));
+
   const card: CardLight[] = [{ dir: sd, col: VPAL.sun, i: VPAL.sunI * 1.12, rim: 0 }];
   setCardLights(card, { amb: VPAL.amb, ambI: VPAL.ambI, at: KAEL, level: 1.3 / VPAL.exp });
   setRimLights([{ dir: sd, col: VPAL.sun, s: VPAL.sunI * 0.15, shadow: false }]);

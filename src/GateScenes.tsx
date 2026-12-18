@@ -15,7 +15,7 @@ import { LitCard, LightPost, setCardLights, CardLight } from './lightkit';
 import { VPAL, vGround } from './village';
 import { GateSet } from './gate';
 import { timingOf, sceneByN } from './episode/timeline';
-import { Probe } from './probe';
+import { Probe, setProbeAnchors } from './probe';
 
 export const GFPS = 30;
 export const GDUR = 15;      // scene 7: 91-106 s
@@ -205,6 +205,8 @@ export const GateScene: React.FC<{ t: number; frame: number }> = ({ t, frame }) 
     { id: 'guard_7', pos: GUARD, facing: -1, ground: true, s: 1.12, spec: { ...GUARD_SPEC, headDY: (GUARD_SPEC.headDY ?? 0) + 0.5 * Math.sin(t * 1.7) } },
     { id: 'student_7', pos: STUDENT, facing: -1, ground: true, s: 1.0, spec: { ...STUDENT_SPEC, headDY: (STUDENT_SPEC.headDY ?? 0) + 0.6 * Math.sin(t * 2.4), headRot: -0.08 - 0.1 * laugh } },
   ];
+  setProbeAnchors(actors.map((a) => ({ name: a.id, pos: a.pos as number[] })));
+
   return <SceneBody t={t} keys={KEYS7} actors={actors} kingLit={0.3} />;
 };
 
@@ -217,6 +219,8 @@ export const TestScene: React.FC<{ t: number; frame: number }> = ({ t, frame }) 
       spec: { ...HERO_KAEL, headDY: (HERO_KAEL.headDY ?? 0) + 0.7 * Math.sin(t * 2.1) + 0.6 * Math.sin(t * 26) * shake, brow: -0.1 + 0.45 * shake, look: 0.4 } },
     { id: 'guard_8', pos: [GUARD[0], GUARD[1], GUARD[2] + 0.5], facing: -1, ground: true, s: 1.12, spec: { ...GUARD_SPEC, brow: 0.2 + 0.3 * shake } },
   ];
+  setProbeAnchors(actors.map((a) => ({ name: a.id, pos: a.pos as number[] })));
+
   return <SceneBody t={t} keys={KEYS8} actors={actors} kingLit={0.4 + 0.6 * watch} />;
 };
 

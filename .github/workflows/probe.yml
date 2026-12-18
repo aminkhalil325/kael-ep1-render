@@ -35,8 +35,6 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: probe
-          path: |
-            out/stills/*.jpg
-            out/stills/index.json
+          path: out/probe/report.json
           retention-days: 7
           if-no-files-found: error
