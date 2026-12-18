@@ -82,10 +82,14 @@ const bodyForHand = (spec: CharSpec, cam: V3, target: V3): V3 => {
 const gripTarget: V3 = [MARKS.bucketGround[0], MARKS.bucketGround[1] + BUCKET_APEX, MARKS.bucketGround[2]];
 const downTarget: V3 = [MARKS.bucketDown[0], MARKS.bucketDown[1] + BUCKET_APEX, MARKS.bucketDown[2]];
 
-const faceAt = (t: number, list: [number, FaceName][], d: FaceName): Partial<CharSpec> => {
-  let cur: FaceName = d;
-  for (const [t0, f] of list) if (t >= t0) cur = f;
-  return KAEL_FACES[cur];
+// A face track: a list of [time, the fields that change] applied in order, later keys replacing only the fields they
+// name. That is how an eye change and a mouth change can land on different frames, which is what the reference does.
+// Every change is a hard swap: the state is whatever the last key at or before this frame says, with no blend.
+type FKey = [number, Partial<CharSpec>];
+const track = (t: number, keys: FKey[]): Partial<CharSpec> => {
+  let out: Partial<CharSpec> = {};
+  for (const [t0, f] of keys) if (t >= t0) out = { ...out, ...f };
+  return out;
 };
 
 const FATHER_SPEC: CharSpec = {
@@ -97,8 +101,47 @@ const MOTHER_SPEC: CharSpec = {
   eyes: 'arc', mouth: 'line', brow: -0.1, look: 0.15,
 };
 
+// ---------------------------------------------------------------- face tracks
+// One entry per change, all of them inside shots, none of them on the same frame as another character's change.
+// Eyes and mouth move on different frames: that staggering is what keeps a held shot alive.
+export const KAEL_TRACK: FKey[] = [
+  [0, KAEL_FACES.curious],
+  [vo(2) + 0.55, { eyes: 'half' }],
+  [vo(3) + 0.70, { eyes: 'dot', look: 0.35 }],
+  [vo(3) + 2.40, { mouth: 'smirk' }],
+  [vo(4) + 0.02, { eyes: 'half', brow: 0.3, headRot: -0.18, mouth: 'line' }],   // takes the weight
+  [vo(4) + 0.45, { brow: 0.42 }],
+  [vo(4) + 0.95, { brow: 0.24 }],
+  [vo(4) + 1.62, { eyes: 'shut' }],                                            // the blink, four frames
+  [vo(4) + 1.75, { eyes: 'half' }],
+  [vo(4) + 2.10, { brow: 0.46 }],
+  [vo(4) + 2.75, { mouth: 'open' }],                                           // the pull
+  [vo(4) + 3.10, { brow: 0.30 }],
+  [vo(4) + 3.62, { mouth: 'line', brow: 0.12 }],                               // it is down, he lets go
+  [vo(5) + 0.50, { eyes: 'wedge', brow: 0.2 }],
+  [vo(6) + 0.60, { eyes: 'half', mouth: 'line' }],
+  [vo(7) + 0.35, { eyes: 'dot', look: 0.5 }],
+  [vo(7) + 1.90, { mouth: 'smirk' }],
+  [vo(7) + 2.20, { brow: 0.1 }],
+  [vo(7) + 2.60, { mouth: 'line' }],
+];
+export const FATHER_TRACK: FKey[] = [
+  [vo(4) + 3.95, { eyes: 'wedge' }],
+  [vo(4) + 4.60, { mouth: 'teeth' }],
+  [vo(5) + 1.40, { eyes: 'half', mouth: 'line' }],
+  [vo(6) + 0.35, { brow: 0.2 }],
+];
+export const MOTHER_TRACK: FKey[] = [
+  [vo(5) + 0.35, { eyes: 'arc' }],
+  [vo(5) + 1.60, { mouth: 'smile' }],
+  [vo(6) + 0.15, { eyes: 'ring', mouth: 'o' }],
+  [vo(6) + 1.20, { mouth: 'smile' }],
+  [vo(7) + 0.50, { eyes: 'arc' }],
+];
+
 export function castS1(t: number, cam: V3): Actor[] {
   const out: Actor[] = [];
+  const wellShot = t >= vo(4) && t < vo(4) + 3.75;   // the bucket shot: Kael and the bucket, nobody else in frame
   const walkFrom = vo(2) + 1.4, walkTo = vo(4) - 0.6;
   const walking = t >= walkFrom && t <= walkTo;
   const u = walking ? ease((t - walkFrom) / (walkTo - walkFrom)) : t > walkTo ? 1 : 0;
@@ -116,18 +159,20 @@ export function castS1(t: number, cam: V3): Actor[] {
   const pose = poseAt(t);
   const stepping = (t > STEP_IN && t < GRIP) || (t > GRIP && t < LOWER);
 
-  const kaelFace: [number, FaceName][] = [
-    [vo(4), 'effort'], [at(451), 'settled'], [at(470), 'effort'], [at(740), 'listening'], [at(791), 'quiet'],
-  ];
+  const kaelFace = track(t, KAEL_TRACK);
   const legs = walking ? walkLegs(t, walkFrom) : stepping ? walkLegs(t, t < GRIP ? STEP_IN : GRIP) : { legL: 0.05, legR: -0.05 };
   out.push({
     id: 'kael_1', pos: kaelPos, facing: 1, ground: true,
     spec: mix(HERO_KAEL,
-      faceAt(t, kaelFace, 'curious'),
+      kaelFace,
       pose as Partial<CharSpec>,
       legs,
       life(t, 0.3, 0.6)),
   });
+
+  // the well shot is his alone: his father and mother stand where the next shots need them, and in this frame they
+  // are an out-of-focus head at one edge and a cloth at the other, in front of the action. They are not drawn here.
+  if (wellShot) return out;
 
   // the father: three strikes on the hit word, then a held lean into the rock beside Kael
   const strikes = [at(486), at(486) + 1.15, at(486) + 2.3];
@@ -145,18 +190,19 @@ export function castS1(t: number, cam: V3): Actor[] {
   out.push({
     id: 'dad_1', pos: MARKS.dad, facing: -1, ground: true, s: 1.12,
     spec: mix(FATHER_SPEC,
+      track(t, FATHER_TRACK),
       { armR: 0.35 + 1.15 * Math.max(0, strikeU(t)), armL: 0.3, bendR: 20 + 20 * Math.max(0, strikeU(t)) },
       { lean: 0.3 * ease((t - at(470)) / 0.9) },
       life(t, 1.1, 0.6)),
   });
 
   // the mother: needle and cloth in her hands, the look up on line 5, the wonder on line 6
-  const motherFace: [number, FaceName][] = [[vo(5), 'warm'], [vo(6), 'wonder']];
+  const motherFace = track(t, MOTHER_TRACK);
   const work = 0.5 + 0.5 * Math.sin(t * 2.4);
   out.push({
     id: 'mom_1', pos: MARKS.mother, facing: -1, ground: true, s: 1.06,
     spec: mix(MOTHER_SPEC,
-      faceAt(t, motherFace, 'warm'),
+      motherFace,
       { propR: 'needle', propL: 'cloth', armR: 0.55 + 0.06 * work, armL: 0.75 - 0.05 * work },
       life(t, 1.9, 0.6)),
   });
