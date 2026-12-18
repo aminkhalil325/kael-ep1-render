@@ -193,7 +193,7 @@ const KEYS: Key[] = [
   // the carry and the set-down are one action rather than three crops. The camera leads the move slightly
   // instead of chasing the bucket, and the aim sits high enough to keep his head in frame throughout.
   { t: vo(4), cut: true, p: [2.30, 1.85, 0.30], l: [2.35, 0.85, -3.00], f: 52, ap: 11, fd: 3.4 },
-  { t: BUCKET_CUT, p: [2.20, 1.80, 0.45], l: [2.20, 0.80, -3.02], f: 52, ap: 11, fd: 3.5 },
+  { t: BUCKET_CUT, p: [1.35, 1.80, 0.45], l: [1.40, 0.80, -3.02], f: 52, ap: 11, fd: 3.5 },
   // shot 4: cut to the workshop: his father strikes and holds his lean, Kael pushes the rock (line 4).
   // The camera sits off the workshop post that was eating the left third; his father is the look target, so he
   // is centred in the frame and the shed reads behind him.
@@ -314,7 +314,9 @@ export const VillageSceneB: React.FC<{ t: number; frame: number; cast?: SceneCas
         shadow-camera-left={-sc} shadow-camera-right={sc} shadow-camera-top={sc} shadow-camera-bottom={-sc}
         shadow-camera-near={sDist - 150} shadow-camera-far={sDist + 150} shadow-bias={-0.0004} shadow-radius={2.5} />
       <VillageSetB t={t} cam={c.p} />
-      <Paper p={PAPER} />
+      {/* the drawing is a prop of the two shots that are about it: the insert on line 1 and her hands on lines 5-6.
+          In the well shot it would hang in the air beside the well, attached to nothing. */}
+      {(t < vo(2) || t >= vo(5) + 0.9) && <Paper p={PAPER} />}
       <Bucket p={bucketAt ? bucketAt(t, castActors, c.p) : [WELL[0] - 0.55, WELL[1] + 0.02, WELL[2] + 0.45]}
         sway={bucketState ? bucketState(t).sway : 0.06 * Math.sin(t * 2.6)}
         rope={bucketState ? bucketState(t).rope : 1} />
