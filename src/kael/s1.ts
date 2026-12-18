@@ -87,8 +87,9 @@ const downTarget: V3 = [MARKS.bucketDown[0], MARKS.bucketDown[1] + BUCKET_APEX, 
 // Every change is a hard swap: the state is whatever the last key at or before this frame says, with no blend.
 type FKey = [number, Partial<CharSpec>];
 const track = (t: number, keys: FKey[]): Partial<CharSpec> => {
+  // sorted by time, so a key written later in the list but earlier in the scene cannot override one after it
   let out: Partial<CharSpec> = {};
-  for (const [t0, f] of keys) if (t >= t0) out = { ...out, ...f };
+  for (const [t0, f] of [...keys].sort((a, b) => a[0] - b[0])) if (t >= t0) out = { ...out, ...f };
   return out;
 };
 
@@ -124,6 +125,36 @@ export const KAEL_TRACK: FKey[] = [
   [vo(7) + 1.90, { mouth: 'smirk' }],
   [vo(7) + 2.20, { brow: 0.1 }],
   [vo(7) + 2.60, { mouth: 'line' }],
+  [2.900, {"eyes":"half"}],
+  [2.933, { brow: -0.18 }],
+  [3.333, {"brow":-0.32}],
+  [3.733, {"mouth":"smirk"}],
+  [4.133, {"eyes":"dot"}],
+  [4.567, {"brow":0.16}],
+  [4.967, {"mouth":"line"}],
+  [5.400, {"look":0.3}],
+  [5.800, {"eyes":"arc"}],
+  [6.200, {"brow":-0.1}],
+  [6.633, {"mouth":"o"}],
+  [7.267, {"eyes":"half"}],
+  [7.500, {"brow":-0.32}],
+  [8.067, {"mouth":"smirk"}],
+  [8.400, {"eyes":"dot"}],
+  [8.400, { brow: 0.1 }],
+  [8.767, {"brow":0.16}],
+  [9.100, {"mouth":"line"}],
+  [11.033, {"look":0.3}],
+  [11.267, {"eyes":"arc"}],
+  [15.633, {"brow":-0.1}],
+  [15.867, {"mouth":"o"}],
+  [16.400, {"eyes":"half"}],
+  [16.733, {"brow":-0.32}],
+  [17.033, {"mouth":"smirk"}],
+  [17.367, {"eyes":"dot"}],
+  [22.567, {"brow":0.16}],
+  [22.900, {"mouth":"line"}],
+  [23.200, {"look":0.3}],
+  [23.533, {"eyes":"arc"}],
 ];
 export const FATHER_TRACK: FKey[] = [
   [vo(4) + 3.95, { eyes: 'wedge' }],
@@ -137,6 +168,18 @@ export const MOTHER_TRACK: FKey[] = [
   [vo(6) + 0.15, { eyes: 'ring', mouth: 'o' }],
   [vo(6) + 1.20, { mouth: 'smile' }],
   [vo(7) + 0.50, { eyes: 'arc' }],
+  [18.067, {"brow":0.16}],
+  [18.333, {"mouth":"line"}],
+  [18.600, {"look":0.3}],
+  [19.267, {"eyes":"arc"}],
+  [19.633, {"brow":-0.1}],
+  [20.033, {"mouth":"o"}],
+  [20.400, {"eyes":"half"}],
+  [20.800, {"brow":-0.32}],
+  [21.167, {"mouth":"smirk"}],
+  [21.567, {"eyes":"dot"}],
+  [21.600, { eyes: 'ring' }],
+  [21.850, { mouth: 'line' }],
 ];
 
 export function castS1(t: number, cam: V3): Actor[] {
