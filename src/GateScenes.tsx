@@ -89,10 +89,10 @@ const KEYS8: Key[] = [
   { t: 6.4, p: [0.48, 1.33, 3.05], l: [0.55, 1.21, 0.75], f: 42, ap: 11, fd: 1.5 },
   // shot 3: long tilt-up from the gate to the gallery (line 45)
   { t: 6.6, cut: true, p: [0.30, 1.20, 6.80], l: [0.30, 3.20, 4.10], f: 44, ap: 12, fd: 6.0 },
-  { t: 8.2, p: [0.28, 1.30, 6.50], l: [0.20, 22.30, -4.30], f: 44, ap: 12, fd: 10.0 },
+  { t: 8.2, p: [0.28, 1.30, 6.50], l: [0.20, 22.90, -3.80], f: 44, ap: 12, fd: 10.0 },
   // shot 4: the last beat, wide and from below, the king a silhouette on the gallery with sky behind him
-  { t: 8.2, cut: true, p: [0.30, 12.00, 12.00], l: [0.20, 21.40, -4.30], f: 18, ap: 12, fd: 19.0 },
-  { t: SDUR8, p: [0.28, 12.10, 11.60], l: [0.20, 21.45, -4.30], f: 17.5, ap: 12, fd: 18.5 },
+  { t: 8.2, cut: true, p: [0.30, 12.00, 12.00], l: [0.20, 22.30, -3.80], f: 18, ap: 12, fd: 19.0 },
+  { t: SDUR8, p: [0.28, 12.10, 11.60], l: [0.20, 22.35, -3.80], f: 17.5, ap: 12, fd: 18.5 },
 ];
 
 const sunDir = (): V3 => [Math.sin(VPAL.az) * Math.cos(VPAL.elev), Math.sin(VPAL.elev), Math.cos(VPAL.az) * Math.cos(VPAL.elev)];
@@ -132,17 +132,25 @@ const King: React.FC<{ lit: number }> = ({ lit }) => {
   const cloth = tm2('#2A2438');
   const gold = tm2('#C9A23A');
   return (
-    <group position={[0.2, 20.65, -4.30]}>
-      <mesh material={cloth} position={[0, 0.95, 0]} castShadow><capsuleGeometry args={[0.34, 1.0, 6, 10]} /></mesh>
-      <mesh material={cloth} position={[0, 1.75, 0]} castShadow><sphereGeometry args={[0.26, 16, 14]} /></mesh>
-      <mesh material={gold} position={[0, 2.0, 0]} castShadow><cylinderGeometry args={[0.2, 0.24, 0.12, 10]} /></mesh>
-      {[-0.12, 0, 0.12].map((x, i) => (
-        <mesh key={i} material={gold} position={[x, 2.1, 0]}><coneGeometry args={[0.04, 0.12, 8]} /></mesh>
+    <group position={[0.2, 21.45, -3.80]}>
+      {/* a cloak that widens to the feet, so the silhouette reads as a person and not a bottle */}
+      <mesh material={cloth} position={[0, 0.62, 0]} castShadow><cylinderGeometry args={[0.26, 0.62, 1.24, 12]} /></mesh>
+      {/* torso, then shoulders wider than the neck */}
+      <mesh material={cloth} position={[0, 1.52, 0]} castShadow><capsuleGeometry args={[0.28, 0.5, 6, 12]} /></mesh>
+      <mesh material={cloth} position={[0, 1.88, 0]} castShadow><sphereGeometry args={[0.34, 14, 10]} /></mesh>
+      {/* head */}
+      <mesh material={cloth} position={[0, 2.10, 0]} castShadow><sphereGeometry args={[0.235, 16, 14]} /></mesh>
+      {/* the crown */}
+      <mesh material={gold} position={[0, 2.34, 0]} castShadow><cylinderGeometry args={[0.185, 0.225, 0.14, 12]} /></mesh>
+      {[-0.11, 0, 0.11].map((x, i) => (
+        <mesh key={i} material={gold} position={[x, 2.46, 0]}><coneGeometry args={[0.038, 0.13, 8]} /></mesh>
       ))}
-      <pointLight position={[0, 1.4, 0.6]} intensity={1.4 * lit} distance={5} color="#FFD9A0" />
+      {/* the light that separates him from the stone behind him */}
+      <pointLight position={[0.5, 1.5, 0.9]} intensity={2.2 * lit} distance={7} color="#FFD9A0" />
     </group>
   );
 };
+
 const _mats = new Map<string, THREE.MeshStandardMaterial>();
 const tm2 = (col: string) => {
   const k = 'king' + col;

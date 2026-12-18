@@ -40,7 +40,17 @@ export const Probe: React.FC<{ cam: (t: number) => Cam; dur: number; name: strin
         return true;
       });
       const first = hits[0];
+      // framing: where the shot's look point (its subject anchor) lands on screen, and how tall a person
+      // standing there would appear. A lens aimed past the set shows up here as off-frame or tiny.
+      const ndc = new THREE.Vector3(c.l[0], c.l[1], c.l[2]).project(cam3);
+      const ax = +((ndc.x + 1) / 2).toFixed(3), ay = +((1 - ndc.y) / 2).toFixed(3);
+      const behind = ndc.z >= 1;
+      const hFrac = +(1.9 / (2 * Math.max(dist, 0.01) * Math.tan((c.f * Math.PI) / 360))).toFixed(3);
+      const framing = behind ? 'behind' : ax < 0.08 || ax > 0.92 || ay < 0.08 || ay > 0.92 ? 'offframe' : hFrac < 0.12 ? 'tiny' : 'ok';
       rows.push({
+        anchor: [ax, ay],
+        h: hFrac,
+        framing,
         t: +t.toFixed(2),
         dist: +dist.toFixed(2),
         hit: first ? (first.object.name || first.object.type) : null,

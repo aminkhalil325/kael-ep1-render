@@ -32,7 +32,13 @@ for (const id of ids) {
   }
   console.log(`${id}: ${logs.length} probe line(s)`);
 }
-const bad = rows.filter((r) => r.verdict === 'buried' || r.verdict === 'blocked');
+const badOcc = (r) => r.verdict === 'buried' || r.verdict === 'blocked';
+const badFrame = (r) => r.framing && r.framing !== 'ok';
+const bad = rows.filter((r) => badOcc(r) || badFrame(r));
 fs.writeFileSync(path.join(root, 'out/probe/report.json'), JSON.stringify({ when: new Date().toISOString(), total: rows.length, bad }, null, 2));
-console.log(`probe: ${rows.length} samples, ${bad.length} flagged`);
-for (const r of bad) console.log(`  ${r.scene} t=${r.t} ${r.verdict} first hit ${r.hit} at ${r.d} m (look point ${r.dist} m)`);
+console.log(`probe: ${rows.length} samples, ${bad.length} flagged (${rows.filter(badOcc).length} occlusion, ${rows.filter(badFrame).length} framing)`);
+for (const r of bad) {
+  const occ = badOcc(r) ? `occlusion ${r.verdict}: first hit ${r.hit} at ${r.d} m of ${r.dist} m` : `occlusion ${r.verdict}`;
+  const fr = badFrame(r) ? `framing ${r.framing}: anchor ${JSON.stringify(r.anchor)} height ${r.h}` : `framing ok (anchor ${JSON.stringify(r.anchor)}, height ${r.h})`;
+  console.log(`  ${r.scene} t=${r.t} | ${occ} | ${fr}`);
+}
