@@ -18,7 +18,7 @@ export const MARKS = {
   kaelWell: [2.75, 0, -3.75] as V3,
   kaelRock: [-1.05, 0, -5.2] as V3,
   dad: [0.62, 0, -5.45] as V3,
-  mother: [2.55, 0, -3.4] as V3,
+  mother: [3.05, 0, -1.62] as V3,   // at her own door per his document: mending on the doorstep, not beside the well
   bucketGround: [2.75, 0.02, -3.3] as V3,
   bucketDown: [1.55, 0.02, -3.05] as V3,   // set down away from where it was lifted: the carry has to go somewhere
 };
