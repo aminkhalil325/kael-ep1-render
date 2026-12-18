@@ -125,8 +125,8 @@ const Room: React.FC = () => {
       <mesh material={bench} position={[-1.15, 1.06, -2.88]} castShadow>
         <boxGeometry args={[1.25, 0.06, 0.26]} />
       </mesh>
-      {/* the bench: it occludes her legs, which is what lets the dropped card read as seated */}
-      {/* a bench, not a box: a seat slab on two end supports, so the space under it is open and her legs show through */}
+      {/* the world bench, back for now: the in-card seat did not land on the hip line yet, so this is the better of the
+          two reads until the card version is measured properly */}
       <mesh material={bench} position={[BENCH_AT[0] - ROOM[0], 0.42, BENCH_AT[2] - ROOM[2]]} castShadow receiveShadow>
         <boxGeometry args={[1.10, 0.07, 0.58]} />
       </mesh>
@@ -350,7 +350,7 @@ export const VillageSceneB: React.FC<{ t: number; frame: number; cast?: SceneCas
   const inRoom = t >= IN0 && t < vo(7);
   // her own shot, in her own place: seated behind the bench, mending, the drawing on the bench in front of her
   const momIn: Actor = { id: 'mom_in', pos: MOM_IN, facing: 1, ground: true, s: 1.06,
-    spec: { ...MOTHER_SPEC, sitting: true, bodyY: 74, propR: 'needle', propL: 'cloth', look: 0.05,
+    spec: { ...MOTHER_SPEC, sitting: true, bodyY: 65, benchCol: '#6B4A32', propR: 'needle', propL: 'cloth', look: 0.05,
       headDY: (MOTHER_SPEC.headDY ?? 0) + 0.5 * Math.sin(t * 1.9 + 1),
       headRot: 0.14, armR: 0.62, armL: 0.82, brow: -0.05 } };
   const actors: Actor[] = inRoom ? [momIn] : [
@@ -391,7 +391,7 @@ export const VillageSceneB: React.FC<{ t: number; frame: number; cast?: SceneCas
       {!inRoom && <VillageSetB t={t} cam={c.p} />}
       {/* the drawing is a prop of the two shots that are about it: the insert on line 1 and her hands on lines 5-6.
           In the well shot it would hang in the air beside the well, attached to nothing. */}
-      {inRoom ? <Paper p={PAPER_IN} /> : (t < vo(2) && <Paper p={PAPER} />)}
+      {!inRoom && t < vo(2) && <Paper p={PAPER} />}
       {!inRoom && <Bucket p={bucketAt ? bucketAt(t, castActors, c.p) : [WELL[0] - 0.55, WELL[1] + 0.02, WELL[2] + 0.45]}
         sway={bucketState ? bucketState(t).sway : 0.06 * Math.sin(t * 2.6)}
         rope={bucketState ? bucketState(t).rope : 1} />}

@@ -28,6 +28,8 @@ export type CharSpec = {
   armL: number; armR: number; legL: number; legR: number;
   /** seated: thighs forward, shins to the soles, coat over the lap; pair with bodyY to drop the body onto the seat */
   sitting?: boolean;
+  /** the seat drawn into the card, under a seated body: wood colour */
+  benchCol?: string;
   propR?: Prop; propL?: Prop; pack?: string; scarf?: string; blanket?: string; starry?: boolean; chewPh?: number;
   // Albert's kit: the cloud of hair, white brows, walrus mustache, nose, eye bags, tweed jacket, sandals
   hair?: 'albert'; hairPh?: number; float?: number; browCol?: string; walrus?: boolean; nose?: boolean; bags?: boolean;
@@ -1153,33 +1155,18 @@ function drawCharInner(g: CanvasRenderingContext2D, s: CharSpec) {
   // same floor line as a standing figure, so the card still plants on the ground and only the body drops (bodyY).
   if (s.sitting) {
     const by = s.bodyY ?? 0;
-    for (const hx of [117, 139] as number[]) {
-      const [px, py] = bodyT(hx, 300);
-      const side = hx < 128 ? -1 : 1;
-      const kx = px + side * 14, ky = py + 24;
-      const fx = px + side * 20, fy = 432;
-      g.strokeStyle = LINE; g.lineWidth = 30;
-      g.beginPath(); g.moveTo(px, py); g.lineTo(kx, ky); g.stroke();
-      g.strokeStyle = s.trousers; g.lineWidth = 21;
-      g.beginPath(); g.moveTo(px, py); g.lineTo(kx, ky); g.stroke();
-      g.strokeStyle = LINE; g.lineWidth = 24;
-      g.beginPath(); g.moveTo(kx, ky); g.quadraticCurveTo(kx + side * 4, ky + 34, fx, fy); g.stroke();
-      g.strokeStyle = s.trousers; g.lineWidth = 16;
-      g.beginPath(); g.moveTo(kx, ky); g.quadraticCurveTo(kx + side * 4, ky + 34, fx, fy); g.stroke();
-      g.fillStyle = '#3A2A22'; g.strokeStyle = LINE; g.lineWidth = 4;
-      g.beginPath(); g.ellipse(fx + side * 5, fy + 2, 15, 8, 0, 0, 7); g.fill(); g.stroke();
+    // the drawing, on her lap, under her hands: no floating prop, the paper is part of the same drawing
+    const px0 = 104, py0 = sy - 34;
+    g.save(); g.translate(px0, py0); g.rotate(-0.10);
+    g.fillStyle = '#E6D8B8'; g.strokeStyle = LINE; g.lineWidth = 3;
+    g.beginPath(); g.roundRect(0, 0, 52, 66, 3); g.fill(); g.stroke();
+    g.strokeStyle = '#3A2A1E'; g.lineWidth = 2;
+    g.beginPath(); g.moveTo(12, 56); g.lineTo(12, 36); g.quadraticCurveTo(26, 24, 40, 36); g.lineTo(40, 56); g.stroke();
+    for (const [x, h] of [[13, 10], [23, 14], [33, 10]] as [number, number][]) {
+      g.beginPath(); g.rect(x, 12, 5, h); g.stroke();
+      g.beginPath(); g.moveTo(x - 2, 12); g.lineTo(x + 2.5, 6); g.lineTo(x + 7, 12); g.stroke();
     }
-    // the lap: her coat falls over the thighs, which is also where the mending sits
-    const ly = 300 + by;
-    g.fillStyle = s.coat; g.strokeStyle = LINE; g.lineWidth = 5;
-    g.beginPath();
-    g.moveTo(94, ly + 6);
-    g.quadraticCurveTo(128, ly + 56, 162, ly + 6);
-    g.lineTo(158, ly - 4);
-    g.quadraticCurveTo(128, ly + 40, 98, ly - 4);
-    g.closePath(); g.fill(); g.stroke();
-    g.strokeStyle = 'rgba(20,14,16,0.22)'; g.lineWidth = 2.5;
-    for (const k of [0.35, 0.62]) { g.beginPath(); g.moveTo(100 + 56 * k, ly + 4); g.quadraticCurveTo(128, ly + 40 * k + 8, 156 - 56 * k, ly + 4); g.stroke(); }
+    g.restore();
   }
   if (s.outfit === 'corsican' && !s.back) {
     // puffed chemise sleeves at the shoulders
