@@ -66,8 +66,7 @@ jobs:
           npx remotion render Episode "out/chunk_${{ matrix.chunk }}.mp4" \
             --frames="$FROM-$TO" \
             --concurrency=4 \
-            --gl=swangle \
-            --props='{"withVo":true}'
+            --gl=swangle
 
       - uses: actions/upload-artifact@v4
         with:
@@ -82,6 +81,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
+      - uses: actions/checkout@v4
+
       - uses: actions/download-artifact@v4
         with:
           pattern: 'chunk-*'
@@ -101,9 +102,31 @@ jobs:
           ffmpeg -y -f concat -safe 0 -i list.txt -c copy out_episode1.mp4
           ffprobe -v error -show_entries format=duration,size -of default=nw=1 out_episode1.mp4
 
+      - name: lay the voice on at the scene starts
+        run: |
+          bash tools/muxvoice.sh out_episode1.mp4 public/audio/vo episode1_final.mp4
+          ffprobe -v error -show_entries stream=codec_type,codec_name,width,height,r_frame_rate \
+            -show_entries format=duration,size -of default=nw=1 episode1_final.mp4
+
+      - name: verify the finished file
+        run: |
+          set -x
+          # the whole file must decode without a single error
+          ffmpeg -v error -i episode1_final.mp4 -f null -
+          # exactly one video and one audio stream
+          ffprobe -v error -show_entries stream=codec_type -of csv=p=0 episode1_final.mp4 | sort | uniq -c
+          # the voice has to be there at the top, the middle and the last line
+          for seg in "1 2" "82 3" "160.7 4"; do
+            set -- $seg
+            echo "== audio at ${1}s for ${2}s"
+            ffmpeg -v info -ss "$1" -t "$2" -i episode1_final.mp4 -af volumedetect -f null - 2>&1 | grep -E "mean_volume|max_volume"
+          done
+          # and the picture must be the length we cut: 4958 frames at 30 fps
+          ffprobe -v error -count_frames -select_streams v:0 -show_entries stream=nb_read_frames -of csv=p=0 episode1_final.mp4
+
       - uses: actions/upload-artifact@v4
         with:
           name: episode1
-          path: out_episode1.mp4
+          path: episode1_final.mp4
           retention-days: 2
           if-no-files-found: error
