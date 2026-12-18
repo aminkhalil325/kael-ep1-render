@@ -3,6 +3,9 @@ name: frames
 # Render any list of frames, so a probe flag can be checked against the picture before a shot is changed.
 # Dispatch with a spec such as [["Home",200],["Stone",165]].
 
+permissions:
+  contents: write
+
 on:
   workflow_dispatch:
     inputs:
@@ -43,3 +46,12 @@ jobs:
           path: out/frames/*.jpg
           retention-days: 7
           if-no-files-found: error
+      - name: keep a copy in the repo for review
+        run: |
+          mkdir -p stills-tmp
+          cp out/frames/*.jpg stills-tmp/
+          git config user.name "kael-frames"
+          git config user.email "actions@users.noreply.github.com"
+          git add stills-tmp
+          git commit -m "stills: temporary review copies" || exit 0
+          git push origin HEAD:main
