@@ -70,9 +70,9 @@ const KEYS7: Key[] = [
   { t: 0.0, p: [0.30, 0.55, 8.40], l: [0.10, 9.00, -4.00], f: 40, ap: 12, fd: 14 },
   { t: 2.4, p: [0.25, 0.62, 7.10], l: [0.10, 8.20, -4.00], f: 42, ap: 12, fd: 11 },
   // shot 2: medium profile of him walking to the gate (line 39)
-  { t: 2.4, cut: true, p: [1.95, 1.30, 2.75], l: [0.50, 1.20, 1.60], f: 46, ap: 11, fd: 2.6 },
-  { t: (2.4 + vo7(40)) / 2, p: [1.78, 1.29, 2.40], l: [0.50, 1.19, 1.65], f: 46, ap: 11, fd: 2.5 },
-  { t: vo7(40), p: [1.60, 1.28, 2.05], l: [0.50, 1.18, 1.65], f: 46, ap: 11, fd: 2.4 },
+  { t: 2.4, cut: true, p: [2.75, 1.42, 4.10], l: [0.50, 1.24, 1.85], f: 44, ap: 11, fd: 3.2 },
+  { t: (2.4 + vo7(40)) / 2, p: [2.62, 1.40, 3.85], l: [0.50, 1.22, 1.85], f: 44, ap: 11, fd: 3.1 },
+  { t: vo7(40), p: [2.50, 1.38, 3.60], l: [0.50, 1.20, 1.85], f: 44, ap: 11, fd: 3.0 },
   // shot 3: close on the guard stopping him (line 41)
   { t: vo7(41), cut: true, p: [1.62, 1.46, 1.92], l: [0.55, 1.30, 0.72], f: 40, ap: 11, fd: 1.5 },
   { t: vo7(42), p: [1.58, 1.44, 1.84], l: [0.55, 1.28, 0.72], f: 40, ap: 11, fd: 1.45 },
@@ -138,6 +138,8 @@ const King: React.FC<{ lit: number }> = ({ lit }) => {
   const gold = tm2('#C9A23A');
   return (
     <group position={[0.2, 21.45, -3.80]}>
+      {/* the ledge he stands on, so his feet have something under them */}
+      <mesh material={cloth} position={[0, -0.14, 0.12]} castShadow receiveShadow><boxGeometry args={[1.05, 0.28, 0.85]} /></mesh>
       {/* a cloak that widens to the feet, so the silhouette reads as a person and not a bottle */}
       <mesh material={cloth} position={[0, 0.62, 0]} castShadow><cylinderGeometry args={[0.26, 0.62, 1.24, 12]} /></mesh>
       {/* torso, then shoulders wider than the neck */}
