@@ -1156,7 +1156,7 @@ function drawCharInner(g: CanvasRenderingContext2D, s: CharSpec) {
   if (s.sitting) {
     const by = s.bodyY ?? 0;
     // the drawing, on her lap, under her hands: no floating prop, the paper is part of the same drawing
-    const px0 = 104, py0 = sy - 34;
+    const px0 = 104, py0 = 328;   // on the lap, where a seated figure's hands are
     g.save(); g.translate(px0, py0); g.rotate(-0.10);
     g.fillStyle = '#E6D8B8'; g.strokeStyle = LINE; g.lineWidth = 3;
     g.beginPath(); g.roundRect(0, 0, 52, 66, 3); g.fill(); g.stroke();
