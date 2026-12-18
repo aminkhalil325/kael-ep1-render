@@ -29,14 +29,24 @@ const scene = T.sceneByN(1);
 const first = scene.first, last = scene.last;
 const vo4 = T.timingOf(4)?.start ?? 0;
 const wellShot = (t) => t >= vo4 && t < vo4 + 3.75;
+const SHOT1_END = Math.round((T.timingOf(2)?.start ?? 0) * FPS);   // shot 1 is the drawing: no character is drawn
 
 const MAX_GAP = 20;
 const changes = [];   // {frame, what}
 const add = (t, what) => { const f = Math.round(t * FPS); if (f >= first && f <= last) changes.push({ frame: f, what }); };
 
-for (const [t] of S1.KAEL_TRACK) add(t, 'kael face');
-for (const [t] of S1.FATHER_TRACK) if (!wellShot(t)) add(t, 'father face');
-for (const [t] of S1.MOTHER_TRACK) if (!wellShot(t)) add(t, 'mother face');
+// a key is only a change if the resolved face actually differs from the frame before it: setting a field to the
+// value it already has changes nothing on screen and must not count toward the density
+const resolve = (keys, t) => { let o = {}; for (const [t0, f] of [...keys].sort((a, b) => a[0] - b[0])) if (t >= t0) o = { ...o, ...f }; return JSON.stringify(o); };
+const real = (keys, t, vis) => {
+  if (!vis(t)) return false;
+  const f = Math.round(t * FPS);
+  return resolve(keys, t) !== resolve(keys, (f - 1) / FPS);
+};
+for (const [t] of S1.KAEL_TRACK) if (real(S1.KAEL_TRACK, t, () => true)) add(t, 'kael face');
+for (const [t] of S1.FATHER_TRACK) if (real(S1.FATHER_TRACK, t, (x) => !wellShot(x))) add(t, 'father face');
+for (const [t] of S1.MOTHER_TRACK) if (real(S1.MOTHER_TRACK, t, (x) => !wellShot(x))) add(t, 'mother face');
+if (process.env.DEBUG_MOTHER) { for (const [t,f] of [...S1.MOTHER_TRACK].sort((a,b)=>a[0]-b[0])) if (t>20.5&&t<23) console.log('M', t.toFixed(3), Math.round(t*30), JSON.stringify(f), real(S1.MOTHER_TRACK, t, (x)=>!wellShot(x))); }
 for (const s of CAP.CAP_STATES) add(s.from, 'caption');
 
 changes.sort((a, b) => a.frame - b.frame);
@@ -63,4 +73,13 @@ console.log(`longest gaps: ${gaps.slice(0, 5).map((g) => `${g.len} (f${g.from}-f
 console.log(clashes.length ? `CLASH: ${clashes.length} frame(s) with two character changes: ${clashes.map(([f, w]) => f + ':' + w.join('+')).join(', ')}` : 'no two characters change on the same frame');
 const dead = gaps.filter((g) => g.len > MAX_GAP);
 console.log(dead.length ? `DEAD: ${dead.length} stretch(es) over ${MAX_GAP} frames: ${dead.map((g) => `${g.len}@f${g.from}`).join(', ')}` : `no stretch over ${MAX_GAP} frames`);
-process.exit(clashes.length || dead.length ? 1 : 0);
+
+// the harder rule: a character change, not just a caption, inside every window. captions keep the picture moving
+// but they do not keep a character alive, so the character gaps are checked on their own.
+const fFrames = [...new Set(changes.filter((c) => c.what.includes('face')).map((c) => c.frame))].filter((f) => f >= SHOT1_END);
+const fg = []; let pf = SHOT1_END;
+for (const f of fFrames) { fg.push({ from: pf, to: f, len: f - pf }); pf = f; }
+fg.push({ from: pf, to: last, len: last - pf });
+const fdead = fg.filter((g) => g.len > MAX_GAP).sort((a, b) => b.len - a.len);
+console.log(fdead.length ? `CHARACTER DEAD: ${fdead.map((g) => `${g.len}@f${g.from}`).join(', ')}` : `a character changes inside every ${MAX_GAP} frames`);
+process.exit(clashes.length || dead.length || fdead.length ? 1 : 0);
