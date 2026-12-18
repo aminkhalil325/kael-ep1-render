@@ -58,6 +58,32 @@ export const handWorld = (a: Actor, cam: V3, side: 'L' | 'R', fwd = 0.03): V3 =>
   return [a.pos[0] + Math.cos(yaw) * right + Math.sin(yaw) * fwd, a.pos[1] + up, a.pos[2] - Math.sin(yaw) * right + Math.cos(yaw) * fwd];
 };
 
+// one body-space point through the same transform the drawing uses, for anything that needs to know where a drawn
+// part actually is in the world (the transform dump, prop attachment): lean/hip shift/squash included.
+export const bodyPoint = (a: Actor, cam: V3, x0: number, y0: number): V3 => {
+  const sp = a.spec as unknown as { bodyY?: number; bodyX?: number; lean?: number; sq?: number };
+  const lean = sp.lean ?? 0, bx = sp.bodyX ?? 0, by = sp.bodyY ?? 0, sq = sp.sq ?? 0;
+  const lx = (x0 - 128) * (1 - sq * 0.5), ly = (y0 - 300) * (1 + sq);
+  const hx = 128 + bx + lx * Math.cos(lean) - ly * Math.sin(lean);
+  const hy = 300 + by + lx * Math.sin(lean) + ly * Math.cos(lean);
+  const yaw = Math.atan2(cam[0] - a.pos[0], cam[2] - a.pos[2]); const s = a.s ?? 1;
+  const right = ((hx - 128) / PX) * s, up = ((FEET - hy) / PX) * s;
+  return [a.pos[0] + Math.cos(yaw) * right, a.pos[1] + up, a.pos[2] - Math.sin(yaw) * right];
+};
+export type Part = 'head' | 'torso' | 'hips' | 'handL' | 'handR' | 'footL' | 'footR';
+export const partWorld = (a: Actor, cam: V3, part: Part): V3 => {
+  const sp = a.spec;
+  switch (part) {
+    case 'head': return bodyPoint(a, cam, 128, 118);
+    case 'torso': return bodyPoint(a, cam, 128, 200);
+    case 'hips': return bodyPoint(a, cam, 128, 300);
+    case 'handL': return handWorld(a, cam, 'L');
+    case 'handR': return handWorld(a, cam, 'R');
+    case 'footL': return bodyPoint(a, cam, 117 + Math.sin(sp.legL) * 128, 300 + Math.cos(sp.legL) * 128);
+    case 'footR': return bodyPoint(a, cam, 139 + Math.sin(sp.legR) * 128, 300 + Math.cos(sp.legR) * 128);
+  }
+};
+
 // sculling: the right hand works the oar handle across the stern, the left rests on the loom. A slow work cycle (S1), or one
 // stroke on a word (S6); `u` 0..1 is where the handle is in its sweep.
 const SCULL = (u: number): F => ({ armR: lerp(0.95, 1.35, u), bendR: lerp(30, 12, u), armL: lerp(0.55, 0.75, u), bendL: 30, lean: lerp(0.04, 0.1, u) });

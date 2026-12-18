@@ -195,8 +195,8 @@ const KEYS: Key[] = [
   { t: vo(4), cut: true, p: [2.30, 1.85, 0.30], l: [2.35, 0.85, -3.00], f: 52, ap: 11, fd: 3.4 },
   // the frame holds dead still through the reach and the grip (grip is frame 396) and only starts to travel once the
   // hand has closed on the handle, so the grip reads before any camera motion does. Then one slow lateral track.
-  { t: vo(4) + 1.63, p: [2.30, 1.85, 0.30], l: [2.35, 0.85, -3.00], f: 52, ap: 11, fd: 3.4 },
-  { t: BUCKET_CUT, p: [1.35, 1.80, 0.45], l: [1.40, 0.80, -3.02], f: 52, ap: 11, fd: 3.5 },
+  { t: vo(4) + 1.63, p: [1.95, 1.90, 0.75], l: [1.95, 0.85, -3.00], f: 52, ap: 11, fd: 3.6 },
+  { t: BUCKET_CUT, p: [1.95, 1.90, 0.75], l: [1.95, 0.85, -3.00], f: 52, ap: 11, fd: 3.6 },
   // shot 4: cut to the workshop: his father strikes and holds his lean, Kael pushes the rock (line 4).
   // The camera sits off the workshop post that was eating the left third; his father is the look target, so he
   // is centred in the frame and the shed reads behind him.
