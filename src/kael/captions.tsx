@@ -48,8 +48,10 @@ export const S1Captions: React.FC<{ t: number }> = ({ t }) => {
       <span style={{
         fontFamily: "'Noto Naskh Arabic', 'Noto Sans Arabic', 'KACST', 'DejaVu Sans', sans-serif",
         fontWeight: 700, fontSize: 64, lineHeight: 1.22, color: '#FFFFFF',
-        WebkitTextStroke: '10px #000000', paintOrder: 'stroke fill',
-        textShadow: '0 4px 14px rgba(0,0,0,0.45)',
+        // a thicker outline plus a tight, dark shadow under the glyphs: white text has to separate from a pale shirt
+        // or a saturated sash as well as from sand and wood, and in a close-up that is most of the lower frame
+        WebkitTextStroke: '14px #000000', paintOrder: 'stroke fill',
+        textShadow: '0 6px 18px rgba(0,0,0,0.85), 0 2px 5px rgba(0,0,0,0.95)',
       }}>{cur.text}</span>
     </div>
   );
