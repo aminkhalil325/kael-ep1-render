@@ -127,12 +127,12 @@ const Room: React.FC = () => {
       </mesh>
       {/* the world bench, back for now: the in-card seat did not land on the hip line yet, so this is the better of the
           two reads until the card version is measured properly */}
-      <mesh material={bench} position={[BENCH_AT[0] - ROOM[0], 0.42, BENCH_AT[2] - ROOM[2]]} castShadow receiveShadow>
+      <mesh material={bench} position={[BENCH_AT[0] - ROOM[0], 0.285, BENCH_AT[2] - ROOM[2]]} castShadow receiveShadow>
         <boxGeometry args={[1.10, 0.07, 0.58]} />
       </mesh>
       {[-0.44, 0.44].map((dx) => (
-        <mesh key={'bs' + dx} material={bench} position={[BENCH_AT[0] - ROOM[0] + dx, 0.20, BENCH_AT[2] - ROOM[2]]} castShadow receiveShadow>
-          <boxGeometry args={[0.11, 0.40, 0.52]} />
+        <mesh key={'bs' + dx} material={bench} position={[BENCH_AT[0] - ROOM[0] + dx, 0.14, BENCH_AT[2] - ROOM[2]]} castShadow receiveShadow>
+          <boxGeometry args={[0.11, 0.28, 0.52]} />
         </mesh>
       ))}
     </group>
@@ -253,9 +253,9 @@ const KEYS: Key[] = [
   { t: vo(5) + 0.9, p: [-2.05, 1.34, -6.35], l: [0.60, 1.00, -5.42], f: 40, ap: 11, fd: 3.0 },
   // shot 5: cut to her own place, inside the house, seated and mending (line 5). Not the doorway: the lane is where
   // Kael and his father are, and the document's own principle gives each character their own place.
-  { t: IN0, cut: true, p: [ROOM[0] - 1.95, ROOM[1] + 1.52, ROOM[2] + 3.05], l: [MOM_IN[0] + 0.10, ROOM[1] + 0.62, MOM_IN[2] + 0.18], f: 44, ap: 9, fd: 2.3 },
+  { t: IN0, cut: true, p: [ROOM[0] - 1.95, ROOM[1] + 1.34, ROOM[2] + 3.05], l: [MOM_IN[0] + 0.10, ROOM[1] + 0.42, MOM_IN[2] + 0.18], f: 46, ap: 9, fd: 2.3 },
   // shot 6: her face as she tells him about the shining city (line 6)
-  { t: vo(6), cut: true, p: [ROOM[0] - 1.45, ROOM[1] + 1.42, ROOM[2] + 2.35], l: [MOM_IN[0] + 0.08, ROOM[1] + 0.66, MOM_IN[2] + 0.16], f: 40, ap: 9, fd: 2.1 },
+  { t: vo(6), cut: true, p: [ROOM[0] - 1.45, ROOM[1] + 1.26, ROOM[2] + 2.35], l: [MOM_IN[0] + 0.08, ROOM[1] + 0.46, MOM_IN[2] + 0.16], f: 42, ap: 9, fd: 2.1 },
   // shot 7: the cut back to him: he listened, he never saw (line 7). The rack used to cross a room; now it crosses a cut.
   // shot 7: rack focus off the paper to Kael's face (line 7)
   // shot 7: the rack off the paper to his face. He is at the rock by now, not at his starting mark, so the lens aims

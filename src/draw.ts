@@ -1155,6 +1155,37 @@ function drawCharInner(g: CanvasRenderingContext2D, s: CharSpec) {
   // same floor line as a standing figure, so the card still plants on the ground and only the body drops (bodyY).
   if (s.sitting) {
     const by = s.bodyY ?? 0;
+    const hipY = 300 + by;
+    // This character wears a long coat that reaches the seat, so a seated read cannot come from trouser legs: they are
+    // inside the robe. The read comes from the hem draping forward over the knees, and the feet below it.
+    for (const side of [-1, 1] as number[]) {
+      const kx = 128 + side * 30;
+      g.fillStyle = s.coat; g.strokeStyle = LINE; g.lineWidth = 5;
+      g.beginPath();
+      g.moveTo(128 + side * 6, hipY - 18);
+      g.quadraticCurveTo(kx + side * 16, hipY + 6, kx + side * 12, hipY + 30);
+      g.lineTo(kx - side * 6, hipY + 30);
+      g.quadraticCurveTo(kx - side * 4, hipY + 4, 128 + side * 2, hipY - 16);
+      g.closePath(); g.fill(); g.stroke();
+      // the knee under the cloth
+      g.strokeStyle = 'rgba(20,14,16,0.28)'; g.lineWidth = 2.6;
+      g.beginPath(); g.moveTo(kx - side * 4, hipY + 6); g.quadraticCurveTo(kx + side * 8, hipY + 14, kx + side * 10, hipY + 26); g.stroke();
+      // the shin and the shoe below the hem
+      g.strokeStyle = LINE; g.lineWidth = 20; g.beginPath(); g.moveTo(kx + side * 4, hipY + 28); g.lineTo(kx + side * 6, 428); g.stroke();
+      g.strokeStyle = s.trousers; g.lineWidth = 13; g.beginPath(); g.moveTo(kx + side * 4, hipY + 28); g.lineTo(kx + side * 6, 428); g.stroke();
+      g.fillStyle = '#3A2A22'; g.strokeStyle = LINE; g.lineWidth = 4;
+      g.beginPath(); g.ellipse(kx + side * 10, 434, 16, 8, 0, 0, 7); g.fill(); g.stroke();
+    }
+    // her coat falls over the lap, and the mending sits on it
+    g.fillStyle = s.coat; g.strokeStyle = LINE; g.lineWidth = 5;
+    g.beginPath();
+    g.moveTo(96, hipY - 6);
+    g.quadraticCurveTo(128, hipY + 20, 160, hipY - 6);
+    g.lineTo(158, hipY - 18);
+    g.quadraticCurveTo(128, hipY + 6, 98, hipY - 18);
+    g.closePath(); g.fill(); g.stroke();
+    g.strokeStyle = 'rgba(20,14,16,0.20)'; g.lineWidth = 2.5;
+    for (const k of [0.34, 0.6]) { g.beginPath(); g.moveTo(98 + 60 * k, hipY - 12); g.quadraticCurveTo(128, hipY + 16 * k + 4, 158 - 60 * k, hipY - 12); g.stroke(); }
     // the drawing, on her lap, under her hands: no floating prop, the paper is part of the same drawing
     const px0 = 104, py0 = 328;   // on the lap, where a seated figure's hands are
     g.save(); g.translate(px0, py0); g.rotate(-0.10);
