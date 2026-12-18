@@ -182,10 +182,11 @@ const KEYS: Key[] = [
   { t: vo(3), cut: true, p: [0.60, 1.50, 6.00], l: [1.20, 1.20, -2.00], f: 52, ap: 9, fd: 6.0 },
   { t: vo(4), p: [0.35, 1.36, 2.40], l: [1.35, 1.15, -1.40], f: 50, ap: 11, fd: 3.2 },
   // shot 3: cut to him lifting the bucket off the well and setting it down (line 4).
-  // His hands and the handle stay in frame for the whole grip, carry and set-down (frames 396-466), so this
-  // shot holds until the bucket is down instead of cutting away at 12.66 s and leaving the action off camera.
-  { t: vo(4), cut: true, p: [1.55, 1.95, -1.35], l: [2.60, 0.42, -3.00], f: 45, ap: 11, fd: 2.0 },
-  { t: BUCKET_CUT, p: [1.62, 1.90, -1.28], l: [2.58, 0.38, -3.02], f: 43, ap: 11, fd: 1.95 },
+  // One frame for the whole beat: Kael, the bucket and the spot it lands on all stay inside it, so the grip,
+  // the carry and the set-down are one action rather than three crops. The camera leads the move slightly
+  // instead of chasing the bucket, and the aim sits high enough to keep his head in frame throughout.
+  { t: vo(4), cut: true, p: [2.30, 1.85, 0.30], l: [2.35, 0.85, -3.00], f: 52, ap: 11, fd: 3.4 },
+  { t: BUCKET_CUT, p: [2.20, 1.80, 0.45], l: [2.20, 0.80, -3.02], f: 52, ap: 11, fd: 3.5 },
   // shot 4: cut to the workshop: his father strikes and holds his lean, Kael pushes the rock (line 4).
   // The camera sits off the workshop post that was eating the left third; his father is the look target, so he
   // is centred in the frame and the shed reads behind him.
