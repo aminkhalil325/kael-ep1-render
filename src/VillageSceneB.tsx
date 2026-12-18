@@ -167,6 +167,11 @@ export const VillageSetB: React.FC<{ t: number; cam: V3 }> = ({ t, cam }) => (
 // three.js takes. Every other angle in the docs is derived from it once, here. `p` is the lens, `l` the aim point, both
 // in metres. A key marked `cut: true` starts a new shot; the camera does not interpolate across it.
 type Key = { t: number; p: V3; l: V3; f: number; ap?: number; fd?: number; cut?: boolean };
+// The bucket action sits on line 4: grip on frame 396, set-down on 462, release on 466 (the cast table's beats).
+// The well shot holds past the release and the workshop shot cuts in before his father's lean starts on frame 470,
+// so the cut is measured from the line the action sits on and moves with the take.
+const BUCKET_CUT = vo(4) + 3.75;
+
 const KEYS: Key[] = [
   // shot 1: push-in 10% on the drawing (line 1)
   { t: 0.0, p: [2.02, 1.26, -2.62], l: [2.30, 1.16, -3.18], f: 44, ap: 9, fd: 0.9 },
@@ -176,12 +181,16 @@ const KEYS: Key[] = [
   // shot 3: cut to the village, tracking with him from the well toward the workshop (line 3)
   { t: vo(3), cut: true, p: [0.60, 1.50, 6.00], l: [1.20, 1.20, -2.00], f: 52, ap: 9, fd: 6.0 },
   { t: vo(4), p: [0.35, 1.36, 2.40], l: [1.35, 1.15, -1.40], f: 50, ap: 11, fd: 3.2 },
-  // shot 3: cut to him lifting the bucket off the well and setting it down (line 4)
-  { t: vo(4), cut: true, p: [2.30, 0.95, -2.55], l: [2.85, 0.42, -3.95], f: 42, ap: 11, fd: 1.2 },
-  { t: vo(4) + 0.85, p: [2.42, 0.92, -2.70], l: [2.88, 0.36, -3.98], f: 41, ap: 11, fd: 1.1 },
-  // shot 4: cut to the workshop beside the well: his father strikes, Kael pushes the rock (line 4)
-  { t: vo(4) + 0.85, cut: true, p: [1.55, 1.30, -3.20], l: [0.20, 1.00, -5.30], f: 46, ap: 11, fd: 2.6 },
-  { t: vo(5) + 0.9, p: [1.05, 1.12, -3.90], l: [0.15, 0.95, -5.35], f: 44, ap: 11, fd: 2.0 },
+  // shot 3: cut to him lifting the bucket off the well and setting it down (line 4).
+  // His hands and the handle stay in frame for the whole grip, carry and set-down (frames 396-466), so this
+  // shot holds until the bucket is down instead of cutting away at 12.66 s and leaving the action off camera.
+  { t: vo(4), cut: true, p: [0.98, 1.16, -2.70], l: [2.70, 0.70, -3.55], f: 48, ap: 11, fd: 1.5 },
+  { t: BUCKET_CUT, p: [1.14, 1.10, -2.62], l: [2.66, 0.64, -3.50], f: 46, ap: 11, fd: 1.4 },
+  // shot 4: cut to the workshop: his father strikes and holds his lean, Kael pushes the rock (line 4).
+  // The camera sits off the workshop post that was eating the left third; his father is the look target, so he
+  // is centred in the frame and the shed reads behind him.
+  { t: BUCKET_CUT, cut: true, p: [2.08, 1.24, -3.66], l: [0.62, 1.02, -5.45], f: 45, ap: 11, fd: 2.4 },
+  { t: vo(5) + 0.9, p: [1.66, 1.10, -4.12], l: [0.60, 0.98, -5.42], f: 43, ap: 11, fd: 2.0 },
   // shot 5: cut to his mother and the paper (lines 5-6)
   { t: vo(5) + 0.9, cut: true, p: [1.62, 1.26, -2.20], l: [2.48, 1.20, -3.30], f: 46, ap: 10, fd: 1.6 },
   // shot 6: her face as she tells him about the shining city (line 6)
