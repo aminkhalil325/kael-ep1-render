@@ -160,3 +160,43 @@ wall time; the whole episode at 30 fps is about 74 hours. Twos halves it; Amin h
 2. Whether the village look is right for the series (asked 07:37, unanswered).
 3. His document's scene 1 asks for the mother's drawing and her close-up. Built as VillageB; the fallback cut exists in
    case the renderer never returns. No answer needed unless he wants the old cut kept.
+
+## What scene 1 now does, and the next real gap (18 December, late)
+
+Scene 1 is built on the chosen VO reading: `public/audio/vo/s01.m4a`, 25.04 s, 751 frames at 30 fps. The clock comes
+from `tools/align_vo.mjs` (line times from the take) then `tools/gen_timeline.mjs` (the episode clock); never hand-edit
+`measured.ts` or `timeline.generated.json`. The bucket beat is written as offsets from line 4 in `src/kael/s1.ts`, so it
+rides the clock instead of breaking when the reading changes.
+
+The scene now has two layers it did not have this morning:
+
+- captions (`src/kael/captions.tsx`): the seven scene-1 lines, at most three words on screen, advanced word by word on
+  the measured times, 47 states, hard swaps at 68 % of frame height, white with a 14 px outline and a tight shadow.
+- face tracks (`KAEL_TRACK`, `FATHER_TRACK`, `MOTHER_TRACK` in `src/kael/s1.ts`): 63 real face changes, staggered so no
+  two characters change on the same frame, never a caption-only stretch, a character changing inside every 20 frames.
+
+Both rules are enforced by code, not by eye: `node tools/density_check.mjs` fails if two characters change on one frame,
+if any 20-frame window has no character change, or if a key sets a field to the value it already had. `node
+tools/framing_check.mjs` projects every character through the camera and fails if a frame has nobody on screen; it
+found the last three seconds of the scene rendering as bare desert, because shot 8's camera keys still aimed at Kael's
+starting mark rather than the rock where he actually stands. `node tools/transform_dump.mjs` writes the exact per-frame
+transform of every drawn part plus the camera (CSV and JSON); the render workflows upload it next to the clip.
+
+### The next real gap: faces are too small to read
+
+The face keys work, and they do not read. Measured on two check frames 70 apart, the mean difference across the frame
+is 1.39 grey levels and 1.8 % of pixels change by more than 10. The reference films sit at a median frame difference of
+2.1 to 2.6 with 17 to 39 % of pixels changing by more than 5. The changes are happening; in a wide shot a face is a few
+hundred pixels, so almost none of that change lands on screen.
+
+More keys will not fix it. The fix is staging: scene 1 holds too many wide frames with three small characters in them,
+and the density the references earn comes from tighter framing where a face change is legible. Next pass should re-block
+scene 1's shot sizes so the character who is changing is big enough to see changing, then re-run `density_check.mjs` and
+measure the rendered frames, not the code.
+
+### Known, not fixed
+
+- The mother's drawing is a free-standing prop placed for the opening insert, not held in her hand. Parenting it to her
+  hand was attempted and broke shot 1 (the frame rendered empty), so it is reverted and needs shot 1 re-blocked against
+  the hand position.
+- Shot 1 is a pure insert of the drawing: no character is on screen in frames 0-58, by design.
