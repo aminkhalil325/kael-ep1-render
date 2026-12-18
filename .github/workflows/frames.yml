@@ -1,8 +1,7 @@
 name: frames
 
-# The camera occlusion probe: one still per composition, and inside each frame the scene's Probe component sweeps every
-# 0.25 s of camera keys and raycasts from the lens to that shot's look point. Catches a lens buried in geometry or a
-# subject hidden behind a wall, which a numeric camera check cannot see.
+# Render any list of frames, so a probe flag can be checked against the picture before a shot is changed.
+# Dispatch with a spec such as [["Home",200],["Stone",165]].
 
 on:
   workflow_dispatch:
