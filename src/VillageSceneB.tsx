@@ -38,6 +38,13 @@ const WELL: V3 = [3.3, vGround(3.3, -4.2), -4.2];
 const KAEL_WELL: V3 = [2.75, vGround(2.75, -3.75), -3.75];
 const KAEL_ROCK: V3 = [-1.05, vGround(-1.05, -5.2), -5.2];
 const DAD: V3 = [0.62, vGround(0.62, -5.45), -5.45];
+// Her own place, inside the house: the room is built far from the lane so nothing of the village leaks into her shot.
+// She is seated: the rig has no seated pose, so the card is dropped 0.45 m and a low bench in front of her hides the
+// join. The bench is what makes it read as sitting rather than as a short woman standing in a doorway.
+const ROOM: V3 = [40, 0, 40];
+const MOM_IN: V3 = [ROOM[0] - 0.1, ROOM[1] - 0.45, ROOM[2] - 1.15];
+const BENCH_AT: V3 = [ROOM[0] - 0.1, ROOM[1] + 0.21, ROOM[2] - 0.55];
+const PAPER_IN: V3 = [ROOM[0] - 0.12, ROOM[1] + 0.62, ROOM[2] - 0.80];
 const FATHER_SPEC: CharSpec = {
   ...HERO_KAEL, coat: '#7A6A52', trousers: '#3A3228', accent: '#8E7A5A', hairCol: '#6A6258',
   eyes: 'half', mouth: 'line', brow: 0.12, look: 0.25, headTilt: -0.03,
@@ -90,6 +97,38 @@ const Paper: React.FC<{ p: V3 }> = ({ p }) => {
   return (
     <group position={p} rotation={[-0.32, -0.42, 0.04]}>
       <mesh material={m} castShadow receiveShadow><planeGeometry args={[0.30, 0.40]} /></mesh>
+    </group>
+  );
+};
+
+// Her room: three walls, a floor, a doorway with the morning standing in it, and the low bench she sits behind.
+const Room: React.FC = () => {
+  const wall = useMemo(() => new THREE.MeshStandardMaterial({ color: '#8A6A48', roughness: 1 }), []);
+  const floor = useMemo(() => new THREE.MeshStandardMaterial({ color: '#6A4E34', roughness: 1 }), []);
+  const bench = useMemo(() => new THREE.MeshStandardMaterial({ color: '#7A5A3A', roughness: 0.95 }), []);
+  return (
+    <group position={ROOM}>
+      <mesh material={floor} rotation={[-Math.PI / 2, 0, 0]} receiveShadow><planeGeometry args={[6, 6]} /></mesh>
+      <mesh material={wall} position={[0, 1.5, -3]} receiveShadow><planeGeometry args={[6, 3]} /></mesh>
+      <mesh material={wall} position={[-3, 1.5, 0]} rotation={[0, Math.PI / 2, 0]}><planeGeometry args={[6, 3]} /></mesh>
+      <mesh material={wall} position={[3, 1.5, 0]} rotation={[0, -Math.PI / 2, 0]}><planeGeometry args={[6, 3]} /></mesh>
+      {/* the doorway: the morning outside, standing in for the lane we are not showing */}
+      <mesh position={[2.98, 1.05, 0.6]} rotation={[0, -Math.PI / 2, 0]}>
+        <planeGeometry args={[1.15, 2.1]} />
+        <meshBasicMaterial color="#FFE7BE" />
+      </mesh>
+      {/* a window slit in the back wall and a shelf: two depth cues, so the room is not a flat ochre void */}
+      <mesh position={[-0.72, 1.52, -2.97]}>
+        <planeGeometry args={[0.78, 1.18]} />
+        <meshBasicMaterial color="#FFE7BE" />
+      </mesh>
+      <mesh material={bench} position={[-1.15, 1.06, -2.88]} castShadow>
+        <boxGeometry args={[1.25, 0.06, 0.26]} />
+      </mesh>
+      {/* the bench: it occludes her legs, which is what lets the dropped card read as seated */}
+      <mesh material={bench} position={[BENCH_AT[0] - ROOM[0], 0.15, BENCH_AT[2] - ROOM[2]]} castShadow receiveShadow>
+        <boxGeometry args={[1.45, 0.30, 0.46]} />
+      </mesh>
     </group>
   );
 };
@@ -181,6 +220,7 @@ type Key = { t: number; p: V3; l: V3; f: number; ap?: number; fd?: number; cut?:
 // The well shot holds past the release and the workshop shot cuts in before his father's lean starts on frame 470,
 // so the cut is measured from the line the action sits on and moves with the take.
 const BUCKET_CUT = vo(4) + 3.75;
+const IN0 = vo(5) + 0.9;   // first frame of her interior shot
 
 const KEYS: Key[] = [
   // shot 1: push-in 10% on the drawing (line 1)
@@ -205,11 +245,12 @@ const KEYS: Key[] = [
   // is centred in the frame and the shed reads behind him.
   { t: BUCKET_CUT, cut: true, p: [-2.35, 1.42, -6.75], l: [0.62, 1.05, -5.45], f: 42, ap: 11, fd: 3.4 },
   { t: vo(5) + 0.9, p: [-2.05, 1.34, -6.35], l: [0.60, 1.00, -5.42], f: 40, ap: 11, fd: 3.0 },
-  // shot 5: cut to his mother and the paper (lines 5-6)
-  { t: vo(5) + 0.9, cut: true, p: [0.67, 1.52, -0.32], l: [3.05, 1.40, -1.62], f: 44, ap: 10, fd: 2.7 },
+  // shot 5: cut to her own place, inside the house, seated and mending (line 5). Not the doorway: the lane is where
+  // Kael and his father are, and the document's own principle gives each character their own place.
+  { t: IN0, cut: true, p: [ROOM[0] - 2.55, ROOM[1] + 1.24, ROOM[2] + 2.55], l: [MOM_IN[0] + 0.35, ROOM[1] + 0.98, MOM_IN[2] - 0.25], f: 48, ap: 9, fd: 2.3 },
   // shot 6: her face as she tells him about the shining city (line 6)
-  { t: vo(6), cut: true, p: [0.40, 1.50, -0.16], l: [3.05, 1.40, -1.62], f: 40, ap: 10, fd: 3.0 },
-  { t: vo(7), p: [0.23, 1.50, -0.10], l: [3.05, 1.40, -1.62], f: 38, ap: 10, fd: 3.2 },
+  { t: vo(6), cut: true, p: [ROOM[0] - 1.95, ROOM[1] + 1.16, ROOM[2] + 1.95], l: [MOM_IN[0] + 0.42, ROOM[1] + 0.98, MOM_IN[2] - 0.30], f: 44, ap: 9, fd: 2.1 },
+  // shot 7: the cut back to him: he listened, he never saw (line 7). The rack used to cross a room; now it crosses a cut.
   // shot 7: rack focus off the paper to Kael's face (line 7)
   // shot 7: the rack off the paper to his face. He is at the rock by now, not at his starting mark, so the lens aims
   // at where he actually stands: these keys used to point at an empty patch of lane and the last three seconds of
@@ -300,7 +341,13 @@ export const VillageSceneB: React.FC<{ t: number; frame: number; cast?: SceneCas
   const kaelPos: V3 = atRock ? KAEL_ROCK : atWell ? KAEL_WELL : walkingIn ? walkPos : KAEL;
   const kaelIn = !(t >= vo(2) && t < EST);
   const swing = strike(t);
-  const actors: Actor[] = [
+  const inRoom = t >= IN0 && t < vo(7);
+  // her own shot, in her own place: seated behind the bench, mending, the drawing on the bench in front of her
+  const momIn: Actor = { id: 'mom_in', pos: MOM_IN, facing: 1, ground: true, s: 1.06, noShadow: true,
+    spec: { ...MOTHER_SPEC, propR: 'needle', propL: 'cloth', look: 0.05,
+      headDY: (MOTHER_SPEC.headDY ?? 0) + 0.5 * Math.sin(t * 1.9 + 1),
+      headRot: 0.14, armR: 0.62, armL: 0.82, brow: -0.05 } };
+  const actors: Actor[] = inRoom ? [momIn] : [
     { id: 'kael_1b', pos: kaelPos, facing: 1, ground: true,
       spec: { ...HERO_KAEL, headDY: (HERO_KAEL.headDY ?? 0) + 0.8 * Math.sin(t * 2.1),
         armL: atRock ? 0.95 : HERO_KAEL.armL, armR: atRock ? 0.95 : HERO_KAEL.armR,
@@ -320,7 +367,7 @@ export const VillageSceneB: React.FC<{ t: number; frame: number; cast?: SceneCas
   setProbeAnchors(castActors.map((a) => ({ name: a.id, pos: a.pos as number[] })));
 
   const card: CardLight[] = [{ dir: sd, col: VPAL.sun, i: VPAL.sunI * 1.12, rim: 0 }];
-  setCardLights(card, { amb: VPAL.amb, ambI: VPAL.ambI, at: KAEL, level: 1.3 / VPAL.exp });
+  setCardLights(card, { amb: VPAL.amb, ambI: VPAL.ambI, at: inRoom ? MOM_IN : KAEL, level: 1.3 / VPAL.exp });
   setRimLights([{ dir: sd, col: VPAL.sun, s: VPAL.sunI * 0.15, shadow: false }]);
   return (
     <>
@@ -334,14 +381,15 @@ export const VillageSceneB: React.FC<{ t: number; frame: number; cast?: SceneCas
         shadow-mapSize-width={2048} shadow-mapSize-height={2048} shadow-normalBias={0.02}
         shadow-camera-left={-sc} shadow-camera-right={sc} shadow-camera-top={sc} shadow-camera-bottom={-sc}
         shadow-camera-near={sDist - 150} shadow-camera-far={sDist + 150} shadow-bias={-0.0004} shadow-radius={2.5} />
-      <VillageSetB t={t} cam={c.p} />
+      {inRoom && <Room />}
+      {!inRoom && <VillageSetB t={t} cam={c.p} />}
       {/* the drawing is a prop of the two shots that are about it: the insert on line 1 and her hands on lines 5-6.
           In the well shot it would hang in the air beside the well, attached to nothing. */}
-      {(t < vo(2) || t >= vo(5) + 0.9) && <Paper p={PAPER} />}
-      <Bucket p={bucketAt ? bucketAt(t, castActors, c.p) : [WELL[0] - 0.55, WELL[1] + 0.02, WELL[2] + 0.45]}
+      {inRoom ? <Paper p={PAPER_IN} /> : (t < vo(2) && <Paper p={PAPER} />)}
+      {!inRoom && <Bucket p={bucketAt ? bucketAt(t, castActors, c.p) : [WELL[0] - 0.55, WELL[1] + 0.02, WELL[2] + 0.45]}
         sway={bucketState ? bucketState(t).sway : 0.06 * Math.sin(t * 2.6)}
-        rope={bucketState ? bucketState(t).rope : 1} />
-      <Hammer p={[DAD[0] - 0.30, DAD[1] + 0.62, DAD[2] + 0.10]} yaw={-0.5} swing={swing} />
+        rope={bucketState ? bucketState(t).rope : 1} />}
+      {!inRoom && <Hammer p={[DAD[0] - 0.30, DAD[1] + 0.62, DAD[2] + 0.10]} yaw={-0.5} swing={swing} />}
       {castActors.map((a) => <Char key={a.id} a={a} cam={c.p} />)}
       {castActors.map((a) => (
         <mesh key={'c' + a.id} position={[a.pos[0], a.pos[1] + 0.012, a.pos[2]]} rotation={[-Math.PI / 2, 0, 0]} renderOrder={2}>
