@@ -29,23 +29,54 @@ const walkLegs = (t: number, from: number) => {
   return { legL: 0.30 * Math.sin(u * Math.PI), legR: -0.30 * Math.sin(u * Math.PI) };
 };
 
-// the lift as one number: 0 before the grip, 1 at the top of the carry, back to 0 when the bucket is set down
-const liftU = (t: number) => {
-  const grip = at(396), top = at(430), down = at(462);
-  if (t < grip) return 0;
-  if (t < top) return ease((t - grip) / (top - grip));
-  if (t < down) return 1 - ease((t - top) / (down - top));
-  return 0;
-};
+// ---------------------------------------------------------------- the bucket beat, frame by frame
+// grip 396, the top of the lift 430, the lowering starts 451, it touches down 462, the hand opens 466
+export const BUCKET_APEX = 0.43;   // the top of the handle above the bucket's base: the hand holds this point
+const GRIP = at(396), TOP = at(430), LOWER = at(451), TOUCH = at(462), OPEN = at(466);
+const STEP_IN = at(378);           // he steps in to the bucket before the reach, and on to the spot it lands on
 
-// knees and body pitch over the bucket, then straighten through the lift
-const bendU = (t: number) => {
-  const w = at(354), g = at(396), d = at(462);
-  if (t < w) return 0;
-  if (t < g) return ease((t - w) / (g - w));
-  if (t < d) return 1 - 0.55 * ease((t - g) / (d - g));
-  return 0.45 * (1 - ease((t - d) / 0.4));
+// the arm, the body and the shoulder, as one pose. The load side drops and the body leans off it.
+type Pose = { armR: number; armL: number; bendR: number; bendL: number; lean: number; bodyY: number; shoulderR: number };
+const STAND: Pose = { armR: 0.30, armL: 0.30, bendR: 20, bendL: 20, lean: 0, bodyY: 0, shoulderR: 0 };
+const REACH: Pose = { armR: 0.34, armL: 0.22, bendR: 46, bendL: 40, lean: 0.30, bodyY: 18, shoulderR: 0 };
+const LOAD: Pose = { armR: 0.38, armL: 0.26, bendR: 40, bendL: 34, lean: 0.12, bodyY: 2, shoulderR: 10 };
+const CARRY: Pose = { armR: 0.52, armL: 0.34, bendR: 26, bendL: 26, lean: -0.07, bodyY: -8, shoulderR: 10 };
+const PLACE: Pose = { armR: 0.38, armL: 0.26, bendR: 40, bendL: 34, lean: 0.20, bodyY: 18, shoulderR: 6 };
+const FREE: Pose = { armR: 0.32, armL: 0.30, bendR: 20, bendL: 20, lean: 0.04, bodyY: 4, shoulderR: 0 };
+const OPEN_POSE: Pose = { ...PLACE, armR: 0.40, lean: 0.12, shoulderR: 2 };
+
+const POSE: [number, Pose][] = [
+  [0, STAND], [STEP_IN, STAND], [GRIP, REACH], [GRIP + 0.40, LOAD], [TOP, CARRY], [LOWER, CARRY],
+  [TOUCH, PLACE], [OPEN, OPEN_POSE], [OPEN + 0.7, FREE],
+];
+const mixPose = (a: Pose, b: Pose, u: number): Pose => ({
+  armR: lerp(a.armR, b.armR, u), armL: lerp(a.armL, b.armL, u), bendR: lerp(a.bendR, b.bendR, u),
+  bendL: lerp(a.bendL, b.bendL, u), lean: lerp(a.lean, b.lean, u), bodyY: lerp(a.bodyY, b.bodyY, u),
+  shoulderR: lerp(a.shoulderR, b.shoulderR, u),
+});
+const poseAt = (t: number): Pose => {
+  let p = POSE[0][1];
+  for (let i = 0; i < POSE.length - 1; i++) {
+    const [t0, a] = POSE[i], [t1, b] = POSE[i + 1];
+    if (t < t0) break;
+    p = t >= t1 ? b : mixPose(a, b, ease((t - t0) / (t1 - t0)));
+  }
+  return p;
 };
+const specOf = (p: Pose): CharSpec => mix(HERO_KAEL, p as Partial<CharSpec>) as CharSpec;
+
+// where the body has to stand for the holding hand to be on a point: the bucket hangs off the hand, so the
+// hand, not the prop, is what is placed. Four passes settle it; the offset barely changes over half a metre.
+const bodyForHand = (spec: CharSpec, cam: V3, target: V3): V3 => {
+  let p: V3 = [target[0], 0, target[2]];
+  for (let i = 0; i < 4; i++) {
+    const h = handWorld({ id: 'probe', pos: p, facing: 1, spec } as Actor, cam, 'R');
+    p = [p[0] + (target[0] - h[0]), 0, p[2] + (target[2] - h[2])];
+  }
+  return p;
+};
+const gripTarget: V3 = [MARKS.bucketGround[0], MARKS.bucketGround[1] + BUCKET_APEX, MARKS.bucketGround[2]];
+const downTarget: V3 = [MARKS.bucketDown[0], MARKS.bucketDown[1] + BUCKET_APEX, MARKS.bucketDown[2]];
 
 const faceAt = (t: number, list: [number, FaceName][], d: FaceName): Partial<CharSpec> => {
   let cur: FaceName = d;
@@ -67,27 +98,29 @@ export function castS1(t: number, cam: V3): Actor[] {
   const walkFrom = vo(2) + 1.4, walkTo = vo(4) - 0.6;
   const walking = t >= walkFrom && t <= walkTo;
   const u = walking ? ease((t - walkFrom) / (walkTo - walkFrom)) : t > walkTo ? 1 : 0;
-  const b = bendU(t);
-  const lift = liftU(t);
   const toRock = ease((t - at(470)) / 0.9);
+  const gripSpot = bodyForHand(specOf(REACH), cam, gripTarget);
+  const releaseSpot = bodyForHand(specOf(PLACE), cam, downTarget);
+  const stepA = ease((t - STEP_IN) / (GRIP - STEP_IN));
+  const stepB = ease((t - GRIP) / (LOWER - GRIP));
   const kaelPos: V3 = toRock > 0
-    ? [lerp(MARKS.kaelWell[0], MARKS.kaelRock[0], toRock), 0, lerp(MARKS.kaelWell[2], MARKS.kaelRock[2], toRock)]
-    : [lerp(MARKS.kaelStart[0], MARKS.kaelWell[0], u), 0, lerp(MARKS.kaelStart[2], MARKS.kaelWell[2], u)];
+    ? [lerp(releaseSpot[0], MARKS.kaelRock[0], toRock), 0, lerp(releaseSpot[2], MARKS.kaelRock[2], toRock)]
+    : t < GRIP
+      ? [lerp(MARKS.kaelStart[0] + (MARKS.kaelWell[0] - MARKS.kaelStart[0]) * u, gripSpot[0], stepA), 0,
+         lerp(MARKS.kaelStart[2] + (MARKS.kaelWell[2] - MARKS.kaelStart[2]) * u, gripSpot[2], stepA)]
+      : [lerp(gripSpot[0], releaseSpot[0], stepB), 0, lerp(gripSpot[2], releaseSpot[2], stepB)];
+  const pose = poseAt(t);
+  const stepping = (t > STEP_IN && t < GRIP) || (t > GRIP && t < LOWER);
 
   const kaelFace: [number, FaceName][] = [
     [vo(4), 'effort'], [at(451), 'settled'], [at(470), 'effort'], [at(740), 'listening'], [at(791), 'quiet'],
   ];
-  const legs = walking ? walkLegs(t, walkFrom) : { legL: 0.05, legR: -0.05 };
+  const legs = walking ? walkLegs(t, walkFrom) : stepping ? walkLegs(t, t < GRIP ? STEP_IN : GRIP) : { legL: 0.05, legR: -0.05 };
   out.push({
     id: 'kael_1', pos: kaelPos, facing: 1, ground: true,
     spec: mix(HERO_KAEL,
       faceAt(t, kaelFace, 'curious'),
-      {
-        bodyY: 10 * b, lean: 0.34 * b,
-        armL: lerp(0.3, 0.12, b) + 0.9 * lift,
-        armR: lerp(0.3, 0.12, b) + 0.9 * lift,
-        bendL: 20 + 30 * b, bendR: 20 + 30 * b,
-      },
+      pose as Partial<CharSpec>,
       legs,
       life(t, 0.3, 0.6)),
   });
@@ -127,16 +160,23 @@ export function castS1(t: number, cam: V3): Actor[] {
   return out;
 }
 
-// where the bucket is: on the ground until the grip, in the right hand through the carry, eased onto its new
-// surface during the set-down, and still there after. No frame jumps between the two.
+// where the bucket is: on its mark until the hand closes on the handle, then hanging off the holding hand for the
+// whole carry and set-down, and on its new mark from the frame it touches down. No frame jumps between the three.
 export function bucketS1(t: number, actors: Actor[], cam: V3): V3 {
   const k = actors.find((a) => a.id === 'kael_1');
-  const grip = at(396), startDown = at(451), endDown = at(462);
-  if (!k || t < grip) return MARKS.bucketGround;
-  if (t >= endDown) return MARKS.bucketDown;
+  if (!k || t < GRIP) return MARKS.bucketGround;
+  if (t >= TOUCH) return MARKS.bucketDown;
   const h = handWorld(k, cam, 'R');
-  const held: V3 = [h[0], Math.max(MARKS.bucketGround[1], h[1] - 0.12), h[2]];
-  if (t < startDown) return held;
-  const u = ease((t - startDown) / (endDown - startDown));
-  return [lerp(held[0], MARKS.bucketDown[0], u), lerp(held[1], MARKS.bucketDown[1], u), lerp(held[2], MARKS.bucketDown[2], u)];
+  return [h[0], h[1] - BUCKET_APEX, h[2]];
+}
+
+// the bucket's own motion: the rope lets go of the well the moment he takes the weight, it swings against his step
+// once he is carrying it, and it settles for half a second after it touches down.
+export function bucketStateS1(t: number): { sway: number; rope: number } {
+  const carried = t >= GRIP && t < TOUCH;
+  const stepping = (t > STEP_IN && t < GRIP) || (t > GRIP && t < LOWER);
+  const swing = carried && stepping ? 0.055 * Math.sin((t - GRIP) * 2.1 * Math.PI - 1.1) : 0;
+  const settle = t >= TOUCH ? 0.05 * Math.sin((t - TOUCH) * 24) * Math.exp(-(t - TOUCH) * 7) : 0;
+  const rope = t < GRIP ? 1 : t < GRIP + 0.27 ? 1 - (t - GRIP) / 0.27 : 0;
+  return { sway: swing + settle, rope };
 }
