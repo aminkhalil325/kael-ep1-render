@@ -12,3 +12,7 @@ out/
 
 # OS noise
 .DS_Store
+
+# never commit credentials
+.git-credentials-local
+.git-credentials
