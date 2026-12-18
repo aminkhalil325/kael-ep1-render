@@ -1,0 +1,52 @@
+name: diag
+
+# Why does the Episode composition hang at frame 0 on the runner while the scene compositions render fine?
+# Four probes in one job: a still with no audio, a still with the voiceover, three frames of video with no audio,
+# three frames of video with the voiceover. Each is wrapped in timeout so a hang is recorded, not fatal.
+on:
+  workflow_dispatch:
+
+jobs:
+  diag:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+      - name: system libraries and fonts
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            libnss3 libatk1.0-0 libatk-bridge2.0-0 libcups2 libdrm2 libgbm-dev \
+            libgtk-3-0 libasound2t64 libxkbcommon0 libxcomposite1 libxdamage1 \
+            libxfixes3 libxrandr2 libpango-1.0-0 libcairo2 libatspi2.0-0 || true
+          sudo apt-get install -y --no-install-recommends fonts-noto-core fonts-kacst fonts-dejavu-core || true
+          fc-cache -f || true
+      - run: npm ci
+      - run: npx remotion browser ensure
+      - name: probe still, no audio
+        run: |
+          mkdir -p out
+          timeout 240 npx remotion still Episode out/a_still_noaudio.jpg --frame=5 --concurrency=1 --gl=swangle; echo "exit=$?"
+      - name: probe still, with voiceover
+        run: |
+          timeout 240 npx remotion still Episode out/b_still_vo.jpg --frame=5 --concurrency=1 --gl=swangle --props='{"withVo":true}'; echo "exit=$?"
+      - name: probe video 3 frames, no audio
+        run: |
+          timeout 240 npx remotion render Episode out/c_video_noaudio.mp4 --frames=0-2 --concurrency=1 --gl=swangle; echo "exit=$?"
+      - name: probe video 3 frames, with voiceover
+        run: |
+          timeout 240 npx remotion render Episode out/d_video_vo.mp4 --frames=0-2 --concurrency=1 --gl=swangle --props='{"withVo":true}'; echo "exit=$?"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: diag
+          path: |
+            out/a_still_noaudio.jpg
+            out/b_still_vo.jpg
+            out/c_video_noaudio.mp4
+            out/d_video_vo.mp4
+          retention-days: 2
+          if-no-files-found: warn
