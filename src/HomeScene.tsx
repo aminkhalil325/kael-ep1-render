@@ -135,7 +135,8 @@ export const HomeScene: React.FC<{ t: number; frame: number }> = ({ t, frame }) 
     { id: 'mom_4m', pos: MOM_M, facing: -1, ground: true, s: 1.06, spec: { ...MOTHER_SPEC, headDY: (MOTHER_SPEC.headDY ?? 0) + 0.6 * Math.sin(t * 1.9 + 2) } },
   ];
   const actors: Actor[] = morning ? marketActors : homeActors;
-  setProbeAnchors(actors.map((a) => ({ name: a.id, pos: a.pos as number[] })));
+  // the probe reads the anchors once per render, so register both halves of the scene: home and market
+  setProbeAnchors([...homeActors, ...marketActors].map((a) => ({ name: a.id, pos: a.pos as number[] })));
 
   const card: CardLight[] = [{ dir: sd, col: VPAL.sun, i: VPAL.sunI * 1.12, rim: 0 }];
   setCardLights(card, { amb: VPAL.amb, ambI: VPAL.ambI, at: KAEL, level: 1.3 / VPAL.exp });

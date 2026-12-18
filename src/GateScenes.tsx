@@ -219,7 +219,7 @@ export const TestScene: React.FC<{ t: number; frame: number }> = ({ t, frame }) 
       spec: { ...HERO_KAEL, headDY: (HERO_KAEL.headDY ?? 0) + 0.7 * Math.sin(t * 2.1) + 0.6 * Math.sin(t * 26) * shake, brow: -0.1 + 0.45 * shake, look: 0.4 } },
     { id: 'guard_8', pos: [GUARD[0], GUARD[1], GUARD[2] + 0.5], facing: -1, ground: true, s: 1.12, spec: { ...GUARD_SPEC, brow: 0.2 + 0.3 * shake } },
   ];
-  setProbeAnchors(actors.map((a) => ({ name: a.id, pos: a.pos as number[] })));
+  setProbeAnchors([...actors, { id: 'king_8', pos: [0.2, 21.45, -3.80] } as any].map((a) => ({ name: a.id, pos: a.pos as number[] })));
 
   return <SceneBody t={t} keys={KEYS8} actors={actors} kingLit={0.4 + 0.6 * watch} />;
 };
