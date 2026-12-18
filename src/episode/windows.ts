@@ -24,7 +24,7 @@ const HIS_SECONDS = [16, 14, 21, 14, 12, 14, 15, 14];
 // the recorded take, trimmed where a pause ran long: his delivery table asks for pauses, so the trim keeps every
 // gap of 0.8 s or more and only removes what ran past it, plus 0.3 s at each file edge. No word is cut.
 // raw files: 30.84 25.08 37.60 21.72 21.76 12.96 22.28 11.40 = 183.64 s
-const TAKE_SECONDS = [28.60, 23.11, 35.02, 17.79, 19.18, 12.96, 18.90, 9.54];   // = 165.10 s
+const TAKE_SECONDS = [28.62, 23.13, 35.03, 17.81, 19.20, 12.98, 18.91, 9.57];   // = 165.25 s, measured on the trimmed files
 
 const build = (durations: number[]): Window[] => {
   let t = 0;

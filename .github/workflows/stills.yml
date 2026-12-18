@@ -1,0 +1,41 @@
+name: stills
+
+# One still per scene, all eight in one run, uploaded as an artifact. This is the review pass: the fastest way to look
+# at every set and every fixed shot without rendering the film.
+
+on:
+  workflow_dispatch:
+
+jobs:
+  stills:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+      - name: system libraries and fonts
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            libnss3 libatk1.0-0 libatk-bridge2.0-0 libcups2 libdrm2 libgbm-dev \
+            libgtk-3-0 libasound2t64 libxkbcommon0 libxcomposite1 libxdamage1 \
+            libxfixes3 libxrandr2 libpango-1.0-0 libcairo2 libatspi2.0-0 || true
+          sudo apt-get install -y --no-install-recommends fonts-noto-core fonts-kacst fonts-dejavu-core || true
+          fc-cache -f || true
+      - run: npm ci
+      - run: npx remotion browser ensure
+      - name: render stills
+        env:
+          GL: swangle
+        run: node tools/stills8.mjs --keep-going
+      - uses: actions/upload-artifact@v4
+        with:
+          name: stills
+          path: |
+            out/stills/*.jpg
+            out/stills/index.json
+          retention-days: 7
+          if-no-files-found: error

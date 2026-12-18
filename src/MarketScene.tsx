@@ -60,7 +60,8 @@ const KEYS: Key[] = [
   { t: vo(13), cut: true, p: [-1.10, 1.35, -2.90], l: [-2.50, 1.28, -4.30], f: 44, ap: 11, fd: 1.8 },
   // shot 7: Kael did not understand, but he kept the sentence (line 14)
   { t: vo(14), cut: true, p: [-1.50, 1.30, -2.50], l: [-2.00, 1.25, -3.70], f: 42, ap: 11, fd: 1.4 },
-  { t: SDUR, p: [-1.56, 1.28, -2.44], l: [-2.00, 1.24, -3.70], f: 41, ap: 12, fd: 1.3 },
+  { t: vo(14) + 2.4, p: [-1.44, 1.29, -2.42], l: [-1.55, 1.24, -5.60], f: 43, ap: 11, fd: 1.9 },
+  { t: SDUR, p: [-1.40, 1.28, -2.36], l: [-1.45, 1.23, -6.20], f: 44, ap: 12, fd: 2.1 },
 ];
 const segStart = (t: number) => { let s = 0; for (let i = 0; i < KEYS.length; i++) if (KEYS[i].cut && t >= KEYS[i].t) s = i; return s; };
 const herm = (t: number, get: (k: Key) => number) => {

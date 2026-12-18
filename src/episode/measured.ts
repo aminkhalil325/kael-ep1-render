@@ -1,0 +1,55 @@
+// MEASURED line times, aligned to the recorded take by tools/align_vo.mjs on 2026-12-18.
+// This is an estimate from the words and the silences in each file, not a forced alignment by a speech model:
+// every line span is placed by its share of the words and snapped to the nearest silence gap. It is far closer to
+// the voice than the arithmetic plan, and it should be replaced by a real alignment if one is ever run.
+// Times are episode seconds. If this file is deleted, timeline.ts falls back to the planned times.
+
+export type Measured = { n: number; scene: number; start: number; end: number };
+
+export const MEASURED_LINES: Measured[] = [
+  { n: 1, scene: 1, start: 0, end: 2.194 },
+  { n: 2, scene: 1, start: 2.214, end: 7.508 },
+  { n: 3, scene: 1, start: 7.528, end: 11.787 },
+  { n: 4, scene: 1, start: 11.807, end: 16.608 },
+  { n: 5, scene: 1, start: 16.628, end: 20.066 },
+  { n: 6, scene: 1, start: 20.086, end: 24.645 },
+  { n: 7, scene: 1, start: 24.665, end: 28.395 },
+  { n: 8, scene: 2, start: 28.62, end: 31.813 },
+  { n: 9, scene: 2, start: 31.833, end: 35.006 },
+  { n: 10, scene: 2, start: 35.026, end: 38.199 },
+  { n: 11, scene: 2, start: 38.219, end: 40.98 },
+  { n: 12, scene: 2, start: 41, end: 44.586 },
+  { n: 13, scene: 2, start: 44.606, end: 48.311 },
+  { n: 14, scene: 2, start: 48.331, end: 51.504 },
+  { n: 15, scene: 3, start: 51.75, end: 55.965 },
+  { n: 16, scene: 3, start: 55.985, end: 59.47 },
+  { n: 17, scene: 3, start: 59.49, end: 61.725 },
+  { n: 18, scene: 3, start: 61.745, end: 65.05 },
+  { n: 19, scene: 3, start: 65.07, end: 69.295 },
+  { n: 20, scene: 3, start: 69.315, end: 72.988 },
+  { n: 21, scene: 3, start: 73.008, end: 76.602 },
+  { n: 22, scene: 3, start: 76.622, end: 79.628 },
+  { n: 23, scene: 3, start: 79.648, end: 82.464 },
+  { n: 24, scene: 3, start: 82.484, end: 86.109 },
+  { n: 25, scene: 4, start: 87.07, end: 90.232 },
+  { n: 26, scene: 4, start: 90.252, end: 94.145 },
+  { n: 27, scene: 4, start: 94.165, end: 96.797 },
+  { n: 28, scene: 4, start: 96.817, end: 100.696 },
+  { n: 29, scene: 4, start: 100.716, end: 104.092 },
+  { n: 30, scene: 5, start: 104.59, end: 108.818 },
+  { n: 31, scene: 5, start: 108.838, end: 112.729 },
+  { n: 32, scene: 5, start: 112.749, end: 117.122 },
+  { n: 33, scene: 5, start: 117.142, end: 120.776 },
+  { n: 34, scene: 5, start: 120.796, end: 123.373 },
+  { n: 35, scene: 6, start: 124.031, end: 126.455 },
+  { n: 36, scene: 6, start: 126.475, end: 130.501 },
+  { n: 37, scene: 6, start: 130.521, end: 133.136 },
+  { n: 38, scene: 6, start: 133.156, end: 136.472 },
+  { n: 39, scene: 7, start: 136.77, end: 140.68 },
+  { n: 40, scene: 7, start: 140.7, end: 143.802 },
+  { n: 41, scene: 7, start: 143.822, end: 147.293 },
+  { n: 42, scene: 7, start: 147.313, end: 151.754 },
+  { n: 43, scene: 7, start: 151.774, end: 155.202 },
+  { n: 44, scene: 8, start: 156.004, end: 160.602 },
+  { n: 45, scene: 8, start: 160.622, end: 164.865 },
+];

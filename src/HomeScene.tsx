@@ -59,7 +59,9 @@ const KEYS: Key[] = [
   { t: vo(28) + 1.5, p: [61.18, 1.18, 1.52], l: [61.78, 0.96, 0.90], f: 46, ap: 11, fd: 1.8 },
   // shot 5: the three of them in the morning, and the hold on Kael (line 29)
   { t: vo(29), cut: true, p: [60.35, 1.46, 3.20], l: [60.60, 1.10, 0.60], f: 50, ap: 12, fd: 4.6 },
-  { t: SDUR, p: [60.40, 1.42, 2.80], l: [60.62, 1.12, 0.60], f: 48, ap: 12, fd: 4.0 },
+  // he looks from the tools to his parents (his line 29)
+  { t: vo(29) + 3.2, cut: true, p: [60.95, 1.32, 2.85], l: [60.55, 1.26, 1.90], f: 42, ap: 11, fd: 1.6 },
+  { t: SDUR, p: [60.99, 1.31, 2.76], l: [60.55, 1.26, 1.90], f: 41, ap: 11, fd: 1.5 },
 ];
 const segStart = (t: number) => { let s = 0; for (let i = 0; i < KEYS.length; i++) if (KEYS[i].cut && t >= KEYS[i].t) s = i; return s; };
 const herm = (t: number, get: (k: Key) => number) => {

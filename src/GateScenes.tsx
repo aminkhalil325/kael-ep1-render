@@ -62,8 +62,9 @@ const KEYS7: Key[] = [
   { t: 0.0, p: [0.30, 0.55, 6.20], l: [0.10, 9.00, -2.0], f: 40, ap: 12, fd: 14 },
   { t: 2.4, p: [0.25, 0.62, 4.90], l: [0.10, 8.20, -2.0], f: 42, ap: 12, fd: 11 },
   // shot 2: medium profile of him walking to the gate (line 39)
-  { t: vo7(39), cut: true, p: [1.95, 1.30, 0.55], l: [0.50, 1.20, -0.60], f: 46, ap: 11, fd: 2.6 },
-  { t: vo7(40), p: [1.70, 1.28, 0.35], l: [0.50, 1.18, -0.55], f: 46, ap: 11, fd: 2.4 },
+  { t: 2.4, cut: true, p: [1.95, 1.30, 0.55], l: [0.50, 1.20, -0.60], f: 46, ap: 11, fd: 2.6 },
+  { t: (2.4 + vo7(40)) / 2, p: [1.78, 1.29, 0.20], l: [0.50, 1.19, -0.55], f: 46, ap: 11, fd: 2.5 },
+  { t: vo7(40), p: [1.60, 1.28, -0.15], l: [0.50, 1.18, -0.55], f: 46, ap: 11, fd: 2.4 },
   // shot 3: close on the guard stopping him (line 41)
   { t: vo7(41), cut: true, p: [0.30, 1.46, 0.65], l: [0.55, 1.44, -1.50], f: 44, ap: 11, fd: 1.8 },
   { t: vo7(42), p: [0.28, 1.44, 0.55], l: [0.55, 1.42, -1.50], f: 44, ap: 11, fd: 1.7 },
@@ -71,7 +72,9 @@ const KEYS7: Key[] = [
   { t: vo7(42), cut: true, p: [1.15, 1.42, 1.05], l: [0.55, 1.36, -0.30], f: 46, ap: 11, fd: 2.2 },
   // shot 5: the guard looks down at the stone (line 43)
   { t: vo7(43), cut: true, p: [0.62, 1.15, 0.95], l: [0.52, 0.90, -0.70], f: 44, ap: 12, fd: 2.0 },
-  { t: SDUR7, p: [0.60, 1.12, 0.85], l: [0.52, 0.88, -0.70], f: 43, ap: 12, fd: 1.9 },
+  // back to Kael, who is about to answer with the stone (the hand-off into scene 8)
+  { t: vo7(43) + 3.0, cut: true, p: [1.15, 1.42, 1.05], l: [0.55, 1.30, -0.30], f: 44, ap: 11, fd: 2.0 },
+  { t: SDUR7, p: [1.12, 1.40, 0.95], l: [0.55, 1.28, -0.30], f: 43, ap: 11, fd: 1.9 },
 ];
 // scene 8: his palm opens, the stone shakes, the queue goes quiet, the camera climbs to the king
 const KEYS8: Key[] = [
@@ -83,9 +86,9 @@ const KEYS8: Key[] = [
   { t: 6.4, p: [0.48, 1.41, 0.85], l: [0.55, 1.45, -1.45], f: 42, ap: 11, fd: 1.5 },
   // shot 3: long tilt-up from the gate to the gallery (line 45)
   { t: 6.6, cut: true, p: [0.30, 1.20, 4.60], l: [0.30, 3.20, -1.40], f: 44, ap: 12, fd: 6.0 },
-  { t: 10.4, p: [0.28, 1.30, 4.30], l: [0.30, 20.9, -1.20], f: 44, ap: 12, fd: 10.0 },
+  { t: 8.2, p: [0.28, 1.30, 4.30], l: [0.30, 20.9, -1.20], f: 44, ap: 12, fd: 10.0 },
   // shot 4: calm frontal close-up of the king on the gallery
-  { t: 10.6, cut: true, p: [0.30, 21.40, 2.60], l: [0.20, 21.00, -1.00], f: 40, ap: 12, fd: 4.0 },
+  { t: 8.2, cut: true, p: [0.30, 21.40, 2.60], l: [0.20, 21.00, -1.00], f: 40, ap: 12, fd: 4.0 },
   { t: SDUR8, p: [0.28, 21.35, 2.30], l: [0.20, 21.00, -1.00], f: 39, ap: 12, fd: 3.6 },
 ];
 

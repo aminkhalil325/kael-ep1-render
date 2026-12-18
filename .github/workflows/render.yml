@@ -13,7 +13,7 @@ on:
         default: '310'
 
 env:
-  TOTAL_FRAMES: '4953'      # 165.10 s at 30 fps, the take cut (see src/episode/windows.ts)
+  TOTAL_FRAMES: '4958'      # 165.25 s at 30 fps, the take cut (see src/episode/windows.ts)
   CHUNKS: '16'
 
 jobs:

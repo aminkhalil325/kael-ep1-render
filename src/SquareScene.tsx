@@ -63,7 +63,9 @@ const KEYS: Key[] = [
   { t: vo(19), p: [1.40, 1.16, -3.00], l: [1.90, 0.98, -4.5], f: 44, ap: 11, fd: 1.6 },
   // shot 5: twelve degree orbit round the lit lantern (line 19)
   { t: vo(19), cut: true, p: [-0.42, 1.02, -2.55], l: [0.40, 0.52, -3.4], f: 44, ap: 11, fd: 1.4 },
-  { t: vo(20), p: [0.95, 1.02, -2.90], l: [0.40, 0.52, -3.4], f: 44, ap: 11, fd: 1.4 },
+  { t: (vo(19) + vo(20)) / 2, p: [0.28, 1.03, -2.72], l: [0.40, 0.50, -3.4], f: 44, ap: 11, fd: 1.4 },
+  { t: vo(20), p: [0.95, 1.00, -2.90], l: [0.40, 0.40, -3.4], f: 43, ap: 11, fd: 1.3 },
+  { t: vo(20) + 1.2, p: [0.92, 0.98, -2.88], l: [0.40, 0.34, -3.4], f: 42, ap: 11, fd: 1.2 },
   // shot 6: the clerk's finger on the test line (line 21)
   { t: vo(21), cut: true, p: [-1.15, 1.45, -5.20], l: [-1.90, 1.35, -6.60], f: 42, ap: 11, fd: 1.3 },
   // shot 7: the king's portrait above the guard badge (line 22)
@@ -72,7 +74,9 @@ const KEYS: Key[] = [
   { t: vo(23), cut: true, p: [1.35, 1.50, -4.20], l: [2.40, 1.45, -6.90], f: 44, ap: 11, fd: 2.6 },
   // shot 9: the guard badge itself, the winner joins the guard (line 24)
   { t: vo(24), cut: true, p: [1.70, 1.15, -4.40], l: [2.40, 0.70, -6.90], f: 42, ap: 12, fd: 2.0 },
-  { t: SLEN, p: [1.74, 1.12, -4.30], l: [2.40, 0.68, -6.90], f: 41, ap: 12, fd: 1.9 },
+  // the crowd's small reactions, which his scene notes ask for
+  { t: vo(24) + 2.6, cut: true, p: [1.60, 1.45, -2.60], l: [-0.40, 1.15, -0.90], f: 48, ap: 12, fd: 3.4 },
+  { t: SLEN, p: [1.70, 1.44, -2.44], l: [-0.35, 1.14, -0.95], f: 47, ap: 12, fd: 3.2 },
 
 ];
 const segStart = (t: number) => { let s = 0; for (let i = 0; i < KEYS.length; i++) if (KEYS[i].cut && t >= KEYS[i].t) s = i; return s; };

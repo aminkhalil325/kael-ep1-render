@@ -2,6 +2,7 @@
 // everything else here is derived from those numbers, so a scene length can never drift from his cut.
 import { LINES, VO, wordCount } from './lines';
 import { WINDOWS, TOTAL_SECONDS, WINDOW_SET } from './windows';
+import { MEASURED_LINES } from './measured';
 
 export const FPS = 30;
 export const EPISODE_SECONDS = TOTAL_SECONDS;          // 120 from his document, 183.64 from the recorded take
@@ -70,8 +71,18 @@ export const LINE_TIMINGS: LineTiming[] = SCENES.flatMap((s) => {
   });
 });
 
-export const timingOf = (n: number) => LINE_TIMINGS.find((l) => l.n === n);
-export const lineAt = (t: number) => LINE_TIMINGS.find((l) => t >= l.start && t < l.end);
+// If the take has been aligned (src/episode/measured.ts), the measured times win: the captions and every camera beat
+// keyed to a line then sit on the voice instead of on the arithmetic plan.
+const MEASURED = new Map(MEASURED_LINES.map((m) => [m.n, m]));
+const withMeasured = (l: LineTiming): LineTiming => {
+  const m = MEASURED.get(l.n);
+  if (!m) return l;
+  return { ...l, start: m.start, end: m.end, dur: m.end - m.start };
+};
+
+export const TIMED_LINES: LineTiming[] = LINE_TIMINGS.map(withMeasured);
+export const timingOf = (n: number) => TIMED_LINES.find((l) => l.n === n);
+export const lineAt = (t: number) => TIMED_LINES.find((l) => t >= l.start && t < l.end);
 
 // ---------- captions ----------
 // The document's caption rule: Arabic, never more than three words on a line, never over a face.
@@ -79,7 +90,7 @@ export const CAPTION_MAX_WORDS = 3;
 
 export type Caption = { line: number; text: string; start: number; end: number };
 
-export const CAPTIONS: Caption[] = LINE_TIMINGS.flatMap((l) => {
+export const CAPTIONS: Caption[] = TIMED_LINES.flatMap((l) => {
   const w = l.text.split(/\s+/).filter(Boolean);
   const groups: string[][] = [];
   for (let i = 0; i < w.length; i += CAPTION_MAX_WORDS) groups.push(w.slice(i, i + CAPTION_MAX_WORDS));

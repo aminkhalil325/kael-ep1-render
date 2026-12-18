@@ -184,7 +184,8 @@ const KEYS: Key[] = [
   { t: vo(7), p: [1.70, 1.24, -2.26], l: [2.44, 1.18, -3.30], f: 45, ap: 10, fd: 1.5 },
   // shot 7: rack focus off the paper to Kael's face (line 7)
   { t: vo(7), cut: true, p: [1.70, 1.30, -2.30], l: [1.35, 1.32, -1.20], f: 44, ap: 11, fd: 1.4 },
-  { t: SDUR, p: [1.76, 1.30, -2.34], l: [1.36, 1.31, -1.20], f: 40, ap: 11, fd: 1.2 },
+  { t: vo(7) + 3.4, p: [1.60, 1.28, -2.08], l: [1.35, 1.31, -1.20], f: 42, ap: 11, fd: 1.2 },
+  { t: SDUR, p: [1.52, 1.27, -1.92], l: [1.36, 1.31, -1.20], f: 39, ap: 11, fd: 1.0 },
 ];
 
 const segStart = (t: number) => { let s = 0; for (let i = 0; i < KEYS.length; i++) if (KEYS[i].cut && t >= KEYS[i].t) s = i; return s; };
