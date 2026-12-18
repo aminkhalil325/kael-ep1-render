@@ -10,17 +10,17 @@ instrument drops, an effect lands.
 | id | frame | time | since previous | scene | kind | what changes |
 |---|---|---|---|---|---|---|
 | c01 | 0 | 0.00 s | 0.0 s | 1 | ambience | village morning under the drawing: sparrows, water, a goat far off |
-| c02 | 266 | 8.86 s | 8.9 s | 1 | music | the theme enters on ney alone as he walks into the lane, under the bucket rope |
-| c03 | 639 | 21.30 s | 12.4 s | 2 | effect | the hammer lands three times on stone, the third muffled by his lean |
-| c04 | 925 | 30.82 s | 9.5 s | 2 | ambience | the market: crowd murmur and cart wheels, the murmur dropping as the caravan passes |
-| c05 | 1250 | 41.68 s | 10.9 s | 3 | music | the square: paper and wax, then strings enter on the words about the academy |
-| c06 | 1472 | 49.05 s | 7.4 s | 3 | effect | the coin rings once in the dirt, then the wick catches inside the glass lantern |
-| c07 | 1807 | 60.23 s | 11.2 s | 3 | music | the strings thin out under the king portrait and the tournament line |
-| c08 | 2117 | 70.55 s | 10.3 s | 4 | ambience | the room: a fire, cloth folded, metal going down on wood, no crowd |
-| c09 | 2436 | 81.20 s | 10.7 s | 5 | music | the theme on oud alone for the goodbye, the quietest moment in the episode |
-| c10 | 2736 | 91.19 s | 10.0 s | 6 | effect | stone dragging on dirt in the yard, then a second one, and wind under it |
-| c11 | 3059 | 101.97 s | 10.8 s | 7 | music | the road: wheels and hooves, the theme at a walking tempo with a frame drum |
-| c12 | 3351 | 111.70 s | 9.7 s | 7 | music | the gate square, a hinge, then a held note under the king with no resolution |
+| c02 | 274 | 9.14 s | 9.1 s | 1 | music | the theme enters on ney alone as he walks into the lane, under the bucket rope |
+| c03 | 564 | 18.79 s | 9.6 s | 1 | effect | the hammer lands three times on stone, the third muffled by his lean |
+| c04 | 915 | 30.50 s | 11.7 s | 2 | ambience | the market: crowd murmur and cart wheels, the murmur dropping as the caravan passes |
+| c05 | 1210 | 40.32 s | 9.8 s | 3 | music | the square: paper and wax, then strings enter on the words about the academy |
+| c06 | 1512 | 50.40 s | 10.1 s | 3 | effect | the coin rings once in the dirt, then the wick catches inside the glass lantern |
+| c07 | 1801 | 60.05 s | 9.6 s | 3 | music | the strings thin out under the king portrait and the tournament line |
+| c08 | 2130 | 71.01 s | 11.0 s | 4 | ambience | the room: a fire, cloth folded, metal going down on wood, no crowd |
+| c09 | 2441 | 81.38 s | 10.4 s | 5 | music | the theme on oud alone for the goodbye, the quietest moment in the episode |
+| c10 | 2735 | 91.18 s | 9.8 s | 6 | effect | stone dragging on dirt in the yard, then a second one, and wind under it |
+| c11 | 3052 | 101.72 s | 10.5 s | 7 | music | the road: wheels and hooves, the theme at a walking tempo with a frame drum |
+| c12 | 3347 | 111.57 s | 9.8 s | 7 | music | the gate square, a hinge, then a held note under the king with no resolution |
 
 ## What does not exist yet
 

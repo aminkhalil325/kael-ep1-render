@@ -5,7 +5,7 @@
 // - The voiceover is the only thing that carries the story. Music and effects sit under it and get out of its way.
 // - One theme, three weights: the village is warm and small, the market turns uneasy, the gate is wide and cold.
 // - Every effect is attached to something visible in frame. Nothing is scored "for feeling" on its own.
-import { LINE_TIMINGS, SCENES, EPISODE_SECONDS } from './timeline';
+import { TIMED_LINES, SCENES, EPISODE_SECONDS } from './timeline';
 const FPS_SND = 30;
 
 export type Bed = {
@@ -31,7 +31,7 @@ export type Cue = {
 
 const sceneStart = (n: number) => SCENES[n - 1].start;
 const sceneEnd = (n: number) => SCENES[n - 1].end;
-const atLine = (n: number) => LINE_TIMINGS.find((l) => l.n === n)?.start ?? sceneStart(1);
+const atLine = (n: number) => TIMED_LINES.find((l) => l.n === n)?.start ?? sceneStart(1);
 
 
 // ---------- the cue changes ----------
@@ -57,7 +57,7 @@ const CHANGE_PLAN: Omit<CueChange, 'at' | 'frame' | 'scene'>[] = [
 
 // one change every ~10 s, snapped to the nearest line start so nothing lands mid-word
 const TARGETS = CHANGE_PLAN.map((_, i) => (i * EPISODE_SECONDS) / CHANGE_PLAN.length);
-const lineStarts = LINE_TIMINGS.map((l) => l.start);
+const lineStarts = TIMED_LINES.map((l) => l.start);
 const sceneOf = (t: number) => SCENES.find((s) => t >= s.start && t < s.end)?.n ?? 8;
 export const CUE_CHANGES: CueChange[] = (() => {
   let prev = -1;
