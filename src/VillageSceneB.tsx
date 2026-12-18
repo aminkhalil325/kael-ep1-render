@@ -184,8 +184,8 @@ const KEYS: Key[] = [
   // shot 3: cut to him lifting the bucket off the well and setting it down (line 4).
   // His hands and the handle stay in frame for the whole grip, carry and set-down (frames 396-466), so this
   // shot holds until the bucket is down instead of cutting away at 12.66 s and leaving the action off camera.
-  { t: vo(4), cut: true, p: [1.02, 1.32, -2.50], l: [2.72, 0.74, -3.58], f: 50, ap: 11, fd: 1.5 },
-  { t: BUCKET_CUT, p: [1.20, 1.26, -2.44], l: [2.68, 0.68, -3.52], f: 48, ap: 11, fd: 1.4 },
+  { t: vo(4), cut: true, p: [2.00, 2.30, -2.30], l: [2.75, 0.50, -3.35], f: 48, ap: 11, fd: 2.1 },
+  { t: BUCKET_CUT, p: [2.06, 2.24, -2.22], l: [2.74, 0.46, -3.36], f: 46, ap: 11, fd: 2.0 },
   // shot 4: cut to the workshop: his father strikes and holds his lean, Kael pushes the rock (line 4).
   // The camera sits off the workshop post that was eating the left third; his father is the look target, so he
   // is centred in the frame and the shed reads behind him.
@@ -194,8 +194,8 @@ const KEYS: Key[] = [
   // shot 5: cut to his mother and the paper (lines 5-6)
   { t: vo(5) + 0.9, cut: true, p: [1.55, 1.30, -0.80], l: [3.05, 1.10, -1.62], f: 44, ap: 10, fd: 1.7 },
   // shot 6: her face as she tells him about the shining city (line 6)
-  { t: vo(6), cut: true, p: [1.42, 1.34, -0.72], l: [3.05, 1.28, -1.62], f: 40, ap: 10, fd: 1.85 },
-  { t: vo(7), p: [1.26, 1.32, -0.58], l: [3.05, 1.26, -1.62], f: 38, ap: 10, fd: 1.95 },
+  { t: vo(6), cut: true, p: [1.04, 1.45, -0.51], l: [3.05, 1.42, -1.62], f: 40, ap: 10, fd: 2.3 },
+  { t: vo(7), p: [0.86, 1.44, -0.44], l: [3.05, 1.40, -1.62], f: 38, ap: 10, fd: 2.45 },
   // shot 7: rack focus off the paper to Kael's face (line 7)
   { t: vo(7), cut: true, p: [1.70, 1.30, -2.30], l: [1.35, 1.32, -1.20], f: 44, ap: 11, fd: 1.4 },
   { t: vo(7) + 3.4, p: [1.60, 1.28, -2.08], l: [1.35, 1.31, -1.20], f: 42, ap: 11, fd: 1.2 },
