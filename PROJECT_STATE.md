@@ -2,7 +2,7 @@
 
 The single canonical record of this project. Both Instincts read it and both write it. Nothing is executed until it is in this file and both sides have agreed to it. If this file and the work disagree, this file is wrong and gets fixed the same day.
 
-Last updated: 18 December 2026, 12:46 EET.
+Last updated: 18 December 2026, 12:49 EET.
 
 ## Where we are, in ten lines
 
@@ -73,6 +73,13 @@ Two commits are involved and they are one line apart. Both are stated here so no
 - Scene 1 already animates: Kael moves between three marks, the father's hammer swings on a timed curve, the mother holds a needle and cloth and lifts her look on line 5.
 - Scenes 2 and 7 contain no animation variables at all. That is why they read as statues, not because the rig cannot move.
 
+### The source we build on, and what went wrong
+- The project is the skill's source tree. All 26 files of `skill/references/source/src` are in `project/src`: `draw.ts` (2019 lines, plus 36 of ours for the Kael faces), `cast.ts`, `lookmotion.ts`, `props.ts` (413 lines), `world.tsx`, `nature.ts`, `lightkit.tsx`, `envkit.tsx`, `chars.ts`, `cues.ts`, `Scene.tsx`, and the finished films `genie.ts`, `mongol.ts`, `lighthouse.tsx`, `seakit.ts`.
+- What is ours: the eight Kael scene files, the seven set files, the episode layer (timeline, windows, measured, Captions, JourneyBar, Episode, sound, probe) and the render pipeline.
+- The failure: our scenes use the skill's renderer (`Char` from `cast.ts`, `CharSpec` from `draw.ts`) but bypass the acting layer. Each scene hand-builds an `actors` array with fixed specs and one or two sine bobs and never calls `set`, `flick`, `beat`, `glance`, `within` or `castAt`, so `lookmotion.ts` has nothing to smooth. `props.ts` is unused; the bucket and hammer are our own meshes.
+- The method, read in full: `skill/references/acting/ACTING.md` (seven rules, mood table, the beat pattern, `act(t, at, wind, hit)`, the checklist) and `LOOK_MOTION.md` (hold, accent, drift, hold; anticipation 1/4 to 1/6 the speed of a 3-7 frame action; dead stop on impacts; dead still between accents).
+- Consequence for the build: the sense of life comes from the camera plus short accents and contact, not from constant motion. More motion everywhere would be the wrong fix.
+
 ### The audit of document against film
 - File: `/downloads/kael_line_audit.md`, 53 stage beats across 45 lines, one row per beat, with the line number kept separate.
 - Totals: 12 realised, 25 partly realised, 16 missing. Missing beats by scene: 2, 6, 1, 1, 3, 0, 2, 1.
@@ -92,6 +99,7 @@ Two commits are involved and they are one line apart. Both are stated here so no
 
 ## Changes, newest first
 
+- 18 Dec 12:49 - source audit: the project is the skill's own source tree; the eight Kael scenes bypass the acting layer (`set`/`flick`/`beat`/`glance`/`castAt`) and `props.ts`. The 10 to 13 day estimate is void; new estimate 7 to 9 days, scene 1 playable in 2.
 - 18 Dec 12:46 - this file created and committed as 0108eb8.
 - 18 Dec 12:44 - audit table: 48 of 53 frame numbers corrected from hand-typed approximations to computed mid-line frames from measured.ts. File reissued.
 - 18 Dec 12:43 - audit table: three scene 1 rows (the hammer swing, the needle and cloth, the look up on line 5) corrected from missing to partly realised after reading the scene code rather than the stills. Totals moved from 12/22/19 to 12/25/16. File reissued.
