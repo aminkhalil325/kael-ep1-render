@@ -39,8 +39,8 @@ const KEYS: Key[] = [
   // shot 4: zoom-out revealing the city and the academy on the hill (line 37)
   { t: vo(37) + 0.10, cut: true, p: [0.20, 1.62, 0.60], l: [4.00, 10.5, -150], f: 40, ap: 12, fd: 40 },
   // shot 5: the academy on its hill, three towers (line 38)
-  { t: vo(38), cut: true, p: [0.30, 1.70, 1.20], l: [4.50, 13.0, -150], f: 42, ap: 12, fd: 50 },
-  { t: SDUR, p: [0.20, 1.72, 1.05], l: [4.50, 13.2, -150], f: 40, ap: 12, fd: 48 },
+  { t: vo(38), cut: true, p: [0.30, 2.05, 2.45], l: [4.50, 12.4, -150], f: 42, ap: 12, fd: 50 },
+  { t: SDUR, p: [0.20, 2.08, 2.30], l: [4.50, 12.6, -150], f: 40, ap: 12, fd: 48 },
 ];
 const segStart = (t: number) => { let s = 0; for (let i = 0; i < KEYS.length; i++) if (KEYS[i].cut && t >= KEYS[i].t) s = i; return s; };
 const herm = (t: number, get: (k: Key) => number) => {
