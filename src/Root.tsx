@@ -14,7 +14,7 @@ import { Episode, EPISODE_DURATION } from './episode/Episode';
 import { AbsoluteFill, useCurrentFrame } from 'remotion';
 import { ThreeCanvas } from '@remotion/three';
 import { VillageSceneB as VillageScene1, VBFPS as S1FPS, VBDUR as S1DUR } from './VillageSceneB';
-import { castS1, bucketS1 } from './kael/s1';
+import { castS1, bucketS1, bucketStateS1 } from './kael/s1';
 import { Probe } from './probe';
 import { vbCam } from './VillageSceneB';
 
@@ -25,7 +25,7 @@ const Scene1Video: React.FC = () => {
     <AbsoluteFill style={{ backgroundColor: '#10141c' }}>
       <ThreeCanvas width={1080} height={1920} dpr={1} gl={{ antialias: false, preserveDrawingBuffer: true }} camera={{ fov: 40, position: [0, 2, 6] }} shadows>
         <Probe cam={vbCam} dur={S1DUR} name="s1" />
-        <VillageScene1 t={frame / S1FPS} frame={frame} cast={castS1} bucketAt={bucketS1} />
+        <VillageScene1 t={frame / S1FPS} frame={frame} cast={castS1} bucketAt={bucketS1} bucketState={bucketStateS1} />
       </ThreeCanvas>
     </AbsoluteFill>
   );

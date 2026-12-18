@@ -91,16 +91,23 @@ const Paper: React.FC<{ p: V3 }> = ({ p }) => {
   );
 };
 
-// the well bucket, on its rope, hanging at the lip: heavy, and it swings a little when it is set down
-const Bucket: React.FC<{ p: V3; sway: number }> = ({ p, sway }) => {
+// the well bucket: a wooden pail with an iron rim and a standing handle arc. The handle's top is where the hand
+// holds it, so the whole pail turns about that point when it swings, and the well rope lets go of it on the grip.
+const Bucket: React.FC<{ p: V3; sway: number; rope: number }> = ({ p, sway, rope }) => {
   const iron = useMemo(() => new THREE.MeshStandardMaterial({ color: '#4A4A50', roughness: 0.6, metalness: 0.4 }), []);
   const wood = useMemo(() => new THREE.MeshStandardMaterial({ color: '#7A5A3A', roughness: 0.9 }), []);
-  const rope = useMemo(() => new THREE.MeshStandardMaterial({ color: '#C9B08A', roughness: 1 }), []);
+  const ropeM = useMemo(() => new THREE.MeshStandardMaterial({ color: '#C9B08A', roughness: 1 }), []);
+  const h = 0.9 * rope;
   return (
-    <group position={p} rotation={[0, 0, sway]}>
-      <mesh material={wood} position={[0, 0.15, 0]} castShadow receiveShadow><cylinderGeometry args={[0.14, 0.11, 0.28, 12]} /></mesh>
-      <mesh material={iron} position={[0, 0.29, 0]}><torusGeometry args={[0.14, 0.012, 6, 14]} /></mesh>
-      <mesh material={rope} position={[0, 0.75, 0]}><cylinderGeometry args={[0.008, 0.008, 0.9, 6]} /></mesh>
+    <group position={p}>
+      <group position={[0, 0.43, 0]} rotation={[0, 0, sway]}>
+        <group position={[0, -0.43, 0]}>
+          <mesh material={wood} position={[0, 0.15, 0]} castShadow receiveShadow><cylinderGeometry args={[0.14, 0.11, 0.28, 12]} /></mesh>
+          <mesh material={iron} position={[0, 0.29, 0]}><torusGeometry args={[0.14, 0.012, 6, 14]} /></mesh>
+          <mesh material={iron} position={[0, 0.29, 0]}><torusGeometry args={[0.14, 0.013, 6, 14, Math.PI]} /></mesh>
+          {rope > 0.02 && <mesh material={ropeM} position={[0, 0.30 + h / 2, 0]}><cylinderGeometry args={[0.008, 0.008, h, 6]} /></mesh>}
+        </group>
+      </group>
     </group>
   );
 };
@@ -259,7 +266,7 @@ const blobTex = () => {
 export type SceneCast = (t: number, cam: V3) => Actor[];
 export type BucketAt = (t: number, actors: Actor[], cam: V3) => V3;
 
-export const VillageSceneB: React.FC<{ t: number; frame: number; cast?: SceneCast; bucketAt?: BucketAt }> = ({ t, frame, cast, bucketAt }) => {
+export const VillageSceneB: React.FC<{ t: number; frame: number; cast?: SceneCast; bucketAt?: BucketAt; bucketState?: (t: number) => { sway: number; rope: number } }> = ({ t, frame, cast, bucketAt, bucketState }) => {
   setFrame(frame);
   setLook('locked', false);
   const c = vbCam(t), sd = sunDir();
@@ -308,7 +315,9 @@ export const VillageSceneB: React.FC<{ t: number; frame: number; cast?: SceneCas
         shadow-camera-near={sDist - 150} shadow-camera-far={sDist + 150} shadow-bias={-0.0004} shadow-radius={2.5} />
       <VillageSetB t={t} cam={c.p} />
       <Paper p={PAPER} />
-      <Bucket p={bucketAt ? bucketAt(t, castActors, c.p) : [WELL[0] - 0.55, WELL[1] + 0.02, WELL[2] + 0.45]} sway={0.06 * Math.sin(t * 2.6)} />
+      <Bucket p={bucketAt ? bucketAt(t, castActors, c.p) : [WELL[0] - 0.55, WELL[1] + 0.02, WELL[2] + 0.45]}
+        sway={bucketState ? bucketState(t).sway : 0.06 * Math.sin(t * 2.6)}
+        rope={bucketState ? bucketState(t).rope : 1} />
       <Hammer p={[DAD[0] - 0.30, DAD[1] + 0.62, DAD[2] + 0.10]} yaw={-0.5} swing={swing} />
       {castActors.map((a) => <Char key={a.id} a={a} cam={c.p} />)}
       {castActors.map((a) => (

@@ -41,9 +41,18 @@ const act = (t: number, at: number, wind = 0.3, hit = 0.14) => t < at - wind ? 0
 
 // where a card's mitten is in the world (the limb maths of draw.ts: shoulders at body x 90/166, y 220, arm 80 px; body x 128 is
 // the card centre line, FEET the soles), on the card that faces the camera
+// the hand's world point, through the same body transform the drawing uses: the arm is drawn inside the
+// body's lean/hip transform, so a hand computed without it sits off the mitten by a hand's width once he leans.
 export const handWorld = (a: Actor, cam: V3, side: 'L' | 'R', fwd = 0.03): V3 => {
-  const sp = a.spec as unknown as { armL: number; armR: number; bodyY?: number };
-  const [hx, hy] = side === 'L' ? [90 + Math.sin(-sp.armL) * 80, 220 + Math.cos(-sp.armL) * 80 + (sp.bodyY ?? 0)] : [166 + Math.sin(sp.armR) * 80, 220 + Math.cos(sp.armR) * 80 + (sp.bodyY ?? 0)];
+  const sp = a.spec as unknown as { armL: number; armR: number; bodyY?: number; bodyX?: number; lean?: number; sq?: number; shoulderL?: number; shoulderR?: number };
+  const lean = sp.lean ?? 0, bx = sp.bodyX ?? 0, by = sp.bodyY ?? 0, sq = sp.sq ?? 0;
+  const sh = side === 'L' ? (sp.shoulderL ?? 0) : (sp.shoulderR ?? 0);
+  const [x0, y0] = side === 'L'
+    ? [90 + Math.sin(-sp.armL) * 80, 220 + Math.cos(-sp.armL) * 80 + sh]
+    : [166 + Math.sin(sp.armR) * 80, 220 + Math.cos(sp.armR) * 80 + sh];
+  const lx = (x0 - 128) * (1 - sq * 0.5), ly = (y0 - 300) * (1 + sq);
+  const hx = 128 + bx + lx * Math.cos(lean) - ly * Math.sin(lean);
+  const hy = 300 + by + lx * Math.sin(lean) + ly * Math.cos(lean);
   const yaw = Math.atan2(cam[0] - a.pos[0], cam[2] - a.pos[2]); const s = a.s ?? 1;
   const right = ((hx - 128) / PX) * s, up = ((FEET - hy) / PX) * s;
   return [a.pos[0] + Math.cos(yaw) * right + Math.sin(yaw) * fwd, a.pos[1] + up, a.pos[2] - Math.sin(yaw) * right + Math.cos(yaw) * fwd];
