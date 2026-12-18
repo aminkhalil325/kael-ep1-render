@@ -144,7 +144,7 @@ export const KAEL_TRACK: FKey[] = [
   [8.767, {"brow":0.16}],
   [9.100, {"mouth":"line"}],
   [11.033, {"look":0.3}],
-  [11.267, {"eyes":"arc"}],
+  [11.267, {"eyes":"half"}],
   [15.633, {"brow":-0.1}],
   [15.867, {"mouth":"o"}],
   [16.400, {"eyes":"half"}],
