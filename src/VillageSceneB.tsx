@@ -208,9 +208,12 @@ const KEYS: Key[] = [
   { t: vo(6), cut: true, p: [1.04, 1.45, -0.51], l: [3.05, 1.42, -1.62], f: 40, ap: 10, fd: 2.3 },
   { t: vo(7), p: [0.86, 1.44, -0.44], l: [3.05, 1.40, -1.62], f: 38, ap: 10, fd: 2.45 },
   // shot 7: rack focus off the paper to Kael's face (line 7)
-  { t: vo(7), cut: true, p: [1.70, 1.30, -2.30], l: [1.35, 1.32, -1.20], f: 44, ap: 11, fd: 1.4 },
-  { t: vo(7) + 3.4, p: [1.60, 1.28, -2.08], l: [1.35, 1.31, -1.20], f: 42, ap: 11, fd: 1.2 },
-  { t: SDUR, p: [1.52, 1.27, -1.92], l: [1.36, 1.31, -1.20], f: 39, ap: 11, fd: 1.0 },
+  // shot 7: the rack off the paper to his face. He is at the rock by now, not at his starting mark, so the lens aims
+  // at where he actually stands: these keys used to point at an empty patch of lane and the last three seconds of
+  // the scene rendered as bare desert.
+  { t: vo(7), cut: true, p: [-0.30, 1.45, -4.05], l: [-1.05, 1.28, -5.20], f: 44, ap: 11, fd: 1.4 },
+  { t: vo(7) + 3.4, p: [-0.45, 1.42, -4.25], l: [-1.05, 1.28, -5.20], f: 42, ap: 11, fd: 1.2 },
+  { t: SDUR, p: [-0.52, 1.40, -4.35], l: [-1.05, 1.28, -5.20], f: 39, ap: 11, fd: 1.0 },
 ];
 
 const segStart = (t: number) => { let s = 0; for (let i = 0; i < KEYS.length; i++) if (KEYS[i].cut && t >= KEYS[i].t) s = i; return s; };
