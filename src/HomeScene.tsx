@@ -46,11 +46,11 @@ const MOTHER_SPEC: CharSpec = {
 type Key = { t: number; p: V3; l: V3; f: number; ap?: number; fd?: number; cut?: boolean };
 const KEYS: Key[] = [
   // shot 1: he comes home with the announcement, over his shoulder on his father (line 25)
-  { t: 0.0, p: [1.05, 1.50, 1.15], l: [0.15, 1.32, -1.9], f: 46, ap: 10, fd: 2.6 },
+  { t: 0.0, p: [1.05, 1.42, 1.15], l: [0.15, 1.12, -1.9], f: 46, ap: 10, fd: 2.6 },
   // shot 2: push-in 8% as his father reads it (line 25)
-  { t: vo(26), p: [0.95, 1.46, 0.95], l: [0.20, 1.30, -1.9], f: 48, ap: 10, fd: 2.4 },
+  { t: vo(26), p: [0.95, 1.38, 0.95], l: [0.20, 1.10, -1.9], f: 48, ap: 10, fd: 2.4 },
   // shot 2b: cut to his father's hand on his own tools (line 26)
-  { t: vo(26) + 0.9, cut: true, p: [-0.35, 1.05, 0.30], l: [-1.10, 0.95, -2.10], f: 44, ap: 11, fd: 1.8 },
+  { t: vo(26) + 0.9, cut: true, p: [-0.35, 0.98, 0.30], l: [-1.10, 0.78, -2.10], f: 44, ap: 11, fd: 1.8 },
   // shot 3: time cut to the morning, the tools out on the market table (line 27)
   { t: vo(27), cut: true, p: [60.10, 1.06, 1.05], l: [60.00, 0.92, 0.00], f: 42, ap: 11, fd: 1.5 },
   { t: vo(27) + 1.5, p: [60.06, 1.02, 0.92], l: [60.00, 0.92, 0.00], f: 41, ap: 11, fd: 1.4 },

@@ -161,6 +161,9 @@ export const VillageSetB: React.FC<{ t: number; cam: V3 }> = ({ t, cam }) => (
   </>
 );
 
+// CONVENTION (FILM_CRAFT §3): `f` is the VERTICAL field of view in degrees, in a 1080x1920 frame, because that is what
+// three.js takes. Every other angle in the docs is derived from it once, here. `p` is the lens, `l` the aim point, both
+// in metres. A key marked `cut: true` starts a new shot; the camera does not interpolate across it.
 type Key = { t: number; p: V3; l: V3; f: number; ap?: number; fd?: number; cut?: boolean };
 const KEYS: Key[] = [
   // shot 1: push-in 10% on the drawing (line 1)
