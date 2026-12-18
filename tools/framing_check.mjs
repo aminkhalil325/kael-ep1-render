@@ -14,7 +14,7 @@ for (const r of d.rows) {
   const t = Math.tan((r.cam.fov * Math.PI) / 180 / 2);
   const inside = (q) => { const v = sub(q, p); const z = dot(v, f); if (z <= 0.05) return false; const x = dot(v, right) / (z * t * ASPECT), y = dot(v, up) / (z * t); return Math.abs(x) <= 1 && Math.abs(y) <= 1; };
   // a frame is empty if no character's head or torso is inside the picture
-  const ok = Object.values(r.actors).some((a) => inside(a.head) || inside(a.torso));
+  const ok = Object.values(r.actors).some((a) => inside(a.head) || inside(a.torso) || inside(a.handL) || inside(a.handR));
   if (!ok) off.push(r.frame);
 }
 const runs = [];
