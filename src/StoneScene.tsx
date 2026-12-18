@@ -61,8 +61,14 @@ const herm = (t: number, get: (k: Key) => number) => {
   const s0 = segStart(t);
   if (t <= KEYS[s0].t) return get(KEYS[s0]);
   if (s0 >= KEYS.length - 1) return get(KEYS[s0]);
-  let i = s0; while (i < KEYS.length - 2 && t > KEYS[i + 1].t) i++;
-  const a = KEYS[i], b = KEYS[i + 1], u = clamp((t - a.t) / (b.t - a.t)), e = u * u * (3 - 2 * u);
+  // stop at the next cut: a shot with a single key must hold that key until the cut, not
+  // interpolate into the next shot's first key (that bug flew the camera 60 m across the desert)
+  let e2 = KEYS.length - 1;
+  for (let k = s0 + 1; k < KEYS.length; k++) if (KEYS[k].cut) { e2 = k; break; }
+  let i = s0; while (i < e2 - 1 && t > KEYS[i + 1].t) i++;
+  const a = KEYS[i], b = KEYS[Math.min(i + 1, e2)];
+  if (b.t === a.t) return get(b);
+  const u = clamp((t - a.t) / (b.t - a.t)), e = u * u * (3 - 2 * u);
   return get(a) + (get(b) - get(a)) * e;
 };
 export const kCam = (t: number) => {

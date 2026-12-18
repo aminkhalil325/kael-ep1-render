@@ -42,8 +42,13 @@ const herm = (keys: Key[], t: number, get: (k: Key) => number) => {
   for (let i = 0; i < keys.length; i++) if (keys[i].cut && t >= keys[i].t) s0 = i;
   if (t <= keys[s0].t) return get(keys[s0]);
   if (s0 >= keys.length - 1) return get(keys[s0]);
-  let i = s0; while (i < keys.length - 2 && t > keys[i + 1].t) i++;
-  const a = keys[i], b = keys[i + 1], u = clamp((t - a.t) / (b.t - a.t)), e = u * u * (3 - 2 * u);
+  // stop at the next cut: a shot with a single key holds it until the cut
+  let e2 = keys.length - 1;
+  for (let k = s0 + 1; k < keys.length; k++) if (keys[k].cut) { e2 = k; break; }
+  let i = s0; while (i < e2 - 1 && t > keys[i + 1].t) i++;
+  const a = keys[i], b = keys[Math.min(i + 1, e2)];
+  if (b.t === a.t) return get(b);
+  const u = clamp((t - a.t) / (b.t - a.t)), e = u * u * (3 - 2 * u);
   return get(a) + (get(b) - get(a)) * e;
 };
 export const gCam7 = (t: number) => camOf(KEYS7, t);
