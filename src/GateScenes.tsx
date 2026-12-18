@@ -46,7 +46,7 @@ const herm = (keys: Key[], t: number, get: (k: Key) => number) => {
   let e2 = keys.length - 1;
   for (let k = s0 + 1; k < keys.length; k++) if (keys[k].cut) { e2 = k; break; }
   let i = s0; while (i < e2 - 1 && t > keys[i + 1].t) i++;
-  const a = keys[i], b = keys[Math.min(i + 1, e2)];
+  const a = keys[i], b = keys[Math.min(i + 1, e2 - 1)];
   if (b.t === a.t) return get(b);
   const u = clamp((t - a.t) / (b.t - a.t)), e = u * u * (3 - 2 * u);
   return get(a) + (get(b) - get(a)) * e;

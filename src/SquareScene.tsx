@@ -90,7 +90,7 @@ const herm = (t: number, get: (k: Key) => number) => {
   let e2 = KEYS.length - 1;
   for (let k = s0 + 1; k < KEYS.length; k++) if (KEYS[k].cut) { e2 = k; break; }
   let i = s0; while (i < e2 - 1 && t > KEYS[i + 1].t) i++;
-  const a = KEYS[i], b = KEYS[Math.min(i + 1, e2)];
+  const a = KEYS[i], b = KEYS[Math.min(i + 1, e2 - 1)];
   if (b.t === a.t) return get(b);
   const u = clamp((t - a.t) / (b.t - a.t)), e = u * u * (3 - 2 * u);
   return get(a) + (get(b) - get(a)) * e;
