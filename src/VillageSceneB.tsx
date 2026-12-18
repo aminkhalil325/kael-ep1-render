@@ -57,7 +57,7 @@ const strike = (t: number) => {
   return 1.2 - 0.05 * ((u - 0.74) / 0.26);
 };
 
-const MOTHER_SPEC: CharSpec = {
+export const MOTHER_SPEC: CharSpec = {
   ...HERO_KAEL, coat: '#6E5A78', trousers: '#3E3448', accent: '#C9A23A', scarf: '#B9834E', hairCol: '#4A3A2A',
   eyes: 'arc', mouth: 'line', brow: -0.1, look: 0.15,
 };
@@ -125,16 +125,7 @@ const Room: React.FC = () => {
       <mesh material={bench} position={[-1.15, 1.06, -2.88]} castShadow>
         <boxGeometry args={[1.25, 0.06, 0.26]} />
       </mesh>
-      {/* the world bench, at the seat height measured for her card (0.30 m): the in-card version does not draw, which
-          is the open question for the next pass */}
-      <mesh material={bench} position={[BENCH_AT[0] - ROOM[0], 0.285, BENCH_AT[2] - ROOM[2]]} castShadow receiveShadow>
-        <boxGeometry args={[1.10, 0.07, 0.58]} />
-      </mesh>
-      {[-0.44, 0.44].map((dx) => (
-        <mesh key={'bs' + dx} material={bench} position={[BENCH_AT[0] - ROOM[0] + dx, 0.14, BENCH_AT[2] - ROOM[2]]} castShadow receiveShadow>
-          <boxGeometry args={[0.11, 0.28, 0.52]} />
-        </mesh>
-      ))}
+      {/* no bench is modelled here: hers is drawn into her card, at her hips, so it cannot be occluded from underneath */}
     </group>
   );
 };

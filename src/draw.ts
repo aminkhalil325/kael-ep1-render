@@ -1154,51 +1154,49 @@ function drawCharInner(g: CanvasRenderingContext2D, s: CharSpec) {
   // seated: thighs forward from the hips, shins down to the soles, and her coat over the lap. The soles stay on the
   // same floor line as a standing figure, so the card still plants on the ground and only the body drops (bodyY).
   if (s.sitting) {
-    const by = s.bodyY ?? 0;
-    // measured, not assumed: probes at card 180/300/360 landed at screen 719/1006/1142, so 2.35 screen px per card px,
-    // and this character's coat hem sits at card 291 when bodyY is 65. The seated legs therefore start at the hem
-    // (bodyY + 226), not at the rig's nominal hip line at 300, which is where six earlier passes drew them into thin air.
-    const hipY = by + 226;
-    // This character wears a long coat that reaches the seat, so a seated read cannot come from trouser legs: they are
-    // inside the robe. The read comes from the hem draping forward over the knees, and the feet below it.
+    // Measured in the card (SitCard composition): this character's coat hem sits ~20 px above the ground line, so her
+    // legs are 132 card px and her hips are at card 300 = 0.64 m. A seated read in these proportions is a perch on a
+    // stool at hip height with the shins hanging, not a deep chair: the body stays where it is and only the legs bend.
+    const hipY = 300 + (s.bodyY ?? 0);
+    const seat = hipY + 8;
+    // 1. the stool, in the card, under her
+    g.fillStyle = s.benchCol ?? '#6B4A32'; g.strokeStyle = LINE; g.lineWidth = 5;
+    g.beginPath(); g.roundRect(52, seat, 152, 13, 3); g.fill(); g.stroke();
+    g.lineWidth = 10;
+    g.beginPath(); g.moveTo(66, seat + 13); g.lineTo(66, 430); g.stroke();
+    g.beginPath(); g.moveTo(190, seat + 13); g.lineTo(190, 430); g.stroke();
+    g.lineWidth = 5; g.beginPath(); g.moveTo(66, 392); g.lineTo(190, 392); g.stroke();
+    // 2. thighs level on the seat, shins hanging with the feet clear of the floor
     for (const side of [-1, 1] as number[]) {
-      const kx = 128 + side * 30;
-      g.fillStyle = s.coat; g.strokeStyle = LINE; g.lineWidth = 5;
-      g.beginPath();
-      g.moveTo(128 + side * 6, hipY - 18);
-      g.quadraticCurveTo(kx + side * 16, hipY + 6, kx + side * 12, hipY + 30);
-      g.lineTo(kx - side * 6, hipY + 30);
-      g.quadraticCurveTo(kx - side * 4, hipY + 4, 128 + side * 2, hipY - 16);
-      g.closePath(); g.fill(); g.stroke();
-      // the knee under the cloth
-      g.strokeStyle = 'rgba(20,14,16,0.28)'; g.lineWidth = 2.6;
-      g.beginPath(); g.moveTo(kx - side * 4, hipY + 6); g.quadraticCurveTo(kx + side * 8, hipY + 14, kx + side * 10, hipY + 26); g.stroke();
-      // the shin and the shoe below the hem
-      g.strokeStyle = LINE; g.lineWidth = 20; g.beginPath(); g.moveTo(kx + side * 4, hipY + 28); g.lineTo(kx + side * 6, 428); g.stroke();
-      g.strokeStyle = s.trousers; g.lineWidth = 13; g.beginPath(); g.moveTo(kx + side * 4, hipY + 28); g.lineTo(kx + side * 6, 428); g.stroke();
+      const hx = 128 + side * 8, kx = 128 + side * 38;
+      g.strokeStyle = LINE; g.lineWidth = 32;
+      g.beginPath(); g.moveTo(hx, hipY - 2); g.lineTo(kx, seat + 4); g.stroke();
+      g.strokeStyle = s.trousers; g.lineWidth = 23;
+      g.beginPath(); g.moveTo(hx, hipY - 2); g.lineTo(kx, seat + 4); g.stroke();
+      g.strokeStyle = LINE; g.lineWidth = 22;
+      g.beginPath(); g.moveTo(kx, seat + 4); g.lineTo(kx + side * 3, 404); g.stroke();
+      g.strokeStyle = s.trousers; g.lineWidth = 15;
+      g.beginPath(); g.moveTo(kx, seat + 4); g.lineTo(kx + side * 3, 404); g.stroke();
       g.fillStyle = '#3A2A22'; g.strokeStyle = LINE; g.lineWidth = 4;
-      g.beginPath(); g.ellipse(kx + side * 10, 434, 16, 8, 0, 0, 7); g.fill(); g.stroke();
+      g.beginPath(); g.ellipse(kx + side * 7, 410, 14, 8, 0, 0, 7); g.fill(); g.stroke();
     }
-    // her coat falls over the lap, and the mending sits on it
+    // 3. her coat over the lap
     g.fillStyle = s.coat; g.strokeStyle = LINE; g.lineWidth = 5;
     g.beginPath();
-    g.moveTo(96, hipY - 6);
-    g.quadraticCurveTo(128, hipY + 20, 160, hipY - 6);
-    g.lineTo(158, hipY - 18);
-    g.quadraticCurveTo(128, hipY + 6, 98, hipY - 18);
+    g.moveTo(96, hipY - 26);
+    g.quadraticCurveTo(128, hipY + 10, 160, hipY - 26);
+    g.lineTo(158, hipY - 40);
+    g.quadraticCurveTo(128, hipY - 6, 98, hipY - 40);
     g.closePath(); g.fill(); g.stroke();
-    g.strokeStyle = 'rgba(20,14,16,0.20)'; g.lineWidth = 2.5;
-    for (const k of [0.34, 0.6]) { g.beginPath(); g.moveTo(98 + 60 * k, hipY - 12); g.quadraticCurveTo(128, hipY + 16 * k + 4, 158 - 60 * k, hipY - 12); g.stroke(); }
-    // the drawing, on her lap, under her hands: no floating prop, the paper is part of the same drawing
-    const px0 = 104, py0 = 328;   // on the lap, where a seated figure's hands are
-    g.save(); g.translate(px0, py0); g.rotate(-0.10);
+    // 4. the drawing on the lap, under her hands
+    g.save(); g.translate(96, hipY - 66); g.rotate(-0.08);
     g.fillStyle = '#E6D8B8'; g.strokeStyle = LINE; g.lineWidth = 3;
-    g.beginPath(); g.roundRect(0, 0, 52, 66, 3); g.fill(); g.stroke();
+    g.beginPath(); g.roundRect(0, 0, 50, 62, 3); g.fill(); g.stroke();
     g.strokeStyle = '#3A2A1E'; g.lineWidth = 2;
-    g.beginPath(); g.moveTo(12, 56); g.lineTo(12, 36); g.quadraticCurveTo(26, 24, 40, 36); g.lineTo(40, 56); g.stroke();
-    for (const [x, h] of [[13, 10], [23, 14], [33, 10]] as [number, number][]) {
-      g.beginPath(); g.rect(x, 12, 5, h); g.stroke();
-      g.beginPath(); g.moveTo(x - 2, 12); g.lineTo(x + 2.5, 6); g.lineTo(x + 7, 12); g.stroke();
+    g.beginPath(); g.moveTo(11, 54); g.lineTo(11, 34); g.quadraticCurveTo(25, 22, 39, 34); g.lineTo(39, 54); g.stroke();
+    for (const [x, h] of [[12, 9], [22, 13], [32, 9]] as [number, number][]) {
+      g.beginPath(); g.rect(x, 11, 5, h); g.stroke();
+      g.beginPath(); g.moveTo(x - 2, 11); g.lineTo(x + 2.5, 5); g.lineTo(x + 7, 11); g.stroke();
     }
     g.restore();
   }

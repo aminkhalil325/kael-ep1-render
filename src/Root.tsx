@@ -18,6 +18,7 @@ import { castS1, bucketS1, bucketStateS1 } from './kael/s1';
 import { S1Captions } from './kael/captions';
 import { Probe } from './probe';
 import { vbCam } from './VillageSceneB';
+import { SitCard, SITCARD_W, SITCARD_H } from './SitCard';
 
 // Scene 1 built from a cast table: the shipped acting pattern, real contact on the bucket, the camera keys as data.
 const Scene1Video: React.FC = () => {
@@ -46,6 +47,7 @@ export const Root: React.FC = () => (
     <Composition id="Episode" component={Episode} durationInFrames={EPISODE_DURATION} fps={30} width={1080} height={1920} />
     <Composition id="VillageB" component={VillageVideoB} durationInFrames={Math.round(VBDUR * VBFPS)} fps={VBFPS} width={1080} height={1920} />
     <Composition id="Market" component={MarketVideo} durationInFrames={Math.round(MDUR * MFPS)} fps={MFPS} width={1080} height={1920} />
+    <Composition id="SitCard" component={SitCard} durationInFrames={1} fps={30} width={SITCARD_W} height={SITCARD_H} />
     <Composition id="Scene1" component={Scene1Video} durationInFrames={Math.round(S1DUR * S1FPS)} fps={S1FPS} width={1080} height={1920} />
   </>
 );
