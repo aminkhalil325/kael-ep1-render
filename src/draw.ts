@@ -1155,7 +1155,10 @@ function drawCharInner(g: CanvasRenderingContext2D, s: CharSpec) {
   // same floor line as a standing figure, so the card still plants on the ground and only the body drops (bodyY).
   if (s.sitting) {
     const by = s.bodyY ?? 0;
-    const hipY = 300 + by;
+    // measured, not assumed: probes at card 180/300/360 landed at screen 719/1006/1142, so 2.35 screen px per card px,
+    // and this character's coat hem sits at card 291 when bodyY is 65. The seated legs therefore start at the hem
+    // (bodyY + 226), not at the rig's nominal hip line at 300, which is where six earlier passes drew them into thin air.
+    const hipY = by + 226;
     // This character wears a long coat that reaches the seat, so a seated read cannot come from trouser legs: they are
     // inside the robe. The read comes from the hem draping forward over the knees, and the feet below it.
     for (const side of [-1, 1] as number[]) {
