@@ -56,11 +56,11 @@ export const GateTower: React.FC<{ p: V3 }> = ({ p }) => {
   const glassM = tm('gwtglass', null, { color: '#9FC6D8', rough: 0.3, emissive: '#7FB6CE', emi: 0.2 });
   return (
     <group position={p}>
-      <mesh material={stone} position={[0, 12, -1.4]} castShadow receiveShadow><cylinderGeometry args={[4.2, 5.0, 24, 14]} /></mesh>
+      <mesh material={stone} position={[0, 10.1, -1.4]} castShadow receiveShadow><cylinderGeometry args={[4.2, 5.0, 20.2, 14]} /></mesh>
       {/* a gallery and its parapet */}
       <mesh material={stone} position={[0, 20.4, -1.4]} castShadow><cylinderGeometry args={[5.2, 5.2, 0.5, 16]} /></mesh>
       <mesh material={stone} position={[0, 21.0, -1.4]}><cylinderGeometry args={[5.2, 5.2, 0.9, 16, 1, true]} /></mesh>
-      <mesh material={glassM} position={[0, 27.0, -1.4]} castShadow><coneGeometry args={[5.0, 6.4, 14]} /></mesh>
+      <mesh material={glassM} position={[0, 24.8, -1.4]} castShadow><coneGeometry args={[5.0, 6.4, 14]} /></mesh>
     </group>
   );
 };
@@ -88,7 +88,7 @@ export const GateSet: React.FC<{ t: number; cam: V3 }> = ({ t, cam }) => (
       <planeGeometry args={[120, 120]} />
     </mesh>
     <GateWall p={[0, vGround(0, 0), 0]} />
-    <GateTower p={[0, 0, -1.4]} />
+    <GateTower p={[0, 0, -9.0]} />
     <GateSteps p={[0, vGround(0, 2.4), 2.4]} />
     <Queue p={[0.2, 0, 0]} n={7} />
     <Dust t={t} />

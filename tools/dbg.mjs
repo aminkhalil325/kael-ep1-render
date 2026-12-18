@@ -8,8 +8,10 @@ const [id, frameArg, out, scaleArg] = process.argv.slice(2);
 const frame = Number(frameArg), scale = Number(scaleArg || 0.3);
 const GL = process.env.GL || 'swangle';
 const bundleDir = path.join(root, 'out/bundle');
-// always rebundle: a cached bundle silently renders the previous camera keys
-await bundle({ entryPoint: path.join(root, 'src/index.ts'), outDir: bundleDir });
+// REUSE=1 skips the bundle step; run tools/bundle.mjs first whenever the source changed
+if (process.env.REUSE !== '1') {
+  await bundle({ entryPoint: path.join(root, 'src/index.ts'), outDir: bundleDir });
+}
 const composition = await selectComposition({ serveUrl: bundleDir, id, inputProps: {}, chromiumOptions: { gl: GL } });
 const t0 = Date.now();
 await renderStill({ serveUrl: bundleDir, composition, frame, output: out, imageFormat: 'jpeg', jpegQuality: 82, scale, chromiumOptions: { gl: GL }, timeoutInMilliseconds: 240000 });

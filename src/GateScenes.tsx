@@ -22,9 +22,9 @@ export const TDUR = 14;      // scene 8: 106-120 s
 const EP7 = sceneByN(7).start, EP8 = sceneByN(8).start;   // follow the active window (plan 91/106 s, take 136.77/155.68 s)
 
 const g = (x: number, z: number) => vGround(x, z);
-const KAEL: V3 = [0.5, g(0.5, -0.35), -0.35];
-const GUARD: V3 = [0.55, g(0.55, -1.5), -1.5];
-const STUDENT: V3 = [1.75, g(1.75, -0.55), -0.55];
+const KAEL: V3 = [0.5, g(0.5, 1.85), 1.85];
+const GUARD: V3 = [0.55, g(0.55, 0.70), 0.70];
+const STUDENT: V3 = [1.75, g(1.75, 1.65), 1.65];
 
 const GUARD_SPEC: CharSpec = {
   ...HERO_KAEL, coat: '#4A4E58', trousers: '#2E3238', accent: '#C9A23A', hairCol: '#3A3630',
@@ -58,38 +58,38 @@ const SDUR8 = sceneByN(8).end - sceneByN(8).start;
 
 // scene 7: he climbs the steps, a student laughs at the red shirt, he grips his stone, the guard asks who he is
 const KEYS7: Key[] = [
-  // shot 1: low-angle push-in on the three towers
-  { t: 0.0, p: [0.30, 0.55, 6.20], l: [0.10, 9.00, -2.0], f: 40, ap: 12, fd: 14 },
-  { t: 2.4, p: [0.25, 0.62, 4.90], l: [0.10, 8.20, -2.0], f: 42, ap: 12, fd: 11 },
+  // shot 1: low-angle push-in on the tower above the gate
+  { t: 0.0, p: [0.30, 0.55, 8.40], l: [0.10, 9.00, -4.00], f: 40, ap: 12, fd: 14 },
+  { t: 2.4, p: [0.25, 0.62, 7.10], l: [0.10, 8.20, -4.00], f: 42, ap: 12, fd: 11 },
   // shot 2: medium profile of him walking to the gate (line 39)
-  { t: 2.4, cut: true, p: [1.95, 1.30, 0.55], l: [0.50, 1.20, -0.60], f: 46, ap: 11, fd: 2.6 },
-  { t: (2.4 + vo7(40)) / 2, p: [1.78, 1.29, 0.20], l: [0.50, 1.19, -0.55], f: 46, ap: 11, fd: 2.5 },
-  { t: vo7(40), p: [1.60, 1.28, -0.15], l: [0.50, 1.18, -0.55], f: 46, ap: 11, fd: 2.4 },
+  { t: 2.4, cut: true, p: [1.95, 1.30, 2.75], l: [0.50, 1.20, 1.60], f: 46, ap: 11, fd: 2.6 },
+  { t: (2.4 + vo7(40)) / 2, p: [1.78, 1.29, 2.40], l: [0.50, 1.19, 1.65], f: 46, ap: 11, fd: 2.5 },
+  { t: vo7(40), p: [1.60, 1.28, 2.05], l: [0.50, 1.18, 1.65], f: 46, ap: 11, fd: 2.4 },
   // shot 3: close on the guard stopping him (line 41)
-  { t: vo7(41), cut: true, p: [0.30, 1.38, 0.65], l: [0.55, 1.24, -1.50], f: 44, ap: 11, fd: 1.8 },
-  { t: vo7(42), p: [0.28, 1.36, 0.55], l: [0.55, 1.22, -1.50], f: 44, ap: 11, fd: 1.7 },
+  { t: vo7(41), cut: true, p: [0.30, 1.38, 2.85], l: [0.55, 1.24, 0.70], f: 44, ap: 11, fd: 1.8 },
+  { t: vo7(42), p: [0.28, 1.36, 2.75], l: [0.55, 1.22, 0.70], f: 44, ap: 11, fd: 1.7 },
   // shot 4: back to Kael answering (line 42)
-  { t: vo7(42), cut: true, p: [1.15, 1.42, 1.05], l: [0.55, 1.36, -0.30], f: 46, ap: 11, fd: 2.2 },
+  { t: vo7(42), cut: true, p: [1.15, 1.42, 3.25], l: [0.55, 1.36, 1.90], f: 46, ap: 11, fd: 2.2 },
   // shot 5: the guard looks down at the stone (line 43)
-  { t: vo7(43), cut: true, p: [0.62, 1.15, 0.95], l: [0.52, 0.90, -0.70], f: 44, ap: 12, fd: 2.0 },
+  { t: vo7(43), cut: true, p: [0.62, 1.15, 3.15], l: [0.52, 0.90, 1.50], f: 44, ap: 12, fd: 2.0 },
   // back to Kael, who is about to answer with the stone (the hand-off into scene 8)
-  { t: vo7(43) + 3.0, cut: true, p: [1.15, 1.42, 1.05], l: [0.55, 1.30, -0.30], f: 44, ap: 11, fd: 2.0 },
-  { t: SDUR7, p: [1.12, 1.40, 0.95], l: [0.55, 1.28, -0.30], f: 43, ap: 11, fd: 1.9 },
+  { t: vo7(43) + 3.0, cut: true, p: [1.15, 1.42, 3.25], l: [0.55, 1.30, 1.90], f: 44, ap: 11, fd: 2.0 },
+  { t: SDUR7, p: [1.12, 1.40, 3.15], l: [0.55, 1.28, 1.90], f: 43, ap: 11, fd: 1.9 },
 ];
 // scene 8: his palm opens, the stone shakes, the queue goes quiet, the camera climbs to the king
 const KEYS8: Key[] = [
   // shot 1: macro push-in 10% on the stone in his palm (line 44)
-  { t: 0.0, p: [0.52, 1.05, 0.75], l: [0.50, 0.98, -0.45], f: 38, ap: 11, fd: 1.1 },
-  { t: 3.2, p: [0.51, 1.02, 0.58], l: [0.50, 0.96, -0.45], f: 36, ap: 11, fd: 1.0 },
+  { t: 0.0, p: [0.52, 1.05, 2.95], l: [0.50, 0.98, 1.75], f: 38, ap: 11, fd: 1.1 },
+  { t: 3.2, p: [0.51, 1.02, 2.78], l: [0.50, 0.96, 1.75], f: 36, ap: 11, fd: 1.0 },
   // shot 2: rack focus up to the guard's eye
-  { t: 3.4, cut: true, p: [0.50, 1.34, 0.95], l: [0.55, 1.22, -1.45], f: 42, ap: 11, fd: 1.6 },
-  { t: 6.4, p: [0.48, 1.33, 0.85], l: [0.55, 1.21, -1.45], f: 42, ap: 11, fd: 1.5 },
+  { t: 3.4, cut: true, p: [0.50, 1.34, 3.15], l: [0.55, 1.22, 0.75], f: 42, ap: 11, fd: 1.6 },
+  { t: 6.4, p: [0.48, 1.33, 3.05], l: [0.55, 1.21, 0.75], f: 42, ap: 11, fd: 1.5 },
   // shot 3: long tilt-up from the gate to the gallery (line 45)
-  { t: 6.6, cut: true, p: [0.30, 1.20, 4.60], l: [0.30, 3.20, 1.90], f: 44, ap: 12, fd: 6.0 },
-  { t: 8.2, p: [0.28, 1.30, 4.30], l: [0.20, 22.30, 1.90], f: 44, ap: 12, fd: 10.0 },
-  // shot 4: calm frontal close-up of the king, lens out in front of the tower with a clear line to his face
-  { t: 8.2, cut: true, p: [0.30, 21.90, 8.20], l: [0.20, 22.15, 1.90], f: 24, ap: 12, fd: 6.4 },
-  { t: SDUR8, p: [0.28, 21.96, 7.80], l: [0.20, 22.13, 1.90], f: 23, ap: 12, fd: 6.0 },
+  { t: 6.6, cut: true, p: [0.30, 1.20, 6.80], l: [0.30, 3.20, 4.10], f: 44, ap: 12, fd: 6.0 },
+  { t: 8.2, p: [0.28, 1.30, 6.50], l: [0.20, 22.30, -4.30], f: 44, ap: 12, fd: 10.0 },
+  // shot 4: the last beat, wide and from below, the king a silhouette on the gallery with sky behind him
+  { t: 8.2, cut: true, p: [0.30, 12.00, 12.00], l: [0.20, 21.40, -4.30], f: 18, ap: 12, fd: 19.0 },
+  { t: SDUR8, p: [0.28, 12.10, 11.60], l: [0.20, 21.45, -4.30], f: 17.5, ap: 12, fd: 18.5 },
 ];
 
 const sunDir = (): V3 => [Math.sin(VPAL.az) * Math.cos(VPAL.elev), Math.sin(VPAL.elev), Math.cos(VPAL.az) * Math.cos(VPAL.elev)];
@@ -129,7 +129,7 @@ const King: React.FC<{ lit: number }> = ({ lit }) => {
   const cloth = tm2('#2A2438');
   const gold = tm2('#C9A23A');
   return (
-    <group position={[0.2, 20.65, 1.90]}>
+    <group position={[0.2, 20.65, -4.30]}>
       <mesh material={cloth} position={[0, 0.95, 0]} castShadow><capsuleGeometry args={[0.34, 1.0, 6, 10]} /></mesh>
       <mesh material={cloth} position={[0, 1.75, 0]} castShadow><sphereGeometry args={[0.26, 16, 14]} /></mesh>
       <mesh material={gold} position={[0, 2.0, 0]} castShadow><cylinderGeometry args={[0.2, 0.24, 0.12, 10]} /></mesh>
