@@ -69,8 +69,8 @@ const KEYS7: Key[] = [
   { t: (2.4 + vo7(40)) / 2, p: [1.78, 1.29, 2.40], l: [0.50, 1.19, 1.65], f: 46, ap: 11, fd: 2.5 },
   { t: vo7(40), p: [1.60, 1.28, 2.05], l: [0.50, 1.18, 1.65], f: 46, ap: 11, fd: 2.4 },
   // shot 3: close on the guard stopping him (line 41)
-  { t: vo7(41), cut: true, p: [1.90, 1.38, 2.30], l: [0.55, 1.24, 0.70], f: 44, ap: 11, fd: 1.8 },
-  { t: vo7(42), p: [1.86, 1.36, 2.20], l: [0.55, 1.22, 0.70], f: 44, ap: 11, fd: 1.7 },
+  { t: vo7(41), cut: true, p: [1.62, 1.46, 1.92], l: [0.55, 1.30, 0.72], f: 40, ap: 11, fd: 1.5 },
+  { t: vo7(42), p: [1.58, 1.44, 1.84], l: [0.55, 1.28, 0.72], f: 40, ap: 11, fd: 1.45 },
   // shot 4: back to Kael answering (line 42)
   { t: vo7(42), cut: true, p: [1.15, 1.42, 3.25], l: [0.55, 1.36, 1.90], f: 46, ap: 11, fd: 2.2 },
   // shot 5: the guard looks down at the stone (line 43)
@@ -91,8 +91,8 @@ const KEYS8: Key[] = [
   { t: 6.6, cut: true, p: [0.30, 1.20, 6.80], l: [0.30, 3.20, 4.10], f: 44, ap: 12, fd: 6.0 },
   { t: 8.2, p: [0.28, 1.30, 6.50], l: [0.20, 22.90, -3.80], f: 44, ap: 12, fd: 10.0 },
   // shot 4: the last beat, wide and from below, the king a silhouette on the gallery with sky behind him
-  { t: 8.2, cut: true, p: [0.30, 12.00, 12.00], l: [0.20, 22.30, -3.80], f: 18, ap: 12, fd: 19.0 },
-  { t: SDUR8, p: [0.28, 12.10, 11.60], l: [0.20, 22.35, -3.80], f: 17.5, ap: 12, fd: 18.5 },
+  { t: 8.2, cut: true, p: [0.30, 19.50, 6.50], l: [0.20, 21.90, -3.80], f: 26, ap: 12, fd: 10.4 },
+  { t: SDUR8, p: [0.28, 19.58, 6.20], l: [0.20, 21.92, -3.80], f: 25, ap: 12, fd: 10.0 },
 ];
 
 const sunDir = (): V3 => [Math.sin(VPAL.az) * Math.cos(VPAL.elev), Math.sin(VPAL.elev), Math.cos(VPAL.az) * Math.cos(VPAL.elev)];
