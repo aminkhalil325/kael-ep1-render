@@ -31,13 +31,15 @@ jobs:
           fc-cache -f || true
       - run: npm ci
       - run: npx remotion browser ensure
-      - name: frames every camera key
+      - name: render frames
         env:
           GL: swangle
-        run: node tools/probe.mjs
+          SCALE: '0.4'
+          SPEC: ${{ inputs.spec }}
+        run: node tools/frames.mjs
       - uses: actions/upload-artifact@v4
         with:
           name: frames
-          path: out/probe/report.json
+          path: out/frames/*.jpg
           retention-days: 7
           if-no-files-found: error
