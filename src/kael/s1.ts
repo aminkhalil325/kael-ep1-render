@@ -47,7 +47,7 @@ const bendU = (t: number) => {
   return 0.45 * (1 - ease((t - d) / 0.4));
 };
 
-const faceAt = (list: [number, FaceName][], d: FaceName): Partial<CharSpec> => {
+const faceAt = (t: number, list: [number, FaceName][], d: FaceName): Partial<CharSpec> => {
   let cur: FaceName = d;
   for (const [t0, f] of list) if (t >= t0) cur = f;
   return KAEL_FACES[cur];
@@ -81,7 +81,7 @@ export function castS1(t: number, cam: V3): Actor[] {
   out.push({
     id: 'kael_1', pos: kaelPos, facing: 1, ground: true,
     spec: mix(HERO_KAEL,
-      faceAt(kaelFace, 'curious'),
+      faceAt(t, kaelFace, 'curious'),
       {
         bodyY: 10 * b, lean: 0.34 * b,
         armL: lerp(0.3, 0.12, b) + 0.9 * lift,
@@ -119,7 +119,7 @@ export function castS1(t: number, cam: V3): Actor[] {
   out.push({
     id: 'mom_1', pos: MARKS.mother, facing: -1, ground: true, s: 1.06,
     spec: mix(MOTHER_SPEC,
-      faceAt(motherFace, 'warm'),
+      faceAt(t, motherFace, 'warm'),
       { propR: 'needle', propL: 'cloth', armR: 0.55 + 0.06 * work, armL: 0.75 - 0.05 * work },
       life(t, 1.9, 0.6)),
   });
