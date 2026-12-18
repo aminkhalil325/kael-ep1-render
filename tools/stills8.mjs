@@ -54,3 +54,8 @@ for (const s of SCENES) {
 const okCount = results.filter((r) => r.ok).length;
 fs.writeFileSync(path.join(outDir, 'index.json'), JSON.stringify({ when: new Date().toISOString(), results }, null, 2));
 console.log(`done: ${okCount}/${results.length} stills written to ${outDir}`);
+// a run that wrote the index but no pictures is a failed run, and the workflow must say so
+if (okCount !== results.length) {
+  console.error(`${results.length - okCount} still(s) failed`);
+  process.exit(1);
+}
