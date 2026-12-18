@@ -13,7 +13,7 @@ import * as THREE from 'three';
 import { useThree } from '@react-three/fiber';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import { V3, clamp } from './cues';
-import { Actor, handWorld } from './cast';
+import { Actor } from './cast';
 import { charTexture, setFrame, setLook, CW, CH, PX, OY as CANVAS_OY, FEET, CharSpec } from './draw';
 import { HERO_KAEL } from './chars';
 import { setRimLights, lightSide } from './rimcard';
@@ -31,7 +31,9 @@ const SDUR = sceneByN(1).end - sceneByN(1).start;   // follows whichever window 
 const KAEL: V3 = [1.35, vGround(1.35, -1.2), -1.2];
 const MOTHER: V3 = [2.55, vGround(2.55, -3.4), -3.4];
 // the drawing sits in her left hand, not 1.8 m away in mid-air: a held prop has to touch the hand holding it
-const PAPER: V3 = [3.34, 0.91, -1.94];   // fallback only: the drawing is placed on her hand every frame
+// the drawing is a free-standing prop placed for the opening insert. Putting it in her hand needs shot 1 re-blocked
+// against the hand position (the first attempt rendered an empty frame), so it stays here until that pass.
+const PAPER: V3 = [2.30, 1.16, -3.18];
 const WELL: V3 = [3.3, vGround(3.3, -4.2), -4.2];
 const KAEL_WELL: V3 = [2.75, vGround(2.75, -3.75), -3.75];
 const KAEL_ROCK: V3 = [-1.05, vGround(-1.05, -5.2), -5.2];
@@ -182,8 +184,8 @@ const BUCKET_CUT = vo(4) + 3.75;
 
 const KEYS: Key[] = [
   // shot 1: push-in 10% on the drawing (line 1)
-  { t: 0.0, p: [2.55, 1.05, -2.45], l: [3.34, 0.91, -1.94], f: 44, ap: 9, fd: 0.9 },
-  { t: vo(2), p: [2.62, 1.02, -2.38], l: [3.34, 0.91, -1.94], f: 42, ap: 9, fd: 0.8 },
+  { t: 0.0, p: [2.02, 1.26, -2.62], l: [2.30, 1.16, -3.18], f: 44, ap: 9, fd: 0.9 },
+  { t: vo(2), p: [2.14, 1.22, -2.78], l: [2.30, 1.16, -3.18], f: 42, ap: 9, fd: 0.8 },
   // shot 2: cut to a wide of the lane, him small in it (line 2: he was still far from it)
   { t: vo(2), cut: true, p: [0.20, 1.62, 9.50], l: [1.00, 1.15, -2.50], f: 50, ap: 9, fd: 7.5 },
   // shot 3: cut to the village, tracking with him from the well toward the workshop (line 3)
@@ -303,9 +305,6 @@ export const VillageSceneB: React.FC<{ t: number; frame: number; cast?: SceneCas
         armR: 0.55, armL: 0.75 } },
   ];
   const castActors = cast ? castLookOf(cast, t, c.p) : actors;
-  // the drawing is held, not placed: it rides her left hand, which is where a hand holding it would be
-  const mom = castActors.find((a) => a.id === 'mom_1');
-  const paperAt: V3 = mom ? (() => { const h = handWorld(mom, c.p, 'L'); return [h[0], h[1] + 0.18, h[2]] as V3; })() : PAPER;
   setProbeAnchors(castActors.map((a) => ({ name: a.id, pos: a.pos as number[] })));
 
   const card: CardLight[] = [{ dir: sd, col: VPAL.sun, i: VPAL.sunI * 1.12, rim: 0 }];
@@ -326,7 +325,7 @@ export const VillageSceneB: React.FC<{ t: number; frame: number; cast?: SceneCas
       <VillageSetB t={t} cam={c.p} />
       {/* the drawing is a prop of the two shots that are about it: the insert on line 1 and her hands on lines 5-6.
           In the well shot it would hang in the air beside the well, attached to nothing. */}
-      {(t < vo(2) || t >= vo(5) + 0.9) && <Paper p={paperAt} />}
+      {(t < vo(2) || t >= vo(5) + 0.9) && <Paper p={PAPER} />}
       <Bucket p={bucketAt ? bucketAt(t, castActors, c.p) : [WELL[0] - 0.55, WELL[1] + 0.02, WELL[2] + 0.45]}
         sway={bucketState ? bucketState(t).sway : 0.06 * Math.sin(t * 2.6)}
         rope={bucketState ? bucketState(t).rope : 1} />
