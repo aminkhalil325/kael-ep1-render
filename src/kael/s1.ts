@@ -32,8 +32,12 @@ const walkLegs = (t: number, from: number) => {
 // ---------------------------------------------------------------- the bucket beat, frame by frame
 // grip 396, the top of the lift 430, the lowering starts 451, it touches down 462, the hand opens 466
 export const BUCKET_APEX = 0.43;   // the top of the handle above the bucket's base: the hand holds this point
-const GRIP = at(396), TOP = at(430), LOWER = at(451), TOUCH = at(462), OPEN = at(466);
-const STEP_IN = at(378);           // he steps in to the bucket before the reach, and on to the spot it lands on
+// the beats are offsets from line 4's start, not absolute frames, so they follow whichever VO reading the clock is
+// built on: on the 28.63 s take these land on 378, 396, 430, 451, 462 and 466.
+// the descent keeps eleven frames, the touch to the open is four frames, and the cut comes four and a half frames
+// after the open, so the pail is seen to meet the ground and the hand is seen to let go before the shot changes.
+const GRIP = vo(4) + 1.393, TOP = vo(4) + 2.527, LOWER = vo(4) + 3.100, TOUCH = vo(4) + 3.460, OPEN = vo(4) + 3.600;
+const STEP_IN = vo(4) + 0.793;     // he steps in to the bucket before the reach, and on to the spot it lands on
 
 // the arm, the body and the shoulder, as one pose. The load side drops and the body leans off it.
 type Pose = { armR: number; armL: number; bendR: number; bendL: number; lean: number; bodyY: number; shoulderR: number };
