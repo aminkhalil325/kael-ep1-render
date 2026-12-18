@@ -40,7 +40,7 @@ const Vo: React.FC = () => (
   <>
     {SCENES.map((s) => (
       <Sequence key={'vo' + s.n} from={s.first} durationInFrames={Math.round((s.end - s.start) * FPS)} layout="none">
-        <Audio src={staticFile(`audio/vo/s0${s.n}.m4a`)} volume={1} />
+        <Audio src={staticFile(`audio/vo/s0${s.n}.wav`)} volume={1} />
       </Sequence>
     ))}
   </>
