@@ -79,6 +79,20 @@ jobs:
           cat list.txt
           ffmpeg -y -f concat -safe 0 -i list.txt -c copy scene1.mp4
           ffprobe -v error -count_frames -select_streams v:0 -show_entries stream=nb_read_frames -show_entries format=duration,size -of default=nw=1 scene1.mp4
+      # the exact transform of every drawn part, frame by frame, taken from the code rather than measured off pixels
+      - name: per-frame transform dump
+        run: |
+          npm ci
+          node tools/transform_dump.mjs --scene 1
+          head -3 out/transform_s1.csv
+      - uses: actions/upload-artifact@v4
+        with:
+          name: scene1-transform-dump
+          path: |
+            out/transform_s1.csv
+            out/transform_s1.json
+          retention-days: 7
+          if-no-files-found: error
       - uses: actions/upload-artifact@v4
         with:
           name: scene1
