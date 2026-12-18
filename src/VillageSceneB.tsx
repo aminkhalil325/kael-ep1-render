@@ -184,8 +184,8 @@ const KEYS: Key[] = [
   // shot 3: cut to him lifting the bucket off the well and setting it down (line 4).
   // His hands and the handle stay in frame for the whole grip, carry and set-down (frames 396-466), so this
   // shot holds until the bucket is down instead of cutting away at 12.66 s and leaving the action off camera.
-  { t: vo(4), cut: true, p: [2.00, 2.30, -2.30], l: [2.75, 0.50, -3.35], f: 48, ap: 11, fd: 2.1 },
-  { t: BUCKET_CUT, p: [2.06, 2.24, -2.22], l: [2.74, 0.46, -3.36], f: 46, ap: 11, fd: 2.0 },
+  { t: vo(4), cut: true, p: [1.55, 1.95, -1.35], l: [2.60, 0.42, -3.00], f: 45, ap: 11, fd: 2.0 },
+  { t: BUCKET_CUT, p: [1.62, 1.90, -1.28], l: [2.58, 0.38, -3.02], f: 43, ap: 11, fd: 1.95 },
   // shot 4: cut to the workshop: his father strikes and holds his lean, Kael pushes the rock (line 4).
   // The camera sits off the workshop post that was eating the left third; his father is the look target, so he
   // is centred in the frame and the shed reads behind him.
