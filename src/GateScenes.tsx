@@ -15,6 +15,7 @@ import { LitCard, LightPost, setCardLights, CardLight } from './lightkit';
 import { VPAL, vGround } from './village';
 import { GateSet } from './gate';
 import { timingOf, sceneByN } from './episode/timeline';
+import { Probe } from './probe';
 
 export const GFPS = 30;
 export const GDUR = 15;      // scene 7: 91-106 s
@@ -45,6 +46,8 @@ const herm = (keys: Key[], t: number, get: (k: Key) => number) => {
   const a = keys[i], b = keys[i + 1], u = clamp((t - a.t) / (b.t - a.t)), e = u * u * (3 - 2 * u);
   return get(a) + (get(b) - get(a)) * e;
 };
+export const gCam7 = (t: number) => camOf(KEYS7, t);
+export const gCam8 = (t: number) => camOf(KEYS8, t);
 const camOf = (keys: Key[], t: number) => {
   const p: V3 = [herm(keys, t, (k) => k.p[0]), herm(keys, t, (k) => k.p[1]), herm(keys, t, (k) => k.p[2])];
   const l: V3 = [herm(keys, t, (k) => k.l[0]), herm(keys, t, (k) => k.l[1]), herm(keys, t, (k) => k.l[2])];
@@ -66,8 +69,8 @@ const KEYS7: Key[] = [
   { t: (2.4 + vo7(40)) / 2, p: [1.78, 1.29, 2.40], l: [0.50, 1.19, 1.65], f: 46, ap: 11, fd: 2.5 },
   { t: vo7(40), p: [1.60, 1.28, 2.05], l: [0.50, 1.18, 1.65], f: 46, ap: 11, fd: 2.4 },
   // shot 3: close on the guard stopping him (line 41)
-  { t: vo7(41), cut: true, p: [0.30, 1.38, 2.85], l: [0.55, 1.24, 0.70], f: 44, ap: 11, fd: 1.8 },
-  { t: vo7(42), p: [0.28, 1.36, 2.75], l: [0.55, 1.22, 0.70], f: 44, ap: 11, fd: 1.7 },
+  { t: vo7(41), cut: true, p: [1.90, 1.38, 2.30], l: [0.55, 1.24, 0.70], f: 44, ap: 11, fd: 1.8 },
+  { t: vo7(42), p: [1.86, 1.36, 2.20], l: [0.55, 1.22, 0.70], f: 44, ap: 11, fd: 1.7 },
   // shot 4: back to Kael answering (line 42)
   { t: vo7(42), cut: true, p: [1.15, 1.42, 3.25], l: [0.55, 1.36, 1.90], f: 46, ap: 11, fd: 2.2 },
   // shot 5: the guard looks down at the stone (line 43)
@@ -214,6 +217,8 @@ export const GateVideo: React.FC = () => {
   return (
     <AbsoluteFill style={{ backgroundColor: '#10141c' }}>
       <ThreeCanvas width={1080} height={1920} dpr={1} gl={{ antialias: false, preserveDrawingBuffer: true }} camera={{ fov: 40, position: [0, 2, 6] }} shadows>
+        <Probe cam={gCam7} dur={SDUR7} name="s7" />
+
         <GateScene t={frame / GFPS} frame={frame} />
       </ThreeCanvas>
     </AbsoluteFill>
@@ -225,6 +230,8 @@ export const TestVideo: React.FC = () => {
   return (
     <AbsoluteFill style={{ backgroundColor: '#10141c' }}>
       <ThreeCanvas width={1080} height={1920} dpr={1} gl={{ antialias: false, preserveDrawingBuffer: true }} camera={{ fov: 40, position: [0, 2, 6] }} shadows>
+        <Probe cam={gCam8} dur={SDUR8} name="s8" />
+
         <TestScene t={frame / GFPS} frame={frame} />
       </ThreeCanvas>
     </AbsoluteFill>

@@ -16,6 +16,7 @@ import { LitCard, LightPost, setCardLights, CardLight } from './lightkit';
 import { VPAL, vGround, VSky, FarHills, Dust } from './village';
 import { SquareFloor, SquareWall, NoticeBoard, KingPlaque, Lantern, Crowd } from './square';
 import { timingOf, sceneByN } from './episode/timeline';
+import { Probe } from './probe';
 
 export const SFPS = 30;
 export const SDUR = 21;                        // scene 3 runs 30-51 s in the episode
@@ -193,6 +194,7 @@ export const SquareVideo: React.FC = () => {
   return (
     <AbsoluteFill style={{ backgroundColor: '#10141c' }}>
       <ThreeCanvas width={1080} height={1920} dpr={1} gl={{ antialias: false, preserveDrawingBuffer: true }} camera={{ fov: 40, position: [0, 2, 6] }} shadows>
+        <Probe cam={sCam} dur={SLEN} name="s3" />
         <SquareScene t={frame / SFPS} frame={frame} />
       </ThreeCanvas>
     </AbsoluteFill>

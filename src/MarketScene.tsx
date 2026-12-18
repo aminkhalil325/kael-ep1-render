@@ -16,6 +16,7 @@ import { LitCard, LightPost, setCardLights, CardLight } from './lightkit';
 import { MarketSet } from './market';
 import { VPAL, vGround, VLand, VSky, Dust } from './village';
 import { timingOf, sceneByN } from './episode/timeline';
+import { Probe } from './probe';
 
 export const MFPS = 30;
 export const MDUR = 14;
@@ -161,6 +162,7 @@ export const MarketVideo: React.FC = () => {
   return (
     <AbsoluteFill style={{ backgroundColor: '#10141c' }}>
       <ThreeCanvas width={1080} height={1920} dpr={1} gl={{ antialias: false, preserveDrawingBuffer: true }} camera={{ fov: 40, position: [0, 2, 6] }} shadows>
+        <Probe cam={mCam} dur={SDUR} name="s2" />
         <MarketScene t={frame / MFPS} frame={frame} />
       </ThreeCanvas>
     </AbsoluteFill>

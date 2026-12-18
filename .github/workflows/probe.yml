@@ -1,0 +1,42 @@
+name: probe
+
+# The camera occlusion probe: one still per composition, and inside each frame the scene's Probe component sweeps every
+# 0.25 s of camera keys and raycasts from the lens to that shot's look point. Catches a lens buried in geometry or a
+# subject hidden behind a wall, which a numeric camera check cannot see.
+
+on:
+  workflow_dispatch:
+
+jobs:
+  stills:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+      - name: system libraries and fonts
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            libnss3 libatk1.0-0 libatk-bridge2.0-0 libcups2 libdrm2 libgbm-dev \
+            libgtk-3-0 libasound2t64 libxkbcommon0 libxcomposite1 libxdamage1 \
+            libxfixes3 libxrandr2 libpango-1.0-0 libcairo2 libatspi2.0-0 || true
+          sudo apt-get install -y --no-install-recommends fonts-noto-core fonts-kacst fonts-dejavu-core || true
+          fc-cache -f || true
+      - run: npm ci
+      - run: npx remotion browser ensure
+      - name: probe every camera key
+        env:
+          GL: swangle
+        run: node tools/probe.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: probe
+          path: |
+            out/stills/*.jpg
+            out/stills/index.json
+          retention-days: 7
+          if-no-files-found: error

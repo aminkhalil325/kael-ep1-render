@@ -16,6 +16,7 @@ import { LitCard, LightPost, setCardLights, CardLight } from './lightkit';
 import { VPAL, vGround, VSky, FarHills, Dust } from './village';
 import { YardSet, StoneHeap, MovingStone } from './yard';
 import { timingOf, sceneByN } from './episode/timeline';
+import { Probe } from './probe';
 
 export const KFPS = 30;
 export const KDUR = 12;                       // scene 5 runs 65-77 s in the episode
@@ -160,6 +161,7 @@ export const StoneVideo: React.FC = () => {
   return (
     <AbsoluteFill style={{ backgroundColor: '#10141c' }}>
       <ThreeCanvas width={1080} height={1920} dpr={1} gl={{ antialias: false, preserveDrawingBuffer: true }} camera={{ fov: 40, position: [0, 2, 6] }} shadows>
+        <Probe cam={kCam} dur={SDUR} name="s5" />
         <StoneScene t={frame / KFPS} frame={frame} />
       </ThreeCanvas>
     </AbsoluteFill>

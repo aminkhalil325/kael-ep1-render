@@ -16,6 +16,7 @@ import { LitCard, LightPost, setCardLights, CardLight } from './lightkit';
 import { VPAL, vGround } from './village';
 import { RoadSet } from './road';
 import { timingOf, sceneByN } from './episode/timeline';
+import { Probe } from './probe';
 
 export const RFPS = 30;
 export const RDUR = 14;                       // scene 6 runs 77-91 s in the episode
@@ -139,6 +140,7 @@ export const RoadVideo: React.FC = () => {
   return (
     <AbsoluteFill style={{ backgroundColor: '#10141c' }}>
       <ThreeCanvas width={1080} height={1920} dpr={1} gl={{ antialias: false, preserveDrawingBuffer: true }} camera={{ fov: 40, position: [0, 2, 6] }} shadows>
+        <Probe cam={rCam} dur={SDUR} name="s6" />
         <RoadScene t={frame / RFPS} frame={frame} />
       </ThreeCanvas>
     </AbsoluteFill>

@@ -17,6 +17,7 @@ import { VPAL, vGround, VSky, FarHills, Dust } from './village';
 import { HomeYard } from './home';
 import { MarketTableSet, MARKET_AT } from './marketTable';
 import { timingOf, sceneByN } from './episode/timeline';
+import { Probe } from './probe';
 
 export const HFPS = 30;
 export const HDUR = 14;                       // scene 4 runs 51-65 s in the episode
@@ -169,6 +170,7 @@ export const HomeVideo: React.FC = () => {
   return (
     <AbsoluteFill style={{ backgroundColor: '#10141c' }}>
       <ThreeCanvas width={1080} height={1920} dpr={1} gl={{ antialias: false, preserveDrawingBuffer: true }} camera={{ fov: 40, position: [0, 2, 6] }} shadows>
+        <Probe cam={hCam} dur={SDUR} name="s4" />
         <HomeScene t={frame / HFPS} frame={frame} />
       </ThreeCanvas>
     </AbsoluteFill>

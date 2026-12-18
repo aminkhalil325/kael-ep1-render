@@ -20,6 +20,7 @@ import { setRimLights, lightSide } from './rimcard';
 import { LitCard, LightPost, setCardLights, CardLight } from './lightkit';
 import { VPAL, vGround, VSky, VLand, VGrass, Dust, LensProps, FarHills, FarRoofs, Smoke, MudHouse, Well, Workshop, Barrels, Awning, Pots, ClothLine } from './village';
 import { timingOf, sceneByN } from './episode/timeline';
+import { Probe } from './probe';
 
 export const VBFPS = 30;
 export const VBDUR = 16;
@@ -303,6 +304,7 @@ export const VillageVideoB: React.FC = () => {
   return (
     <AbsoluteFill style={{ backgroundColor: '#10141c' }}>
       <ThreeCanvas width={1080} height={1920} dpr={1} gl={{ antialias: false, preserveDrawingBuffer: true }} camera={{ fov: 40, position: [0, 2, 6] }} shadows>
+        <Probe cam={vbCam} dur={SDUR} name="s1" />
         <VillageSceneB t={frame / VBFPS} frame={frame} />
       </ThreeCanvas>
     </AbsoluteFill>
