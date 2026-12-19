@@ -10,7 +10,9 @@ export const SitCard: React.FC = () => {
   const [handle] = useState(() => delayRender('card'));
   useEffect(() => {
     const p0 = getInputProps() as { mounted?: boolean; viaTexture?: boolean };
-    const spec: CharSpec = (p0.mounted
+    const spec: CharSpec = ((getInputProps() as { standing?: boolean }).standing
+      ? { ...MOTHER_SPEC } as CharSpec
+      : p0.mounted
       ? { ...MOTHER_SPEC, mounted: true, seatDir: 1 } as CharSpec
       : { ...MOTHER_SPEC, sitting: true, bodyY: 65, benchCol: '#6B4A32', propR: 'needle', propL: 'cloth', look: 0.05, headRot: 0.14 } as CharSpec);
     if (p0.viaTexture) {
