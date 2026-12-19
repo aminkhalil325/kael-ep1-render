@@ -68,7 +68,6 @@ export const CW = 448, CH = 576, OX = 96, OY = 112;
 export const FEET = 300 + 128 + 4; // body-space y of the soles, standing
 // A seated card does not touch the ground at the standing sole row: its bench legs reach card 430 and her boots hang
 // at 404. Placing a seated card by FEET buries its seat and legs under the floor, which is what frame 520 showed.
-export const SEAT_GROUND = 505; // measured: lowest ink row of the seated card (bench legs), 2x card / 2
 export const PX = 220; // canvas px per world unit
 const cache = new Map<string, { tex: THREE.CanvasTexture; used: number }>();
 let frameNo = 0;
@@ -1164,7 +1163,10 @@ function drawCharInner(g: CanvasRenderingContext2D, s: CharSpec) {
     // Measured in the card (SitCard composition): this character's coat hem sits ~20 px above the ground line, so her
     // legs are 132 card px and her hips are at card 300 = 0.64 m. A seated read in these proportions is a perch on a
     // stool at hip height with the shins hanging, not a deep chair: the body stays where it is and only the legs bend.
-    const hipY = 300 + (s.bodyY ?? 0);
+    // body-space hip row. bodyY is already applied by the body transform this block is drawn inside, so adding it
+    // here counted it twice: the seat landed at card 438 and the paper at card 445-505, i.e. on the floor in front of
+    // her instead of on her lap. Measured off the card: paper cream spans logical rows 445-505, bench legs end at 440.
+    const hipY = 300;
     const seat = hipY + 8;
     // 1. the stool, in the card, under her
     g.fillStyle = s.benchCol ?? '#6B4A32'; g.strokeStyle = LINE; g.lineWidth = 5;
@@ -1199,7 +1201,9 @@ function drawCharInner(g: CanvasRenderingContext2D, s: CharSpec) {
     g.closePath(); g.fill(); g.stroke();
     // 4. the drawing on the lap, under her hands. It sits on the thighs, not at her chest: at chest height she reads as
     // standing and holding a page however well the seat is solved.
-    g.save(); g.translate(92, hipY + 12); g.rotate(-0.06);
+    // Tilted back onto her thighs, not hanging upright between her shins: at -0.06 it read as a sheet standing on
+    // the floor in front of her. -0.62 lays it across the lap, and the right hand is drawn at its near edge.
+    g.save(); g.translate(104, hipY + 30); g.rotate(-0.62);
     g.fillStyle = '#E6D8B8'; g.strokeStyle = LINE; g.lineWidth = 3;
     g.beginPath(); g.roundRect(0, 0, 50, 62, 3); g.fill(); g.stroke();
     g.strokeStyle = '#3A2A1E'; g.lineWidth = 2;
@@ -1208,6 +1212,9 @@ function drawCharInner(g: CanvasRenderingContext2D, s: CharSpec) {
       g.beginPath(); g.rect(x, 11, 5, h); g.stroke();
       g.beginPath(); g.moveTo(x - 2, 11); g.lineTo(x + 2.5, 5); g.lineTo(x + 7, 11); g.stroke();
     }
+    // the hand at the near edge of the sheet, so the eye reads that she is holding it
+    g.fillStyle = '#F2C79A'; g.strokeStyle = LINE; g.lineWidth = 4;
+    g.beginPath(); g.ellipse(6, 64, 11, 8, -0.3, 0, 7); g.fill(); g.stroke();
     g.restore();
   }
   if (s.outfit === 'corsican' && !s.back) {
