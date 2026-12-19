@@ -83,7 +83,8 @@ const KEYS: Key[] = [
   // shot 8: the tournament notice under it (line 23)
   // 4.0 m on the same aim, from the painted ink rather than a scene distance: at 2.9 m the head was on the frame edge.
   // from the right of the plaque, not through the clerk who stands between it and the old camera
-  { t: vo(23), cut: true, p: [4.60, 1.35, -4.20], l: [2.40, 1.24, -6.90], f: 44, ap: 11, fd: 3.6 },
+  // the plaque is the subject: 5.8 m out from the right so the plaque is whole and the clerk (2.95, -6.10) sits beside it
+  { t: vo(23), cut: true, p: [7.00, 1.60, -3.40], l: [2.40, 1.30, -6.90], f: 44, ap: 11, fd: 5.8 },
   // shot 9: the guard badge itself, the winner joins the guard (line 24)
   { t: vo(24), cut: true, p: [1.70, 1.15, -4.40], l: [2.40, 0.70, -6.90], f: 42, ap: 12, fd: 2.0 },
   // the crowd's small reactions, which his scene notes ask for
@@ -170,6 +171,7 @@ export const SquareScene: React.FC<{ t: number; frame: number }> = ({ t, frame }
     { id: 'ice_3', pos: ICE, facing: 1, ground: true, s: 1.0, spec: { ...ICE_STUDENT, headDY: (ICE_STUDENT.headDY ?? 0) + 0.7 * Math.sin(t * 2.3 + 2), headRot: 0.22 } },
     { id: 'fire_3', pos: FIRE, facing: 1, ground: true, s: 1.02, spec: { ...FIRE_STUDENT, headDY: (FIRE_STUDENT.headDY ?? 0) + 0.7 * Math.sin(t * 2.0 + 3) } },
   ];
+  console.log('ACTORS t=' + t.toFixed(2) + ' ' + actors.map((a) => a.id + '@' + a.pos.map((v) => v.toFixed(2)).join(',')).join(' | '));
   setProbeAnchors(actors.map((a) => ({ name: a.id, pos: a.pos as number[] })));
 
   const card: CardLight[] = [{ dir: sd, col: VPAL.sun, i: VPAL.sunI * 1.12, rim: 0 }];

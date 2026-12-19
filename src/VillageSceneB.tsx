@@ -282,7 +282,8 @@ const KEYS: Key[] = [
   // shot 5: cut to her own place, inside the house, seated and mending (line 5). Not the doorway: the lane is where
   // Kael and his father are, and the document's own principle gives each character their own place.
   // literal: 6.6 m out at her chest, from the fit's own line, because the fit sat inside her card
-  { t: IN0, cut: true, p: [37.00, 1.55, 45.00], l: [39.90, 1.10, 38.98], f: 46, ap: 9, fd: 6.6 },
+  // her mark is (39.90, 38.98): 3.9 m out at her chest, so the whole figure is in frame with air above her head
+  { t: IN0, cut: true, p: [36.00, 1.30, 38.98], l: [39.90, 1.05, 38.98], f: 46, ap: 9, fd: 3.9 },
   // shot 6: her face as she tells him about the shining city (line 6)
   { t: vo(6), cut: true, ...(() => { const q = fitHer([ROOM[0] - 1.35, ROOM[1] + 1.38, ROOM[2] + 2.25], 42); return { p: q.p, l: q.l }; })(), f: 42, ap: 9, fd: 2.1 },
   // shot 7: the cut back to him: he listened, he never saw (line 7). The rack used to cross a room; now it crosses a cut.
@@ -402,6 +403,7 @@ export const VillageSceneB: React.FC<{ t: number; frame: number; cast?: SceneCas
         headRot: 0.05 - 0.1 * Math.min(1, Math.max(0, (t - vo(5)) / 0.6)),
         armR: 0.55, armL: 0.75 } },
   ];
+  console.log('ACTORS t=' + t.toFixed(2) + ' ' + actors.map((a) => a.id + '@' + a.pos.map((v) => v.toFixed(2)).join(',')).join(' | '));
   const castActors = (cast ? castLookOf(cast, t, c.p) : actors).filter((a) => kaelIn || a.id !== 'kael_1b');
   setProbeAnchors(castActors.map((a) => ({ name: a.id, pos: a.pos as number[] })));
 

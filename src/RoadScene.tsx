@@ -44,7 +44,8 @@ const KEYS: Key[] = [
   // shot 1: side tracking parallel to his steps (line 35)
   // back to the fit: my literal 3.9 m side-on from his mark framed the road and left him out of the picture entirely,
   // which is worse than the too-empty frame it replaced. He is not on the mark at this frame.
-  { t: 0.0, p: WALK_A.p, l: WALK_A.l, f: 48, ap: 10, fd: WALK_A.d },
+  // he is at (0.18, -1.90) at this frame, not on WALK_A's mark: 4 m to his side, aimed at his chest
+  { t: 0.0, p: [3.90, 1.30, -1.90], l: [0.18, 1.10, -1.90], f: 48, ap: 10, fd: 3.9 },
   { t: vo(36), p: [1.00, 1.15, -1.85], l: [2.50, 0.72, -6.6], f: 46, ap: 11, fd: 2.6 },
   // shot 2: the ice box itself, a traveller's hand on the lid (line 36)
   { t: vo(36), cut: true, p: [1.30, 0.95, -4.20], l: [2.45, 0.72, -6.60], f: 44, ap: 11, fd: 2.2 },
@@ -129,6 +130,7 @@ export const RoadScene: React.FC<{ t: number; frame: number }> = ({ t, frame }) 
     { id: 'kael_6', pos: [KAEL[0] - 0.15 * walk, KAEL[1], KAEL[2] + 0.7 * walk], facing: 1, ground: true,
       spec: { ...HERO_KAEL, headDY: (HERO_KAEL.headDY ?? 0) + 0.8 * Math.sin(t * 2.1), headRot: 0.12 + 0.18 * cityUp, look: 0.2 + 0.4 * cityUp } },
   ];
+  console.log('ACTORS t=' + t.toFixed(2) + ' ' + actors.map((a) => a.id + '@' + a.pos.map((v) => v.toFixed(2)).join(',')).join(' | '));
   setProbeAnchors(actors.map((a) => ({ name: a.id, pos: a.pos as number[] })));
 
   const card: CardLight[] = [{ dir: sd, col: VPAL.sun, i: VPAL.sunI * 1.12, rim: 0 }];

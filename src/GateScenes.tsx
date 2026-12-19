@@ -123,11 +123,14 @@ const KEYS8: Key[] = [
   // shot 3: long tilt-up from the gate to the gallery (line 45)
   // 4.0 m on the same aim: the guard filled the frame at 3.4 m and his head was cut.
   // 3.3 m to the side as well as back: a guard stands on the line the lens had, so backing up kept his head in frame.
-  { t: 6.6, cut: true, p: [3.60, 1.00, 7.31], l: [0.30, 3.20, 4.10], f: 44, ap: 12, fd: 4.0 },
+  // the queue is the subject: 4.9 m out to their right, where kael (0.50, 1.85), the guard (0.55, 0.70) and the
+  // student (1.75, 1.65) all sit inside the frame with air, and nobody is on the lens
+  { t: 6.6, cut: true, p: [6.00, 1.40, 1.20], l: [1.10, 1.10, 1.25], f: 44, ap: 12, fd: 4.9 },
   { t: 8.2, p: [0.28, 1.30, 6.50], l: [0.20, 22.90, -3.80], f: 44, ap: 12, fd: 10.0 },
   // shot 4: the last beat, wide and from below, the king a silhouette on the gallery with sky behind him
   // literal, moved 3.7 m sideways: the queue's nearest guard was filling the frame at the old x.
-  { t: 8.2, cut: true, p: [4.00, 19.50, 6.50], l: [0.20, 21.90, -3.80], f: 26, ap: 12, fd: 10.4 },
+  // the same three from the side, wider and higher than shot 4 so the two shots are not the same picture
+  { t: 8.2, cut: true, p: [7.20, 1.70, 3.60], l: [1.10, 1.15, 1.20], f: 40, ap: 12, fd: 6.4 },
   { t: SDUR8, p: [0.28, 19.58, 6.20], l: [0.20, 21.92, -3.80], f: 25, ap: 12, fd: 10.0 },
 ];
 
@@ -254,6 +257,7 @@ export const GateScene: React.FC<{ t: number; frame: number }> = ({ t, frame }) 
     { id: 'guard_7', pos: GUARD, facing: -1, ground: true, s: 1.12, spec: { ...GUARD_SPEC, headDY: (GUARD_SPEC.headDY ?? 0) + 0.5 * Math.sin(t * 1.7) } },
     { id: 'student_7', pos: STUDENT, facing: -1, ground: true, s: 1.0, spec: { ...STUDENT_SPEC, headDY: (STUDENT_SPEC.headDY ?? 0) + 0.6 * Math.sin(t * 2.4), headRot: -0.08 - 0.1 * laugh } },
   ];
+  console.log('ACTORS t=' + t.toFixed(2) + ' ' + actors.map((a) => a.id + '@' + a.pos.map((v) => v.toFixed(2)).join(',')).join(' | '));
   setProbeAnchors(actors.map((a) => ({ name: a.id, pos: a.pos as number[] })));
 
   return <SceneBody t={t} keys={KEYS7} actors={actors} kingLit={0.3} />;
@@ -268,6 +272,7 @@ export const TestScene: React.FC<{ t: number; frame: number }> = ({ t, frame }) 
       spec: { ...HERO_KAEL, headDY: (HERO_KAEL.headDY ?? 0) + 0.7 * Math.sin(t * 2.1) + 0.6 * Math.sin(t * 26) * shake, brow: -0.1 + 0.45 * shake, look: 0.4 } },
     { id: 'guard_8', pos: [GUARD[0], GUARD[1], GUARD[2] + 0.5], facing: -1, ground: true, s: 1.12, spec: { ...GUARD_SPEC, brow: 0.2 + 0.3 * shake } },
   ];
+  console.log('ACTORS t=' + t.toFixed(2) + ' ' + actors.map((a) => a.id + '@' + a.pos.map((v) => v.toFixed(2)).join(',')).join(' | '));
   setProbeAnchors([...actors, { id: 'king_8', pos: [0.2, 21.45, -3.80] } as any].map((a) => ({ name: a.id, pos: a.pos as number[] })));
 
   return <SceneBody t={t} keys={KEYS8} actors={actors} kingLit={0.4 + 0.6 * watch} />;

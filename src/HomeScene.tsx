@@ -83,7 +83,8 @@ const KEYS_READING: Key[] = [
   { t: vo(27) + 1.5, p: TABLE_B.p, l: TABLE_B.l, f: 41, ap: 11, fd: TABLE_B.d },
   // shot 4: tracking with his mother as she ties the food bag (line 28)
   // literal, 4.3 m out at her chest: the old key was 1.1 m from her, and the frame was mostly ground
-  { t: vo(28), cut: true, p: [61.75, 1.30, 5.20], l: [61.75, 1.00, 0.90], f: 46, ap: 11, fd: 4.3 },
+  // she is at (61.75, 0.90) and the table stood between her and the old lens: from her right at 4.5 m, over the table
+  { t: vo(28), cut: true, p: [65.50, 1.50, 3.40], l: [61.75, 1.05, 0.90], f: 46, ap: 11, fd: 4.5 },
   { t: vo(28) + 1.5, p: [61.18, 1.18, 1.52], l: [61.78, 0.96, 0.90], f: 46, ap: 11, fd: 1.8 },
   // shot 5: the three of them in the morning, and the hold on Kael (line 29)
   { t: vo(29), cut: true, p: TABLE_W.p, l: TABLE_W.l, f: 50, ap: 12, fd: TABLE_W.d },
@@ -181,6 +182,7 @@ export const HomeScene: React.FC<{ t: number; frame: number }> = ({ t, frame }) 
     { id: 'mom_4m', pos: MOM_M, facing: -1, ground: true, s: 1.06, spec: { ...MOTHER_SPEC, headDY: (MOTHER_SPEC.headDY ?? 0) + 0.6 * Math.sin(t * 1.9 + 2) } },
   ];
   const actors: Actor[] = morning ? marketActors : homeActors;
+  console.log('ACTORS t=' + t.toFixed(2) + ' ' + actors.map((a) => a.id + '@' + a.pos.map((v) => v.toFixed(2)).join(',')).join(' | '));
   // the probe reads the anchors once per render, so register both halves of the scene: home and market
   setProbeAnchors([...homeActors, ...marketActors].map((a) => ({ name: a.id, pos: a.pos as number[] })));
 
