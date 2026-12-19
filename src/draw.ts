@@ -65,7 +65,10 @@ export type CharSpec = {
 
 // The rig is drawn in a 256x384 body space, offset inside a larger canvas so props can stick out.
 export const CW = 448, CH = 576, OX = 96, OY = 112;
-export const FEET = 300 + 128 + 4; // body-space y of the soles
+export const FEET = 300 + 128 + 4; // body-space y of the soles, standing
+// A seated card does not touch the ground at the standing sole row: its bench legs reach card 430 and her boots hang
+// at 404. Placing a seated card by FEET buries its seat and legs under the floor, which is what frame 520 showed.
+export const SEAT_GROUND = 430; // body-space y of the bench legs, seated
 export const PX = 220; // canvas px per world unit
 const cache = new Map<string, { tex: THREE.CanvasTexture; used: number }>();
 let frameNo = 0;
@@ -1185,11 +1188,14 @@ function drawCharInner(g: CanvasRenderingContext2D, s: CharSpec) {
     }
     // 3. her coat over the lap
     g.fillStyle = s.coat; g.strokeStyle = LINE; g.lineWidth = 5;
+    // The coat has to reach UP into the body, not sit 26 px under its hem: with bodyY the body drops and the lap
+    // stays at the hip line, and the two left a band of empty card between the torso and the thighs (SitCard, 2x).
+    // It now starts 74 px above the hip and runs down over the lap, so the torso, the lap and the thighs are one shape.
     g.beginPath();
-    g.moveTo(96, hipY - 26);
-    g.quadraticCurveTo(128, hipY + 10, 160, hipY - 26);
-    g.lineTo(158, hipY - 40);
-    g.quadraticCurveTo(128, hipY - 6, 98, hipY - 40);
+    g.moveTo(94, hipY - 74);
+    g.quadraticCurveTo(128, hipY - 34, 162, hipY - 74);
+    g.lineTo(160, hipY - 26);
+    g.quadraticCurveTo(128, hipY + 12, 96, hipY - 26);
     g.closePath(); g.fill(); g.stroke();
     // 4. the drawing on the lap, under her hands. It sits on the thighs, not at her chest: at chest height she reads as
     // standing and holding a page however well the seat is solved.
