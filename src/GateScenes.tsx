@@ -122,10 +122,14 @@ const KEYS8: Key[] = [
   { t: 6.4, p: [0.48, 1.33, 3.05], l: [0.55, 1.21, 0.75], f: 42, ap: 11, fd: 1.5 },
   // shot 3: long tilt-up from the gate to the gallery (line 45)
   { t: 6.6, cut: true, p: [0.30, 1.20, 6.80], l: [0.30, 3.20, 4.10], f: 44, ap: 12, fd: 6.0 },
-  { t: 8.2, p: [0.28, 1.30, 6.50], l: [0.20, 22.90, -3.80], f: 44, ap: 12, fd: 10.0 },
+  // the climb gets the extra time: 6.6 to 10.0 instead of 6.6 to 8.2, so the tilt up to the gallery is a movement and
+  // not a snap.
+  { t: 10.0, p: [0.28, 1.30, 6.50], l: [0.20, 22.90, -3.80], f: 44, ap: 12, fd: 10.0 },
   // shot 4: the last beat, wide and from below, the king a silhouette on the gallery with sky behind him
-  { t: 8.2, cut: true, p: [0.30, 19.50, 6.50], l: [0.20, 21.90, -3.80], f: 26, ap: 12, fd: 10.4 },
-  { t: SDUR8, p: [0.28, 19.58, 6.20], l: [0.20, 21.92, -3.80], f: 25, ap: 12, fd: 10.0 },
+  // the ending: the hold now runs 10.0 to 14.01 and pushes in 1.9 m across it, so the last shot is alive rather than a
+  // freeze. The old pair moved 0.30 m in 5.8 s, which is five centimetres a second.
+  { t: 10.0, cut: true, p: [0.30, 19.50, 6.50], l: [0.20, 21.90, -3.80], f: 26, ap: 12, fd: 10.4 },
+  { t: SDUR8, p: [0.30, 20.60, 4.60], l: [0.20, 21.92, -3.80], f: 25, ap: 12, fd: 9.0 },
 ];
 
 const sunDir = (): V3 => [Math.sin(VPAL.az) * Math.cos(VPAL.elev), Math.sin(VPAL.elev), Math.cos(VPAL.az) * Math.cos(VPAL.elev)];
@@ -280,6 +284,20 @@ export const GateVideo: React.FC = () => {
         <GateScene t={frame / GFPS} frame={frame} />
       </ThreeCanvas>
 
+    </AbsoluteFill>
+  );
+};
+
+// Scene 8 on its own, so the ending can be looked at as a still. It had no composition before this: the film's last
+// fourteen seconds only ever existed inside the whole Episode render, which is how a five-centimetre hold went unnoticed.
+export const TestVideo: React.FC = () => {
+  const frame = useCurrentFrame();
+  return (
+    <AbsoluteFill style={{ backgroundColor: '#10141c' }}>
+      <ThreeCanvas width={1080} height={1920} dpr={1} gl={{ antialias: false, preserveDrawingBuffer: true }} camera={{ fov: 40, position: [0, 2, 6] }} shadows>
+        <Probe cam={gCam8} dur={TDUR} name="s8" />
+        <TestScene t={frame / GFPS} frame={frame} />
+      </ThreeCanvas>
     </AbsoluteFill>
   );
 };

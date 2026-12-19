@@ -115,11 +115,19 @@ jobs:
           echo "frames: got $GOT, clock says $WANT"
           test "$GOT" = "$WANT"
 
-      - name: lay the locked sound master on, picture untouched
+      - name: lay the mixed soundtrack on, picture untouched
         run: |
           set -euo pipefail
-          MASTER=public/audio/master_12851.wav
-          test -s "$MASTER" || { echo "no sound master at $MASTER: it has to be in the repo before this job can run"; exit 1; }
+          # mix.wav is the film's soundtrack: the voice master plus the 44 stems and the music, -14.4 LUFS, -1.7 dBTP.
+          # The voice master alone would ship a film with narration and no sound design, so the join takes the mix.
+          MIX=public/audio/mix.wav
+          WANT_MIX=214e69e95e877b18b48c025d977b243c2a1ae0ab94a4d8614645d87841aa4019
+          WANT_VOICE=ca8d6cbfcdaab8869be7717334dd8bac4d1cb8fe848b26c3ef70388882752b68
+          test -s "$MIX" || { echo "no soundtrack at $MIX: it has to be in the repo before this job can run"; exit 1; }
+          test -s public/audio/master_12851.wav || { echo "no voice master at public/audio/master_12851.wav"; exit 1; }
+          echo "$WANT_MIX  $MIX" | sha256sum -c -
+          echo "$WANT_VOICE  public/audio/master_12851.wav" | sha256sum -c -
+          MASTER=$MIX
           ffmpeg -y -i out_episode1.mp4 -i "$MASTER" -map 0:v:0 -map 1:a:0 -c:v copy -c:a aac -b:a 192k -shortest episode1_master.mp4
           ffprobe -v error -show_entries stream=codec_type,codec_name,width,height,r_frame_rate \
             -show_entries format=duration,size -of default=nw=1 episode1_master.mp4

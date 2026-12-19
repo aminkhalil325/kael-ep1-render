@@ -16,3 +16,6 @@ out/
 # never commit credentials
 .git-credentials-local
 .git-credentials
+# the locked sound for the render: the join job cannot run without it, so it is committed on purpose.
+!public/audio/master_12851.wav
+!public/audio/mix.wav
