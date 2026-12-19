@@ -7,7 +7,7 @@ Last updated: 18 December 2026, 12:49 EET.
 ## Where we are, in ten lines
 
 1. Amin rejected the delivered cut on substance: no movement, no camera life, the document not realised on screen, the voice flat, the captions thin.
-2. The film itself is finished and correct as a render: 165.266 s, 4958 frames, 1080x1920, 30 fps, H.264 with one AAC mono track. It is the reference of where we are, not the thing we ship.
+2. The film itself is finished and correct as a render: 161.67 s from the scene durations (161.736 s measured on the audio), 4,850 frames, 1080x1920, 30 fps, H.264 with one AAC mono track. It is the reference of where we are, not the thing we ship.
 3. The shot plan in the code already matches his document closely. What is missing is the performance inside the shots.
 4. The characters are not broken. They are drawn with articulated arms, elbows, legs, lean and hand props, and there is a helper that returns a mitten's world position. The market and gate scenes simply have no animation in them.
 5. The line-by-line audit is done: 53 stage beats across the 45 lines, 12 realised, 25 partly, 16 missing.
@@ -46,10 +46,10 @@ Last updated: 18 December 2026, 12:49 EET.
 ## Facts about the build
 
 ### The film as delivered (reference cut)
-- 165.266 s, 4958 frames, 1080x1920, 30 fps, H.264 + AAC mono 44.1 kHz.
+- 161.67 s, 4,850 frames, 1080x1920, 30 fps, H.264 + AAC mono 44.1 kHz. The audio measures 161.736 s.
 - Master 46.76 MB after normalisation; delivery encode 19.7 MB; source `/downloads/kael_render/episode1_final_norm.mp4`, checked with ffprobe and a full decode.
 - Loudness before normalisation: -19.07 LUFS, +0.02 dBTP. After loudnorm two-pass: -15.54 LUFS, -0.96 dBTP. After the gain and limiter stage: -14.24 LUFS, -1.02 dBTP, sample peak -2.2 dBFS, no clipping. Source: `tools/muxvoice.sh` output, 18 Dec 12:27.
-- Scene windows, take cut: 0, 28.62, 51.75, 86.78, 104.59, 123.79, 136.77, 155.68 s; total 165.25 s. Source: `src/episode/windows.ts` TAKE_SECONDS, the only hand-written numbers in the clock.
+- Scene windows, take cut: 0, 25.04, 48.17, 83.20, 101.01, 120.21, 133.19, 152.10 s; total 161.67 s. Source: `src/episode/windows.ts` TAKE_SECONDS, the only hand-written numbers in the clock.
 - Frame ranges: scene 1 0-858, 2 859-1552, 3 1553-2602, 4 2603-3137, 5 3138-3713, 6 3714-4102, 7 4103-4669, 8 4670-4957. Source: `src/episode/timeline.generated.json`.
 - Frame numbering here is inclusive: the last picture frame is 4957, and 4958 is the exclusive end used by the render. Line 45 ends on frame 4945 inclusive, so frames 4946 to 4957 carry picture with no voice: twelve frames, 0.4 s.
 

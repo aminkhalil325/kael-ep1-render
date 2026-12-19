@@ -24,7 +24,7 @@ const HIS_SECONDS = [16, 14, 21, 14, 12, 14, 15, 14];
 // the recorded take, trimmed where a pause ran long: his delivery table asks for pauses, so the trim keeps every
 // gap of 0.8 s or more and only removes what ran past it, plus 0.3 s at each file edge. No word is cut.
 // raw files: 30.84 25.08 37.60 21.72 21.76 12.96 22.28 11.40 = 183.64 s
-const TAKE_SECONDS = [25.04, 23.13, 35.03, 17.81, 19.20, 12.98, 18.91, 9.57];   // = 165.25 s, measured on the trimmed files
+const TAKE_SECONDS = [25.04, 23.13, 35.03, 17.81, 19.20, 12.98, 18.91, 9.57];   // = 161.67 s, measured on the trimmed files
 
 // natural: the same recorded take with every gap capped at 0.20 s by a silence remover (-35 dB). No word is cut and
 // nothing is time-stretched, so nobody sounds rushed. Measured with ffprobe on public/audio/vo/nat/*.wav on
