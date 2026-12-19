@@ -1,0 +1,33 @@
+// Checks src/fit.ts against the three things the shots keep failing on. Every check prints its number, and the
+// script exits non-zero on a miss; `--prove` runs the same checks with one expectation deliberately wrong, so the
+// harness is shown to fail when the thing it tests is broken rather than only ever printing PASS.
+import { fitSubject, boxAt, unionBox, cardBox } from '/tmp/fitjs/fit.js';
+
+const prove = process.argv.includes('--prove');
+const near = (a, b, tol) => Math.abs(a - b) <= tol;
+let bad = 0;
+const check = (name, ok, detail) => { if (!ok) bad++; console.log(`${ok ? 'ok  ' : 'FAIL'} ${name}  ${detail}`); };
+
+const man = boxAt([0, 0, -4], [0.35, 1.78, 0.35]);
+const f46 = fitSubject({ box: man, fov: 46, from: [0, 1.2, 1.5] });
+check('fill is 72% of frame height', near(f46.fill, prove ? 0.90 : 0.72, 0.03), `fill=${f46.fill.toFixed(3)} want=${prove ? 0.90 : 0.72}`);
+check('camera sits above the subject base', f46.p[1] > 0.30, `camY=${f46.p[1].toFixed(2)} base=${man.min[1]}`);
+check('camera stands off the subject', f46.d > 2.0, `d=${f46.d.toFixed(2)} m`);
+
+const big = fitSubject({ box: boxAt([0, 0, -4], [0.35, 3.56, 0.35]), fov: 46, from: [0, 1.2, 1.5] });
+check('a twice-as-tall subject pulls the camera back about twice as far', near(big.d / f46.d, 2.0, 0.15), `ratio=${(big.d / f46.d).toFixed(2)}`);
+
+const wide = fitSubject({ box: unionBox([boxAt([-2.2, 0, -4], [0.35, 1.78, 0.35]), boxAt([2.2, 0, -4], [0.35, 1.78, 0.35])]), fov: 46, from: [0, 1.2, 1.5] });
+check('a two-subject group is pushed back until both fit', wide.d > f46.d * 1.5, `d=${wide.d.toFixed(2)} vs single ${f46.d.toFixed(2)}`);
+
+// the camera must not be left inside scenery: put a blocker right where the solved camera wants to be
+const blocked = fitSubject({ box: man, fov: 46, from: [0, 1.2, 1.5], blockers: [{ ...boxAt(f46.p, [0.6, 1.6, 0.6]), name: 'wall' }] });
+const stillIn = blocked.p[0] > f46.p[0] - 0.95 && blocked.p[0] < f46.p[0] + 0.95 && blocked.p[2] > f46.p[2] - 0.95 && blocked.p[2] < f46.p[2] + 0.95;
+check('camera is pushed out of a blocker', !stillIn && blocked.d > f46.d, `d ${f46.d.toFixed(2)} -> ${blocked.d.toFixed(2)} notes=${blocked.notes.join('; ') || 'none'}`);
+
+// a card subject: her seated card, top row 96, support 432, at 1.06 scale
+const cb = cardBox([3.05, 0, -1.62], 1.06, 96, 432);
+check('cardBox spans her drawing, base under the bench', cb.max[1] > cb.min[1] && cb.min[1] < 0.1, `min=${cb.min.map((n) => n.toFixed(2))} max=${cb.max.map((n) => n.toFixed(2))}`);
+
+console.log(bad ? `${bad} check(s) failed` : 'all checks pass');
+process.exit(bad ? 1 : 0);
