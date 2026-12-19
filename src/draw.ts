@@ -28,6 +28,8 @@ export type CharSpec = {
   armL: number; armR: number; legL: number; legR: number;
   /** seated: thighs forward, shins to the soles, coat over the lap; pair with bodyY to drop the body onto the seat */
   sitting?: boolean;
+  /** draw the seated legs with the kit's seatLeg (mongol.ts) instead of the inline bench legs, to compare them */
+  seatLegArt?: boolean;
   /** the seat drawn into the card, under a seated body: wood colour */
   benchCol?: string;
   propR?: Prop; propL?: Prop; pack?: string; scarf?: string; blanket?: string; starry?: boolean; chewPh?: number;
@@ -1166,19 +1168,15 @@ function drawCharInner(g: CanvasRenderingContext2D, s: CharSpec) {
     g.beginPath(); g.moveTo(66, seat + 13); g.lineTo(66, 430); g.stroke();
     g.beginPath(); g.moveTo(190, seat + 13); g.lineTo(190, 430); g.stroke();
     g.lineWidth = 5; g.beginPath(); g.moveTo(66, 392); g.lineTo(190, 392); g.stroke();
-    // 2. thighs level on the seat, shins hanging with the feet clear of the floor
+    // 2. thighs level on the seat, shins hanging, feet clear of the floor. One function with the rider's leg
+    // (mongol.ts seatLeg), different art: same skeleton, no stirrup.
     for (const side of [-1, 1] as number[]) {
-      const hx = 128 + side * 8, kx = 128 + side * 38;
-      g.strokeStyle = LINE; g.lineWidth = 32;
-      g.beginPath(); g.moveTo(hx, hipY - 2); g.lineTo(kx, seat + 4); g.stroke();
-      g.strokeStyle = s.trousers; g.lineWidth = 23;
-      g.beginPath(); g.moveTo(hx, hipY - 2); g.lineTo(kx, seat + 4); g.stroke();
-      g.strokeStyle = LINE; g.lineWidth = 22;
-      g.beginPath(); g.moveTo(kx, seat + 4); g.lineTo(kx + side * 3, 404); g.stroke();
-      g.strokeStyle = s.trousers; g.lineWidth = 15;
-      g.beginPath(); g.moveTo(kx, seat + 4); g.lineTo(kx + side * 3, 404); g.stroke();
-      g.fillStyle = '#3A2A22'; g.strokeStyle = LINE; g.lineWidth = 4;
-      g.beginPath(); g.ellipse(kx + side * 7, 410, 14, 8, 0, 0, 7); g.fill(); g.stroke();
+      seatLeg(g, s, LINE, side, {
+        art: 'bench',
+        hip: [128 + side * 8, hipY - 2],
+        knee: [128 + side * 38, seat + 4],
+        foot: [128 + side * 38 + side * 3, 404],
+      });
     }
     // 3. her coat over the lap
     g.fillStyle = s.coat; g.strokeStyle = LINE; g.lineWidth = 5;

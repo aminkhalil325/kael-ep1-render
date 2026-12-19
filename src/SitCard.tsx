@@ -1,7 +1,7 @@
 // Renders a character card on its own, at 2x, so the drawing can be looked at directly instead of inferred through a
 // 3D camera. This is the debugging view the seated pass needed: the card is the thing that has to read, not the render.
 import React, { useEffect, useState } from 'react';
-import { AbsoluteFill, continueRender, delayRender } from 'remotion';
+import { AbsoluteFill, continueRender, delayRender, getInputProps } from 'remotion';
 import { drawChar, CW, CH, OX, OY, CharSpec } from './draw';
 import { MOTHER_SPEC } from './VillageSceneB';
 
@@ -14,7 +14,11 @@ export const SitCard: React.FC = () => {
     const g = c.getContext('2d')!;
     g.fillStyle = '#9a7a52'; g.fillRect(0, 0, c.width, c.height);
     g.scale(2, 2);   // drawChar applies its own OX/OY translate; doing it here too double-offsets the card
-    const spec: CharSpec = { ...MOTHER_SPEC, sitting: true, bodyY: 65, benchCol: '#6B4A32', propR: 'needle', propL: 'cloth', look: 0.05, headRot: 0.14 } as CharSpec;
+    // --props '{"mounted":true}' renders the rider path instead, so the Mongol card can be checked after a refactor
+    const p = getInputProps() as { mounted?: boolean };
+    const spec: CharSpec = (p.mounted
+      ? { ...MOTHER_SPEC, mounted: true, seatDir: 1 } as CharSpec
+      : { ...MOTHER_SPEC, sitting: true, bodyY: 65, benchCol: '#6B4A32', propR: 'needle', propL: 'cloth', look: 0.05, headRot: 0.14 } as CharSpec);
     drawChar(g, spec);
     // the floor line and the card's own limits, so a drawing that runs off the canvas is obvious
     g.strokeStyle = '#FF0000'; g.lineWidth = 1;

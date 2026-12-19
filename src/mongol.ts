@@ -131,7 +131,31 @@ export function gutal(g: CanvasRenderingContext2D, B: (u: number) => number[], f
 }
 
 // ---------- the seated near leg of a rider (thigh forward along the horse, shin down to the stirrup) ----------
-export function seatLeg(g: CanvasRenderingContext2D, s: CharSpec, L: string, dir: number) {
+export type SeatOpts = {
+  /** 'rider' is the mounted leg with its boot and stirrup; 'bench' is a person sitting with both feet on the floor */
+  art?: 'rider' | 'bench';
+  hip?: [number, number];
+  knee?: [number, number];
+  foot?: [number, number];
+};
+
+export function seatLeg(g: CanvasRenderingContext2D, s: CharSpec, L: string, dir: number, o: SeatOpts = {}) {
+  if (o.art === 'bench') {
+    // A seated person, not a rider: the thigh runs forward from the hip and level, the shin drops vertically, and the
+    // foot rests flat on the floor. No drape flap and no stirrup; the same function as the rider's leg so the geometry
+    // is written once, with its own art.
+    const [hx, hy] = o.hip ?? [128 + dir * 8, 300];
+    const [kx, ky] = o.knee ?? [128 + dir * 38, 308];
+    const [fx, fy] = o.foot ?? [kx + dir * 3, 404];
+    g.lineCap = 'round';
+    g.strokeStyle = L; g.lineWidth = 32; g.beginPath(); g.moveTo(hx, hy); g.lineTo(kx, ky); g.stroke();
+    g.strokeStyle = s.trousers; g.lineWidth = 23; g.beginPath(); g.moveTo(hx, hy); g.lineTo(kx, ky); g.stroke();
+    g.strokeStyle = L; g.lineWidth = 22; g.beginPath(); g.moveTo(kx, ky); g.lineTo(fx, fy); g.stroke();
+    g.strokeStyle = s.trousers; g.lineWidth = 15; g.beginPath(); g.moveTo(kx, ky); g.lineTo(fx, fy); g.stroke();
+    g.fillStyle = '#3A2A22'; g.strokeStyle = L; g.lineWidth = 4;
+    g.beginPath(); g.ellipse(fx + dir * 4, fy + 6, 14, 8, 0, 0, 7); g.fill(); g.stroke();
+    return;
+  }
   const hx = 126, hy = 296;
   const kx = hx + 54 * dir, ky = 330 + (s.legL ?? 0) * 20;
   const fx = kx - 8 * dir, fy = 412;
