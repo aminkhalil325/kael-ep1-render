@@ -81,7 +81,8 @@ const KEYS: Key[] = [
   // shot 7: the king's portrait above the guard badge (line 22)
   { t: vo(22), cut: true, p: [1.20, 1.85, -3.60], l: [2.40, 2.10, -6.90], f: 44, ap: 11, fd: 3.0 },
   // shot 8: the tournament notice under it (line 23)
-  { t: vo(23), cut: true, p: [1.35, 1.42, -4.20], l: [2.40, 1.24, -6.90], f: 44, ap: 11, fd: 2.6 },
+  // 4.0 m on the same aim, from the painted ink rather than a scene distance: at 2.9 m the head was on the frame edge.
+  { t: vo(23), cut: true, p: [0.95, 1.49, -3.17], l: [2.40, 1.24, -6.90], f: 44, ap: 11, fd: 4.0 },
   // shot 9: the guard badge itself, the winner joins the guard (line 24)
   { t: vo(24), cut: true, p: [1.70, 1.15, -4.40], l: [2.40, 0.70, -6.90], f: 42, ap: 12, fd: 2.0 },
   // the crowd's small reactions, which his scene notes ask for

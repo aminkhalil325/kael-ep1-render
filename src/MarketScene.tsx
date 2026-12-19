@@ -70,9 +70,12 @@ const KEYS_READING: Key[] = [
   { t: vo(11), cut: true, p: [-0.70, 0.55, -3.60], l: [-1.20, 0.20, -4.60], f: 40, ap: 12, fd: 1.1 },
   { t: vo(12), p: [-0.74, 0.53, -3.66], l: [-1.20, 0.20, -4.60], f: 39, ap: 12, fd: 1.0 },
   // shot 5: near-frontal close-up of his father and Kael (line 12)
-  { t: vo(12), cut: true, p: [-0.90, 1.35, -2.40], l: [-2.40, 1.20, -4.00], f: 46, ap: 11, fd: 2.2 },
+  // distance from the painted ink (about 2.1 m at his scale) for a 0.65 fill, not a scene distance: at 2.2 m the two
+  // heads filled the frame and lost their tops.
+  { t: vo(12), cut: true, p: [0.20, 1.46, -1.23], l: [-2.40, 1.20, -4.00], f: 46, ap: 11, fd: 3.8 },
   // shot 6: his father says the line, looking at the guard, not the lens (line 13)
-  { t: vo(13), cut: true, p: [-1.10, 1.35, -2.90], l: [-2.50, 1.28, -4.30], f: 44, ap: 11, fd: 1.8 },
+  // 4.0 m on the same aim: full ink with air, no chin on the frame edge.
+  { t: vo(13), cut: true, p: [0.33, 1.42, -1.47], l: [-2.50, 1.28, -4.30], f: 44, ap: 11, fd: 4.0 },
   // shot 7: Kael did not understand, but he kept the sentence (line 14)
   { t: vo(14), cut: true, p: [-1.50, 1.30, -2.50], l: [-2.00, 1.25, -3.70], f: 42, ap: 11, fd: 1.4 },
   { t: vo(14) + 2.4, p: [-1.44, 1.29, -2.42], l: [-1.55, 1.24, -5.60], f: 43, ap: 11, fd: 1.9 },
