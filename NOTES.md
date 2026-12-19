@@ -27,3 +27,11 @@ Read these before touching a camera.
 7. A composition can render a key array you are not editing (Gate renders KEYS7 while KEYS8 is scene 8), and a beat's
    frame is not the frame a scene is named for (Home's reading shot is frames 85-111). Print the live camera and the actor
    positions before placing anything.
+
+8. A scene with no composition of its own is a scene nobody looks at. Scene 8, the film's last fourteen seconds, had no
+   comp until 20 December and its final shot held five centimetres of camera movement across five seconds without anyone
+   seeing it. Every scene gets a composition, and the ending gets looked at on its own.
+
+9. The soundtrack is mix.wav, not the voice master. master_12851.wav is the voice cut against; mix.wav is that plus the 44
+   stems and the music at -14.4 LUFS, -1.7 dBTP. The join takes the mix, checks both hashes, and copies the picture
+   untouched.
