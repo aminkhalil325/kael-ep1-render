@@ -219,6 +219,17 @@ type Key = { t: number; p: V3; l: V3; f: number; ap?: number; fd?: number; cut?:
 const BUCKET_CUT = vo(4) + 3.75;
 const IN0 = vo(5) + 0.9;   // first frame of her interior shot
 
+// A card is a 448 px wide billboard whose drawing is centred at card x=128, not at the card's centre 224, and whose
+// head sits at a known row. An aim written as a round number therefore points at the card's empty right margin and
+// leaves the figure at the frame edge. These two helpers put the aim on the drawing: its head centre, and its feet.
+const CARD_HEAD_ROW = 250;   // measured on the drawn card at 2x: head centre, logical row
+const CARD_FOOT_X = 128;     // card x of the body centre line
+const cardPoint = (pos: V3, s: number, cam: V3, row: number): V3 => {
+  const yaw = Math.atan2(cam[0] - pos[0], cam[2] - pos[2]);
+  const right: V3 = [Math.cos(yaw), 0, -Math.sin(yaw)];
+  const off = ((CARD_FOOT_X - CW / 2) / PX) * s;
+  return [pos[0] + right[0] * off, pos[1] + ((CH - row) / PX) * s, pos[2] + right[2] * off];
+};
 const KEYS: Key[] = [
   // shot 1: push-in 10% on the drawing (line 1)
   { t: 0.0, p: [2.02, 1.26, -2.62], l: [2.30, 1.16, -3.18], f: 44, ap: 9, fd: 0.9 },
@@ -244,9 +255,9 @@ const KEYS: Key[] = [
   { t: vo(5) + 0.9, p: [-2.05, 1.34, -6.35], l: [0.60, 1.00, -5.42], f: 40, ap: 11, fd: 3.0 },
   // shot 5: cut to her own place, inside the house, seated and mending (line 5). Not the doorway: the lane is where
   // Kael and his father are, and the document's own principle gives each character their own place.
-  { t: IN0, cut: true, p: [ROOM[0] - 1.85, ROOM[1] + 1.46, ROOM[2] + 2.95], l: [MOM_IN[0] + 0.08, ROOM[1] + 0.56, MOM_IN[2] + 0.10], f: 46, ap: 9, fd: 2.3 },
+  { t: IN0, cut: true, p: [ROOM[0] - 1.85, ROOM[1] + 1.46, ROOM[2] + 2.95], l: cardPoint(MOM_IN, 1.06, [ROOM[0] - 1.85, ROOM[1] + 1.46, ROOM[2] + 2.95], CARD_HEAD_ROW), f: 46, ap: 9, fd: 2.3 },
   // shot 6: her face as she tells him about the shining city (line 6)
-  { t: vo(6), cut: true, p: [ROOM[0] - 1.35, ROOM[1] + 1.38, ROOM[2] + 2.25], l: [MOM_IN[0] + 0.06, ROOM[1] + 0.58, MOM_IN[2] + 0.10], f: 42, ap: 9, fd: 2.1 },
+  { t: vo(6), cut: true, p: [ROOM[0] - 1.35, ROOM[1] + 1.38, ROOM[2] + 2.25], l: cardPoint(MOM_IN, 1.06, [ROOM[0] - 1.35, ROOM[1] + 1.38, ROOM[2] + 2.25], CARD_HEAD_ROW), f: 42, ap: 9, fd: 2.1 },
   // shot 7: the cut back to him: he listened, he never saw (line 7). The rack used to cross a room; now it crosses a cut.
   // shot 7: rack focus off the paper to Kael's face (line 7)
   // shot 7: the rack off the paper to his face. He is at the rock by now, not at his starting mark, so the lens aims
