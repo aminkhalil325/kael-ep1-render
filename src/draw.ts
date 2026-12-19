@@ -1185,11 +1185,14 @@ function drawCharInner(g: CanvasRenderingContext2D, s: CharSpec) {
     }
     // 3. her coat over the lap
     g.fillStyle = s.coat; g.strokeStyle = LINE; g.lineWidth = 5;
+    // The coat has to reach UP into the body, not sit 26 px under its hem: with bodyY the body drops and the lap
+    // stays at the hip line, and the two left a band of empty card between the torso and the thighs (SitCard, 2x).
+    // It now starts 74 px above the hip and runs down over the lap, so the torso, the lap and the thighs are one shape.
     g.beginPath();
-    g.moveTo(96, hipY - 26);
-    g.quadraticCurveTo(128, hipY + 10, 160, hipY - 26);
-    g.lineTo(158, hipY - 40);
-    g.quadraticCurveTo(128, hipY - 6, 98, hipY - 40);
+    g.moveTo(94, hipY - 74);
+    g.quadraticCurveTo(128, hipY - 34, 162, hipY - 74);
+    g.lineTo(160, hipY - 26);
+    g.quadraticCurveTo(128, hipY + 12, 96, hipY - 26);
     g.closePath(); g.fill(); g.stroke();
     // 4. the drawing on the lap, under her hands. It sits on the thighs, not at her chest: at chest height she reads as
     // standing and holding a page however well the seat is solved.

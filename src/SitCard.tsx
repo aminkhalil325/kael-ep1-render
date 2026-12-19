@@ -25,6 +25,7 @@ export const SitCard: React.FC = () => {
     const g = c.getContext('2d')!;
     g.fillStyle = '#9a7a52'; g.fillRect(0, 0, c.width, c.height);
     g.scale(2, 2);
+    drawChar(g, spec);
     setUrl(c.toDataURL('image/png'));
     continueRender(handle);
   }, [handle]);
