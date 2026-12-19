@@ -12,6 +12,7 @@ import { StoneScene, KFPS, KDUR } from '../StoneScene';
 import { RoadScene, RFPS, RDUR } from '../RoadScene';
 import { GateScene, TestScene, GFPS, GDUR, TDUR } from '../GateScenes';
 import { SceneStub } from './SceneStub';
+import { IdPass } from '../idpass';
 import { Captions } from './Captions';
 import { JourneyBar } from './JourneyBar';
 import { EPISODE_FRAMES, FPS, SCENES, sceneAtFrame, sceneByN, localFrame } from './timeline';
@@ -81,7 +82,7 @@ export const Episode: React.FC = () => {
   const scene = sceneAtFrame(frame);
   const lf = localFrame(frame);
   const built = BUILT[scene.n];
-  const props = getInputProps() as { withSound?: boolean; withVo?: boolean; noCaptions?: boolean };
+  const props = getInputProps() as { withSound?: boolean; withVo?: boolean; noCaptions?: boolean; idPass?: boolean };
 
   return (
     <AbsoluteFill style={{ backgroundColor: '#10141c' }}>
@@ -89,12 +90,13 @@ export const Episode: React.FC = () => {
         <ThreeCanvas width={1080} height={1920} dpr={1} gl={{ antialias: false, preserveDrawingBuffer: true }}
           camera={{ fov: 40, position: [0, 2, 6] }} shadows>
           <built.comp t={lf / built.fps} frame={lf} />
+          {props.idPass && <IdPass frame={frame} />}
         </ThreeCanvas>
       ) : (
         <SceneStub n={scene.n} t={t} />
       )}
-      {!props.noCaptions && <Captions t={t} />}
-      <JourneyBar frame={frame} />
+      {!props.noCaptions && !props.idPass && <Captions t={t} />}
+      {!props.idPass && <JourneyBar frame={frame} />}
       {props.withVo && <Vo />}
       {props.withSound && <Sound />}
     </AbsoluteFill>
