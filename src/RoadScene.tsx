@@ -17,7 +17,7 @@ import { VPAL, vGround } from './village';
 import { RoadSet } from './road';
 import { timingOf, sceneByN, sceneDur } from './episode/timeline';
 import { Probe, setProbeAnchors } from './probe';
-import { fitSubject, cardBox } from './fit';
+import { fitSubject, cardBox, boxAt } from './fit';
 
 export const RFPS = 30;
 export const RDUR = sceneDur(6);
@@ -29,6 +29,11 @@ const KAEL: V3 = [0.2, vGround(0.2, -2.0), -2.0];
 
 // He is the subject of the walking shot: his own card, fitted, bearing kept.
 const WALK_A = fitSubject({ box: cardBox(KAEL, 1, 31, 434), fov: 48, from: [0.50, 1.28, 2.30] });
+// The lantern post stands at [-2.6, ·, -5.0]; the shot is solved from the post and its lamp together, so the camera
+// stands off the post's axis instead of looking up its line.
+const LANT_BOX = boxAt([-2.6, 0, -5.0], [0.35, 2.3, 0.35]);
+const LANT_A = fitSubject({ box: LANT_BOX, fov: 46, from: [-1.10, 1.20, -2.25] });
+const LANT_B = fitSubject({ box: LANT_BOX, fov: 46, from: [-1.00, 1.24, -2.20] });
 
 type Key = { t: number; p: V3; l: V3; f: number; ap?: number; fd?: number; cut?: boolean };
 const KEYS: Key[] = [
@@ -38,8 +43,8 @@ const KEYS: Key[] = [
   // shot 2: the ice box itself, a traveller's hand on the lid (line 36)
   { t: vo(36), cut: true, p: [1.30, 0.95, -4.20], l: [2.45, 0.72, -6.60], f: 44, ap: 11, fd: 2.2 },
   // shot 3: whip-pan from the ice box to the lantern (line 36)
-  { t: vo(36) + 0.55, p: [-1.10, 1.20, -2.25], l: [-2.60, 1.55, -5.0], f: 46, ap: 11, fd: 2.4 },
-  { t: vo(37), p: [-1.00, 1.24, -2.20], l: [-2.55, 1.50, -5.0], f: 46, ap: 11, fd: 2.4 },
+  { t: vo(36) + 0.55, p: LANT_A.p, l: LANT_A.l, f: 46, ap: 11, fd: LANT_A.d },
+  { t: vo(37), p: LANT_B.p, l: LANT_B.l, f: 46, ap: 11, fd: LANT_B.d },
   // shot 4: zoom-out revealing the city and the academy on the hill (line 37)
   { t: vo(37) + 0.10, cut: true, p: [0.20, 1.62, 0.60], l: [4.00, 10.5, -150], f: 40, ap: 12, fd: 40 },
   // shot 5: the academy on its hill, three towers (line 38)

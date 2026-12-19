@@ -44,15 +44,19 @@ const FATHER_SPEC: CharSpec = {
 // shot instead of the horizon behind it.
 const PILE_BOX = unionBox([cardBox(KAEL, 1, 31, 434), boxAt(PILE, [0.7, 0.55, 0.7])]);
 const PILE_A = fitSubject({ box: PILE_BOX, fov: 46, from: [0.55, 1.20, 1.55] });
+// The close-up on the stone and the hand: the stone's own box with the ground under it, solved the same way.
+const STONE_BOX = boxAt([0.5, 0, -1.15], [0.24, 0.22, 0.24]);
+const HAND_A = fitSubject({ box: STONE_BOX, fov: 40, from: [0.62, 0.36, -0.28] });
+const HAND_B = fitSubject({ box: STONE_BOX, fov: 40, from: [0.48, 0.34, -0.15] });
 
 type Key = { t: number; p: V3; l: V3; f: number; ap?: number; fd?: number; cut?: boolean };
 const KEYS: Key[] = [
   // shot 1: he stands at the pile (line 30)
   { t: 0.0, p: PILE_A.p, l: PILE_A.l, f: 46, ap: 10, fd: PILE_A.d },
   // shot 2: side close-up on his hand and the stone at ground level (line 31)
-  { t: vo(31), cut: true, p: [0.62, 0.36, -0.28], l: [0.44, 0.20, -0.90], f: 40, ap: 11, fd: 1.0 },
+  { t: vo(31), cut: true, p: HAND_A.p, l: HAND_A.l, f: 40, ap: 11, fd: HAND_A.d },
   // shot 3: the dolly follows the stone 0.8 m as it slides (line 31)
-  { t: vo(32), p: [0.48, 0.34, -0.15], l: [0.40, 0.20, -0.82], f: 40, ap: 11, fd: 1.0 },
+  { t: vo(32), p: HAND_B.p, l: HAND_B.l, f: 40, ap: 11, fd: HAND_B.d },
   // shot 3b: cut to the second stone trembling on its own (line 32)
   { t: vo(32) + 0.6, cut: true, p: [0.78, 0.40, -0.20], l: [0.62, 0.20, -0.90], f: 40, ap: 11, fd: 1.0 },
   // shot 4: cut to a near-frontal face of his father (line 33)
