@@ -17,6 +17,7 @@ import { VPAL, vGround, VSky, FarHills, Dust } from './village';
 import { YardSet, StoneHeap, MovingStone } from './yard';
 import { timingOf, sceneByN, sceneDur } from './episode/timeline';
 import { Probe, setProbeAnchors } from './probe';
+import { fitSubject, boxAt, unionBox, cardBox } from './fit';
 
 export const KFPS = 30;
 export const KDUR = sceneDur(5);
@@ -38,10 +39,16 @@ const FATHER_SPEC: CharSpec = {
   eyes: 'half', mouth: 'line', brow: 0.12, look: 0.2, headTilt: -0.03,
 };
 
+// He and the pile are one subject for the opening shot, so the frame is solved from both boxes together: his card
+// (top of the drawing to the soles) and the heap he is standing at. That is what puts the ground under the pile in
+// shot instead of the horizon behind it.
+const PILE_BOX = unionBox([cardBox(KAEL, 1, 31, 434), boxAt(PILE, [0.7, 0.55, 0.7])]);
+const PILE_A = fitSubject({ box: PILE_BOX, fov: 46, from: [0.55, 1.20, 1.55] });
+
 type Key = { t: number; p: V3; l: V3; f: number; ap?: number; fd?: number; cut?: boolean };
 const KEYS: Key[] = [
   // shot 1: he stands at the pile (line 30)
-  { t: 0.0, p: [0.55, 1.20, 1.55], l: [0.35, 0.90, -0.70], f: 46, ap: 10, fd: 2.2 },
+  { t: 0.0, p: PILE_A.p, l: PILE_A.l, f: 46, ap: 10, fd: PILE_A.d },
   // shot 2: side close-up on his hand and the stone at ground level (line 31)
   { t: vo(31), cut: true, p: [0.62, 0.36, -0.28], l: [0.44, 0.20, -0.90], f: 40, ap: 11, fd: 1.0 },
   // shot 3: the dolly follows the stone 0.8 m as it slides (line 31)
