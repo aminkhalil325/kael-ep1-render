@@ -35,3 +35,11 @@ Read these before touching a camera.
 9. The soundtrack is mix.wav, not the voice master. master_12851.wav is the voice cut against; mix.wav is that plus the 44
    stems and the music at -14.4 LUFS, -1.7 dBTP. The join takes the mix, checks both hashes, and copies the picture
    untouched.
+
+10. The runner is ten times faster than this box, and its shard steps have no ffmpeg. Shard 2 of run 1 rendered and
+    encoded all 192 of its frames in 17 minutes 32 seconds on ubuntu-latest, about 5.5 seconds a frame at concurrency 1,
+    against the 55-60 seconds a frame measured here. Every estimate made on this machine was pessimistic by an order of
+    magnitude, so twenty shards is a wall-clock choice, not a six-hour-limit one. The same run also proved that a
+    verification line belongs in the join: the shard rendered 192/192, encoded 192/192, then died on
+    "ffprobe: command not found" and exit 127 because only the join job installs ffmpeg, and the artifact was never
+    uploaded. One wrong line cost a whole run. Keep every ffprobe and every hash check in the join.
