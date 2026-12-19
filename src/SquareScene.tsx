@@ -54,6 +54,8 @@ const SLEN = sceneByN(3).end - sceneByN(3).start;
 const BOARD_BOX = boxAt(BOARD, [0.95, 2.35, 0.22]);
 const BOARD_A = fitSubject({ box: BOARD_BOX, fov: 40, from: [-1.80, 1.62, -3.55] });
 const BOARD_B = fitSubject({ box: BOARD_BOX, fov: 44, from: [-1.92, 1.60, -4.10] });
+const BOARD_C = fitSubject({ box: BOARD_BOX, fov: 50, from: [-1.30, 1.52, -4.70] });
+const BOARD_D = fitSubject({ box: BOARD_BOX, fov: 50, from: [-1.28, 1.50, -4.66] });
 
 type Key = { t: number; p: V3; l: V3; f: number; ap?: number; fd?: number; cut?: boolean };
 const KEYS: Key[] = [
@@ -61,8 +63,8 @@ const KEYS: Key[] = [
   { t: 0.0, p: BOARD_A.p, l: BOARD_A.l, f: 40, ap: 10, fd: BOARD_A.d },
   { t: vo(16), p: BOARD_B.p, l: BOARD_B.l, f: 44, ap: 10, fd: BOARD_B.d },
   // shot 2: tilt across the three marks (line 16)
-  { t: vo(16), cut: true, p: [-1.30, 1.52, -4.70], l: [-2.05, 1.78, -6.6], f: 50, ap: 10, fd: 2.4 },
-  { t: vo(18), p: [-1.28, 1.50, -4.66], l: [-2.05, 1.32, -6.6], f: 50, ap: 10, fd: 2.4 },
+  { t: vo(16), cut: true, p: BOARD_C.p, l: BOARD_C.l, f: 50, ap: 10, fd: BOARD_C.d },
+  { t: vo(18), p: BOARD_D.p, l: BOARD_D.l, f: 50, ap: 10, fd: BOARD_D.d },
   // shot 3: the clerk reads the line out to the square (line 17)
   { t: vo(17), cut: true, p: [-0.40, 1.55, -4.40], l: [-1.60, 1.60, -6.50], f: 46, ap: 11, fd: 2.8 },
   // shot 4: short tracking on the ice child's finger over the map (line 18)
