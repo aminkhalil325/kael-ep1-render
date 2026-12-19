@@ -258,7 +258,9 @@ const KEYS: Key[] = [
   { t: 0.0, p: [2.02, 1.26, -2.62], l: [2.30, 1.16, -3.18], f: 44, ap: 9, fd: 0.9 },
   { t: vo(2), p: [2.14, 1.22, -2.78], l: [2.30, 1.16, -3.18], f: 42, ap: 9, fd: 0.8 },
   // shot 2: cut to a wide of the lane, him small in it (line 2: he was still far from it)
-  { t: vo(2), cut: true, p: [0.20, 1.62, 9.50], l: [1.00, 1.15, -2.50], f: 50, ap: 9, fd: 7.5 },
+  // hand-placed: 6.7 m out instead of 12, so the two of them are a third of the frame instead of a sixth, and low
+  // enough that the empty road in front of them is out of the picture.
+  { t: vo(2), cut: true, p: [0.55, 1.45, 4.20], l: [1.00, 1.15, -2.50], f: 46, ap: 9, fd: 6.7 },
   // shot 3: cut to the village, tracking with him from the well toward the workshop (line 3)
   { t: vo(3), cut: true, p: [0.60, 1.50, 6.00], l: [1.20, 1.20, -2.00], f: 52, ap: 9, fd: 6.0 },
   { t: vo(4), p: [0.35, 1.36, 2.40], l: [1.35, 1.15, -1.40], f: 50, ap: 11, fd: 3.2 },
