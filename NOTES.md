@@ -19,3 +19,11 @@ Read these before touching a camera.
 
 5. Frame the thing the beat is about, not the person nearest the lens. Square's plaque read first time once the plaque
    was the subject and the clerk stood beside it.
+
+6. The renderer is not byte-deterministic. The same frame of the same code rendered twice comes back SSIM 0.9993 apart, so
+   a sha256 comparison invents changes and would send good shots back to be "reverted". Compare stills with SSIM and call
+   anything under 0.99 a real change. `tools/sheet_diff.mjs` does exactly that.
+
+7. A composition can render a key array you are not editing (Gate renders KEYS7 while KEYS8 is scene 8), and a beat's
+   frame is not the frame a scene is named for (Home's reading shot is frames 85-111). Print the live camera and the actor
+   positions before placing anything.
