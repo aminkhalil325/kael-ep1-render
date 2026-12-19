@@ -122,10 +122,12 @@ const KEYS8: Key[] = [
   { t: 6.4, p: [0.48, 1.33, 3.05], l: [0.55, 1.21, 0.75], f: 42, ap: 11, fd: 1.5 },
   // shot 3: long tilt-up from the gate to the gallery (line 45)
   // 4.0 m on the same aim: the guard filled the frame at 3.4 m and his head was cut.
-  { t: 6.6, cut: true, p: [0.30, 0.82, 7.31], l: [0.30, 3.20, 4.10], f: 44, ap: 12, fd: 4.0 },
+  // 3.3 m to the side as well as back: a guard stands on the line the lens had, so backing up kept his head in frame.
+  { t: 6.6, cut: true, p: [3.60, 1.00, 7.31], l: [0.30, 3.20, 4.10], f: 44, ap: 12, fd: 4.0 },
   { t: 8.2, p: [0.28, 1.30, 6.50], l: [0.20, 22.90, -3.80], f: 44, ap: 12, fd: 10.0 },
   // shot 4: the last beat, wide and from below, the king a silhouette on the gallery with sky behind him
-  { t: 8.2, cut: true, p: [0.30, 19.50, 6.50], l: [0.20, 21.90, -3.80], f: 26, ap: 12, fd: 10.4 },
+  // literal, moved 3.7 m sideways: the queue's nearest guard was filling the frame at the old x.
+  { t: 8.2, cut: true, p: [4.00, 19.50, 6.50], l: [0.20, 21.90, -3.80], f: 26, ap: 12, fd: 10.4 },
   { t: SDUR8, p: [0.28, 19.58, 6.20], l: [0.20, 21.92, -3.80], f: 25, ap: 12, fd: 10.0 },
 ];
 

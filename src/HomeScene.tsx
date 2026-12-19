@@ -82,7 +82,8 @@ const KEYS_READING: Key[] = [
   { t: vo(27), cut: true, p: TABLE_A.p, l: TABLE_A.l, f: 42, ap: 11, fd: TABLE_A.d },
   { t: vo(27) + 1.5, p: TABLE_B.p, l: TABLE_B.l, f: 41, ap: 11, fd: TABLE_B.d },
   // shot 4: tracking with his mother as she ties the food bag (line 28)
-  { t: vo(28), cut: true, p: [61.05, 1.20, 1.65], l: [61.75, 0.95, 0.90], f: 46, ap: 11, fd: 1.9 },
+  // literal, 4.3 m out at her chest: the old key was 1.1 m from her, and the frame was mostly ground
+  { t: vo(28), cut: true, p: [61.75, 1.30, 5.20], l: [61.75, 1.00, 0.90], f: 46, ap: 11, fd: 4.3 },
   { t: vo(28) + 1.5, p: [61.18, 1.18, 1.52], l: [61.78, 0.96, 0.90], f: 46, ap: 11, fd: 1.8 },
   // shot 5: the three of them in the morning, and the hold on Kael (line 29)
   { t: vo(29), cut: true, p: TABLE_W.p, l: TABLE_W.l, f: 50, ap: 12, fd: TABLE_W.d },

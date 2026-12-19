@@ -42,15 +42,19 @@ const LANT_B = fitSubject({ box: LANT_BOX, fov: 46, from: [-1.00, 1.24, -2.20] }
 type Key = { t: number; p: V3; l: V3; f: number; ap?: number; fd?: number; cut?: boolean };
 const KEYS: Key[] = [
   // shot 1: side tracking parallel to his steps (line 35)
+  // back to the fit: my literal 3.9 m side-on from his mark framed the road and left him out of the picture entirely,
+  // which is worse than the too-empty frame it replaced. He is not on the mark at this frame.
   { t: 0.0, p: WALK_A.p, l: WALK_A.l, f: 48, ap: 10, fd: WALK_A.d },
   { t: vo(36), p: [1.00, 1.15, -1.85], l: [2.50, 0.72, -6.6], f: 46, ap: 11, fd: 2.6 },
   // shot 2: the ice box itself, a traveller's hand on the lid (line 36)
   { t: vo(36), cut: true, p: [1.30, 0.95, -4.20], l: [2.45, 0.72, -6.60], f: 44, ap: 11, fd: 2.2 },
   // shot 3: whip-pan from the ice box to the lantern (line 36)
-  { t: vo(36) + 0.55, p: LANT_A.p, l: LANT_A.l, f: 46, ap: 11, fd: LANT_A.d },
+  // literal: 2.4 m from the lantern's own box centre (-2.35, 1.75, -5.0) for a 0.6 fill, not the fit's distance
+  { t: vo(36) + 0.55, p: [-2.35, 1.75, -2.65], l: [-2.35, 1.75, -5.00], f: 46, ap: 11, fd: 2.4 },
   { t: vo(37), p: LANT_B.p, l: LANT_B.l, f: 46, ap: 11, fd: LANT_B.d },
   // shot 4: zoom-out revealing the city and the academy on the hill (line 37)
-  { t: vo(37) + 0.10, cut: true, p: [0.20, 1.62, 0.60], l: [4.00, 10.5, -150], f: 40, ap: 12, fd: 40 },
+  // literal, up and 4 m back: at 2.6 m Kael was a head on the frame edge of a shot about the city
+  { t: vo(37) + 0.10, cut: true, p: [0.20, 2.60, 4.60], l: [4.00, 10.5, -150], f: 40, ap: 12, fd: 40 },
   // shot 5: the academy on its hill, three towers (line 38)
   { t: vo(38), cut: true, p: [0.30, 2.05, 2.45], l: [4.50, 12.4, -150], f: 42, ap: 12, fd: 50 },
   { t: SDUR, p: [0.20, 2.08, 2.30], l: [4.50, 12.6, -150], f: 40, ap: 12, fd: 48 },

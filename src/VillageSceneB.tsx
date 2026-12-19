@@ -281,7 +281,8 @@ const KEYS: Key[] = [
   { t: vo(5) + 0.9, p: [-2.05, 1.34, -6.35], l: [0.60, 1.00, -5.42], f: 40, ap: 11, fd: 3.0 },
   // shot 5: cut to her own place, inside the house, seated and mending (line 5). Not the doorway: the lane is where
   // Kael and his father are, and the document's own principle gives each character their own place.
-  { t: IN0, cut: true, ...(() => { const q = fitHer([ROOM[0] - 1.85, ROOM[1] + 1.46, ROOM[2] + 2.95], 46); return { p: q.p, l: q.l }; })(), f: 46, ap: 9, fd: 2.3 },
+  // literal: 6.6 m out at her chest, from the fit's own line, because the fit sat inside her card
+  { t: IN0, cut: true, p: [37.00, 1.55, 45.00], l: [39.90, 1.10, 38.98], f: 46, ap: 9, fd: 6.6 },
   // shot 6: her face as she tells him about the shining city (line 6)
   { t: vo(6), cut: true, ...(() => { const q = fitHer([ROOM[0] - 1.35, ROOM[1] + 1.38, ROOM[2] + 2.25], 42); return { p: q.p, l: q.l }; })(), f: 42, ap: 9, fd: 2.1 },
   // shot 7: the cut back to him: he listened, he never saw (line 7). The rack used to cross a room; now it crosses a cut.
