@@ -105,13 +105,12 @@ const KEYS7: Key[] = [
   { t: vo7(41), cut: true, p: [1.62, 1.46, 1.92], l: [0.55, 1.30, 0.72], f: 40, ap: 11, fd: 1.5 },
   { t: vo7(42), p: [1.58, 1.44, 1.84], l: [0.55, 1.28, 0.72], f: 40, ap: 11, fd: 1.45 },
   // shot 4: back to Kael answering (line 42)
-  // the queue is the subject: 11 m out to its right, where all three cards fit in a 5 m frame with air
-  { t: vo7(42), cut: true, p: [11.00, 1.70, 1.30], l: [0.55, 1.30, 1.30], f: 44, ap: 11, fd: 10.9 },
+  { t: vo7(42), cut: true, p: [1.15, 1.42, 3.25], l: [0.55, 1.36, 1.90], f: 46, ap: 11, fd: 2.2 },
   // shot 5: the guard looks down at the stone (line 43)
-  { t: vo7(43), cut: true, p: [12.00, 1.90, 2.20], l: [0.55, 1.25, 1.30], f: 42, ap: 12, fd: 11.6 },
+  { t: vo7(43), cut: true, p: [0.62, 1.15, 3.15], l: [0.52, 0.90, 1.50], f: 44, ap: 12, fd: 2.0 },
   // back to Kael, who is about to answer with the stone (the hand-off into scene 8)
-  { t: vo7(43) + 3.0, cut: true, p: [12.00, 1.90, 2.20], l: [0.55, 1.25, 1.30], f: 42, ap: 12, fd: 11.6 },
-  { t: SDUR7, p: [12.00, 1.90, 2.20], l: [0.55, 1.25, 1.30], f: 42, ap: 12, fd: 11.6 },
+  { t: vo7(43) + 3.0, cut: true, p: [1.15, 1.42, 3.25], l: [0.55, 1.30, 1.90], f: 44, ap: 11, fd: 2.0 },
+  { t: SDUR7, p: [1.12, 1.40, 3.15], l: [0.55, 1.28, 1.90], f: 43, ap: 11, fd: 1.9 },
 ];
 // scene 8: his palm opens, the stone shakes, the queue goes quiet, the camera climbs to the king
 const KEYS8: Key[] = [
@@ -122,19 +121,11 @@ const KEYS8: Key[] = [
   { t: 3.4, cut: true, p: [0.50, 1.34, 3.15], l: [0.55, 1.22, 0.75], f: 42, ap: 11, fd: 1.6 },
   { t: 6.4, p: [0.48, 1.33, 3.05], l: [0.55, 1.21, 0.75], f: 42, ap: 11, fd: 1.5 },
   // shot 3: long tilt-up from the gate to the gallery (line 45)
-  // 4.0 m on the same aim: the guard filled the frame at 3.4 m and his head was cut.
-  // 3.3 m to the side as well as back: a guard stands on the line the lens had, so backing up kept his head in frame.
-  // the queue is the subject: 4.9 m out to their right, where kael (0.50, 1.85), the guard (0.55, 0.70) and the
-  // student (1.75, 1.65) all sit inside the frame with air, and nobody is on the lens
-  // a card is 2.3 m wide, so three of them need about 5 m of frame: 10.9 m out, and the shot's end key matches it so the
-  // shot does not drift back to a different camera between the two.
-  { t: 6.6, cut: true, p: [12.00, 1.70, 1.30], l: [1.10, 1.30, 1.30], f: 44, ap: 12, fd: 10.9 },
-  { t: 8.2, p: [12.00, 1.70, 1.30], l: [1.10, 1.30, 1.30], f: 44, ap: 12, fd: 10.9 },
+  { t: 6.6, cut: true, p: [0.30, 1.20, 6.80], l: [0.30, 3.20, 4.10], f: 44, ap: 12, fd: 6.0 },
+  { t: 8.2, p: [0.28, 1.30, 6.50], l: [0.20, 22.90, -3.80], f: 44, ap: 12, fd: 10.0 },
   // shot 4: the last beat, wide and from below, the king a silhouette on the gallery with sky behind him
-  // literal, moved 3.7 m sideways: the queue's nearest guard was filling the frame at the old x.
-  // the same three from the side, wider and higher than shot 4 so the two shots are not the same picture
-  { t: 8.2, cut: true, p: [14.00, 2.20, 3.00], l: [1.10, 1.30, 1.20], f: 40, ap: 12, fd: 13.1 },
-  { t: SDUR8, p: [14.00, 2.20, 3.00], l: [1.10, 1.30, 1.20], f: 40, ap: 12, fd: 13.1 },
+  { t: 8.2, cut: true, p: [0.30, 19.50, 6.50], l: [0.20, 21.90, -3.80], f: 26, ap: 12, fd: 10.4 },
+  { t: SDUR8, p: [0.28, 19.58, 6.20], l: [0.20, 21.92, -3.80], f: 25, ap: 12, fd: 10.0 },
 ];
 
 const sunDir = (): V3 => [Math.sin(VPAL.az) * Math.cos(VPAL.elev), Math.sin(VPAL.elev), Math.cos(VPAL.az) * Math.cos(VPAL.elev)];
@@ -148,7 +139,6 @@ const Setup: React.FC<{ c: { p: V3; l: V3; f: number } }> = ({ c }) => {
   scene.environmentIntensity = 0.15;
   const cam = camera as THREE.PerspectiveCamera;
   cam.position.set(...c.p); cam.up.set(0, 1, 0); cam.lookAt(...c.l); cam.near = 0.05; cam.far = 6000; cam.fov = c.f; cam.updateProjectionMatrix();
-  console.log('LIVEGATE p=' + c.p.map((v) => v.toFixed(2)).join(',') + ' l=' + c.l.map((v) => v.toFixed(2)).join(',') + ' f=' + c.f.toFixed(1));
   return null;
 };
 
@@ -261,7 +251,6 @@ export const GateScene: React.FC<{ t: number; frame: number }> = ({ t, frame }) 
     { id: 'guard_7', pos: GUARD, facing: -1, ground: true, s: 1.12, spec: { ...GUARD_SPEC, headDY: (GUARD_SPEC.headDY ?? 0) + 0.5 * Math.sin(t * 1.7) } },
     { id: 'student_7', pos: STUDENT, facing: -1, ground: true, s: 1.0, spec: { ...STUDENT_SPEC, headDY: (STUDENT_SPEC.headDY ?? 0) + 0.6 * Math.sin(t * 2.4), headRot: -0.08 - 0.1 * laugh } },
   ];
-  console.log('ACTORS t=' + t.toFixed(2) + ' ' + actors.map((a) => a.id + '@' + a.pos.map((v) => v.toFixed(2)).join(',')).join(' | '));
   setProbeAnchors(actors.map((a) => ({ name: a.id, pos: a.pos as number[] })));
 
   return <SceneBody t={t} keys={KEYS7} actors={actors} kingLit={0.3} />;
@@ -276,7 +265,6 @@ export const TestScene: React.FC<{ t: number; frame: number }> = ({ t, frame }) 
       spec: { ...HERO_KAEL, headDY: (HERO_KAEL.headDY ?? 0) + 0.7 * Math.sin(t * 2.1) + 0.6 * Math.sin(t * 26) * shake, brow: -0.1 + 0.45 * shake, look: 0.4 } },
     { id: 'guard_8', pos: [GUARD[0], GUARD[1], GUARD[2] + 0.5], facing: -1, ground: true, s: 1.12, spec: { ...GUARD_SPEC, brow: 0.2 + 0.3 * shake } },
   ];
-  console.log('ACTORS t=' + t.toFixed(2) + ' ' + actors.map((a) => a.id + '@' + a.pos.map((v) => v.toFixed(2)).join(',')).join(' | '));
   setProbeAnchors([...actors, { id: 'king_8', pos: [0.2, 21.45, -3.80] } as any].map((a) => ({ name: a.id, pos: a.pos as number[] })));
 
   return <SceneBody t={t} keys={KEYS8} actors={actors} kingLit={0.4 + 0.6 * watch} />;

@@ -286,7 +286,9 @@ const KEYS: Key[] = [
   // 8.8 m out: at 3.9 m her card (2.4 m wide) was wider than the frame and her head went off the top
   { t: IN0, cut: true, p: [31.10, 1.40, 38.98], l: [39.90, 1.15, 38.98], f: 46, ap: 9, fd: 8.8 },
   // shot 6: her face as she tells him about the shining city (line 6)
-  { t: vo(6), cut: true, ...(() => { const q = fitHer([ROOM[0] - 1.35, ROOM[1] + 1.38, ROOM[2] + 2.25], 42); return { p: q.p, l: q.l }; })(), f: 42, ap: 9, fd: 2.1 },
+  // literal, 4.3 m out at her chest: the fitHer sat 2.7 m from her and cut her head at the top of the frame. Frame 475
+  // is in this shot, not in the one before it: the map's shot boundaries and the keys' cuts disagree by one shot here.
+  { t: vo(6), cut: true, p: [35.60, 1.30, 38.98], l: [39.90, 1.10, 38.98], f: 42, ap: 9, fd: 4.3 },
   // shot 7: the cut back to him: he listened, he never saw (line 7). The rack used to cross a room; now it crosses a cut.
   // shot 7: rack focus off the paper to Kael's face (line 7)
   // shot 7: the rack off the paper to his face. He is at the rock by now, not at his starting mark, so the lens aims

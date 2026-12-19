@@ -1,0 +1,21 @@
+# Notes that cost the most to learn
+
+Read these before touching a camera.
+
+1. A character card is 2.3 to 2.4 m wide and about 2.4 m of ink tall. A whole figure with air around it needs 8 to 9 m at
+   44 mm, not the 4 to 5 m every hand placement tried on 19 December. Every cropped head in that night's twelve failing
+   shots is that one number: the camera stood inside a card that is two and a half metres wide.
+
+2. A shot is the span between two keys, not the first key. `herm` interpolates from the shot's first key to the next key
+   before the following cut, so a camera placed at one end renders half-way between two cameras. Place both ends on the
+   same line, or the shot drifts. Road shot 1 at frame 37 printed p=2.49 where the key said 3.90 until both ends matched.
+
+3. A composition can render a different key array than the one you edited. Gate's comp renders KEYS7 while KEYS8 is
+   scene 8, and an hour went into editing keys no frame of that comp ever read. Print the live camera, compare it with the
+   key, and only then place.
+
+4. The frame a beat lives on is not the frame a scene is named for. Home's reading shot is frames 85 to 111; frame 120 is
+   the bench insert after it. Review one frame from the middle of every shot (`tools/shot_mids.mjs`), not one per scene.
+
+5. Frame the thing the beat is about, not the person nearest the lens. Square's plaque read first time once the plaque
+   was the subject and the clerk stood beside it.
