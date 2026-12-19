@@ -25,6 +25,16 @@ const blocked = fitSubject({ box: man, fov: 46, from: [0, 1.2, 1.5], blockers: [
 const stillIn = blocked.p[0] > f46.p[0] - 0.95 && blocked.p[0] < f46.p[0] + 0.95 && blocked.p[2] > f46.p[2] - 0.95 && blocked.p[2] < f46.p[2] + 0.95;
 check('camera is pushed out of a blocker', !stillIn && blocked.d > f46.d, `d ${f46.d.toFixed(2)} -> ${blocked.d.toFixed(2)} notes=${blocked.notes.join('; ') || 'none'}`);
 
+// a group seen on an oblique bearing: the near box is much closer than the far one, so a width measured at the group's
+// centre depth under-reads and the near figure is clipped. Every corner must be inside the frame after the fit.
+const oblique = fitSubject({
+  box: unionBox([boxAt([0, 0, -1], [0.45, 1.78, 0.05]), boxAt([2.6, 0, -6], [0.45, 1.78, 0.05])]),
+  fov: 44, from: [5.2, 1.6, 4.4],
+});
+check('no corner of an oblique group is outside the frame', oblique.widest <= 0.93, `widest=${oblique.widest.toFixed(2)} d=${oblique.d.toFixed(2)}`);
+const headon = fitSubject({ box: unionBox([boxAt([0, 0, -4], [0.45, 1.78, 0.05]), boxAt([2.6, 0, -4], [0.45, 1.78, 0.05])]), fov: 44, from: [1.3, 1.6, 4.4] });
+check('an oblique group is pushed further back than the same group head-on', oblique.d > headon.d * 1.15, `oblique ${oblique.d.toFixed(2)} vs head-on ${headon.d.toFixed(2)}`);
+
 // a card subject: her seated card, top row 96, support 432, at 1.06 scale
 const cb = cardBox([3.05, 0, -1.62], 1.06, 96, 432);
 check('cardBox spans her drawing, base under the bench', cb.max[1] > cb.min[1] && cb.min[1] < 0.1, `min=${cb.min.map((n) => n.toFixed(2))} max=${cb.max.map((n) => n.toFixed(2))}`);

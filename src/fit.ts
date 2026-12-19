@@ -40,6 +40,7 @@ export type FitOpts = {
 export type Fit = {
   p: V3; l: V3; d: number; camY: number; pitch: number;
   fill: number;             // the subject's actual height fraction in the resulting frame
+  widest: number;           // the widest corner's projected offset from the frame's centre, in half-frame units (1.0 = the edge)
   notes: string[];          // anything that had to be overridden, in words
 };
 
@@ -180,18 +181,27 @@ export const fitSubject = (o: FitOpts): Fit => {
   // than it is and the camera gets pushed back until the subject is small again.
   const corners: V3[] = [];
   for (const x of [box.min[0], box.max[0]]) for (const y of [box.min[1], box.max[1]]) for (const z of [box.min[2], box.max[2]]) corners.push([x, y, z]);
-  const Pc: V3 = [cx, (box.min[1] + box.max[1]) / 2, cz];
-  for (let i = 0; i < 4; i++) {
-    const C = at(d, camY);
-    const zc = Math.max((Pc[0] - C[0]) * B.f[0] + (Pc[1] - C[1]) * B.f[1] + (Pc[2] - C[2]) * B.f[2], 0.05);
-    let widest = 0;
+  // Each corner is measured at ITS OWN depth, not at the depth of the box's centre. On an oblique bearing the near
+  // subject is closer and projects wider than the centre depth suggests, so a centre-depth measure under-reads and the
+  // near figure is clipped by the frame edge: that is exactly how Gate's left figure was lost.
+  const widestAt = (dist: number): number => {
+    const C = at(dist, camY);
+    let w = 0;
     for (const q of corners) {
+      const zq = (q[0] - C[0]) * B.f[0] + (q[1] - C[1]) * B.f[1] + (q[2] - C[2]) * B.f[2];
+      // a corner at or behind the lens has no meaningful projected width; it means the camera is inside the subject's
+      // own depth, which is a push-back, not a ratio to multiply by (that mistake sent the distance to 126 m)
+      if (zq < 0.35) return 2.0;
       const xr = Math.abs((q[0] - C[0]) * B.r[0] + (q[1] - C[1]) * B.r[1] + (q[2] - C[2]) * B.r[2]);
-      widest = Math.max(widest, xr / (zc * B.tanV * ASPECT));
+      w = Math.max(w, xr / (zq * B.tanV * ASPECT));
     }
-    if (widest <= 0.9) break;
-    d *= widest / 0.9;
-    if (i === 0) notes.push('pushed back so the subject fits the frame width');
+    return w;
+  };
+  for (let i = 0; i < 6; i++) {
+    const w = widestAt(d);
+    if (w <= 0.92) break;
+    d *= Math.min(w / 0.92, 2);
+    if (i === 0) notes.push('pushed back so every corner of the subject is inside the frame width');
   }
 
   // never inside the scenery: step out along the bearing until clear of every blocker
@@ -209,5 +219,5 @@ export const fitSubject = (o: FitOpts): Fit => {
 
   const l: V3 = [p[0] + B.f[0] * d, p[1] + B.f[1] * d, p[2] + B.f[2] * d];
   const fill = frac(Pbase, p, B).y - frac(Ptop, p, B).y;
-  return { p, l, d, camY, pitch, fill, notes };
+  return { p, l, d, camY, pitch, fill, widest: widestAt(d), notes };
 };
