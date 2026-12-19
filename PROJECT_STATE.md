@@ -110,3 +110,25 @@ Two commits are involved and they are one line apart. Both are stated here so no
 - 18 Dec 12:21 - `22f4713`: first cut of the clock refactor, which broke the stills run with non-integer `durationInFrames`, fixed in `57bcee0`.
 - 18 Dec 09:40 - the delivered cut: chunks from run 50226281148 at `2659462`, stitched and voiced by hand after the stitch job failed on missing ffmpeg.
 - 18 Dec 09:42 - GitHub repo deleted and confirmed 404.
+
+## Rules learned the hard way
+
+**Search the kit before drawing anything new.** Six passes went into a seated pose that `src/mongol.ts` already
+solved for the Mongol rider. Every new drawing job starts with a search of the kit: `KIT_INVENTORY.md` and
+`MANIFEST.md` are the index, and `mongol.ts` `seatLeg`, `gutal`, `mongolProp`, `yard.tsx` `MovingStone` and the set
+modules are the things most likely to already exist.
+
+**Test a kit item against its new purpose before wiring it.** A rider's leg is a seated leg until you look at it.
+`seatLeg` drew a boot and a stirrup at rider coordinates; it was the right skeleton and the wrong art, and wiring it
+as it stood would have replaced a working card with a broken one. The rule: reuse the function, parameterise it, and
+render the new purpose before committing.
+
+**Nothing is deleted for being unused.** Superseded code is archived with a pointer to its replacement, in
+`src/archive/ARCHIVE.md`, or marked in place when extracting it would mean exporting module internals. Unused but
+current code stays where it is with its reason in `MANIFEST.md`. A thing we keep and never use is only a problem when
+nothing says why it is there.
+
+**Never describe an image you have not looked at.** An ID pass was sent as proof while its colours were all
+(1,0,1)-(1,0,4): technically correct, visually black, and described as visible. Two rules follow: an ID pass meant for
+a human is remapped through a palette a human can read before it is sent, and any attached image is opened and looked
+at first. Same class of error as reporting the projection instead of the pixels.
