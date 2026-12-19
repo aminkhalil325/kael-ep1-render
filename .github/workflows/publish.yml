@@ -20,17 +20,20 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
+
       - name: fetch the artifact
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
+          rm -rf render-out
           mkdir -p render-out
-          gh run download "${{ inputs.run_id }}" --repo "${{ github.repository }}" --name scene1 -D render-out
+          gh run download '${{ inputs.run_id }}' --repo '${{ github.repository }}' --name scene1 -D render-out
           ls -la render-out
+
       - name: commit it
         run: |
-          git config user.name "kael-frames"
-          git config user.email "actions@users.noreply.github.com"
+          git config user.name 'kael-frames'
+          git config user.email 'actions@users.noreply.github.com'
           git add -f render-out
-          git commit -m "render-out: the scene 1 encode, temporary, repo is deleted after this" || exit 0
+          git commit -m 'render-out: the scene 1 encode, temporary, repo is deleted after this' || exit 0
           git push origin HEAD:main
