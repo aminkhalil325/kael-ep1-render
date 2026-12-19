@@ -26,6 +26,12 @@ export type CharSpec = {
   eyes: Eyes; mouth: Mouth; brow: number; look?: number;
   tint?: string; sweat?: boolean; steam?: boolean; ears?: boolean;
   armL: number; armR: number; legL: number; legR: number;
+  /** seated: thighs forward, shins to the soles, coat over the lap; pair with bodyY to drop the body onto the seat */
+  sitting?: boolean;
+  /** draw the seated legs with the kit's seatLeg (mongol.ts) instead of the inline bench legs, to compare them */
+  seatLegArt?: boolean;
+  /** the seat drawn into the card, under a seated body: wood colour */
+  benchCol?: string;
   propR?: Prop; propL?: Prop; pack?: string; scarf?: string; blanket?: string; starry?: boolean; chewPh?: number;
   // Albert's kit: the cloud of hair, white brows, walrus mustache, nose, eye bags, tweed jacket, sandals
   hair?: 'albert'; hairPh?: number; float?: number; browCol?: string; walrus?: boolean; nose?: boolean; bags?: boolean;
@@ -76,7 +82,9 @@ export const charTexture = (s: CharSpec) => {
   // painted at 2x so the lines stay crisp and dark when a character is close to the lens
   const c = document.createElement('canvas'); c.width = CW * 2; c.height = CH * 2;
   const g = c.getContext('2d')!;
-  g.scale(2, 2); g.translate(OX, OY);
+  // no OX/OY translate here: drawChar already draws in card coordinates, and translating as well pushed the card
+  // 112 px down the canvas and cut its bottom 112 px off, which is where a seated figure's bench and feet live.
+  g.scale(2, 2);
   drawChar(g, n);
   const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 4;
   cache.set(key, { tex, used: frameNo });
@@ -728,7 +736,7 @@ function drawCharInner(g: CanvasRenderingContext2D, s: CharSpec) {
     const lx = (x - 128) * (1 - sq * 0.5), ly = (y - 300) * (1 + sq);
     return [128 + bx + lx * Math.cos(lean) - ly * Math.sin(lean), 300 + by0 + lx * Math.sin(lean) + ly * Math.cos(lean)];
   };
-  for (const [hx, a] of (s.mounted || s.tail !== undefined ? [] : [[117, s.legL], [139, s.legR]]) as [number, number][]) {
+  for (const [hx, a] of (s.mounted || s.sitting || s.tail !== undefined ? [] : [[117, s.legL], [139, s.legR]]) as [number, number][]) {
     g.strokeStyle = LINE; g.lineWidth = LOOK === 'locked' ? 8.5 : 7;
     const side = hx < 128 ? -1 : 1;
     const lb = (s.legBend ?? (LOOK === 'locked' ? 7 : 4)) * side;
@@ -1147,6 +1155,55 @@ function drawCharInner(g: CanvasRenderingContext2D, s: CharSpec) {
   }
   if (isDeel(s) && !s.back) mongolOver(g, s, LINE);
   if (s.mounted) seatLeg(g, s, LINE, s.seatDir ?? 1);
+  // seated: thighs forward from the hips, shins down to the soles, and her coat over the lap. The soles stay on the
+  // same floor line as a standing figure, so the card still plants on the ground and only the body drops (bodyY).
+  if (s.sitting) {
+    // Measured in the card (SitCard composition): this character's coat hem sits ~20 px above the ground line, so her
+    // legs are 132 card px and her hips are at card 300 = 0.64 m. A seated read in these proportions is a perch on a
+    // stool at hip height with the shins hanging, not a deep chair: the body stays where it is and only the legs bend.
+    const hipY = 300 + (s.bodyY ?? 0);
+    const seat = hipY + 8;
+    // 1. the stool, in the card, under her
+    g.fillStyle = s.benchCol ?? '#6B4A32'; g.strokeStyle = LINE; g.lineWidth = 5;
+    // The seat is drawn wider than her hips on purpose: at her camera the card is a billboard and anything that only
+    // reaches her silhouette is hidden by her own painted body. The seat has to show either side of her, and the legs
+    // have to stand outside her outline, or she reads as standing on two sticks. (ID pass, frame 520.)
+    g.beginPath(); g.roundRect(24, seat, 208, 15, 3); g.fill(); g.stroke();
+    g.lineWidth = 11;
+    g.beginPath(); g.moveTo(38, seat + 15); g.lineTo(38, 430); g.stroke();
+    g.beginPath(); g.moveTo(218, seat + 15); g.lineTo(218, 430); g.stroke();
+    g.lineWidth = 6; g.beginPath(); g.moveTo(38, 400); g.lineTo(218, 400); g.stroke();
+    // 2. thighs level on the seat, shins hanging, feet clear of the floor. One function with the rider's leg
+    // (mongol.ts seatLeg), different art: same skeleton, no stirrup.
+    for (const side of [-1, 1] as number[]) {
+      seatLeg(g, s, LINE, side, {
+        art: 'bench',
+        hip: [128 + side * 8, hipY - 2],
+        knee: [128 + side * 38, seat + 4],
+        foot: [128 + side * 38 + side * 3, 404],
+      });
+    }
+    // 3. her coat over the lap
+    g.fillStyle = s.coat; g.strokeStyle = LINE; g.lineWidth = 5;
+    g.beginPath();
+    g.moveTo(96, hipY - 26);
+    g.quadraticCurveTo(128, hipY + 10, 160, hipY - 26);
+    g.lineTo(158, hipY - 40);
+    g.quadraticCurveTo(128, hipY - 6, 98, hipY - 40);
+    g.closePath(); g.fill(); g.stroke();
+    // 4. the drawing on the lap, under her hands. It sits on the thighs, not at her chest: at chest height she reads as
+    // standing and holding a page however well the seat is solved.
+    g.save(); g.translate(92, hipY + 12); g.rotate(-0.06);
+    g.fillStyle = '#E6D8B8'; g.strokeStyle = LINE; g.lineWidth = 3;
+    g.beginPath(); g.roundRect(0, 0, 50, 62, 3); g.fill(); g.stroke();
+    g.strokeStyle = '#3A2A1E'; g.lineWidth = 2;
+    g.beginPath(); g.moveTo(11, 54); g.lineTo(11, 34); g.quadraticCurveTo(25, 22, 39, 34); g.lineTo(39, 54); g.stroke();
+    for (const [x, h] of [[12, 9], [22, 13], [32, 9]] as [number, number][]) {
+      g.beginPath(); g.rect(x, 11, 5, h); g.stroke();
+      g.beginPath(); g.moveTo(x - 2, 11); g.lineTo(x + 2.5, 5); g.lineTo(x + 7, 11); g.stroke();
+    }
+    g.restore();
+  }
   if (s.outfit === 'corsican' && !s.back) {
     // puffed chemise sleeves at the shoulders
     for (const [x, k] of [[88, -1], [168, 1]] as [number, number][]) {
