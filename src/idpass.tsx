@@ -8,10 +8,9 @@ import React, { useMemo } from 'react';
 import * as THREE from 'three';
 import { useFrame } from '@react-three/fiber';
 
-const PALETTE = [
-  0xff2d55, 0x34c759, 0x0a84ff, 0xffd60a, 0xff9f0a, 0xbf5af2, 0x64d2ff, 0x30d158,
-  0xff375f, 0x5e5ce6, 0xac8e68, 0x00c7be, 0xff6482, 0x8e8e93, 0xd0d0d0, 0x7d5fff,
-];
+// Every object gets its own colour, not a colour from a short palette: red is pinned at 1 so an ID pixel can never be
+// confused with black, and the index lives in green and blue, which gives 65,535 distinct objects.
+const idColour = (i: number) => (1 << 16) | (((i >> 8) & 0xff) << 8) | (i & 0xff);
 
 const pathOf = (o: THREE.Object3D): string => {
   const parts: string[] = [];
@@ -32,7 +31,7 @@ export const IdPass: React.FC<{ frame?: number }> = ({ frame }) => {
       const key = pathOf(o);
       let mat = cache.get(key);
       if (!mat) {
-        const col = PALETTE[i++ % PALETTE.length];
+        const col = idColour(++i);
         mat = new THREE.MeshBasicMaterial({ color: col, toneMapped: false, fog: false });
         cache.set(key, mat);
         map['#' + col.toString(16).padStart(6, '0')] = key;
