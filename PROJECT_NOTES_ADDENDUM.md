@@ -29,3 +29,14 @@ The definition, which travels with the number:
 - **A reference:** the name appears in at least one other in-scope file as a whole identifier, anywhere in that file — code, comments, strings, imports, JSX. Generous on purpose: the unused count is a lower bound, and a stricter rule can only raise it.
 
 The older manifest figures, 432 / 339 / 93, belong to a tree neither side has reproduced. Keep them labelled as such and do not quote them as the project's count.
+
+## A number that came from a stale build is a guess, not a measurement
+
+Three false findings in one night came from the same cause: trusting a derived copy of the code instead of the thing
+the renderer actually ran. A compiled helper left over from before a patch produced a camera position that no longer
+existed, and it was reported as a live measurement and acted on.
+
+The rule: any claim about what the code does is read from the file the renderer actually compiled, in the same run,
+with that file's hash printed beside the claim. For a rendered frame that means the frame's own sha256 plus the hash
+of the source file it came from. For a number produced by a helper, the helper's compiled hash. If the hash cannot be
+printed, the number is not evidence.

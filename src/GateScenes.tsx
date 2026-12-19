@@ -77,11 +77,20 @@ const GROUP_BOX = unionBox([cardBox(KAEL, 1, 31, 434), cardBox(GUARD, 1, 31, 434
 // looking through a queue member's back at them. The camera now comes from the side of the line and the queue band is
 // named as a blocker, so the fit cannot put the lens inside it: the three are whole, the ground runs under their feet,
 // and the queue itself reads as a line going away behind them.
+// Every object between the lens and the three figures, named, because the last two attempts each fixed one and hit the
+// next: the queue (seven students on the line, z 3.6 to 10.5), the steps (four stone treads from z 1.5 down to -0.15,
+// rising 0.77 m, whose front edge is what filled the bottom half of the frame), the shut doors behind them with their
+// three iron bands (the dark bar across their chests), and the wall piers either side. The lens now stands on the
+// audience side of the queue and the steps, at z 3.0 which is short of the queue's first member, and the fit is on all
+// three cards together so nobody is clipped at an edge. The lift is 2.2 m above their feet because the instrument
+// (the fit's own boxes drawn through the renderer's projection) showed the lens sitting 0.7 m above the top tread:
+// the tread was then a surface the camera was level with, and it filled the bottom half of the frame.
 const QUEUE_BAND = { min: [-0.8, 0, 3.3] as V3, max: [2.8, 1.7, 10.8] as V3, name: 'the queue' };
-const GATE_FIT = { box: GROUP_BOX, fov: 44, headroom: 0.10, groundShare: 0.13, minCamAbove: 1.35, blockers: [QUEUE_BAND] };
-const THREE_A = fitSubject({ ...GATE_FIT, from: [5.60, 1.90, 4.30] });
-const THREE_B = fitSubject({ ...GATE_FIT, from: [5.45, 1.88, 4.05] });
-const THREE_C = fitSubject({ ...GATE_FIT, from: [5.30, 1.86, 3.80] });
+const STEP_EDGE = { min: [-7, 0, 1.3] as V3, max: [7, 0.9, 1.7] as V3, name: 'the front edge of the steps' };
+const GATE_FIT = { box: GROUP_BOX, fov: 44, headroom: 0.12, groundShare: 0.14, minCamAbove: 2.2, blockers: [QUEUE_BAND, STEP_EDGE] };
+const THREE_A = fitSubject({ ...GATE_FIT, from: [4.60, 2.20, 3.05] });
+const THREE_B = fitSubject({ ...GATE_FIT, from: [4.45, 2.18, 2.95] });
+const THREE_C = fitSubject({ ...GATE_FIT, from: [4.30, 2.16, 2.85] });
 
 // scene 7: he climbs the steps, a student laughs at the red shirt, he grips his stone, the guard asks who he is
 const KEYS7: Key[] = [
@@ -185,6 +194,7 @@ const tm2 = (col: string) => {
   return m;
 };
 
+const SHOW_FIT_BOXES = false; // TEMPORARY instrument: the boxes the fit was solved from, drawn where the renderer puts them
 const SceneBody: React.FC<{ t: number; keys: Key[]; actors: Actor[]; kingLit: number }> = ({ t, keys, actors, kingLit }) => {
   const c = camOf(keys, t), sd = sunDir();
   const camV = new THREE.Vector3(...c.p), lookV = new THREE.Vector3(...c.l);
@@ -208,6 +218,16 @@ const SceneBody: React.FC<{ t: number; keys: Key[]; actors: Actor[]; kingLit: nu
         shadow-camera-left={-sc} shadow-camera-right={sc} shadow-camera-top={sc} shadow-camera-bottom={-sc}
         shadow-camera-near={sDist - 150} shadow-camera-far={sDist + 150} shadow-bias={-0.0004} shadow-radius={2.5} />
       <GateSet t={t} cam={c.p} />
+      {SHOW_FIT_BOXES && [GROUP_BOX, cardBox(KAEL, 1, 31, 434), cardBox(GUARD, 1, 31, 434), cardBox(STUDENT, 1, 31, 434)].map((b, i) => {
+        const w = b.max[0] - b.min[0], h = b.max[1] - b.min[1], dd = b.max[2] - b.min[2];
+        const geo = new THREE.BoxGeometry(w, h, dd);
+        return (
+          <lineSegments key={'fb' + i} position={[(b.min[0] + b.max[0]) / 2, (b.min[1] + b.max[1]) / 2, (b.min[2] + b.max[2]) / 2]} geometry={new THREE.EdgesGeometry(geo)} renderOrder={9}>
+            <lineBasicMaterial color={i === 0 ? '#00FF88' : '#FF00CC'} depthTest={false} transparent />
+          </lineSegments>
+        );
+      })}
+
       <King lit={kingLit} />
       {actors.map((a) => <Char key={a.id} a={a} cam={c.p} />)}
       {actors.map((a) => (
@@ -260,20 +280,6 @@ export const GateVideo: React.FC = () => {
         <GateScene t={frame / GFPS} frame={frame} />
       </ThreeCanvas>
 
-    </AbsoluteFill>
-  );
-};
-
-export const TestVideo: React.FC = () => {
-  const frame = useCurrentFrame();
-  return (
-    <AbsoluteFill style={{ backgroundColor: '#10141c' }}>
-      <ThreeCanvas width={1080} height={1920} dpr={1} gl={{ antialias: false, preserveDrawingBuffer: true }} camera={{ fov: 40, position: [0, 2, 6] }} shadows>
-        {/* No Probe here: with the Probe on gCam8 mounted, this composition died with target-closed even with
-            scene 7's known-good scene body inside it. The Probe is a measurement overlay, not picture, so the
-            harness does not carry one. */}
-        <TestScene t={frame / GFPS} frame={frame} />
-      </ThreeCanvas>
     </AbsoluteFill>
   );
 };

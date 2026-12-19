@@ -9,7 +9,7 @@ import { SquareVideo, SFPS, SDUR } from './SquareScene';
 import { HomeVideo, HFPS, HDUR } from './HomeScene';
 import { StoneVideo, KFPS, KDUR } from './StoneScene';
 import { RoadVideo, RFPS, RDUR } from './RoadScene';
-import { GateVideo, TestVideo, GFPS, GDUR, TDUR } from './GateScenes';
+import { GateVideo, GFPS, GDUR } from './GateScenes';
 import { Episode, EPISODE_DURATION } from './episode/Episode';
 import { AbsoluteFill, useCurrentFrame } from 'remotion';
 import { ThreeCanvas } from '@remotion/three';
@@ -43,7 +43,6 @@ export const Root: React.FC = () => (
     <Composition id="Stone" component={StoneVideo} durationInFrames={Math.round(KDUR * KFPS)} fps={KFPS} width={1080} height={1920} />
     <Composition id="Road" component={RoadVideo} durationInFrames={Math.round(RDUR * RFPS)} fps={RFPS} width={1080} height={1920} />
     <Composition id="Gate" component={GateVideo} durationInFrames={Math.round(GDUR * GFPS)} fps={GFPS} width={1080} height={1920} />
-    <Composition id="Test" component={TestVideo} durationInFrames={Math.round(TDUR * GFPS)} fps={GFPS} width={1080} height={1920} />
     <Composition id="Episode" component={Episode} durationInFrames={EPISODE_DURATION} fps={30} width={1080} height={1920} />
     <Composition id="VillageB" component={VillageVideoB} durationInFrames={Math.round(VBDUR * VBFPS)} fps={VBFPS} width={1080} height={1920} />
     <Composition id="Market" component={MarketVideo} durationInFrames={Math.round(MDUR * MFPS)} fps={MFPS} width={1080} height={1920} />

@@ -52,7 +52,7 @@ export const MarketTableSet: React.FC<{ t: number; cam: V3 }> = ({ t, cam }) => 
     <mesh rotation={[-Math.PI / 2, 0, 0]} receiveShadow material={tm('mtdirt', dirtTex(), { rough: 0.96, color: '#C69A6A' })}>
       <planeGeometry args={[60, 60]} />
     </mesh>
-    <TrestleTable p={[0, vGround(0, 0), 0]} />
+    {/* BISECT: table removed to test whether it is what kills the renderer in Home past line 27 */}
     <Stall p={[-3.0, 0, -3.4]} yaw={Math.PI / 2 - 0.1} cloth="#B8442F" />
     <Stall p={[3.2, 0, -3.8]} yaw={-Math.PI / 2 + 0.08} cloth="#9C4A3A" />
     <Sacks p={[-1.9, 0, -2.2]} n={4} seed={3} />
