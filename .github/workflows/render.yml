@@ -15,12 +15,14 @@ on:
 
 jobs:
   chunk:
-    name: render chunk ${{ matrix.chunk }}
+    name: ${{ matrix.kind }} chunk ${{ matrix.chunk }}
     runs-on: ubuntu-latest
     timeout-minutes: 350
     strategy:
       fail-fast: false
       matrix:
+        # beauty and the ID/depth pass come out of one dispatch: same scene graph, same frames, one axis
+        kind: [beauty, id]
         chunk: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
     steps:
       - uses: actions/checkout@v4
@@ -54,25 +56,24 @@ jobs:
       - name: render chunk
         env:
           GL: swangle
-          CONCURRENCY: '4'
         run: |
-          PER=${{ github.event.inputs.chunk_frames }}
-          TOTAL_FRAMES=$(node -p "JSON.parse(require('fs').readFileSync('src/episode/timeline.generated.json','utf8')).totalFrames")
-          FROM=$(( ${{ matrix.chunk }} * PER ))
-          LAST=$(( TOTAL_FRAMES - 1 ))
-          TO=$(( FROM + PER - 1 ))
-          if [ "$TO" -gt "$LAST" ]; then TO=$LAST; fi
-          echo "chunk ${{ matrix.chunk }}: frames $FROM-$TO"
+          # boundaries come from the clock and snap to scene edges, so a stitch never cuts inside a scene
+          read FROM TO <<< "$(node tools/chunk_range.mjs ${{ matrix.chunk }} 16)"
+          echo "${{ matrix.kind }} chunk ${{ matrix.chunk }}: frames $FROM-$TO"
           mkdir -p out
-          npx remotion render Episode "out/chunk_${{ matrix.chunk }}.mp4" \
-            --frames="$FROM-$TO" \
-            --concurrency=1 \
-            --gl=swangle
+          if [ "${{ matrix.kind }}" = "id" ]; then
+            npx remotion render Episode "out/id_${{ matrix.chunk }}.mp4" \
+              --frames="$FROM-$TO" --scale=0.25 --concurrency=1 --gl=swangle \
+              --props='{"idPass":true}'
+          else
+            npx remotion render Episode "out/chunk_${{ matrix.chunk }}.mp4" \
+              --frames="$FROM-$TO" --concurrency=1 --gl=swangle
+          fi
 
       - uses: actions/upload-artifact@v4
         with:
-          name: chunk-${{ matrix.chunk }}
-          path: out/chunk_${{ matrix.chunk }}.mp4
+          name: ${{ matrix.kind }}-${{ matrix.chunk }}
+          path: out/${{ matrix.kind == 'id' && 'id' || 'chunk' }}_${{ matrix.chunk }}.mp4
           retention-days: 2
           if-no-files-found: error
 
