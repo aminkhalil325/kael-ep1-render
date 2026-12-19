@@ -17,6 +17,7 @@ import { VPAL, vGround } from './village';
 import { RoadSet } from './road';
 import { timingOf, sceneByN, sceneDur } from './episode/timeline';
 import { Probe, setProbeAnchors } from './probe';
+import { fitSubject, cardBox } from './fit';
 
 export const RFPS = 30;
 export const RDUR = sceneDur(6);
@@ -26,10 +27,13 @@ const SDUR = sceneByN(6).end - sceneByN(6).start;
 
 const KAEL: V3 = [0.2, vGround(0.2, -2.0), -2.0];
 
+// He is the subject of the walking shot: his own card, fitted, bearing kept.
+const WALK_A = fitSubject({ box: cardBox(KAEL, 1, 31, 434), fov: 48, from: [0.50, 1.28, 2.30] });
+
 type Key = { t: number; p: V3; l: V3; f: number; ap?: number; fd?: number; cut?: boolean };
 const KEYS: Key[] = [
   // shot 1: side tracking parallel to his steps (line 35)
-  { t: 0.0, p: [0.50, 1.28, 2.30], l: [0.20, 1.05, -3.0], f: 48, ap: 10, fd: 3.2 },
+  { t: 0.0, p: WALK_A.p, l: WALK_A.l, f: 48, ap: 10, fd: WALK_A.d },
   { t: vo(36), p: [1.00, 1.15, -1.85], l: [2.50, 0.72, -6.6], f: 46, ap: 11, fd: 2.6 },
   // shot 2: the ice box itself, a traveller's hand on the lid (line 36)
   { t: vo(36), cut: true, p: [1.30, 0.95, -4.20], l: [2.45, 0.72, -6.60], f: 44, ap: 11, fd: 2.2 },
