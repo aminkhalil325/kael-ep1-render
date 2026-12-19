@@ -66,7 +66,7 @@ const TABLE_B = fitSubject({ ...TABLE_FIT, fov: 41, from: [60.06, 1.02, 0.92] })
 const TABLE_W = fitSubject({ ...TABLE_FIT, fov: 50, from: [60.35, 1.46, 3.20] });
 
 type Key = { t: number; p: V3; l: V3; f: number; ap?: number; fd?: number; cut?: boolean };
-const KEYS: Key[] = [
+const KEYS_READING: Key[] = [
   // shot 1: he comes home with the announcement, over his shoulder on his father (line 25)
   { t: 0.0, p: [1.05, 1.42, 1.15], l: [0.15, 1.12, -1.9], f: 46, ap: 10, fd: 2.6 },
   // shot 2: push-in 8% as his father reads it (line 25)
@@ -85,6 +85,8 @@ const KEYS: Key[] = [
   { t: vo(29) + 3.2, cut: true, p: [60.95, 1.32, 2.85], l: [60.55, 1.26, 1.90], f: 42, ap: 11, fd: 1.6 },
   { t: SDUR, p: [60.99, 1.31, 2.76], l: [60.55, 1.26, 1.90], f: 41, ap: 11, fd: 1.5 },
 ];
+// as in Market: the keys are written in reading order, so the shot was being cut at the wrong instant.
+const KEYS: Key[] = (KEYS_READING as Key[]).map((k, i) => ({ k, i })).sort((a, b) => a.k.t - b.k.t || a.i - b.i).map((z) => z.k);
 const segStart = (t: number) => { let s = 0; for (let i = 0; i < KEYS.length; i++) if (KEYS[i].cut && t >= KEYS[i].t) s = i; return s; };
 const herm = (t: number, get: (k: Key) => number) => {
   const s0 = segStart(t);
