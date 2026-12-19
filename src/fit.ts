@@ -29,6 +29,10 @@ export type FitOpts = {
   groundShare?: number;     // frame fraction below the subject's base, default 0.16
   horizon?: number;         // frame fraction from the top where the ground horizon sits, default 0.30
   minDist?: number;         // never closer than this to the subject's centre, default 0.9
+  minCamY?: number;         // floor on the camera's height in world metres: use only where the ground is at 0
+  minCamAbove?: number;     // floor on the camera's height ABOVE THE SUBJECT'S OWN BASE, metres. This is the one to
+                            // use: the sets sit on ground that is metres above zero (the gate ground is at 2.2 m),
+                            // so an absolute floor is not a height, it is a coincidence.
   blockers?: Blocker[];     // scenery the camera must stay out of
   clearance?: number;       // how far outside a blocker the camera must sit, default 0.35
 };
@@ -152,9 +156,21 @@ export const fitSubject = (o: FitOpts): Fit => {
   let d = (dlo + dhi) / 2;
   let camY = camYFor(d);
 
-  // the camera must not sit in the ground or below the subject's base
-  const minCamY = baseY + 0.25;
-  if (camY < minCamY) { camY = minCamY; notes.push(`camera lifted to ${minCamY.toFixed(2)} m to stay above the ground`); }
+  // the camera must not sit in the ground or below the subject's base, and a shot that has to see over a counter is
+  // given a floor on its height; the distance is then re-solved so the top of the subject keeps its headroom.
+  const floorY = Math.max(baseY + 0.25, baseY + (o.minCamAbove ?? 0), o.minCamY ?? -Infinity);
+  if (camY < floorY) {
+    camY = floorY;
+    notes.push(o.minCamY !== undefined && floorY === o.minCamY
+      ? `camera lifted to ${camY.toFixed(2)} m to see over what is in front of the subject`
+      : `camera lifted to ${camY.toFixed(2)} m to stay above the ground`);
+    let lo = 0.25, hi = 400;
+    for (let i = 0; i < 70; i++) {
+      const mid = (lo + hi) / 2;
+      if (frac(Ptop, at(mid, camY), B).y < headroom) lo = mid; else hi = mid;
+    }
+    d = (lo + hi) / 2;
+  }
 
   if (d < minDist) { d = minDist; notes.push(`held at minDist ${minDist} m`); }
 
