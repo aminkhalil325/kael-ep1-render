@@ -68,9 +68,20 @@ const SDUR8 = sceneByN(8).end - sceneByN(8).start;
 // The gate shot has three subjects in it and two of them used to be cut by the frame edges: the group is one box, so
 // the frame is solved from all three cards together and the camera stands far enough back to hold them.
 const GROUP_BOX = unionBox([cardBox(KAEL, 1, 31, 434), cardBox(GUARD, 1, 31, 434), cardBox(STUDENT, 1, 31, 434)]);
-const THREE_A = fitSubject({ box: GROUP_BOX, fov: 44, from: [2.75, 1.42, 4.10] });
-const THREE_B = fitSubject({ box: GROUP_BOX, fov: 44, from: [2.62, 1.40, 3.85] });
-const THREE_C = fitSubject({ box: GROUP_BOX, fov: 44, from: [2.50, 1.38, 3.60] });
+// The gate shot used to sit level with the counter, so the counter filled the bottom of the frame and the three
+// figures read as faces over a plank. The camera is lifted to 2.7 m, which is above the counter, and the distance is
+// re-solved from there: the three cards are whole, their feet are in shot and the ground runs under them.
+// The gate stands on ground 2.2 m above zero, so the lift is expressed above the figures' own feet, not in world
+// metres: an absolute floor of 2.7 m put the lens half a metre off their ground and cut them at the waist.
+// The queue stands between the old camera and the three figures (its members run from z 3.6 to 10.5), so the lens was
+// looking through a queue member's back at them. The camera now comes from the side of the line and the queue band is
+// named as a blocker, so the fit cannot put the lens inside it: the three are whole, the ground runs under their feet,
+// and the queue itself reads as a line going away behind them.
+const QUEUE_BAND = { min: [-0.8, 0, 3.3] as V3, max: [2.8, 1.7, 10.8] as V3, name: 'the queue' };
+const GATE_FIT = { box: GROUP_BOX, fov: 44, headroom: 0.10, groundShare: 0.13, minCamAbove: 1.35, blockers: [QUEUE_BAND] };
+const THREE_A = fitSubject({ ...GATE_FIT, from: [5.60, 1.90, 4.30] });
+const THREE_B = fitSubject({ ...GATE_FIT, from: [5.45, 1.88, 4.05] });
+const THREE_C = fitSubject({ ...GATE_FIT, from: [5.30, 1.86, 3.80] });
 
 // scene 7: he climbs the steps, a student laughs at the red shirt, he grips his stone, the guard asks who he is
 const KEYS7: Key[] = [
@@ -248,6 +259,7 @@ export const GateVideo: React.FC = () => {
 
         <GateScene t={frame / GFPS} frame={frame} />
       </ThreeCanvas>
+
     </AbsoluteFill>
   );
 };
@@ -257,8 +269,9 @@ export const TestVideo: React.FC = () => {
   return (
     <AbsoluteFill style={{ backgroundColor: '#10141c' }}>
       <ThreeCanvas width={1080} height={1920} dpr={1} gl={{ antialias: false, preserveDrawingBuffer: true }} camera={{ fov: 40, position: [0, 2, 6] }} shadows>
-        <Probe cam={gCam8} dur={SDUR8} name="s8" />
-
+        {/* No Probe here: with the Probe on gCam8 mounted, this composition died with target-closed even with
+            scene 7's known-good scene body inside it. The Probe is a measurement overlay, not picture, so the
+            harness does not carry one. */}
         <TestScene t={frame / GFPS} frame={frame} />
       </ThreeCanvas>
     </AbsoluteFill>

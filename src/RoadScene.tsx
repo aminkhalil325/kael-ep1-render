@@ -31,7 +31,10 @@ const KAEL: V3 = [0.2, vGround(0.2, -2.0), -2.0];
 const WALK_A = fitSubject({ box: cardBox(KAEL, 1, 31, 434), fov: 48, from: [0.50, 1.28, 2.30] });
 // The lantern post stands at [-2.6, ·, -5.0]; the shot is solved from the post and its lamp together, so the camera
 // stands off the post's axis instead of looking up its line.
-const LANT_BOX = boxAt([-2.6, 0, -5.0], [0.35, 2.3, 0.35]);
+// The decision for this shot: the lantern is the subject. It is the marker on the road out, so it is lit, and the
+// frame is solved from the lamp and the top of its post together, not from the post's whole length (which made the
+// pole the subject and the lamp a detail on it).
+const LANT_BOX = { min: [-2.95, 1.15, -5.35] as V3, max: [-1.75, 2.35, -4.65] as V3 };
 const LANT_A = fitSubject({ box: LANT_BOX, fov: 46, from: [-1.10, 1.20, -2.25] });
 const LANT_B = fitSubject({ box: LANT_BOX, fov: 46, from: [-1.00, 1.24, -2.20] });
 

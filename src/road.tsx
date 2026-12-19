@@ -47,9 +47,18 @@ export const LanternPost: React.FC<{ p: V3; lit?: number }> = ({ p, lit = 1 }) =
       <mesh material={wood} position={[0, 1.1, 0]} castShadow><cylinderGeometry args={[0.06, 0.075, 2.2, 8]} /></mesh>
       <mesh material={wood} position={[0.28, 2.14, 0]} rotation={[0, 0, Math.PI / 2]} castShadow><cylinderGeometry args={[0.04, 0.04, 0.6, 6]} /></mesh>
       <mesh material={iron} position={[0.54, 1.86, 0]}><boxGeometry args={[0.03, 0.5, 0.03]} /></mesh>
-      <mesh material={iron} position={[0.54, 1.58, 0]}><boxGeometry args={[0.24, 0.3, 0.24]} /></mesh>
-      <mesh position={[0.54, 1.58, 0]}><boxGeometry args={[0.18, 0.22, 0.18]} /><meshBasicMaterial color="#FFC069" transparent opacity={0.55 * lit} /></mesh>
-      <pointLight position={[0.54, 1.58, 0]} intensity={1.6 * lit} distance={6} color="#FFB25A" />
+      {/* the case was a closed iron box with the lit pane inside it, which is why the lantern rendered as a black
+          block in daylight: the glow was sealed in. The case is now four corner bars and two caps, so the pane is
+          visible through it, and there is a halo around the flame so it reads at a distance. */}
+      <mesh material={iron} position={[0.42, 1.58, 0]}><boxGeometry args={[0.035, 0.34, 0.035]} /></mesh>
+      <mesh material={iron} position={[0.66, 1.58, 0]}><boxGeometry args={[0.035, 0.34, 0.035]} /></mesh>
+      <mesh material={iron} position={[0.54, 1.58, -0.12]}><boxGeometry args={[0.035, 0.34, 0.035]} /></mesh>
+      <mesh material={iron} position={[0.54, 1.58, 0.12]}><boxGeometry args={[0.035, 0.34, 0.035]} /></mesh>
+      <mesh material={iron} position={[0.54, 1.76, 0]}><boxGeometry args={[0.26, 0.04, 0.26]} /></mesh>
+      <mesh material={iron} position={[0.54, 1.41, 0]}><boxGeometry args={[0.26, 0.04, 0.26]} /></mesh>
+      <mesh position={[0.54, 1.58, 0]}><boxGeometry args={[0.17, 0.28, 0.17]} /><meshBasicMaterial color="#FFE7B0" transparent opacity={0.95 * lit} /></mesh>
+      <mesh position={[0.54, 1.58, 0]}><sphereGeometry args={[0.34, 12, 10]} /><meshBasicMaterial color="#FFB25A" transparent opacity={0.22 * lit} depthWrite={false} /></mesh>
+      <pointLight position={[0.54, 1.58, 0]} intensity={2.4 * lit} distance={7} color="#FFB25A" />
     </group>
   );
 };
