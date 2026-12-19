@@ -68,9 +68,12 @@ const TABLE_W = fitSubject({ ...TABLE_FIT, fov: 50, from: [60.35, 1.46, 3.20] })
 type Key = { t: number; p: V3; l: V3; f: number; ap?: number; fd?: number; cut?: boolean };
 const KEYS_READING: Key[] = [
   // shot 1: he comes home with the announcement, over his shoulder on his father (line 25)
-  { t: 0.0, p: [1.05, 1.42, 1.15], l: [0.15, 1.12, -1.9], f: 46, ap: 10, fd: 2.6 },
+  // hand-placed front-on: the card is about 2.4 m of ink, so a full figure needs about 5 m, not the 2 m that filled the
+  // frame with a head. The push-in that follows is 8% of that distance, so the move stays a push and not a cut.
+  { t: 0.0, p: [-1.75, 1.52, 1.75], l: [0.15, 1.05, -2.00], f: 44, ap: 10, fd: 4.2 },
   // shot 2: push-in 8% as his father reads it (line 25)
-  { t: vo(26), p: [0.95, 1.38, 0.95], l: [0.20, 1.10, -1.9], f: 48, ap: 10, fd: 2.4 },
+  // the push-in's end: the same front-on line, 4.9 m instead of 5.1 m.
+  { t: vo(26), p: [-1.60, 1.50, 1.60], l: [0.15, 1.05, -2.00], f: 44, ap: 10, fd: 4.0 },
   // shot 2b: cut to his father's hand on his own tools (line 26)
   { t: vo(26) + 0.9, cut: true, p: BENCH_A.p, l: BENCH_A.l, f: 44, ap: 11, fd: BENCH_A.d },
   // shot 3: time cut to the morning, the tools out on the market table (line 27)
@@ -119,6 +122,7 @@ const Setup: React.FC<{ t: number }> = ({ t }) => {
   scene.environmentIntensity = 0.15;
   const c = hCam(t), cam = camera as THREE.PerspectiveCamera;
   cam.position.set(...c.p); cam.up.set(0, 1, 0); cam.lookAt(...c.l); cam.near = 0.05; cam.far = 6000; cam.fov = c.f; cam.updateProjectionMatrix();
+  console.log('LIVEHOME t=' + t.toFixed(2) + ' p=' + c.p.map((v) => v.toFixed(2)).join(',') + ' l=' + c.l.map((v) => v.toFixed(2)).join(',') + ' f=' + c.f.toFixed(1) + ' dad=' + DAD.map((v) => v.toFixed(2)).join(','));
   return null;
 };
 
