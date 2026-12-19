@@ -82,7 +82,9 @@ export const charTexture = (s: CharSpec) => {
   // painted at 2x so the lines stay crisp and dark when a character is close to the lens
   const c = document.createElement('canvas'); c.width = CW * 2; c.height = CH * 2;
   const g = c.getContext('2d')!;
-  g.scale(2, 2); g.translate(OX, OY);
+  // no OX/OY translate here: drawChar already draws in card coordinates, and translating as well pushed the card
+  // 112 px down the canvas and cut its bottom 112 px off, which is where a seated figure's bench and feet live.
+  g.scale(2, 2);
   drawChar(g, n);
   const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 4;
   cache.set(key, { tex, used: frameNo });

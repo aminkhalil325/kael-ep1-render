@@ -52,7 +52,7 @@ const Char: React.FC<{ a: Actor; cam: V3 }> = ({ a, cam }) => {
   const side = lightSide(a.pos, cam, 1.4 * s);   // the baked face and body shade go on the side away from the strongest light
   const tex = charTexture(side ? { ...a.spec, shadeSide: (side > 0 ? -1 : 1) as 1 | -1 } : a.spec);
   const w = (CW / PX) * s, h = (CH / PX) * s;
-  const feet = ((CH - (CANVAS_OY + FEET)) / PX) * s;
+  const feet = ((CH - FEET) / PX) * s;   // soles are drawn at card FEET now that charTexture does not translate
   // seen from above, lean the card back toward the lens so the figure still reads (pivot at the feet); capped inside the boat
   const pitch = Math.atan2(cam[1] - (a.pos[1] + 0.9), Math.hypot(cam[0] - a.pos[0], cam[2] - a.pos[2]));
   const tilt = a.deck === 'boat' ? 0 : clamp((pitch - 0.25) * 0.75, 0, 0.06);
