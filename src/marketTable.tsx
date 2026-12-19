@@ -45,17 +45,33 @@ export const TrestleTable: React.FC<{ p: V3 }> = ({ p }) => {
   );
 };
 
-export const MarketTableSet: React.FC<{ t: number; cam: V3 }> = ({ t, cam }) => (
-  <group position={MARKET_AT}>
-    <VSky t={t} cam={cam} />
-    <FarHills />
-    <mesh rotation={[-Math.PI / 2, 0, 0]} receiveShadow material={tm('mtdirt', dirtTex(), { rough: 0.96, color: '#C69A6A' })}>
-      <planeGeometry args={[60, 60]} />
-    </mesh>
-    {/* BISECT: table removed to test whether it is what kills the renderer in Home past line 27 */}
-    <Stall p={[-3.0, 0, -3.4]} yaw={Math.PI / 2 - 0.1} cloth="#B8442F" />
-    <Stall p={[3.2, 0, -3.8]} yaw={-Math.PI / 2 + 0.08} cloth="#9C4A3A" />
-    <Sacks p={[-1.9, 0, -2.2]} n={4} seed={3} />
-    <Dust t={t} />
-  </group>
-);
+// INSTRUMENT: every piece of the market half logs its entry and its exit as it renders. A piece that prints its entry
+// and never its exit is the one that hangs the renderer, named in one run instead of by removing pieces one at a time.
+const TRACE = true; // set false to silence; the browser bundle does not inline custom env vars, so this is a constant
+const step = <P,>(name: string, C: React.FC<P>, props: P): React.ReactElement => {
+  if (!TRACE) return React.createElement(C, props as any);
+  console.log('ENTER ' + name);
+  const el = (C as any)(props) as React.ReactElement;
+  console.log('EXIT ' + name);
+  return el;
+};
+
+export const MarketTableSet: React.FC<{ t: number; cam: V3 }> = ({ t, cam }) => {
+  console.log('ENTER MarketTableSet');
+  const out = (
+    <group position={MARKET_AT}>
+      {step('VSky', VSky as any, { t, cam })}
+      {step('FarHills', FarHills as any, {})}
+      <mesh rotation={[-Math.PI / 2, 0, 0]} receiveShadow material={tm('mtdirt', dirtTex(), { rough: 0.96, color: '#C69A6A' })}>
+        <planeGeometry args={[60, 60]} />
+      </mesh>
+      {step('TrestleTable', TrestleTable as any, { p: [0, vGround(0, 0), 0] })}
+      {step('Stall A', Stall as any, { p: [-3.0, 0, -3.4], yaw: Math.PI / 2 - 0.1, cloth: '#B8442F' })}
+      {step('Stall B', Stall as any, { p: [3.2, 0, -3.8], yaw: -Math.PI / 2 + 0.08, cloth: '#9C4A3A' })}
+      {step('Sacks', Sacks as any, { p: [-1.9, 0, -2.2], n: 4, seed: 3 })}
+      {step('Dust', Dust as any, { t })}
+    </group>
+  );
+  console.log('EXIT MarketTableSet');
+  return out;
+};

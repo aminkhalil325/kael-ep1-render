@@ -131,6 +131,16 @@ const blobTex = () => {
 };
 
 export const HomeScene: React.FC<{ t: number; frame: number }> = ({ t, frame }) => {
+  React.useEffect(() => {
+    console.log('COMMITTED frame ' + frame);
+    requestAnimationFrame(() => console.log('FIRST RAF AFTER COMMIT frame ' + frame));
+    setTimeout(() => console.log('500ms AFTER COMMIT frame ' + frame), 500);
+    const cv = document.querySelector('canvas');
+    if (cv) {
+      cv.addEventListener('webglcontextlost', () => console.log('WEBGL CONTEXT LOST frame ' + frame), false);
+      console.log('CANVAS ' + cv.width + 'x' + cv.height + ' frame ' + frame);
+    }
+  }, [frame]);
   setFrame(frame);
   setLook('locked', false);
   const c = hCam(t), sd = sunDir();
@@ -158,7 +168,9 @@ export const HomeScene: React.FC<{ t: number; frame: number }> = ({ t, frame }) 
   setProbeAnchors([...homeActors, ...marketActors].map((a) => ({ name: a.id, pos: a.pos as number[] })));
 
   const card: CardLight[] = [{ dir: sd, col: VPAL.sun, i: VPAL.sunI * 1.12, rim: 0 }];
-  setCardLights(card, { amb: VPAL.amb, ambI: VPAL.ambI, at: KAEL, level: 1.3 / VPAL.exp });
+  // the card lights follow the half of the scene that is on screen: anchored at the home mark while the market half
+  // was mounted, every market card was lit from 60 m away, which is where this composition died.
+  setCardLights(card, { amb: VPAL.amb, ambI: VPAL.ambI, at: actors[0].pos, level: 1.3 / VPAL.exp });
   setRimLights([{ dir: sd, col: VPAL.sun, s: VPAL.sunI * 0.15, shadow: false }]);
 
   return (
@@ -173,7 +185,9 @@ export const HomeScene: React.FC<{ t: number; frame: number }> = ({ t, frame }) 
         shadow-mapSize-width={2048} shadow-mapSize-height={2048} shadow-normalBias={0.02}
         shadow-camera-left={-sc} shadow-camera-right={sc} shadow-camera-top={sc} shadow-camera-bottom={-sc}
         shadow-camera-near={sDist - 150} shadow-camera-far={sDist + 150} shadow-bias={-0.0004} shadow-radius={2.5} />
-      <HomeYard t={t} cam={c.p} />
+      {/* the two halves of this scene are two places: only the one on screen is mounted. With both in the scene the
+          software renderer dies at frame capture, the same family of failure as mounting the market half too early. */}
+      {!morning && <HomeYard t={t} cam={c.p} />}
       {/* The market half of scene 4 is only on screen after line 27. Mounting it always is what crashed the
           headless renderer with "target-closed" at every frame of this composition, including the home half. */}
       {morning && <MarketTableSet t={t} cam={c.p} />}

@@ -26,7 +26,7 @@ for (const hero of (HEROES.length ? HEROES : [''])) {
   for (const f of frames) {
     log('rendering frame', f, hero);
     const output = path.join(root, 'out/stills', `${prefix}${hero}_${f}.jpg`);
-    try { await renderStill({ serveUrl, composition, frame: Number(f), output, inputProps, imageFormat: 'jpeg', jpegQuality: 92, scale: Number(process.env.SCALE || 1), chromiumOptions: { gl: GL }, timeoutInMilliseconds: 180000 });
+    try { await renderStill({ serveUrl, composition, frame: Number(f), output, inputProps, imageFormat: 'jpeg', jpegQuality: 92, scale: Number(process.env.SCALE || 1), chromiumOptions: { gl: GL }, timeoutInMilliseconds: 180000, onBrowserLog: (l) => console.log('BROWSER', l.type, String(l.text).slice(0, 200)) });
     log('wrote', output); } catch (e) { console.log('RENDER ERROR:', e && e.message ? e.message : e); console.log((e && e.stack ? e.stack : '').split('\n').slice(0,12).join('\n')); process.exit(1); }
   }
 }
