@@ -194,7 +194,7 @@ const tm2 = (col: string) => {
   return m;
 };
 
-const SHOW_FIT_BOXES = false; // TEMPORARY instrument: the boxes the fit was solved from, drawn where the renderer puts them
+const SHOW_FIT_BOXES = false;
 const SceneBody: React.FC<{ t: number; keys: Key[]; actors: Actor[]; kingLit: number }> = ({ t, keys, actors, kingLit }) => {
   const c = camOf(keys, t), sd = sunDir();
   const camV = new THREE.Vector3(...c.p), lookV = new THREE.Vector3(...c.l);

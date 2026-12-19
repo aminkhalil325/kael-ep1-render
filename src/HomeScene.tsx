@@ -19,6 +19,7 @@ import { MarketTableSet, MARKET_AT } from './marketTable';
 import { timingOf, sceneByN, sceneDur } from './episode/timeline';
 import { Probe, setProbeAnchors } from './probe';
 import { fitSubject, boxAt, unionBox, cardBox } from './fit';
+import { FitBoxes } from './fitboxes';
 
 export const HFPS = 30;
 export const HDUR = sceneDur(4);
@@ -205,6 +206,7 @@ export const HomeScene: React.FC<{ t: number; frame: number }> = ({ t, frame }) 
           <meshBasicMaterial map={blobTex()} color="#1A0E38" transparent opacity={0.6} depthWrite={false} />
         </mesh>
       ))}
+      <FitBoxes boxes={morning ? [TABLE_BOX, cardBox(DAD_M, 1.14, 31, 434)] : [BENCH_BOX]} />
       <LightPost fd={c.fd} ap={c.ap} bloom={0.16} expo={VPAL.exp} metal={1.0} />
     </>
   );

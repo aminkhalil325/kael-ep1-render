@@ -47,7 +47,10 @@ const VEND: V3 = [-3.0, vGround(-3.0, -5.9), -5.9];
 // The caravan is the subject of the opening shot, so the shot is solved from the cart's own box: 2.4 m of cart and
 // banner, fitted to 72% of frame with the ground's horizon in the upper third. The camera keeps the bearing the shot
 // was written with (from the near kerb, slightly to its left) and its distance and height come out of the fit.
-const CART_BOX = boxAt([1.2, 0, -13.5], [1.2, 2.6, 1.7]);
+// the cart's real extents, read off market.tsx rather than guessed: wheels to +/-1.27 across, the bed 1.3 deep, the
+// banner pole to 2.7 m and the banner itself to 2.8. The old box was 3.4 m deep and 2.6 tall, so the fit was fitting
+// empty space in front of the cart and a little air above it.
+const CART_BOX = { min: [-0.07, 0, -14.3] as V3, max: [2.47, 2.8, -12.7] as V3 };
 const CART_A = fitSubject({ box: CART_BOX, fov: 46, from: [0.65, 0.48, -6.6] });
 const CART_B = fitSubject({ box: CART_BOX, fov: 46, from: [0.85, 0.50, -8.2] });
 

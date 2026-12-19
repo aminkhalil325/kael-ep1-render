@@ -203,8 +203,8 @@ export const fitSubject = (o: FitOpts): Fit => {
   };
   for (let i = 0; i < 6; i++) {
     const w = widestAt(d);
-    if (w <= 0.92) break;
-    d *= Math.min(w / 0.92, 2);
+    if (w <= 0.86) break;
+    d *= Math.min(w / 0.86, 2);
     if (i === 0) notes.push('pushed back so every corner of the subject is inside the frame width');
   }
 

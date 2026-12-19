@@ -417,7 +417,8 @@ export const VillageSceneB: React.FC<{ t: number; frame: number; cast?: SceneCas
         shadow-camera-left={-sc} shadow-camera-right={sc} shadow-camera-top={sc} shadow-camera-bottom={-sc}
         shadow-camera-near={sDist - 150} shadow-camera-far={sDist + 150} shadow-bias={-0.0004} shadow-radius={2.5} />
       {inRoom && <Room />}
-      <FitBoxes boxes={[cardBox(MOM_IN, HER_S, HER_TOP_ROW, HER_SUPPORT_ROW, { CW, CH, PX, FEET, CARD_X: CARD_FOOT_X })]} />
+      {/* her card is the box for the interior shots; the lane shots are framed on him, so both are drawn */}
+      <FitBoxes boxes={[cardBox(MOM_IN, HER_S, HER_TOP_ROW, HER_SUPPORT_ROW, { CW, CH, PX, FEET, CARD_X: CARD_FOOT_X }), cardBox([1.35, 0, -1.2], 1, 31, 434)]} />
       {!inRoom && <VillageSetB t={t} cam={c.p} />}
       {/* the drawing is a prop of the two shots that are about it: the insert on line 1 and her hands on lines 5-6.
           In the well shot it would hang in the air beside the well, attached to nothing. */}

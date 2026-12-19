@@ -5,7 +5,7 @@ import React from 'react';
 import * as THREE from 'three';
 import type { Box } from './fit';
 
-export const SHOW_FIT_BOXES = true; // one switch for the whole eight-scene pass
+export const SHOW_FIT_BOXES = false; // the pass is over: the instrument comes off for the eight pictures
 
 export const FitBoxes: React.FC<{ boxes: Box[]; on?: boolean }> = ({ boxes, on = SHOW_FIT_BOXES }) => {
   if (!on) return null;
