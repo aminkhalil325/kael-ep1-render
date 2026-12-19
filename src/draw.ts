@@ -68,7 +68,7 @@ export const CW = 448, CH = 576, OX = 96, OY = 112;
 export const FEET = 300 + 128 + 4; // body-space y of the soles, standing
 // A seated card does not touch the ground at the standing sole row: its bench legs reach card 430 and her boots hang
 // at 404. Placing a seated card by FEET buries its seat and legs under the floor, which is what frame 520 showed.
-export const SEAT_GROUND = 430; // body-space y of the bench legs, seated
+export const SEAT_GROUND = 505; // measured: lowest ink row of the seated card (bench legs), 2x card / 2
 export const PX = 220; // canvas px per world unit
 const cache = new Map<string, { tex: THREE.CanvasTexture; used: number }>();
 let frameNo = 0;
