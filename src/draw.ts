@@ -1163,11 +1163,14 @@ function drawCharInner(g: CanvasRenderingContext2D, s: CharSpec) {
     const seat = hipY + 8;
     // 1. the stool, in the card, under her
     g.fillStyle = s.benchCol ?? '#6B4A32'; g.strokeStyle = LINE; g.lineWidth = 5;
-    g.beginPath(); g.roundRect(52, seat, 152, 13, 3); g.fill(); g.stroke();
-    g.lineWidth = 10;
-    g.beginPath(); g.moveTo(66, seat + 13); g.lineTo(66, 430); g.stroke();
-    g.beginPath(); g.moveTo(190, seat + 13); g.lineTo(190, 430); g.stroke();
-    g.lineWidth = 5; g.beginPath(); g.moveTo(66, 392); g.lineTo(190, 392); g.stroke();
+    // The seat is drawn wider than her hips on purpose: at her camera the card is a billboard and anything that only
+    // reaches her silhouette is hidden by her own painted body. The seat has to show either side of her, and the legs
+    // have to stand outside her outline, or she reads as standing on two sticks. (ID pass, frame 520.)
+    g.beginPath(); g.roundRect(24, seat, 208, 15, 3); g.fill(); g.stroke();
+    g.lineWidth = 11;
+    g.beginPath(); g.moveTo(38, seat + 15); g.lineTo(38, 430); g.stroke();
+    g.beginPath(); g.moveTo(218, seat + 15); g.lineTo(218, 430); g.stroke();
+    g.lineWidth = 6; g.beginPath(); g.moveTo(38, 400); g.lineTo(218, 400); g.stroke();
     // 2. thighs level on the seat, shins hanging, feet clear of the floor. One function with the rider's leg
     // (mongol.ts seatLeg), different art: same skeleton, no stirrup.
     for (const side of [-1, 1] as number[]) {
@@ -1186,8 +1189,9 @@ function drawCharInner(g: CanvasRenderingContext2D, s: CharSpec) {
     g.lineTo(158, hipY - 40);
     g.quadraticCurveTo(128, hipY - 6, 98, hipY - 40);
     g.closePath(); g.fill(); g.stroke();
-    // 4. the drawing on the lap, under her hands
-    g.save(); g.translate(96, hipY - 66); g.rotate(-0.08);
+    // 4. the drawing on the lap, under her hands. It sits on the thighs, not at her chest: at chest height she reads as
+    // standing and holding a page however well the seat is solved.
+    g.save(); g.translate(92, hipY + 12); g.rotate(-0.06);
     g.fillStyle = '#E6D8B8'; g.strokeStyle = LINE; g.lineWidth = 3;
     g.beginPath(); g.roundRect(0, 0, 50, 62, 3); g.fill(); g.stroke();
     g.strokeStyle = '#3A2A1E'; g.lineWidth = 2;
