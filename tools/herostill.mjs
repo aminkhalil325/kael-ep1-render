@@ -26,7 +26,7 @@ for (const hero of (HEROES.length ? HEROES : [''])) {
   for (const f of frames) {
     log('rendering frame', f, hero);
     const output = path.join(root, 'out/stills', `${prefix}${hero}_${f}.jpg`);
-    await renderStill({ serveUrl, composition, frame: Number(f), output, inputProps, imageFormat: 'jpeg', jpegQuality: 92, chromiumOptions: { gl: GL }, timeoutInMilliseconds: 180000 });
+    await renderStill({ serveUrl, composition, frame: Number(f), output, inputProps, imageFormat: 'jpeg', jpegQuality: 92, scale: Number(process.env.SCALE || 1), chromiumOptions: { gl: GL }, timeoutInMilliseconds: 180000 });
     log('wrote', output);
   }
 }
