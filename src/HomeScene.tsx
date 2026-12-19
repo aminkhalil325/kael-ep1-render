@@ -18,6 +18,7 @@ import { HomeYard } from './home';
 import { MarketTableSet, MARKET_AT } from './marketTable';
 import { timingOf, sceneByN, sceneDur } from './episode/timeline';
 import { Probe, setProbeAnchors } from './probe';
+import { fitSubject, boxAt, unionBox } from './fit';
 
 export const HFPS = 30;
 export const HDUR = sceneDur(4);
@@ -44,6 +45,18 @@ const MOTHER_SPEC: CharSpec = {
   eyes: 'arc', mouth: 'line', brow: -0.1, look: 0.15,
 };
 
+// The bench with the tools on it is the subject of this shot, and the yard wall and the bench are named as blockers so
+// the camera cannot be solved into either of them. The market table shot is solved from the table's own box the same way.
+const BENCH_BOX = unionBox([boxAt([-1.7, 0, -2.4], [0.95, 0.95, 0.6]), boxAt([-1.1, 0, -1.5], [0.55, 1.15, 0.45])]);
+const HOME_BLOCKERS = [
+  { min: [-6, 0, -3.6] as V3, max: [6, 3.2, -2.7] as V3, name: 'the yard wall' },
+  { min: [-2.7, 0, -3.0] as V3, max: [-0.7, 1.0, -1.8] as V3, name: 'the bench' },
+];
+const BENCH_A = fitSubject({ box: BENCH_BOX, fov: 44, from: [-0.35, 0.98, 0.30], blockers: HOME_BLOCKERS });
+const TABLE_BOX = boxAt([MARKET_AT[0], 0, MARKET_AT[2] + 0.95], [1.15, 1.05, 0.75]);
+const TABLE_A = fitSubject({ box: TABLE_BOX, fov: 42, from: [60.10, 1.06, 1.05], blockers: HOME_BLOCKERS });
+const TABLE_B = fitSubject({ box: TABLE_BOX, fov: 41, from: [60.06, 1.02, 0.92], blockers: HOME_BLOCKERS });
+
 type Key = { t: number; p: V3; l: V3; f: number; ap?: number; fd?: number; cut?: boolean };
 const KEYS: Key[] = [
   // shot 1: he comes home with the announcement, over his shoulder on his father (line 25)
@@ -51,10 +64,10 @@ const KEYS: Key[] = [
   // shot 2: push-in 8% as his father reads it (line 25)
   { t: vo(26), p: [0.95, 1.38, 0.95], l: [0.20, 1.10, -1.9], f: 48, ap: 10, fd: 2.4 },
   // shot 2b: cut to his father's hand on his own tools (line 26)
-  { t: vo(26) + 0.9, cut: true, p: [-0.35, 0.98, 0.30], l: [-1.10, 0.78, -2.10], f: 44, ap: 11, fd: 1.8 },
+  { t: vo(26) + 0.9, cut: true, p: BENCH_A.p, l: BENCH_A.l, f: 44, ap: 11, fd: BENCH_A.d },
   // shot 3: time cut to the morning, the tools out on the market table (line 27)
-  { t: vo(27), cut: true, p: [60.10, 1.06, 1.05], l: [60.00, 0.92, 0.00], f: 42, ap: 11, fd: 1.5 },
-  { t: vo(27) + 1.5, p: [60.06, 1.02, 0.92], l: [60.00, 0.92, 0.00], f: 41, ap: 11, fd: 1.4 },
+  { t: vo(27), cut: true, p: TABLE_A.p, l: TABLE_A.l, f: 42, ap: 11, fd: TABLE_A.d },
+  { t: vo(27) + 1.5, p: TABLE_B.p, l: TABLE_B.l, f: 41, ap: 11, fd: TABLE_B.d },
   // shot 4: tracking with his mother as she ties the food bag (line 28)
   { t: vo(28), cut: true, p: [61.05, 1.20, 1.65], l: [61.75, 0.95, 0.90], f: 46, ap: 11, fd: 1.9 },
   { t: vo(28) + 1.5, p: [61.18, 1.18, 1.52], l: [61.78, 0.96, 0.90], f: 46, ap: 11, fd: 1.8 },
