@@ -17,6 +17,7 @@ import { VPAL, vGround, VSky, FarHills, Dust } from './village';
 import { SquareFloor, SquareWall, NoticeBoard, KingPlaque, Lantern, Crowd } from './square';
 import { timingOf, sceneByN, sceneDur } from './episode/timeline';
 import { Probe, setProbeAnchors } from './probe';
+import { fitSubject, boxAt } from './fit';
 
 export const SFPS = 30;
 export const SDUR = sceneDur(3);
@@ -49,11 +50,16 @@ const vo = (n: number) => Math.max(0, (timingOf(n)?.start ?? EP) - EP);
 const SLEN = sceneByN(3).end - sceneByN(3).start;
 
 // ---------- camera keys ----------
+// The board with the seal is the subject of the opening shot: its own box, fitted, with the bearing kept.
+const BOARD_BOX = boxAt(BOARD, [0.95, 2.35, 0.22]);
+const BOARD_A = fitSubject({ box: BOARD_BOX, fov: 40, from: [-1.80, 1.62, -3.55] });
+const BOARD_B = fitSubject({ box: BOARD_BOX, fov: 44, from: [-1.92, 1.60, -4.10] });
+
 type Key = { t: number; p: V3; l: V3; f: number; ap?: number; fd?: number; cut?: boolean };
 const KEYS: Key[] = [
   // shot 1: macro push-in on the wax seal (line 15)
-  { t: 0.0, p: [-1.80, 1.62, -3.55], l: [-2.10, 1.50, -6.6], f: 40, ap: 10, fd: 3.1 },
-  { t: vo(16), p: [-1.92, 1.60, -4.10], l: [-2.10, 1.50, -6.6], f: 44, ap: 10, fd: 2.6 },
+  { t: 0.0, p: BOARD_A.p, l: BOARD_A.l, f: 40, ap: 10, fd: BOARD_A.d },
+  { t: vo(16), p: BOARD_B.p, l: BOARD_B.l, f: 44, ap: 10, fd: BOARD_B.d },
   // shot 2: tilt across the three marks (line 16)
   { t: vo(16), cut: true, p: [-1.30, 1.52, -4.70], l: [-2.05, 1.78, -6.6], f: 50, ap: 10, fd: 2.4 },
   { t: vo(18), p: [-1.28, 1.50, -4.66], l: [-2.05, 1.32, -6.6], f: 50, ap: 10, fd: 2.4 },
