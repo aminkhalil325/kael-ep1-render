@@ -1,0 +1,36 @@
+name: preview-one-frame
+on:
+  workflow_dispatch:
+jobs:
+  frame:
+    name: the last frame of scene 8
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+      - name: system libraries for headless chrome
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            libnss3 libatk1.0-0 libatk-bridge2.0-0 libcups2 libdrm2 libgbm-dev \
+            libgtk-3-0 libasound2t64 libxkbcommon0 libxcomposite1 libxdamage1 \
+            libxfixes3 libxrandr2 libpango-1.0-0 libcairo2 libatspi2.0-0 || true
+          sudo apt-get install -y --no-install-recommends fonts-noto-core fonts-kacst fonts-dejavu-core || true
+      - name: dependencies
+        run: npm ci
+      - name: chrome headless shell
+        run: npx remotion browser ensure
+      - name: the last frame of scene 8
+        run: |
+          mkdir -p out
+          npx remotion still Scene8 out/s8_end_419.png --frame=419 --gl=swangle
+          ls -l out/s8_end_419.png
+      - uses: actions/upload-artifact@v4
+        with:
+          name: s8-end-frame
+          path: out/s8_end_419.png
+          if-no-files-found: error
