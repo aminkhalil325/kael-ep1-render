@@ -29,7 +29,9 @@ const TAKE_SECONDS = [25.04, 23.13, 35.03, 17.81, 19.20, 12.98, 18.91, 9.57];   
 // natural: the same recorded take with every gap capped at 0.20 s by a silence remover (-35 dB). No word is cut and
 // nothing is time-stretched, so nobody sounds rushed. Measured with ffprobe on public/audio/vo/nat/*.wav on
 // 19 December 2026. Scenes 1-3 run longer than his split and 6-8 shorter; the total is 120.96 s against his 120.
-const NATURAL_SECONDS = [21.05, 17.38, 27.06, 12.56, 12.89, 10.78, 12.78, 6.45];
+// 20 December 2026: scene 8 is held to his own ask of fourteen seconds, because it is the ending, and the sound master is
+// locked to that clock at 128.506 s. Fourteen point zero one puts the film's end at 128.51, which is the master's length.
+const NATURAL_SECONDS = [21.05, 17.38, 27.06, 12.56, 12.89, 10.78, 12.78, 14.01];
 
 const build = (durations: number[]): Window[] => {
   let t = 0;
