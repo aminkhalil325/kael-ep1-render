@@ -17,6 +17,7 @@ import { MarketSet } from './market';
 import { VPAL, vGround, VLand, VSky, Dust } from './village';
 import { timingOf, sceneByN, sceneDur } from './episode/timeline';
 import { Probe, setProbeAnchors } from './probe';
+import { fitSubject, boxAt } from './fit';
 
 export const MFPS = 30;
 export const MDUR = sceneDur(2);
@@ -42,11 +43,18 @@ const DAD: V3 = [-2.75, vGround(-2.75, -4.5), -4.5];
 const GRD: V3 = [1.9, vGround(1.9, -12.4), -12.4];
 const VEND: V3 = [-3.0, vGround(-3.0, -5.9), -5.9];
 
+// The caravan is the subject of the opening shot, so the shot is solved from the cart's own box: 2.4 m of cart and
+// banner, fitted to 72% of frame with the ground's horizon in the upper third. The camera keeps the bearing the shot
+// was written with (from the near kerb, slightly to its left) and its distance and height come out of the fit.
+const CART_BOX = boxAt([1.2, 0, -13.5], [1.2, 2.6, 1.7]);
+const CART_A = fitSubject({ box: CART_BOX, fov: 46, from: [0.65, 0.48, -6.6] });
+const CART_B = fitSubject({ box: CART_BOX, fov: 46, from: [0.85, 0.50, -8.2] });
+
 type Key = { t: number; p: V3; l: V3; f: number; ap?: number; fd?: number; cut?: boolean };
 const KEYS: Key[] = [
   // shot 1: low tracking with the caravan wheels as it comes in (lines 8-9)
-  { t: 0.0, p: [0.65, 0.48, -6.6], l: [1.30, 0.55, -11.2], f: 46, ap: 10, fd: 5.0 },
-  { t: vo(10), p: [0.85, 0.50, -8.2], l: [1.55, 0.58, -12.4], f: 46, ap: 10, fd: 4.4 },
+  { t: 0.0, p: CART_A.p, l: CART_A.l, f: 46, ap: 10, fd: CART_A.d },
+  { t: vo(10), p: CART_B.p, l: CART_B.l, f: 46, ap: 10, fd: CART_B.d },
   // shot 2: the crowd pulling its sacks aside to open the road (line 9)
   { t: vo(9), cut: true, p: [0.20, 0.78, -4.00], l: [0.90, 0.62, -8.50], f: 44, ap: 11, fd: 3.4 },
   // shot 3: eighteen degree pan to the guard stepping down (line 10)

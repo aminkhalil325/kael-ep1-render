@@ -22,6 +22,7 @@ import { VPAL, vGround, VSky, VLand, VGrass, Dust, LensProps, FarHills, FarRoofs
 import { timingOf, sceneByN, sceneDur } from './episode/timeline';
 import { Probe, setProbeAnchors } from './probe';
 import { castLookOf } from './lookmotion';
+import { fitSubject, cardBox } from './fit';
 
 export const VBFPS = 30;
 export const VBDUR = sceneDur(1);
@@ -242,13 +243,13 @@ const HER_S = 1.06;
 const HER_TOP_ROW = 96;      // topmost ink of the seated card, logical row
 const HER_SUPPORT_ROW = 432; // its support row: the sole line, where the bench legs end
 const fitHer = (from: V3, fov: number): { p: V3; l: V3 } => {
-  const span = (((HER_SUPPORT_ROW - HER_TOP_ROW) / PX) * HER_S) * 1.18;
-  const d = span / (2 * Math.tan((fov * Math.PI) / 360));
-  const l = cardPoint(MOM_IN, HER_S, from, (HER_TOP_ROW + HER_SUPPORT_ROW) / 2);
-  const dir: V3 = [from[0] - l[0], from[1] - l[1], from[2] - l[2]];
-  const n = Math.hypot(dir[0], dir[1], dir[2]) || 1;
-  const p: V3 = [l[0] + (dir[0] / n) * d, l[1] + (dir[1] / n) * d, l[2] + (dir[2] / n) * d];
-  return { p, l };
+  // now the general helper, with her drawing as the box: same 85% fill the hand-solved version reached, but derived
+  // from the card rather than from a margin constant, and with the ground under the bench held in frame.
+  const q = fitSubject({
+    box: cardBox(MOM_IN, HER_S, HER_TOP_ROW, HER_SUPPORT_ROW, { CW, CH, PX, FEET, CARD_X: CARD_FOOT_X }),
+    fov, from, headroom: 0.075, groundShare: 0.075,
+  });
+  return { p: q.p, l: q.l };
 };
 
 const KEYS: Key[] = [
