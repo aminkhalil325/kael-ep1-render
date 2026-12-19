@@ -55,12 +55,14 @@ const CART_A = fitSubject({ box: CART_BOX, fov: 46, from: [0.65, 0.48, -6.6] });
 const CART_B = fitSubject({ box: CART_BOX, fov: 46, from: [0.85, 0.50, -8.2] });
 
 type Key = { t: number; p: V3; l: V3; f: number; ap?: number; fd?: number; cut?: boolean };
-const KEYS: Key[] = [
+const KEYS_READING: Key[] = [
   // shot 1: low tracking with the caravan wheels as it comes in (lines 8-9)
   { t: 0.0, p: CART_A.p, l: CART_A.l, f: 46, ap: 10, fd: CART_A.d },
   { t: vo(10), p: CART_B.p, l: CART_B.l, f: 46, ap: 10, fd: CART_B.d },
   // shot 2: the crowd pulling its sacks aside to open the road (line 9)
-  { t: vo(9), cut: true, p: [0.20, 0.78, -4.00], l: [0.90, 0.62, -8.50], f: 44, ap: 11, fd: 3.4 },
+  // hand-placed: 4 m from the guard at chest height, so he fills about three fifths of the frame with the cart behind
+  // him and the ground only in the bottom fifth. The fitted camera sat 8.6 m back and left him a quarter of the frame.
+  { t: vo(9), cut: true, p: [1.35, 1.15, -8.40], l: [1.90, 0.95, -12.40], f: 44, ap: 4.1, fd: 4.1 },
   // shot 3: eighteen degree pan to the guard stepping down (line 10)
   { t: vo(10), cut: true, p: [0.90, 1.00, -9.60], l: [1.45, 1.15, -12.2], f: 48, ap: 11, fd: 3.0 },
   { t: vo(11), p: [0.85, 1.02, -9.55], l: [1.90, 1.18, -12.4], f: 48, ap: 11, fd: 2.9 },
@@ -76,6 +78,10 @@ const KEYS: Key[] = [
   { t: vo(14) + 2.4, p: [-1.44, 1.29, -2.42], l: [-1.55, 1.24, -5.60], f: 43, ap: 11, fd: 1.9 },
   { t: SDUR, p: [-1.40, 1.28, -2.36], l: [-1.45, 1.23, -6.20], f: 44, ap: 12, fd: 2.1 },
 ];
+// The keys are written in reading order, not in time order: the cart key for line 10 sits above the crowd key for
+// line 9, and the coin key for line 11 sits above the pan that ends on the guard. segStart walks the array as written,
+// so it picks the wrong cut and the wrong pair of keys. Sort a stable copy by time and cut the shots from that.
+const KEYS: Key[] = (KEYS_READING as Key[]).map((k, i) => ({ k, i })).sort((a, b) => a.k.t - b.k.t || a.i - b.i).map((z) => z.k);
 const segStart = (t: number) => { let s = 0; for (let i = 0; i < KEYS.length; i++) if (KEYS[i].cut && t >= KEYS[i].t) s = i; return s; };
 const herm = (t: number, get: (k: Key) => number) => {
   const s0 = segStart(t);
