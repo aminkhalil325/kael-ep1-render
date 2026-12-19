@@ -15,7 +15,6 @@ import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment
 import { V3, clamp } from './cues';
 import { Actor } from './cast';
 import { charTexture, setFrame, setLook, CW, CH, PX, OY as CANVAS_OY, FEET, SEAT_GROUND, CharSpec } from './draw';
-const CARD_GROUND = 505; // measured: the lowest ink row of the drawn card
 import { HERO_KAEL } from './chars';
 import { setRimLights, lightSide } from './rimcard';
 import { LitCard, LightPost, setCardLights, CardLight } from './lightkit';
@@ -298,11 +297,11 @@ const Char: React.FC<{ a: Actor; cam: V3 }> = ({ a, cam }) => {
   const side = lightSide(a.pos, cam, 1.4 * s);
   const tex = charTexture(side ? { ...a.spec, shadeSide: (side > 0 ? -1 : 1) as 1 | -1 } : a.spec);
   const w = (CW / PX) * s, h = (CH / PX) * s;
-  // The row this card actually touches the ground on, measured off the drawn card (SitCard at 2x): the lowest ink
-  // is card row 505 of 576, not the FEET constant (432) the placement used to assume. 73 card px is 0.33 m at PX=220,
-  // which is exactly the sink the renders showed: every character stood a third of a metre inside the floor and the
-  // floor ate their boots. FEET stays as it is because the drawing code uses it for its own geometry.
-  const ground = CARD_GROUND;
+  // The row this card touches the ground on, measured off the drawn card at 2x (SitCard):
+  //   standing card  ink runs to logical row 434.5, and FEET is 432 - the standing art is placed correctly.
+  //   seated card    ink runs to logical row 505, because the seated block draws the bench legs below the sole line.
+  // So a seated card needs its own contact row; the standing one keeps FEET. Nothing else was sunk.
+  const ground = a.spec.sitting ? SEAT_GROUND : FEET;
   const feet = ((CH - ground) / PX) * s;   // soles are drawn at card FEET now that charTexture does not translate
   return <LitCard id={a.id} tex={tex} base={a.pos} w={w} h={h} yOff={-feet} pivot={1.0 * s} roll={a.roll ?? 0} cam={cam} shadow={true} texPx={[CW, CH]} tilt={0} />;
 };
