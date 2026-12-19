@@ -56,8 +56,6 @@ jobs:
           mkdir -p out
           npx remotion render Episode "out/shard_${{ matrix.shard }}.mp4" \
             --frames="$FROM-$TO" --concurrency=1 --gl=swangle
-          ffprobe -v error -count_frames -select_streams v:0 \
-            -show_entries stream=nb_read_frames -of csv=p=0 "out/shard_${{ matrix.shard }}.mp4"
 
       - uses: actions/upload-artifact@v4
         with:
