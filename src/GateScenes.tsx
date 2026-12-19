@@ -128,8 +128,15 @@ const KEYS8: Key[] = [
   // shot 4: the last beat, wide and from below, the king a silhouette on the gallery with sky behind him
   // the ending: the hold now runs 10.0 to 14.01 and pushes in 1.9 m across it, so the last shot is alive rather than a
   // freeze. The old pair moved 0.30 m in 5.8 s, which is five centimetres a second.
-  { t: 10.0, cut: true, p: [0.30, 19.50, 6.50], l: [0.20, 21.90, -3.80], f: 26, ap: 12, fd: 10.4 },
-  { t: SDUR8, p: [0.30, 20.60, 4.60], l: [0.20, 21.92, -3.80], f: 25, ap: 12, fd: 9.0 },
+  // the last shot, reframed: the king reads as a figure, not a speck, and the wall runs away diagonally instead of
+  // filling the frame. The move is a real one: 1.55x in apparent size and a 12 degree lateral swing across four seconds,
+  // so the first frame of the shot and the last are two different pictures.
+  { t: 10.0, cut: true, p: [6.00, 19.80, 6.60], l: [0.30, 22.10, -3.80], f: 30, ap: 12, fd: 12.2 },
+  { t: SDUR8, p: [4.20, 20.45, 4.20], l: [0.25, 22.45, -3.80], f: 26, ap: 12, fd: 9.1 },
+  // a sentinel past the end of the scene. herm() clamps the last key of an array out of the interpolation, so without
+  // this the final key is never reached and the shot holds its first frame for its whole length. That is why the old
+  // ending moved 1.9 m in the keys and nothing on screen: the move was there and the interpolation never ran.
+  { t: SDUR8 + 2, p: [4.20, 20.45, 4.20], l: [0.25, 22.45, -3.80], f: 26, ap: 12, fd: 9.1 },
 ];
 
 const sunDir = (): V3 => [Math.sin(VPAL.az) * Math.cos(VPAL.elev), Math.sin(VPAL.elev), Math.cos(VPAL.az) * Math.cos(VPAL.elev)];
