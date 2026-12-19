@@ -46,7 +46,9 @@ const KEYS: Key[] = [
   // which is worse than the too-empty frame it replaced. He is not on the mark at this frame.
   // he is at (0.18, -1.90) at this frame, not on WALK_A's mark: 4 m to his side, aimed at his chest
   { t: 0.0, p: [3.90, 1.30, -1.90], l: [0.18, 1.10, -1.90], f: 48, ap: 10, fd: 3.9 },
-  { t: vo(36), p: [1.00, 1.15, -1.85], l: [2.50, 0.72, -6.6], f: 46, ap: 11, fd: 2.6 },
+  // shot 1's end key: it was a move from WALK_A to here, so editing the start alone left the shot half-way between two
+  // cameras. Both keys now sit on the same side-on line at Kael's printed mark, so the shot is one framing, not a drift.
+  { t: vo(36), p: [3.90, 1.30, -1.90], l: [0.18, 1.10, -1.90], f: 48, ap: 11, fd: 3.9 },
   // shot 2: the ice box itself, a traveller's hand on the lid (line 36)
   { t: vo(36), cut: true, p: [1.30, 0.95, -4.20], l: [2.45, 0.72, -6.60], f: 44, ap: 11, fd: 2.2 },
   // shot 3: whip-pan from the ice box to the lantern (line 36)
@@ -92,6 +94,7 @@ const Setup: React.FC<{ t: number }> = ({ t }) => {
   scene.environmentIntensity = 0.15;
   const c = rCam(t), cam = camera as THREE.PerspectiveCamera;
   cam.position.set(...c.p); cam.up.set(0, 1, 0); cam.lookAt(...c.l); cam.near = 0.05; cam.far = 6000; cam.fov = c.f; cam.updateProjectionMatrix();
+  console.log('LIVEROAD t=' + t.toFixed(2) + ' p=' + c.p.map((v) => v.toFixed(2)).join(',') + ' l=' + c.l.map((v) => v.toFixed(2)).join(',') + ' f=' + c.f.toFixed(1));
   return null;
 };
 

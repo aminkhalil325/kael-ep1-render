@@ -283,7 +283,8 @@ const KEYS: Key[] = [
   // Kael and his father are, and the document's own principle gives each character their own place.
   // literal: 6.6 m out at her chest, from the fit's own line, because the fit sat inside her card
   // her mark is (39.90, 38.98): 3.9 m out at her chest, so the whole figure is in frame with air above her head
-  { t: IN0, cut: true, p: [36.00, 1.30, 38.98], l: [39.90, 1.05, 38.98], f: 46, ap: 9, fd: 3.9 },
+  // 8.8 m out: at 3.9 m her card (2.4 m wide) was wider than the frame and her head went off the top
+  { t: IN0, cut: true, p: [31.10, 1.40, 38.98], l: [39.90, 1.15, 38.98], f: 46, ap: 9, fd: 8.8 },
   // shot 6: her face as she tells him about the shining city (line 6)
   { t: vo(6), cut: true, ...(() => { const q = fitHer([ROOM[0] - 1.35, ROOM[1] + 1.38, ROOM[2] + 2.25], 42); return { p: q.p, l: q.l }; })(), f: 42, ap: 9, fd: 2.1 },
   // shot 7: the cut back to him: he listened, he never saw (line 7). The rack used to cross a room; now it crosses a cut.
@@ -328,6 +329,7 @@ const Setup: React.FC<{ t: number }> = ({ t }) => {
   scene.environmentIntensity = 0.15;
   const c = vbCam(t), cam = camera as THREE.PerspectiveCamera;
   cam.position.set(...c.p); cam.up.set(0, 1, 0); cam.lookAt(...c.l); cam.near = 0.05; cam.far = 6000; cam.fov = c.f; cam.updateProjectionMatrix();
+  console.log('LIVEVIL t=' + t.toFixed(2) + ' p=' + c.p.map((v) => v.toFixed(2)).join(',') + ' l=' + c.l.map((v) => v.toFixed(2)).join(',') + ' f=' + c.f.toFixed(1));
   return null;
 };
 

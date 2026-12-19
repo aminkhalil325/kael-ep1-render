@@ -125,6 +125,7 @@ const Setup: React.FC<{ t: number }> = ({ t }) => {
   scene.environmentIntensity = 0.15;
   const c = sCam(t), cam = camera as THREE.PerspectiveCamera;
   cam.position.set(...c.p); cam.up.set(0, 1, 0); cam.lookAt(...c.l); cam.near = 0.05; cam.far = 6000; cam.fov = c.f; cam.updateProjectionMatrix();
+  console.log('LIVESQ t=' + t.toFixed(2) + ' p=' + c.p.map((v) => v.toFixed(2)).join(',') + ' l=' + c.l.map((v) => v.toFixed(2)).join(',') + ' f=' + c.f.toFixed(1));
   return null;
 };
 
