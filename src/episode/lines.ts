@@ -53,6 +53,8 @@ export const LINES: VO[] = [
 ];
 
 export const LINE_BY_N = (n: number) => LINES.find((l) => l.n === n);
+// ARCHIVED 19 Dec 2026: superseded by src/episode/measured.ts, which is what the renderer reads. Kept for future
+// videos; do not wire into episode 1. The module itself is still imported for its other exports.
 export const LINES_IN = (scene: number) => LINES.filter((l) => l.scene === scene);
 export const words = (s: string) => s.split(/\s+/).filter(Boolean);
 export const wordCount = (s: string) => words(s).length;

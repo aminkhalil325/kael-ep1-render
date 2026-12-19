@@ -95,6 +95,9 @@ const shadowYaw = (c: THREE.Vector3, camYaw: number) => {
 };
 
 // one flat card: visible rim-lit paint facing the lens, plus its invisible shadow twin facing the light
+// ARCHIVED 19 Dec 2026: superseded by setRimLights, which the scenes use. Kept for future videos; do not wire into
+// episode 1. It cannot be moved to src/archive without exporting this module's internals (getMats, rimFor), so it is
+// archived in place rather than duplicated.
 export const RimCard: React.FC<{ id: string; tex: THREE.Texture; base: V3; w: number; h: number; yOff: number; cam: V3; dim?: number; roll?: number; pivot?: number; shadow?: boolean; texPx: [number, number] }> = ({ id, tex, base, w, h, yOff, cam, dim = 1, roll = 0, pivot = 0, shadow = true, texPx }) => {
   const m = useMemo(() => getMats(id), [id]);
   const [x, y, z] = base;

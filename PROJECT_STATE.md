@@ -122,3 +122,8 @@ modules are the things most likely to already exist.
 `seatLeg` drew a boot and a stirrup at rider coordinates; it was the right skeleton and the wrong art, and wiring it
 as it stood would have replaced a working card with a broken one. The rule: reuse the function, parameterise it, and
 render the new purpose before committing.
+
+**Nothing is deleted for being unused.** Superseded code is archived with a pointer to its replacement, in
+`src/archive/ARCHIVE.md`, or marked in place when extracting it would mean exporting module internals. Unused but
+current code stays where it is with its reason in `MANIFEST.md`. A thing we keep and never use is only a problem when
+nothing says why it is there.

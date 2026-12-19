@@ -21,7 +21,7 @@ const pathOf = (o: THREE.Object3D): string => {
 
 export const IdPass: React.FC<{ frame?: number }> = ({ frame }) => {
   const cache = useMemo(() => new Map<string, THREE.MeshBasicMaterial>(), []);
-  useFrame(({ scene, gl }) => {
+  useFrame(({ scene, gl, camera }) => {
     scene.background = new THREE.Color(0x000000);
     scene.fog = null;
     let i = 0;
@@ -40,8 +40,13 @@ export const IdPass: React.FC<{ frame?: number }> = ({ frame }) => {
       m.material = mat;
       m.castShadow = false; m.receiveShadow = false;
     });
-    (gl as THREE.WebGLRenderer).shadowMap.enabled = false;
+    const r = gl as THREE.WebGLRenderer;
+    r.shadowMap.enabled = false;
+    // draw the pass last, straight to the screen, with the grade off, so nothing tints the flat colours
+    r.toneMapping = THREE.NoToneMapping;
+    r.setRenderTarget(null);
+    r.render(scene, camera);
     console.log('IDMAP ' + JSON.stringify({ frame: frame ?? -1, map }));
-  });
+  }, 100);
   return null;
 };

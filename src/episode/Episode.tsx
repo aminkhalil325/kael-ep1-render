@@ -32,7 +32,6 @@ export const BUILT: Record<number, { comp: SceneComp; fps: number; dur: number }
   8: { comp: TestScene, fps: GFPS, dur: TDUR },
 };
 
-export const builtScenes = () => Object.keys(BUILT).map(Number).sort((a, b) => a - b);
 
 // The recorded voiceover, one file per scene, each starting on its scene's first frame and cut at the scene's end.
 // Mounted with --props '{"withVo":true}'. Music and effects mount separately with '{"withSound":true}' once the stems

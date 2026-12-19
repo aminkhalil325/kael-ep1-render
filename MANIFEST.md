@@ -47,17 +47,15 @@ rebuilt, and each is one import plus a placement:
 9. **`lookworld.tsx` `Clouds` and `Motes`** into the wide shots for atmosphere above the horizon.
 10. **`nature.ts` `makeTerrain` and `buildTree`** into the road and city shots, where the ground is flat today.
 
-## What gets deleted
+## What gets archived
 
-Four things with no defensible reason to keep, because a thing we keep and never use makes the project harder to read:
+Nothing is deleted for being unused. Four superseded items are archived with a pointer to what replaced them, in
+`src/archive/ARCHIVE.md`: `builtScenes` and `SquareSet` moved into `src/archive/`, `RimCard` and the two superseded
+exports in `episode/lines.ts` marked in place because extracting them would mean exporting module internals or
+duplicating code.
 
-- `src/square.tsx` `SquareSet` - superseded, `SquareScene` composes the floor and wall directly.
-- `src/rimcard.tsx` `RimCard` - superseded by `setRimLights`.
-- `src/episode/lines.ts` `LINES_IN`, `LINE_BY_N` - superseded by `measured.ts`, which is what the renderer reads.
-- `src/episode/Episode.tsx` `builtScenes` - no caller, and `BUILT` is the table that matters.
-
-Everything else marked available stays with its stated reason, and the texture sheets stay because the three missing
-props draw from them.
+The ninety-three available exports stay where they are, each with its reason above. This file is the index that makes
+them findable, which is worth more than a tidy tree.
 
 ## Skills held (platform), one verdict each
 
