@@ -16,6 +16,7 @@ import { VPAL, vGround } from './village';
 import { GateSet } from './gate';
 import { timingOf, sceneByN, sceneDur } from './episode/timeline';
 import { Probe, setProbeAnchors } from './probe';
+import { fitSubject, unionBox, cardBox } from './fit';
 
 export const GFPS = 30;
 export const GDUR = sceneDur(7);
@@ -64,15 +65,22 @@ const vo8 = (n: number) => Math.max(0, (timingOf(n)?.start ?? EP8) - EP8);
 const SDUR7 = sceneByN(7).end - sceneByN(7).start;
 const SDUR8 = sceneByN(8).end - sceneByN(8).start;
 
+// The gate shot has three subjects in it and two of them used to be cut by the frame edges: the group is one box, so
+// the frame is solved from all three cards together and the camera stands far enough back to hold them.
+const GROUP_BOX = unionBox([cardBox(KAEL, 1, 31, 434), cardBox(GUARD, 1, 31, 434), cardBox(STUDENT, 1, 31, 434)]);
+const THREE_A = fitSubject({ box: GROUP_BOX, fov: 44, from: [2.75, 1.42, 4.10] });
+const THREE_B = fitSubject({ box: GROUP_BOX, fov: 44, from: [2.62, 1.40, 3.85] });
+const THREE_C = fitSubject({ box: GROUP_BOX, fov: 44, from: [2.50, 1.38, 3.60] });
+
 // scene 7: he climbs the steps, a student laughs at the red shirt, he grips his stone, the guard asks who he is
 const KEYS7: Key[] = [
   // shot 1: low-angle push-in on the tower above the gate
   { t: 0.0, p: [0.30, 0.55, 8.40], l: [0.10, 9.00, -4.00], f: 40, ap: 12, fd: 14 },
   { t: 2.4, p: [0.25, 0.62, 7.10], l: [0.10, 8.20, -4.00], f: 42, ap: 12, fd: 11 },
   // shot 2: medium profile of him walking to the gate (line 39)
-  { t: 2.4, cut: true, p: [2.75, 1.42, 4.10], l: [0.50, 1.24, 1.85], f: 44, ap: 11, fd: 3.2 },
-  { t: (2.4 + vo7(40)) / 2, p: [2.62, 1.40, 3.85], l: [0.50, 1.22, 1.85], f: 44, ap: 11, fd: 3.1 },
-  { t: vo7(40), p: [2.50, 1.38, 3.60], l: [0.50, 1.20, 1.85], f: 44, ap: 11, fd: 3.0 },
+  { t: 2.4, cut: true, p: THREE_A.p, l: THREE_A.l, f: 44, ap: 11, fd: THREE_A.d },
+  { t: (2.4 + vo7(40)) / 2, p: THREE_B.p, l: THREE_B.l, f: 44, ap: 11, fd: THREE_B.d },
+  { t: vo7(40), p: THREE_C.p, l: THREE_C.l, f: 44, ap: 11, fd: THREE_C.d },
   // shot 3: close on the guard stopping him (line 41)
   { t: vo7(41), cut: true, p: [1.62, 1.46, 1.92], l: [0.55, 1.30, 0.72], f: 40, ap: 11, fd: 1.5 },
   { t: vo7(42), p: [1.58, 1.44, 1.84], l: [0.55, 1.28, 0.72], f: 40, ap: 11, fd: 1.45 },
