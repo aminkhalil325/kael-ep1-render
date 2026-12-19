@@ -161,7 +161,9 @@ export const HomeScene: React.FC<{ t: number; frame: number }> = ({ t, frame }) 
         shadow-camera-left={-sc} shadow-camera-right={sc} shadow-camera-top={sc} shadow-camera-bottom={-sc}
         shadow-camera-near={sDist - 150} shadow-camera-far={sDist + 150} shadow-bias={-0.0004} shadow-radius={2.5} />
       <HomeYard t={t} cam={c.p} />
-      <MarketTableSet t={t} cam={c.p} />
+      {/* The market half of scene 4 is only on screen after line 27. Mounting it always is what crashed the
+          headless renderer with "target-closed" at every frame of this composition, including the home half. */}
+      {morning && <MarketTableSet t={t} cam={c.p} />}
       {actors.map((a) => <Char key={a.id} a={a} cam={c.p} />)}
       {actors.map((a) => (
         <mesh key={'c' + a.id} position={[a.pos[0], a.pos[1] + 0.012, a.pos[2]]} rotation={[-Math.PI / 2, 0, 0]} renderOrder={2}>
