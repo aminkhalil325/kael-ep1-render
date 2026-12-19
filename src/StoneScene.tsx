@@ -18,6 +18,7 @@ import { YardSet, StoneHeap, MovingStone } from './yard';
 import { timingOf, sceneByN, sceneDur } from './episode/timeline';
 import { Probe, setProbeAnchors } from './probe';
 import { fitSubject, boxAt, unionBox, cardBox } from './fit';
+import { FitBoxes } from './fitboxes';
 
 export const KFPS = 30;
 export const KDUR = sceneDur(5);
@@ -159,6 +160,7 @@ export const StoneScene: React.FC<{ t: number; frame: number }> = ({ t, frame })
         shadow-mapSize-width={2048} shadow-mapSize-height={2048} shadow-normalBias={0.02}
         shadow-camera-left={-sc} shadow-camera-right={sc} shadow-camera-top={sc} shadow-camera-bottom={-sc}
         shadow-camera-near={sDist - 150} shadow-camera-far={sDist + 150} shadow-bias={-0.0004} shadow-radius={2.5} />
+      <FitBoxes boxes={[PILE_BOX, STONE_BOX]} />
       <YardSet t={t} cam={c.p} />
       <StoneHeap p={PILE} n={14} seed={5} />
       <MovingStone p={STONE_A_TO} from={STONE_A_FROM} u={a1} hop={0.02} />

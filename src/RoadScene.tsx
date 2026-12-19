@@ -18,6 +18,7 @@ import { RoadSet } from './road';
 import { timingOf, sceneByN, sceneDur } from './episode/timeline';
 import { Probe, setProbeAnchors } from './probe';
 import { fitSubject, cardBox, boxAt } from './fit';
+import { FitBoxes } from './fitboxes';
 
 export const RFPS = 30;
 export const RDUR = sceneDur(6);
@@ -142,6 +143,7 @@ export const RoadScene: React.FC<{ t: number; frame: number }> = ({ t, frame }) 
         shadow-mapSize-width={2048} shadow-mapSize-height={2048} shadow-normalBias={0.02}
         shadow-camera-left={-sc} shadow-camera-right={sc} shadow-camera-top={sc} shadow-camera-bottom={-sc}
         shadow-camera-near={sDist - 150} shadow-camera-far={sDist + 150} shadow-bias={-0.0004} shadow-radius={2.5} />
+      <FitBoxes boxes={[LANT_BOX, cardBox(KAEL, 1, 31, 434)]} />
       <RoadSet t={t} cam={c.p} />
       {actors.map((a) => <Char key={a.id} a={a} cam={c.p} />)}
       {actors.map((a) => (

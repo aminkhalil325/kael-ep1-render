@@ -18,6 +18,7 @@ import { SquareFloor, SquareWall, NoticeBoard, KingPlaque, Lantern, Crowd } from
 import { timingOf, sceneByN, sceneDur } from './episode/timeline';
 import { Probe, setProbeAnchors } from './probe';
 import { fitSubject, boxAt } from './fit';
+import { FitBoxes } from './fitboxes';
 
 export const SFPS = 30;
 export const SDUR = sceneDur(3);
@@ -186,6 +187,7 @@ export const SquareScene: React.FC<{ t: number; frame: number }> = ({ t, frame }
         shadow-camera-near={sDist - 150} shadow-camera-far={sDist + 150} shadow-bias={-0.0004} shadow-radius={2.5} />
       <VSky t={t} cam={c.p} />
       <FarHills />
+      <FitBoxes boxes={[BOARD_BOX]} />
       <SquareFloor />
       <SquareWall p={[0, g(0, -8.2), -8.2]} />
       <NoticeBoard p={BOARD} yaw={0.12} />

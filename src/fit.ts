@@ -34,6 +34,9 @@ export type FitOpts = {
                             // use: the sets sit on ground that is metres above zero (the gate ground is at 2.2 m),
                             // so an absolute floor is not a height, it is a coincidence.
   blockers?: Blocker[];     // scenery the camera must stay out of
+  foreground?: Box[];       // things that are deliberately in front of the subject (a shoulder, a post): they are NOT
+                            // fitted, they are only capped, because fitting them is what shrinks the subject to nothing
+  fgMax?: number;           // the largest fraction of frame height a foreground box may take, default 0.20
   clearance?: number;       // how far outside a blocker the camera must sit, default 0.35
 };
 
@@ -41,6 +44,7 @@ export type Fit = {
   p: V3; l: V3; d: number; camY: number; pitch: number;
   fill: number;             // the subject's actual height fraction in the resulting frame
   widest: number;           // the widest corner's projected offset from the frame's centre, in half-frame units (1.0 = the edge)
+  fgFill: number[];         // each foreground box's height fraction in the resulting frame
   notes: string[];          // anything that had to be overridden, in words
 };
 
@@ -218,6 +222,25 @@ export const fitSubject = (o: FitOpts): Fit => {
   }
 
   const l: V3 = [p[0] + B.f[0] * d, p[1] + B.f[1] * d, p[2] + B.f[2] * d];
+  // Foreground boxes are capped, not fitted. A shoulder or a post belongs in the frame as a deliberate crop; if the fit
+  // treats it as a subject the camera pulls back until the whole thing is in shot and the actual subject shrinks.
+  const fgMax = o.fgMax ?? 0.20;
+  const fgFillAt = (dist: number): number[] => {
+    const C = at(dist, camY);
+    return (o.foreground ?? []).map((b) => {
+      const bBase: V3 = [(b.min[0] + b.max[0]) / 2, b.min[1], (b.min[2] + b.max[2]) / 2];
+      const bTop: V3 = [(b.min[0] + b.max[0]) / 2, b.max[1], (b.min[2] + b.max[2]) / 2];
+      return frac(bBase, C, B).y - frac(bTop, C, B).y;
+    });
+  };
+  for (let i = 0; i < 4; i++) {
+    const fills = fgFillAt(d);
+    const over = Math.max(0, ...fills.map((f) => f / fgMax));
+    if (over <= 1) break;
+    d *= Math.min(over, 3);
+    if (i === 0) notes.push(`pushed back so the foreground stays under ${Math.round(fgMax * 100)}% of the frame`);
+  }
+
   const fill = frac(Pbase, p, B).y - frac(Ptop, p, B).y;
-  return { p, l, d, camY, pitch, fill, widest: widestAt(d), notes };
+  return { p, l, d, camY, pitch, fill, widest: widestAt(d), fgFill: fgFillAt(d), notes };
 };

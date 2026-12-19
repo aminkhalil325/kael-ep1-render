@@ -35,6 +35,10 @@ check('no corner of an oblique group is outside the frame', oblique.widest <= 0.
 const headon = fitSubject({ box: unionBox([boxAt([0, 0, -4], [0.45, 1.78, 0.05]), boxAt([2.6, 0, -4], [0.45, 1.78, 0.05])]), fov: 44, from: [1.3, 1.6, 4.4] });
 check('an oblique group is pushed further back than the same group head-on', oblique.d > headon.d * 1.15, `oblique ${oblique.d.toFixed(2)} vs head-on ${headon.d.toFixed(2)}`);
 
+// a foreground element is capped, not fitted: the subject must stay the subject
+const fg = fitSubject({ box: boxAt([0, 0, -4], [0.45, 1.78, 0.05]), fov: 44, from: [0, 1.5, 2.0], foreground: [boxAt([0.4, 0, 0.3], [0.5, 1.9, 0.1])], fgMax: 0.2 });
+check('a foreground box is held under its cap', fg.fgFill.every((f) => f <= 0.21), `fgFill=${fg.fgFill.map((f) => f.toFixed(2)).join(',')} d=${fg.d.toFixed(2)} notes=${fg.notes.join('; ')}`);
+
 // a card subject: her seated card, top row 96, support 432, at 1.06 scale
 const cb = cardBox([3.05, 0, -1.62], 1.06, 96, 432);
 check('cardBox spans her drawing, base under the bench', cb.max[1] > cb.min[1] && cb.min[1] < 0.1, `min=${cb.min.map((n) => n.toFixed(2))} max=${cb.max.map((n) => n.toFixed(2))}`);

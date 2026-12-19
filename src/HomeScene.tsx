@@ -18,7 +18,7 @@ import { HomeYard } from './home';
 import { MarketTableSet, MARKET_AT } from './marketTable';
 import { timingOf, sceneByN, sceneDur } from './episode/timeline';
 import { Probe, setProbeAnchors } from './probe';
-import { fitSubject, boxAt, unionBox } from './fit';
+import { fitSubject, boxAt, unionBox, cardBox } from './fit';
 
 export const HFPS = 30;
 export const HDUR = sceneDur(4);
@@ -54,8 +54,15 @@ const HOME_BLOCKERS = [
 ];
 const BENCH_A = fitSubject({ box: BENCH_BOX, fov: 44, from: [-0.35, 0.98, 0.30], blockers: HOME_BLOCKERS });
 const TABLE_BOX = boxAt([MARKET_AT[0], 0, MARKET_AT[2] + 0.95], [1.15, 1.05, 0.75]);
-const TABLE_A = fitSubject({ box: TABLE_BOX, fov: 42, from: [60.10, 1.06, 1.05], blockers: HOME_BLOCKERS });
-const TABLE_B = fitSubject({ box: TABLE_BOX, fov: 41, from: [60.06, 1.02, 0.92], blockers: HOME_BLOCKERS });
+// Over-the-shoulder: Kael is the foreground and is capped, the father and the table are the subject and are fitted.
+// Fitting his head as a subject is what made him fill half the frame and pushed the market out of shot.
+const KAEL_M_BOX = cardBox(KAEL_M, 1, 31, 434);
+const TABLE_FIT = { box: unionBox([TABLE_BOX, cardBox(DAD_M, 1.14, 31, 434)]), foreground: [KAEL_M_BOX], fgMax: 0.2, blockers: HOME_BLOCKERS };
+const TABLE_A = fitSubject({ ...TABLE_FIT, fov: 42, from: [60.10, 1.06, 1.05] });
+const TABLE_B = fitSubject({ ...TABLE_FIT, fov: 41, from: [60.06, 1.02, 0.92] });
+// shot 8 is the one that covers frame 120's neighbour and the frame the look check renders at 330: the wide of the
+// table with the market behind it. Same fit, same foreground cap.
+const TABLE_W = fitSubject({ ...TABLE_FIT, fov: 50, from: [60.35, 1.46, 3.20] });
 
 type Key = { t: number; p: V3; l: V3; f: number; ap?: number; fd?: number; cut?: boolean };
 const KEYS: Key[] = [
@@ -72,7 +79,7 @@ const KEYS: Key[] = [
   { t: vo(28), cut: true, p: [61.05, 1.20, 1.65], l: [61.75, 0.95, 0.90], f: 46, ap: 11, fd: 1.9 },
   { t: vo(28) + 1.5, p: [61.18, 1.18, 1.52], l: [61.78, 0.96, 0.90], f: 46, ap: 11, fd: 1.8 },
   // shot 5: the three of them in the morning, and the hold on Kael (line 29)
-  { t: vo(29), cut: true, p: [60.35, 1.46, 3.20], l: [60.60, 1.10, 0.60], f: 50, ap: 12, fd: 4.6 },
+  { t: vo(29), cut: true, p: TABLE_W.p, l: TABLE_W.l, f: 50, ap: 12, fd: TABLE_W.d },
   // he looks from the tools to his parents (his line 29)
   { t: vo(29) + 3.2, cut: true, p: [60.95, 1.32, 2.85], l: [60.55, 1.26, 1.90], f: 42, ap: 11, fd: 1.6 },
   { t: SDUR, p: [60.99, 1.31, 2.76], l: [60.55, 1.26, 1.90], f: 41, ap: 11, fd: 1.5 },
