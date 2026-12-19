@@ -66,8 +66,6 @@ export type CharSpec = {
 // The rig is drawn in a 256x384 body space, offset inside a larger canvas so props can stick out.
 export const CW = 448, CH = 576, OX = 96, OY = 112;
 export const FEET = 300 + 128 + 4; // body-space y of the soles, standing
-// A seated card does not touch the ground at the standing sole row: its bench legs reach card 430 and her boots hang
-// at 404. Placing a seated card by FEET buries its seat and legs under the floor, which is what frame 520 showed.
 export const PX = 220; // canvas px per world unit
 const cache = new Map<string, { tex: THREE.CanvasTexture; used: number }>();
 let frameNo = 0;
