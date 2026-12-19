@@ -14,7 +14,7 @@ import { useThree } from '@react-three/fiber';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import { V3, clamp } from './cues';
 import { Actor } from './cast';
-import { charTexture, setFrame, setLook, CW, CH, PX, OY as CANVAS_OY, FEET, CharSpec } from './draw';
+import { charTexture, setFrame, setLook, CW, CH, PX, OY as CANVAS_OY, FEET, SEAT_GROUND, CharSpec } from './draw';
 import { HERO_KAEL } from './chars';
 import { setRimLights, lightSide } from './rimcard';
 import { LitCard, LightPost, setCardLights, CardLight } from './lightkit';
@@ -297,7 +297,9 @@ const Char: React.FC<{ a: Actor; cam: V3 }> = ({ a, cam }) => {
   const side = lightSide(a.pos, cam, 1.4 * s);
   const tex = charTexture(side ? { ...a.spec, shadeSide: (side > 0 ? -1 : 1) as 1 | -1 } : a.spec);
   const w = (CW / PX) * s, h = (CH / PX) * s;
-  const feet = ((CH - FEET) / PX) * s;   // soles are drawn at card FEET now that charTexture does not translate
+  // the row this card actually stands on: the standing sole row, or the bench legs for a seated card
+  const ground = a.spec.sitting ? SEAT_GROUND : FEET;
+  const feet = ((CH - ground) / PX) * s;   // soles are drawn at card FEET now that charTexture does not translate
   return <LitCard id={a.id} tex={tex} base={a.pos} w={w} h={h} yOff={-feet} pivot={1.0 * s} roll={a.roll ?? 0} cam={cam} shadow={true} texPx={[CW, CH]} tilt={0} />;
 };
 
