@@ -40,6 +40,8 @@ const MOM_M: V3 = [MARKET_AT[0] + 1.75, vGround(MARKET_AT[0] + 1.75, 0.90), MARK
 const FATHER_SPEC: CharSpec = {
   ...HERO_KAEL, coat: '#7A6A52', trousers: '#3A3228', accent: '#8E7A5A', hairCol: '#6A6258',
   eyes: 'half', mouth: 'line', brow: 0.12, look: 0.2, headTilt: -0.03,
+  // line 26: he turns the announcement over in his hands. The paper is drawn into his card, held at his chest.
+  paper: true,
 };
 const MOTHER_SPEC: CharSpec = {
   ...HERO_KAEL, coat: '#6E5A78', trousers: '#3E3448', accent: '#C9A23A', scarf: '#B9834E', hairCol: '#4A3A2A',

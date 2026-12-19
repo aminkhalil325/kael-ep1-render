@@ -44,6 +44,8 @@ export type CharSpec = {
   puttees?: string; boots?: boolean; dent?: boolean; beans?: number; mud?: boolean; turn?: number; back?: boolean; dizzy?: number; blush?: boolean; hatLift?: number;
   // the auction: a numbered bid paddle, a gold bow tie, hair tufts
   bendL?: number; bendR?: number; legBend?: number; handFront?: boolean;
+  /** a sheet of paper held in both hands in front of the chest (the father reading the announcement) */
+  paper?: boolean;
   // the shoulder on one side rides up or drops (px, + = down): how a carried weight sits on the body
   shoulderL?: number; shoulderR?: number;
   // whole-body acting: lean (rad, about the hips; - = toward screen-left), hip shift/dip (px), squash (+ = stretch),
@@ -1282,6 +1284,16 @@ function drawCharInner(g: CanvasRenderingContext2D, s: CharSpec) {
   // mittens
   for (const [x, y] of [[lx, ly], [rx, ry]]) {
     g.fillStyle = LINE; g.beginPath(); g.arc(x, y, 11, 0, Math.PI * 2); g.fill();
+  }
+  if (s.paper) { // a sheet held in both hands, in front of the chest: the announcement, not a prop he stands beside
+    const cx = (lx + rx) / 2, cy = Math.min(ly, ry) - 26;
+    g.save();
+    g.translate(cx, cy); g.rotate(-0.06);
+    g.fillStyle = '#F2E8CE'; g.strokeStyle = LINE; g.lineWidth = 5;
+    g.beginPath(); g.roundRect(-34, -40, 68, 84, 4); g.fill(); g.stroke();
+    g.strokeStyle = 'rgba(40,30,20,0.55)'; g.lineWidth = 3;
+    for (let i = 0; i < 4; i++) { g.beginPath(); g.moveTo(-24, -22 + i * 15); g.lineTo(24, -22 + i * 15); g.stroke(); }
+    g.restore();
   }
   if (s.hat === 'hood' && !s.back) { // the hood's shoulder cape, under the head
     g.fillStyle = s.hatCol ?? '#E3A72F'; g.strokeStyle = LINE; g.lineWidth = 7;
