@@ -228,8 +228,29 @@ const cardPoint = (pos: V3, s: number, cam: V3, row: number): V3 => {
   const yaw = Math.atan2(cam[0] - pos[0], cam[2] - pos[2]);
   const right: V3 = [Math.cos(yaw), 0, -Math.sin(yaw)];
   const off = ((CARD_FOOT_X - CW / 2) / PX) * s;
-  return [pos[0] + right[0] * off, pos[1] + ((CH - row) / PX) * s, pos[2] + right[2] * off];
+  // The card's bottom edge sits `feet` BELOW the base (that is how a standing card plants its soles on the ground),
+  // so a card row maps to base - feet + (CH - row)/PX*s. Without the feet term every derived aim sat 0.69 m too high
+  // and the shot came out as a portrait of the wall above her head.
+  const feet = ((CH - FEET) / PX) * s;
+  return [pos[0] + right[0] * off, pos[1] - feet + ((CH - row) / PX) * s, pos[2] + right[2] * off];
 };
+
+// Her two shots are composed from the drawing, not by hand: the aim is the midpoint between the top of her head and
+// the bench she sits on, and the distance is whatever fits that span in the frame with a margin. Change the pose, the
+// scale or the ground and the shot follows; nothing here is a number that has to be re-tuned.
+const HER_S = 1.06;
+const HER_TOP_ROW = 96;      // topmost ink of the seated card, logical row
+const HER_SUPPORT_ROW = 432; // its support row: the sole line, where the bench legs end
+const fitHer = (from: V3, fov: number): { p: V3; l: V3 } => {
+  const span = (((HER_SUPPORT_ROW - HER_TOP_ROW) / PX) * HER_S) * 1.18;
+  const d = span / (2 * Math.tan((fov * Math.PI) / 360));
+  const l = cardPoint(MOM_IN, HER_S, from, (HER_TOP_ROW + HER_SUPPORT_ROW) / 2);
+  const dir: V3 = [from[0] - l[0], from[1] - l[1], from[2] - l[2]];
+  const n = Math.hypot(dir[0], dir[1], dir[2]) || 1;
+  const p: V3 = [l[0] + (dir[0] / n) * d, l[1] + (dir[1] / n) * d, l[2] + (dir[2] / n) * d];
+  return { p, l };
+};
+
 const KEYS: Key[] = [
   // shot 1: push-in 10% on the drawing (line 1)
   { t: 0.0, p: [2.02, 1.26, -2.62], l: [2.30, 1.16, -3.18], f: 44, ap: 9, fd: 0.9 },
@@ -255,9 +276,9 @@ const KEYS: Key[] = [
   { t: vo(5) + 0.9, p: [-2.05, 1.34, -6.35], l: [0.60, 1.00, -5.42], f: 40, ap: 11, fd: 3.0 },
   // shot 5: cut to her own place, inside the house, seated and mending (line 5). Not the doorway: the lane is where
   // Kael and his father are, and the document's own principle gives each character their own place.
-  { t: IN0, cut: true, p: [ROOM[0] - 1.85, ROOM[1] + 1.46, ROOM[2] + 2.95], l: cardPoint(MOM_IN, 1.06, [ROOM[0] - 1.85, ROOM[1] + 1.46, ROOM[2] + 2.95], CARD_HEAD_ROW), f: 46, ap: 9, fd: 2.3 },
+  { t: IN0, cut: true, ...(() => { const q = fitHer([ROOM[0] - 1.85, ROOM[1] + 1.46, ROOM[2] + 2.95], 46); return { p: q.p, l: q.l }; })(), f: 46, ap: 9, fd: 2.3 },
   // shot 6: her face as she tells him about the shining city (line 6)
-  { t: vo(6), cut: true, p: [ROOM[0] - 1.35, ROOM[1] + 1.38, ROOM[2] + 2.25], l: cardPoint(MOM_IN, 1.06, [ROOM[0] - 1.35, ROOM[1] + 1.38, ROOM[2] + 2.25], CARD_HEAD_ROW), f: 42, ap: 9, fd: 2.1 },
+  { t: vo(6), cut: true, ...(() => { const q = fitHer([ROOM[0] - 1.35, ROOM[1] + 1.38, ROOM[2] + 2.25], 42); return { p: q.p, l: q.l }; })(), f: 42, ap: 9, fd: 2.1 },
   // shot 7: the cut back to him: he listened, he never saw (line 7). The rack used to cross a room; now it crosses a cut.
   // shot 7: rack focus off the paper to Kael's face (line 7)
   // shot 7: the rack off the paper to his face. He is at the rock by now, not at his starting mark, so the lens aims
@@ -403,12 +424,17 @@ export const VillageSceneB: React.FC<{ t: number; frame: number; cast?: SceneCas
         rope={bucketState ? bucketState(t).rope : 1} />}
       {!inRoom && <Hammer p={[DAD[0] - 0.30, DAD[1] + 0.62, DAD[2] + 0.10]} yaw={-0.5} swing={swing} />}
       {castActors.map((a) => <Char key={a.id} a={a} cam={c.p} />)}
-      {castActors.map((a) => (
-        <mesh key={'c' + a.id} position={[a.pos[0], a.pos[1] + 0.012, a.pos[2]]} rotation={[-Math.PI / 2, 0, 0]} renderOrder={2}>
+      {castActors.map((a) => {
+        // the blob sits under the DRAWING, not under the card's world origin: the body is drawn on card x=128, not on
+        // the card's centre 224, so a blob at the origin reads offset to her left. Same fault as the camera aims.
+        const cp = cardPoint(a.pos, a.s ?? 1, c.p, FEET);
+        return (
+        <mesh key={'c' + a.id} position={[cp[0], a.pos[1] + 0.012, cp[2]]} rotation={[-Math.PI / 2, 0, 0]} renderOrder={2}>
           <planeGeometry args={[0.62 * (a.s ?? 1), 0.34 * (a.s ?? 1)]} />
           <meshBasicMaterial map={blobTex()} color="#1A0E38" transparent opacity={0.6} depthWrite={false} />
         </mesh>
-      ))}
+        );
+      })}
       <LightPost fd={c.fd} ap={c.ap} bloom={0.16} expo={VPAL.exp} metal={1.0} />
     </>
   );
