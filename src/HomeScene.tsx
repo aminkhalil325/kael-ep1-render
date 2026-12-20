@@ -90,7 +90,7 @@ const KEYS_READING: Key[] = [
   // shot 5: the three of them in the morning, and the hold on Kael (line 29)
   { t: vo(29), cut: true, p: TABLE_W.p, l: TABLE_W.l, f: 50, ap: 12, fd: TABLE_W.d },
   // he looks from the tools to his parents (his line 29)
-  { t: vo(29) + 3.2, cut: true, p: [60.95, 1.32, 2.85], l: [60.55, 1.26, 1.90], f: 42, ap: 11, fd: 1.6 },
+  { t: vo(29) + 1.5, cut: true, p: [60.95, 1.32, 2.85], l: [60.55, 1.26, 1.90], f: 42, ap: 11, fd: 1.6 },
   { t: SDUR, p: [60.99, 1.31, 2.76], l: [60.55, 1.26, 1.90], f: 41, ap: 11, fd: 1.5 },
 ];
 // as in Market: the keys are written in reading order, so the shot was being cut at the wrong instant.

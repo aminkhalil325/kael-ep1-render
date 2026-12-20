@@ -65,7 +65,7 @@ const KEYS: Key[] = [
   // shot 5: the two of them as he lifts the bag (line 34)
   { t: vo(34), cut: true, p: [1.62, 1.24, 1.45], l: [1.20, 0.88, -1.25], f: 48, ap: 12, fd: 3.4 },
   // the same pair from the other side, as his father settles beside him
-  { t: vo(34) + 3.0, cut: true, p: [-0.20, 1.08, 1.60], l: [0.90, 0.86, -1.50], f: 44, ap: 11, fd: 3.0 },
+  { t: vo(34) + 0.9, cut: true, p: [-0.20, 1.08, 1.60], l: [0.90, 0.86, -1.50], f: 44, ap: 11, fd: 3.0 },
   { t: SDUR, p: [-0.28, 1.14, 1.50], l: [0.90, 1.05, -1.50], f: 43, ap: 11, fd: 2.9 },
 ];
 const segStart = (t: number) => { let s = 0; for (let i = 0; i < KEYS.length; i++) if (KEYS[i].cut && t >= KEYS[i].t) s = i; return s; };

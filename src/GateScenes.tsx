@@ -109,7 +109,7 @@ const KEYS7: Key[] = [
   // shot 5: the guard looks down at the stone (line 43)
   { t: vo7(43), cut: true, p: [0.62, 1.15, 3.15], l: [0.52, 0.90, 1.50], f: 44, ap: 12, fd: 2.0 },
   // back to Kael, who is about to answer with the stone (the hand-off into scene 8)
-  { t: vo7(43) + 3.0, cut: true, p: [1.15, 1.42, 3.25], l: [0.55, 1.30, 1.90], f: 44, ap: 11, fd: 2.0 },
+  { t: vo7(43) + 1.8, cut: true, p: [1.15, 1.42, 3.25], l: [0.55, 1.30, 1.90], f: 44, ap: 11, fd: 2.0 },
   { t: SDUR7, p: [1.12, 1.40, 3.15], l: [0.55, 1.28, 1.90], f: 43, ap: 11, fd: 1.9 },
 ];
 // scene 8: his palm opens, the stone shakes, the queue goes quiet, the camera climbs to the king
