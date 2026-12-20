@@ -20,6 +20,7 @@ import { Probe } from './probe';
 import { vbCam } from './VillageSceneB';
 import { SitCard, SITCARD_W, SITCARD_H } from './SitCard';
 import { SampleCoinVideo, SAMPLE_FPS, SAMPLE_DUR } from './SampleCoin';
+import { Compare } from './Compare';
 
 // Scene 1 built from a cast table: the shipped acting pattern, real contact on the bucket, the camera keys as data.
 const Scene1Video: React.FC = () => {
@@ -37,6 +38,7 @@ const Scene1Video: React.FC = () => {
 // 1080x1920 at 30 fps: change these here if brand.json asks for another format
 export const Root: React.FC = () => (
   <>
+    <Composition id="Compare" component={Compare} durationInFrames={1} fps={30} width={1600} height={900} />
     <Composition id="Film" component={Video} durationInFrames={Math.round(DURATION * FPS)} fps={FPS} width={1080} height={1920} />
     <Composition id="Village" component={VillageVideo} durationInFrames={Math.round(VDUR * VFPS)} fps={VFPS} width={1080} height={1920} />
     <Composition id="Square" component={SquareVideo} durationInFrames={Math.round(SDUR * SFPS)} fps={SFPS} width={1080} height={1920} />
