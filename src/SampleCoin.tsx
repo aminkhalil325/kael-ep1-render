@@ -15,6 +15,7 @@ import { Actor } from './cast';
 import { charTexture, setFrame, setLook, CW, CH, PX, OY as CANVAS_OY, FEET, CharSpec } from './draw';
 import { LitCard, LightPost, setCardLights, CardLight } from './lightkit';
 import { setRimLights, lightSide } from './rimcard';
+import { Figure3D } from './Figure3D';
 import { MarketSet } from './market';
 import { VPAL, vGround, VSky, Dust } from './village';
 // plain ESM maths shared with tools/sample_check.mjs, so the check measures the numbers the renderer draws
@@ -121,13 +122,16 @@ const SampleScene: React.FC<{ t: number; frame: number }> = ({ t, frame }) => {
             <VSky t={t} cam={c.p} />
             <MarketSet t={t} />
             <CoinMesh t={t} />
-            {actors.map((a) => <Char key={a.id} a={a} cam={c.p} />)}
-            {actors.map((a) => (
-                <mesh key={'blob' + a.id} position={[a.pos[0], a.pos[1] + 0.014, a.pos[2]]} rotation={[-Math.PI / 2, 0, 0]} renderOrder={2}>
-                    <planeGeometry args={[0.78 * (a.s ?? 1), 0.44 * (a.s ?? 1)]} />
-                    <meshBasicMaterial map={blobTex()} color="#241B33" transparent opacity={0.55} depthWrite={false} />
-                </mesh>
-            ))}
+            {/* the figures are geometry now: a sphere head, a cylinder body and stick limbs, so the shadow is the
+                figure's own shadow and the silhouette changes when he moves */}
+            <Figure3D
+                position={gf as [number, number, number]} facing={1}
+                spec={{ skin: '#F6E3CE', coat: GUARD_SPEC.coat, trousers: GUARD_SPEC.trousers, accent: GUARD_SPEC.accent, hair: GUARD_SPEC.hairCol, armL: g.armL, armR: g.armR, legL: 0.05 + g.legL, legR: -0.05 + g.legR, headRot: g.head }}
+                brow={0.45} mouth="line" look={0.4} />
+            <Figure3D
+                position={sf as [number, number, number]} facing={1}
+                spec={{ skin: '#F6E3CE', coat: SELLER_SPEC.coat, trousers: SELLER_SPEC.trousers, accent: SELLER_SPEC.accent, hair: SELLER_SPEC.hairCol, armL: s.armL, armR: s.armR, legL: 0.05, legR: -0.05, headRot: s.head }}
+                brow={s.brow} mouth="line" look={0.4} />
             <Dust t={t} />
             <LightPost fd={c.f} ap={11} bloom={0.16} expo={VPAL.exp} metal={1.0} />
         </>
