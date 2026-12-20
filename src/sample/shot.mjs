@@ -49,7 +49,7 @@ export const coinAt = (t) => {
     const v = t - T_LAND;
     const decay = Math.exp(-3.4 * v);
     const bounce = Math.max(0, Math.abs(Math.sin(v * 8.2)) * 0.20 * decay);   // two visible bounces, then rest
-    const roll = 0.30 * (1 - Math.exp(-2.0 * v));                             // it rolls on a little after landing
+    const roll = 0.10 * (1 - Math.exp(-2.0 * v));                             // it rolls on a little after landing
     return {
         p: [x1 + roll * 0.85, y1 + bounce, z1 + roll * 0.35],
         spin: 9.0 * Math.PI * (T_LAND - T_THROW) + 14.0 * v,
@@ -97,10 +97,11 @@ export const sellerPose = (t) => {
 // Shot 1 is a locked wide on the guard with the coin leaving frame; shot 2 cuts in at 1.30 s, inside the coin's
 // flight, and holds on the landing and the bend. The cut is inside the event, not between events.
 export const CAM = [
-    { t: 0.0, p: [2.05, 1.62, -5.35], l: [0.95, 1.18, -8.30], f: 40 },
-    { t: 1.30, cut: true, p: [0.22, 1.28, -6.10], l: [-0.05, 0.62, -8.05], f: 34 },
-    { t: 2.40, p: [0.16, 1.22, -5.90], l: [-0.05, 0.58, -8.05], f: 33 },
-    { t: DUR, p: [0.14, 1.20, -5.86], l: [-0.05, 0.57, -8.05], f: 33 },
+    // ONE locked camera for the whole shot, as asked: the drawings change and nothing else does, so what you are
+    // looking at is the pose change, the weight shift, the contact and the coin, not the camera. 5.8 m back at f45
+    // holds both figures (1.7 m apart) with the coin's whole arc inside the frame.
+    { t: 0.0, p: [0.30, 1.35, -2.40], l: [0.30, 1.05, -8.20], f: 45 },
+    { t: DUR, p: [0.30, 1.35, -2.40], l: [0.30, 1.05, -8.20], f: 45 },
 ];
 
 const herm = (keys, t, get) => {
