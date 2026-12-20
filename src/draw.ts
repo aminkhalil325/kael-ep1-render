@@ -829,7 +829,7 @@ function drawCharInner(g: CanvasRenderingContext2D, s: CharSpec) {
   g.strokeStyle = LINE;
   // arms (angle 0 = straight down, + = out to the side, PI = up)
   let lx: number, ly: number, rx: number, ry: number;
-  g.lineWidth = LOOK === 'locked' ? 8.5 : 7;
+  g.lineWidth = LOOK === 'locked' ? 11 : 9.5;
   if (s.ears) {
     g.beginPath(); g.moveTo(84, 222); g.quadraticCurveTo(10, 190, 50, 128); g.stroke();
     g.beginPath(); g.moveTo(172, 222); g.quadraticCurveTo(246, 190, 206, 128); g.stroke();
@@ -838,6 +838,15 @@ function drawCharInner(g: CanvasRenderingContext2D, s: CharSpec) {
     [lx, ly] = limb(g, 90, 220 + (s.shoulderL ?? 0), -s.armL, 80, -(s.bendL ?? (LOOK === 'locked' ? 20 : 8)));
     [rx, ry] = limb(g, 166, 220 + (s.shoulderR ?? 0), s.armR, 80, s.bendR ?? (LOOK === 'locked' ? 20 : 8));
   }
+  // THE HANDS. The limb is a stick, as the reference builds it, but a stick with nothing on the end reads as a wire
+  // and an action drawn on it reads as nothing happening: a throw has to show a hand at the end of the arm doing it.
+  // A filled mitten the width of the limb's stroke, in the same ink, at the exact point the limb maths returns.
+  g.fillStyle = s.tint ?? '#F6E3CE';
+  for (const [hx, hy] of [[lx, ly], [rx, ry]] as [number, number][]) {
+    g.beginPath(); g.arc(hx, hy, LOOK === 'locked' ? 8.5 : 7.5, 0, Math.PI * 2); g.fill();
+    g.strokeStyle = LINE; g.lineWidth = 4; g.stroke();
+  }
+  g.strokeStyle = LINE;
   if (s.pack) {
     g.fillStyle = s.pack; g.strokeStyle = LINE; g.lineWidth = 7;
     g.beginPath(); g.roundRect(150, 186, 62, 96, 18); g.fill(); g.stroke();

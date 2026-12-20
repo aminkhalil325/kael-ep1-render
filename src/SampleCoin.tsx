@@ -45,13 +45,22 @@ const Setup: React.FC<{ c: { p: V3; l: V3; f: number } }> = ({ c }) => {
     return null;
 };
 
+let BLOB: THREE.Texture | null = null;
+const blobTex = () => {
+    if (BLOB) return BLOB;
+    const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d')!;
+    const gr = g.createRadialGradient(64, 64, 0, 64, 64, 64);
+    gr.addColorStop(0, 'rgba(0,0,0,0.9)'); gr.addColorStop(0.45, 'rgba(0,0,0,0.5)'); gr.addColorStop(1, 'rgba(0,0,0,0)');
+    g.fillStyle = gr; g.fillRect(0, 0, 128, 128); BLOB = new THREE.CanvasTexture(c); return BLOB;
+};
+
 const Char: React.FC<{ a: Actor; cam: V3 }> = ({ a, cam }) => {
     const s = a.s ?? 1;
     const side = lightSide(a.pos, cam, 1.4 * s);
     const tex = charTexture(side ? { ...a.spec, shadeSide: (side > 0 ? -1 : 1) as 1 | -1 } : a.spec);
     const w = (CW / PX) * s, h = (CH / PX) * s;
     const feet = ((CH - FEET) / PX) * s;
-    return <LitCard id={a.id} tex={tex} base={a.pos} w={w} h={h} yOff={-feet} pivot={1.0 * s} roll={a.roll ?? 0} cam={cam} shadow={true} texPx={[CW, CH]} tilt={0} />;
+    return <LitCard id={a.id} tex={tex} base={a.pos} w={w} h={h} yOff={-feet} pivot={1.0 * s} roll={a.roll ?? 0} cam={cam} shadow={false} texPx={[CW, CH]} tilt={0} />;
 };
 
 const CoinMesh: React.FC<{ t: number }> = ({ t }) => {
@@ -113,6 +122,12 @@ const SampleScene: React.FC<{ t: number; frame: number }> = ({ t, frame }) => {
             <MarketSet t={t} />
             <CoinMesh t={t} />
             {actors.map((a) => <Char key={a.id} a={a} cam={c.p} />)}
+            {actors.map((a) => (
+                <mesh key={'blob' + a.id} position={[a.pos[0], a.pos[1] + 0.014, a.pos[2]]} rotation={[-Math.PI / 2, 0, 0]} renderOrder={2}>
+                    <planeGeometry args={[0.78 * (a.s ?? 1), 0.44 * (a.s ?? 1)]} />
+                    <meshBasicMaterial map={blobTex()} color="#241B33" transparent opacity={0.55} depthWrite={false} />
+                </mesh>
+            ))}
             <Dust t={t} />
             <LightPost fd={c.f} ap={11} bloom={0.16} expo={VPAL.exp} metal={1.0} />
         </>
