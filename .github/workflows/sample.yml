@@ -1,0 +1,49 @@
+name: sample-shot
+# Renders ONE shot at full size so it can be looked at before anything else is built. Also runs the collision and
+# motion check over every frame of it, so the numbers come with the picture.
+on:
+  workflow_dispatch:
+jobs:
+  shot:
+    name: the coin throw
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+      - name: system libraries and fonts
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            libnss3 libatk1.0-0 libatk-bridge2.0-0 libcups2 libdrm2 libgbm-dev \
+            libgtk-3-0 libasound2t64 libxkbcommon0 libxcomposite1 libxdamage1 \
+            libxfixes3 libxrandr2 libpango-1.0-0 libcairo2 libatspi2.0-0 || true
+          sudo apt-get install -y --no-install-recommends fonts-noto-core fonts-kacst fonts-dejavu-core || true
+          fc-cache -f || true
+      - name: dependencies
+        run: npm ci
+      - name: chrome headless shell
+        run: npx remotion browser ensure
+      - name: collision and motion check over every frame
+        run: node tools/sample_check.mjs
+      - name: render the shot at full size
+        run: |
+          mkdir -p out
+          npx remotion render SampleCoin out/sample_coin.mp4 --gl=swangle --concurrency=1
+      - name: stills at the beats that matter
+        run: |
+          for f in 0 16 20 24 30 42 54 70 89; do
+            npx remotion still SampleCoin out/f_$f.png --frame=$f --gl=swangle
+          done
+          ls -l out
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sample-shot
+          path: |
+            out/sample_coin.mp4
+            out/f_*.png
+            out/sample_check.json
+          if-no-files-found: error
