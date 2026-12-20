@@ -25,7 +25,7 @@ export type FigureSpec = {
     scarf?: string;
     bootCol?: string;
     armL: number; armR: number; legL: number; legR: number;
-    lean?: number; headRot?: number;
+    lean?: number; headRot?: number; crouch?: number; armPitch?: number;
     height?: number;
 };
 
@@ -153,27 +153,36 @@ export const Figure3D: React.FC<{ spec: FigureSpec; brow?: number; mouth?: 'line
     };
     const armL = React.useMemo(() => armGeo(90, -spec.armL, -armBend), [spec.armL]);
     const armR = React.useMemo(() => armGeo(166, spec.armR, armBend), [spec.armR]);
+    const crouch = spec.crouch ?? 0;
     const leg = (hx: number, a: number) => {
         const fx = hx + Math.sin(a) * 128, fy = 300 + Math.cos(a) * 128;
-        const hip = [CX(hx), CY(300), 0] as P3, ank = [CX(fx), CY(fy), 0] as P3;
+        const hip = [CX(hx), CY(300), 0] as P3, ank = [CX(fx), CY(fy) + crouch, 0] as P3;
+        const knee = [hip[0] * 0.5 + ank[0] * 0.5, (hip[1] + ank[1]) / 2, crouch * 0.55 + 0.01] as P3;
         const sp: P3[] = [];
-        for (let i = 0; i <= 8; i++) {
-            const u = i / 8;
-            sp.push([hip[0] + (ank[0] - hip[0]) * u, hip[1] + (ank[1] - hip[1]) * u, Math.sin(u * Math.PI) * 0.012]);
+        for (let i = 0; i <= 12; i++) {
+            const u = i / 12, v = 1 - u;
+            // a quadratic through the knee, so the leg bends where a leg bends
+            sp.push([
+                v * v * hip[0] + 2 * v * u * knee[0] + u * u * ank[0],
+                v * v * hip[1] + 2 * v * u * knee[1] + u * u * ank[1],
+                v * v * hip[2] + 2 * v * u * knee[2] + u * u * ank[2],
+            ]);
         }
-        const r = sp.map((_, i) => 0.038 - 0.010 * (i / 8));
+        const r = sp.map((_, i) => 0.038 - 0.010 * (i / 12));
         return { sp, geo: tubeGeo(sp, r, 0.92, 14), ink: tubeGeo(sp, r.map((v) => v * 1.22), 0.92, 14), ank };
     };
     const legLg = React.useMemo(() => leg(110, spec.legL), [spec.legL]);
     const legRg = React.useMemo(() => leg(146, spec.legR), [spec.legR]);
 
+    const shY = CY(220);                          // the shoulder line in the drawing: the arm's pivot
+    const hipY = CY(300);                         // the hip line in the drawing: where the coat stops and the legs start
     const headR = 80 / PPM;                       // 0.364 m: 40 % of the card's height, as drawn
     const headCy = CY(112) + NECK;
     const S = CARD_H / (headCy + headR * 1.19);   // the hair's crown, so the figure is exactly the card's height          // keep the figure the card's own height after the neck goes in
     const neckTop = headCy - headR * 0.72, neckBot = CY(190) - 0.02;
 
     return (
-        <group position={position} rotation={[0, facing === 1 ? 0 : Math.PI, 0]}>
+        <group position={[position[0], position[1] - crouch * S, position[2]]} rotation={[0, facing === 1 ? 0 : Math.PI, 0]}>
             <group scale={[S, S, S]}>
                 {/* legs, shaped from the hip to the boot */}
                 <mesh geometry={legLg.ink} material={INK} />
@@ -183,7 +192,7 @@ export const Figure3D: React.FC<{ spec: FigureSpec; brow?: number; mouth?: 'line
                 {[legLg.ank, legRg.ank].map((a, i) => {
                     const out = i === 0 ? 0.30 : -0.30;    // turned out, as the card draws them
                     return (
-                        <group key={'boot' + i} position={[a[0], 0, 0]} rotation={[0, out * 0.7, 0]}>
+                        <group key={'boot' + i} position={[a[0], crouch, 0]} rotation={[0, out * 0.7, 0]}>
                             <mesh position={[0, 0.115, 0]} material={mat(boot)} castShadow>
                                 <cylinderGeometry args={[0.046, 0.050, 0.20, 14]} />
                             </mesh>
@@ -199,25 +208,32 @@ export const Figure3D: React.FC<{ spec: FigureSpec; brow?: number; mouth?: 'line
                         </group>
                     );
                 })}
+                {/* the waist: everything above the hips turns about them */}
+                <group position={[0, hipY, 0]} rotation={[spec.lean ?? 0, 0, 0]}>
                 {/* the body: the card's own outline, lofted, with the costume painted on it */}
-                <mesh geometry={bodyGeo} material={new THREE.MeshBasicMaterial({ color: '#160C0E', side: THREE.BackSide })} scale={[1.035, 1.0, 1.06]} />
-                <mesh geometry={bodyGeo} material={new THREE.MeshStandardMaterial({ map: coat, roughness: 0.82 })} castShadow />
-                {/* arms, hung from inside the shoulders, hands where the drawing puts them */}
-                <mesh geometry={armL.ink} material={INK} />
-                <mesh geometry={armR.ink} material={INK} />
-                <mesh geometry={armL.geo} material={mat(spec.coat)} castShadow />
-                <mesh geometry={armR.geo} material={mat(spec.coat)} castShadow />
+                <mesh geometry={bodyGeo} position={[0, -hipY, 0]} material={new THREE.MeshBasicMaterial({ color: '#160C0E', side: THREE.BackSide })} scale={[1.035, 1.0, 1.06]} />
+                <mesh geometry={bodyGeo} position={[0, -hipY, 0]} material={new THREE.MeshStandardMaterial({ map: coat, roughness: 0.82 })} castShadow />
+                {/* arms, hung from inside the shoulders, hands where the drawing puts them. The pitch swings them
+                    forward from the shoulder, which is how he reaches for something in front of him */}
+                <group position={[0, shY - hipY, 0]} rotation={[spec.armPitch ?? 0, 0, 0]}>
+                <mesh geometry={armL.ink} position={[0, -shY, 0]} material={INK} />
+                <mesh geometry={armR.ink} position={[0, -shY, 0]} material={INK} />
+                <mesh geometry={armL.geo} position={[0, -shY, 0]} material={mat(spec.coat)} castShadow />
+                <mesh geometry={armR.geo} position={[0, -shY, 0]} material={mat(spec.coat)} castShadow />
+                </group>
+                <group position={[0, shY - hipY, 0]} rotation={[spec.armPitch ?? 0, 0, 0]}>
                 {[limbSpine(90, 220, -spec.armL, armLen, -armBend).slice(-1)[0], limbSpine(166, 220, spec.armR, armLen, armBend).slice(-1)[0]].map((h, i) => (
-                    <mesh key={'hand' + i} position={h} material={mat(spec.skin, 0.6)} castShadow>
+                    <mesh key={'hand' + i} position={[h[0], h[1] - shY, h[2]]} material={mat(spec.skin, 0.6)} castShadow>
                         <sphereGeometry args={[0.034, 12, 10]} />
                     </mesh>
                 ))}
+                </group>
                 {/* the neck, which the drawing does not have and the guard needs */}
-                <mesh position={[0, (neckTop + neckBot) / 2, 0]} material={mat(spec.skin, 0.6)} castShadow>
+                <mesh position={[0, (neckTop + neckBot) / 2 - hipY, 0]} material={mat(spec.skin, 0.6)} castShadow>
                     <cylinderGeometry args={[headR * 0.30, headR * 0.36, neckTop - neckBot, 14]} />
                 </mesh>
                 {/* the head: the card's egg, sphere-built, with the face drawn on it */}
-                <group position={[0, headCy, 0]} rotation={[0, spec.headRot ?? 0, 0]} scale={[1.02, 1.0, 0.92]}>
+                <group position={[0, headCy - hipY, 0]} rotation={[0, spec.headRot ?? 0, 0]} scale={[1.02, 1.0, 0.92]}>
                     <mesh material={new THREE.MeshBasicMaterial({ color: '#160C0E', side: THREE.BackSide })} scale={1.04}><sphereGeometry args={[headR, 30, 22]} /></mesh>
                     <mesh material={mat(spec.skin, 0.6)} castShadow><sphereGeometry args={[headR, 30, 22]} /></mesh>
                     {spec.hair && (
@@ -259,6 +275,7 @@ export const Figure3D: React.FC<{ spec: FigureSpec; brow?: number; mouth?: 'line
                         <boxGeometry args={[headR * (mouth === 'open' ? 0.16 : 0.30), headR * (mouth === 'open' ? 0.12 : 0.042), headR * 0.04]} />
                         <meshBasicMaterial color="#241B22" />
                     </mesh>
+                </group>
                 </group>
             </group>
         </group>
