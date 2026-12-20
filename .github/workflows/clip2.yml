@@ -1,0 +1,48 @@
+name: clip2
+
+# The same shot as clip.yml, plus a step that puts the mp4 back into the branch, so the clip can be fetched
+# as a plain file instead of an artifact zip. Dispatched by hand against the render branch.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  clip:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+      - name: system libraries and fonts
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            libnss3 libatk1.0-0 libatk-bridge2.0-0 libcups2 libdrm2 libgbm-dev \
+            libgtk-3-0 libasound2t64 libxkbcommon0 libxcomposite1 libxdamage1 \
+            libxfixes3 libxrandr2 libpango-1.0-0 libcairo2 libatspi2.0-0 || true
+          sudo apt-get install -y --no-install-recommends fonts-noto-core fonts-kacst fonts-dejavu-core || true
+          fc-cache -f || true
+      - run: npm ci
+      - run: npx remotion browser ensure
+      - name: render the coin bend
+        run: npx remotion render CoinBend "out/coinbend.mp4" --concurrency=1 --gl=swangle
+      - name: put the clip in the branch so it can be fetched by URL
+        run: |
+          ls -l out/coinbend.mp4
+          sha256sum out/coinbend.mp4
+          git config user.name "clip runner"
+          git config user.email "clip-runner@users.noreply.github.com"
+          git add -f out/coinbend.mp4
+          git commit -m "clip: the coin bend, rendered on the runner" || echo "nothing to commit"
+          git push origin HEAD:render/12851
+      - uses: actions/upload-artifact@v4
+        with:
+          name: coinbend2
+          path: out/coinbend.mp4
+          retention-days: 7
+          if-no-files-found: error
