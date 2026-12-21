@@ -154,6 +154,7 @@ export const Figure3D: React.FC<{ spec: FigureSpec; brow?: number; mouth?: 'line
     const armL = React.useMemo(() => armGeo(90, -spec.armL, -armBend), [spec.armL]);
     const armR = React.useMemo(() => armGeo(166, spec.armR, armBend), [spec.armR]);
     const crouch = spec.crouch ?? 0;
+    const hipBack = crouch * 0.42;                // the hips travel back as they drop, so the weight sits over the feet
     const leg = (hx: number, a: number) => {
         const fx = hx + Math.sin(a) * 128, fy = 300 + Math.cos(a) * 128;
         const hip = [CX(hx), CY(300), 0] as P3, ank = [CX(fx), CY(fy) + crouch, 0] as P3;
@@ -182,7 +183,7 @@ export const Figure3D: React.FC<{ spec: FigureSpec; brow?: number; mouth?: 'line
     const neckTop = headCy - headR * 0.72, neckBot = CY(190) - 0.02;
 
     return (
-        <group position={[position[0], position[1] - crouch * S, position[2]]} rotation={[0, facing === 1 ? 0 : Math.PI, 0]}>
+        <group position={[position[0], position[1] - crouch * S, position[2] - hipBack * S]} rotation={[0, facing === 1 ? 0 : Math.PI, 0]}>
             <group scale={[S, S, S]}>
                 {/* legs, shaped from the hip to the boot */}
                 <mesh geometry={legLg.ink} material={INK} />
@@ -192,7 +193,7 @@ export const Figure3D: React.FC<{ spec: FigureSpec; brow?: number; mouth?: 'line
                 {[legLg.ank, legRg.ank].map((a, i) => {
                     const out = i === 0 ? 0.30 : -0.30;    // turned out, as the card draws them
                     return (
-                        <group key={'boot' + i} position={[a[0], crouch, 0]} rotation={[0, out * 0.7, 0]}>
+                        <group key={'boot' + i} position={[a[0], crouch, hipBack]} rotation={[0, out * 0.7, 0]}>
                             <mesh position={[0, 0.115, 0]} material={mat(boot)} castShadow>
                                 <cylinderGeometry args={[0.046, 0.050, 0.20, 14]} />
                             </mesh>
