@@ -61,8 +61,8 @@ export const coinAt = (t) => {
 
 // the camera: low and off his shoulder, so the market is behind him and the coin is between his feet
 export const CAM = [
-    { t: 0.0, p: [0.55, 1.68, -3.85], l: [1.70, 0.92, -8.10], f: 32 },
-    { t: DUR, p: [0.55, 1.68, -3.85], l: [1.70, 0.92, -8.10], f: 32 },
+    { t: 0.0, p: [1.54, 1.32, -2.35], l: [1.54, 1.05, -8.05], f: 32 },
+    { t: DUR, p: [1.54, 1.32, -2.35], l: [1.54, 1.05, -8.05], f: 32 },
 ];
 const herm = (keys, t, get) => {
     if (t <= keys[0].t) return get(keys[0]);
