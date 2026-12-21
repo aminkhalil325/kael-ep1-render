@@ -27,13 +27,14 @@ export const pose = (t) => {
     const down = ease((t - T_SEE) / (T_DOWN - T_SEE));
     const up = ease((t - T_UP) / (T_STAND - T_UP));
     // the settle: after he arrives he drops another 4 cm and holds it, and the rise starts slowly
-    const settle = t < T_DOWN ? 0 : t < T_GRAB + 0.10 ? ease((t - T_DOWN) / (T_GRAB + 0.10 - T_DOWN)) : 1;
+    const settle = t < T_DOWN ? 0 : t < T_GRAB + 0.22 ? ease((t - T_DOWN) / (T_GRAB + 0.22 - T_DOWN)) : 1;
     const b = down * (1 - up);
-    const weight = 0.045 * settle * (1 - up);
+    // the weight arriving: he keeps going down a little after the descent ends, and holds there
+    const weight = 0.05 * settle * (1 - up);
     return {
-        crouch: 0.26 * b + weight,
-        lean: 0.05 + 0.45 * b + weight * 0.8,
-        head: -0.10 - 0.22 * b + 0.40 * up,
+        crouch: 0.26 * b + weight,               // the hips travel down as far as the hand needs, no further
+        lean: 0.10 + 0.20 * b + weight * 0.40,   // the torso stays nearer upright: the legs carry the drop
+        head: -0.06 - 0.34 * b + 0.40 * up,      // the head follows the coin, it does not lead the fall
         armPitch: -0.28 * b,          // the arm swings forward from the shoulder as he reaches
         armR: 0.26 + 0.16 * b,
         armL: 0.30 + 0.08 * b,
