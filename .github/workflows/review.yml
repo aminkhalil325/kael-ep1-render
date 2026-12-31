@@ -73,8 +73,12 @@ jobs:
           while read -r n start dur <&3; do
             echo "== scene $n from $start for $dur s"
             ffmpeg -nostdin -v error -y -ss "$start" -t "$dur" -i "$FILM" -c copy "out/scene$n.mp4" || { echo "slice failed for scene $n"; continue; }
-            python3 tools/checks/head.py --video "out/scene$n.mp4" --shots out/shots_flat.json \
-              --json-out "out/report/head_s$n.json" || echo "head check failed on scene $n" | tee "out/report/head_s$n.txt"
+            # a failed check must leave its reason behind: a txt that says only "failed" is a skip with no cause,
+            # which is one step better than a false pass and still useless to whoever has to fix it.
+            if ! python3 tools/checks/head.py --video "out/scene$n.mp4" --shots out/shots_flat.json \
+                 --json-out "out/report/head_s$n.json" > "out/report/head_s$n.log" 2>&1; then
+              { echo "head check failed on scene $n. The check printed:"; tail -25 "out/report/head_s$n.log"; } > "out/report/head_s$n.txt"
+            fi
           done 3< out/scene_windows.txt
       - name: the source-level checks, captured as text
         continue-on-error: true
