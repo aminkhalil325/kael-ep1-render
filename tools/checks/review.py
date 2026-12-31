@@ -54,7 +54,17 @@ def main():
     shots = lib.shots_from_plan(args.shots)
     domains = []
     for name, fn in BUILT:
-        domains.append(fn(lib.stream_frames(args.video), shots, lib.shot_at))
+        # one broken check must not delete the whole review. A crash becomes a reported failure that says so, and the
+        # other checks still run and still write their rows.
+        try:
+            domains.append(fn(lib.stream_frames(args.video), shots, lib.shot_at))
+        except Exception as e:  # noqa: BLE001 - the point is to catch anything a check can throw
+            import traceback
+            d = lib.Domain(name)
+            d.fail('?', 0, name, f'the check itself crashed: {type(e).__name__}: {e}')
+            d.info['traceback'] = traceback.format_exc()[-1500:]
+            domains.append(d)
+            print(f'!! {name} crashed: {type(e).__name__}: {e}')
     rep = lib.write_report(domains, args.json_out, args.scene)
     lib.print_report(rep)
     print(f'not built yet: {len(MISSING)}')
