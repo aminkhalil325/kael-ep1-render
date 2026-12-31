@@ -98,9 +98,12 @@ const KEYS7: Key[] = [
   { t: 0.0, p: [0.30, 0.55, 8.40], l: [0.10, 9.00, -4.00], f: 40, ap: 12, fd: 14 },
   { t: 2.4, p: [0.25, 0.62, 7.10], l: [0.10, 8.20, -4.00], f: 42, ap: 12, fd: 11 },
   // shot 2: medium profile of him walking to the gate (line 39)
-  { t: 2.4, cut: true, p: THREE_A.p, l: THREE_A.l, f: 44, ap: 11, fd: THREE_A.d },
-  { t: (2.4 + vo7(40)) / 2, p: THREE_B.p, l: THREE_B.l, f: 44, ap: 11, fd: THREE_B.d },
-  { t: vo7(40), p: THREE_C.p, l: THREE_C.l, f: 44, ap: 11, fd: THREE_C.d },
+  // the fit put this lens inside a body: at 6.7 s the frame was two heads at the glass, one cropped. The queue band
+  // and the step edge are geometry, so the lens stands clear of both by hand and about four metres off the two
+  // figures: outside the queue (x 3.9 against a band that ends at 2.8) and above the top step.
+  { t: 2.4, cut: true, p: [3.95, 1.98, 2.95], l: [0.50, 1.30, 1.30], f: 46, ap: 11, fd: 3.9 },
+  { t: (2.4 + vo7(40)) / 2, p: [3.90, 1.96, 2.88], l: [0.50, 1.30, 1.30], f: 46, ap: 11, fd: 3.8 },
+  { t: vo7(40), p: [3.85, 1.94, 2.80], l: [0.50, 1.30, 1.30], f: 46, ap: 11, fd: 3.7 },
   // shot 3: close on the guard stopping him (line 41)
   { t: vo7(41), cut: true, p: [1.62, 1.46, 1.92], l: [0.55, 1.30, 0.72], f: 40, ap: 11, fd: 1.5 },
   { t: vo7(42), p: [1.58, 1.44, 1.84], l: [0.55, 1.28, 0.72], f: 40, ap: 11, fd: 1.45 },
