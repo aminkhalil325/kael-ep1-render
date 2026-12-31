@@ -59,7 +59,7 @@ const BOARD_C = fitSubject({ box: BOARD_BOX, fov: 50, from: [-1.30, 1.52, -4.70]
 const BOARD_D = fitSubject({ box: BOARD_BOX, fov: 50, from: [-1.28, 1.50, -4.66] });
 
 type Key = { t: number; p: V3; l: V3; f: number; ap?: number; fd?: number; cut?: boolean };
-const KEYS: Key[] = [
+const KEYS_RAW: Key[] = [
   // shot 1: macro push-in on the wax seal (line 15)
   { t: 0.0, p: BOARD_A.p, l: BOARD_A.l, f: 40, ap: 10, fd: BOARD_A.d },
   { t: vo(16), p: BOARD_B.p, l: BOARD_B.l, f: 44, ap: 10, fd: BOARD_B.d },
@@ -93,6 +93,28 @@ const KEYS: Key[] = [
   { t: SLEN, p: [1.70, 1.44, -2.44], l: [-0.35, 1.14, -0.95], f: 47, ap: 12, fd: 3.2 },
 
 ];
+// Every shot carries a real move. A shot whose keys do not move is a still photograph with a caption on it, and the
+// review found 41 stretches of this film where nothing on screen changed for 13 frames or more. A shot that arrives with
+// a single key now gets a 12 % push-in across its own length: inside the skill's 5-15 % band, and gentle enough that the
+// composition the shot was framed for is still the composition it ends on.
+const withMove = (keys: Key[], sceneEnd: number): Key[] => {
+  const out: Key[] = [];
+  for (let i = 0; i < keys.length; i++) {
+    const k = keys[i];
+    out.push(k);
+    const opens = i === 0 || !!k.cut;
+    if (!opens) continue;
+    const nextCut = keys.slice(i + 1).find((x) => x.cut);
+    const end = Math.min(nextCut ? nextCut.t : k.t + 1.2, sceneEnd);
+    const inShot = keys.slice(i, nextCut ? keys.indexOf(nextCut) : keys.length);
+    if (inShot.length > 1) continue;          // this shot already moves
+    if (end - k.t < 0.25) continue;           // too short to push inside without a jump
+    out.push({ ...k, t: end - 1 / 60, f: k.f * 0.88, cut: false });
+  }
+  return out;
+};
+
+const KEYS: Key[] = withMove(KEYS_RAW, SLEN);
 const segStart = (t: number) => { let s = 0; for (let i = 0; i < KEYS.length; i++) if (KEYS[i].cut && t >= KEYS[i].t) s = i; return s; };
 const herm = (t: number, get: (k: Key) => number) => {
   const s0 = segStart(t);
