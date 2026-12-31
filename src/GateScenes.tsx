@@ -94,24 +94,27 @@ const THREE_C = fitSubject({ ...GATE_FIT, from: [4.30, 2.16, 2.85] });
 
 // scene 7: he climbs the steps, a student laughs at the red shirt, he grips his stone, the guard asks who he is
 const KEYS7: Key[] = [
-  // shot 1: low-angle push-in on the tower above the gate
-  { t: 0.0, p: [0.30, 0.55, 8.40], l: [0.10, 9.00, -4.00], f: 40, ap: 12, fd: 14 },
-  { t: 2.4, p: [0.25, 0.62, 7.10], l: [0.10, 8.20, -4.00], f: 42, ap: 12, fd: 11 },
+  // shot 1: low-angle push-in on the tower above the gate. The old lens stood at x 0.30, z 8.40, which is inside
+  // the queue line: a queue member's two-metre card was 0.3 m from the glass and filled the frame. It now stands
+  // beside the line, at x 2.30, and looks up at the tower's crown.
+  { t: 0.0, p: [2.30, 0.55, 8.40], l: [0.00, 17.00, -10.00], f: 40, ap: 12, fd: 14 },
+  { t: 2.4, p: [2.26, 0.62, 7.10], l: [0.00, 16.20, -10.00], f: 42, ap: 12, fd: 11 },
   // shot 2: the three of them at the gate (line 39). The fit's seed put the lens 1.2 m from Kael, so heads filled
   // the frame and the step edge filled the bottom. Every camera in this scene now stands outside the step plan
   // (z 2.25 to 3.9) or above its top tread, outside the queue line (x -0.55 to 0.75), and at least 2.5 m from any
   // character, so nobody is a head at the glass. The reach comes from the lens, not from walking into the crowd.
   // Framing checked by projecting the three heads through a 46-degree vertical lens: x -0.64 to +0.71 of frame.
-  { t: 2.4, cut: true, p: [1.35, 2.40, 5.55], l: [1.05, 1.22, 1.30], f: 46, ap: 11, fd: 5.2 },
-  { t: (2.4 + vo7(40)) / 2, p: [1.34, 2.39, 5.45], l: [1.04, 1.21, 1.30], f: 46, ap: 11, fd: 5.1 },
-  { t: vo7(40), p: [1.32, 2.38, 5.32], l: [1.03, 1.20, 1.30], f: 46, ap: 11, fd: 5.0 },
-  // shot 3: the guard stopping him (line 41), from the front right so Kael is not the thing in front of the guard
-  { t: vo7(41), cut: true, p: [1.95, 1.78, 4.35], l: [0.60, 1.52, 0.75], f: 16, ap: 11, fd: 4.0 },
-  { t: vo7(42), p: [1.92, 1.76, 4.22], l: [0.58, 1.50, 0.75], f: 16, ap: 11, fd: 3.9 },
+  { t: 2.4, cut: true, p: [1.90, 2.90, 6.00], l: [1.00, 1.45, 1.30], f: 46, ap: 11, fd: 5.6 },
+  { t: (2.4 + vo7(40)) / 2, p: [1.88, 2.89, 5.92], l: [1.00, 1.44, 1.30], f: 46, ap: 11, fd: 5.5 },
+  { t: vo7(40), p: [1.85, 2.88, 5.85], l: [1.00, 1.44, 1.30], f: 46, ap: 11, fd: 5.4 },
+  // shot 3: the guard stopping him (line 41), shot from his own left side, where nothing stands between the lens
+  // and him. The 26-degree lens is the close-up; the camera stays 2.8 m away so no card can be in the glass.
+  { t: vo7(41), cut: true, p: [-1.85, 1.52, 0.95], l: [0.55, 1.42, 0.70], f: 26, ap: 11, fd: 2.6 },
+  { t: vo7(42), p: [-1.82, 1.51, 0.92], l: [0.55, 1.41, 0.70], f: 26, ap: 11, fd: 2.6 },
   // shot 4: back to Kael answering (line 42)
   { t: vo7(42), cut: true, p: [2.10, 1.85, 4.20], l: [0.55, 1.42, 1.85], f: 26, ap: 11, fd: 3.6 },
   // shot 5: the guard looks down at the stone (line 43)
-  { t: vo7(43), cut: true, p: [2.00, 2.00, 3.95], l: [0.55, 1.52, 0.70], f: 18, ap: 12, fd: 3.6 },
+  { t: vo7(43), cut: true, p: [-1.75, 1.85, 1.15], l: [0.55, 1.45, 0.72], f: 26, ap: 12, fd: 2.8 },
   // back to Kael, who is about to answer with the stone (the hand-off into scene 8)
   { t: vo7(43) + 1.8, cut: true, p: [2.05, 1.82, 4.10], l: [0.55, 1.40, 1.85], f: 28, ap: 11, fd: 3.5 },
   { t: SDUR7, p: [2.02, 1.80, 3.98], l: [0.55, 1.38, 1.85], f: 28, ap: 11, fd: 3.4 },
