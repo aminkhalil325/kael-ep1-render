@@ -1,0 +1,6 @@
+Called `getInputProps()` on the server. This function is not available server-side and has returned an empty object.
+To hide this warning, don't call this function on the server:
+  typeof window === 'undefined' ? {} : getInputProps()
+holds (frames, flapping mouths left out): shortest tenth 41, middle 66, longest tenth 74
+head tilt (degrees): middle 7, top tenth 8, biggest 9
+no leaks or frozen heads
