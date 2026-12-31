@@ -84,8 +84,11 @@ def check(stream, shots, shot_at, lines=None, texts=None):
     texts = texts or text_from_lines()
     cues = cues_from(lines, texts)
     cue_at = {}
+    # TOL frames of grace at each end: the renderer decides on the float times, this check decides on rounded frames, so
+    # a caption that is on screen for the last frame of its cue can look like one that outlived it. The old check used
+    # the same three frames of tolerance for the same reason.
     for c in cues:
-        for f in range(c['from_frame'], c['to_frame']):
+        for f in range(c['from_frame'] - TOL, c['to_frame'] + TOL):
             cue_at[f] = c
 
     cover, learned, baseline = {}, {}, {}
