@@ -84,7 +84,29 @@ const KEYS_READING: Key[] = [
 // The keys are written in reading order, not in time order: the cart key for line 10 sits above the crowd key for
 // line 9, and the coin key for line 11 sits above the pan that ends on the guard. segStart walks the array as written,
 // so it picks the wrong cut and the wrong pair of keys. Sort a stable copy by time and cut the shots from that.
-const KEYS: Key[] = (KEYS_READING as Key[]).map((k, i) => ({ k, i })).sort((a, b) => a.k.t - b.k.t || a.i - b.i).map((z) => z.k);
+const KEYS_RAW: Key[] = (KEYS_READING as Key[]).map((k, i) => ({ k, i })).sort((a, b) => a.k.t - b.k.t || a.i - b.i).map((z) => z.k);
+// Every shot carries a real move. A shot whose keys do not move is a still photograph with a caption on it, and the
+// review found 41 stretches of this film where nothing on screen changed for 13 frames or more. A shot that arrives with
+// a single key now gets a 12 % push-in across its own length: inside the skill's 5-15 % band, and gentle enough that the
+// composition the shot was framed for is still the composition it ends on.
+const withMove = (keys: Key[], sceneEnd: number): Key[] => {
+  const out: Key[] = [];
+  for (let i = 0; i < keys.length; i++) {
+    const k = keys[i];
+    out.push(k);
+    const opens = i === 0 || !!k.cut;
+    if (!opens) continue;
+    const nextCut = keys.slice(i + 1).find((x) => x.cut);
+    const end = Math.min(nextCut ? nextCut.t : k.t + 1.2, sceneEnd);
+    const inShot = keys.slice(i, nextCut ? keys.indexOf(nextCut) : keys.length);
+    if (inShot.length > 1) continue;          // this shot already moves
+    if (end - k.t < 0.25) continue;           // too short to push inside without a jump
+    out.push({ ...k, t: end - 1 / 60, f: k.f * 0.88, cut: false });
+  }
+  return out;
+};
+
+const KEYS: Key[] = withMove(KEYS_RAW, MDUR);
 const segStart = (t: number) => { let s = 0; for (let i = 0; i < KEYS.length; i++) if (KEYS[i].cut && t >= KEYS[i].t) s = i; return s; };
 const herm = (t: number, get: (k: Key) => number) => {
   const s0 = segStart(t);
