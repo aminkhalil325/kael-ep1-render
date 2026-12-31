@@ -1,0 +1,283 @@
+{
+ "scene": null,
+ "domains": {
+  "animation.frozen": {
+   "passed": false,
+   "failures": [
+    {
+     "shot": "1.5",
+     "frame": 390,
+     "check": "animation.frozen",
+     "message": "no part of the picture moved for 13 frames (max 12)"
+    },
+    {
+     "shot": "1.6",
+     "frame": 403,
+     "check": "animation.frozen",
+     "message": "no part of the picture moved for 40 frames (max 12)"
+    },
+    {
+     "shot": "1.6",
+     "frame": 443,
+     "check": "animation.frozen",
+     "message": "no part of the picture moved for 13 frames (max 12)"
+    },
+    {
+     "shot": "1.7",
+     "frame": 457,
+     "check": "animation.frozen",
+     "message": "no part of the picture moved for 40 frames (max 12)"
+    },
+    {
+     "shot": "1.7",
+     "frame": 497,
+     "check": "animation.frozen",
+     "message": "no part of the picture moved for 40 frames (max 12)"
+    },
+    {
+     "shot": "1.7",
+     "frame": 537,
+     "check": "animation.frozen",
+     "message": "no part of the picture moved for 26 frames (max 12)"
+    },
+    {
+     "shot": "1.8",
+     "frame": 596,
+     "check": "animation.frozen",
+     "message": "no part of the picture moved for 17 frames (max 12)"
+    },
+    {
+     "shot": "1.8",
+     "frame": 632,
+     "check": "animation.frozen",
+     "message": "no part of the picture moved for 23 frames (max 12)"
+    },
+    {
+     "shot": "2.1",
+     "frame": 655,
+     "check": "animation.frozen",
+     "message": "no part of the picture moved for 35 frames (max 12)"
+    },
+    {
+     "shot": "2.1",
+     "frame": 690,
+     "check": "animation.frozen",
+     "message": "no part of the picture moved for 25 frames (max 12)"
+    },
+    {
+     "shot": "2.4",
+     "frame": 895,
+     "check": "animation.frozen",
+     "message": "no part of the picture moved for 20 frames (max 12)"
+    },
+    {
+     "shot": "2.5",
+     "frame": 923,
+     "check": "animation.frozen",
+     "message": "no part of the picture moved for 15 frames (max 12)"
+    },
+    {
+     "shot": "2.5",
+     "frame": 964,
+     "check": "animation.frozen",
+     "message": "no part of the picture moved for 21 frames (max 12)"
+    },
+    {
+     "shot": "2.6",
+     "frame": 1008,
+     "check": "animation.frozen",
+     "message": "no part of the picture moved for 17 frames (max 12)"
+    },
+    {
+     "shot": "2.6",
+     "frame": 1025,
+     "check": "animation.frozen",
+     "message": "no part of the picture moved for 13 frames (max 12)"
+    },
+    {
+     "shot": "3.1",
+     "frame": 1161,
+     "check": "animation.frozen",
+     "message": "no part of the picture moved for 18 frames (max 12)"
+    },
+    {
+     "shot": "3.1",
+     "frame": 1179,
+     "check": "animation.frozen",
+     "message": "no part of the picture moved for 13 frames (max 12)"
+    },
+    {
+     "shot": "3.1",
+     "frame": 1233,
+     "check": "animation.frozen",
+     "message": "no part of the picture moved for 14 frames (max 12)"
+    },
+    {
+     "shot": "3.2",
+     "frame": 1267,
+     "check": "animation.frozen",
+     "message": "no part of the picture moved for 23 frames (max 12)"
+    },
+    {
+     "shot": "3.2",
+     "frame": 1300,
+     "check": "animation.frozen",
+     "message": "no part of the picture moved for 26 frames (max 12)"
+    },
+    {
+     "shot": "3.3",
+     "frame": 1329,
+     "check": "animation.frozen",
+     "message": "no part of the picture moved for 22 frames (max 12)"
+    },
+    {
+     "shot": "3.3",
+     "frame": 1369,
+     "check": "animation.frozen",
+     "message": "no part of the picture moved for 12 frames (max 12)"
+    },
+    {
+     "shot": "3.6",
+     "frame": 1630,
+     "check": "animation.frozen",
+     "message": "no part of the picture moved for 23 frames (max 12)"
+    },
+    {
+     "shot": "3.7",
+     "frame": 1656,
+     "check": "animation.frozen",
+     "message": "no part of the picture moved for 35 frames (max 12)"
+    },
+    {
+     "shot": "3.7",
+     "frame": 1694,
+     "check": "animation.frozen",
+     "message": "no part of the picture moved for 35 frames (max 12)"
+    },
+    {
+     "shot": "3.9",
+     "frame": 1806,
+     "check": "animation.frozen",
+     "message": "no part of the picture moved for 30 frames (max 12)"
+    },
+    {
+     "shot": "3.9",
+     "frame": 1838,
+     "check": "animation.frozen",
+     "message": "no part of the picture moved for 14 frames (max 12)"
+    },
+    {
+     "shot": "3.9",
+     "frame": 1853,
+     "check": "animation.frozen",
+     "message": "no part of the picture moved for 17 frames (max 12)"
+    },
+    {
+     "shot": "4.5a",
+     "frame": 2200,
+     "check": "animation.frozen",
+     "message": "no part of the picture moved for 26 frames (max 12)"
+    },
+    {
+     "shot": "5.1",
+     "frame": 2350,
+     "check": "animation.frozen",
+     "message": "no part of the picture moved for 38 frames (max 12)"
+    },
+    {
+     "shot": "5.1",
+     "frame": 2390,
+     "check": "animation.frozen",
+     "message": "no part of the picture moved for 38 frames (max 12)"
+    },
+    {
+     "shot": "5.6",
+     "frame": 2711,
+     "check": "animation.frozen",
+     "message": "no part of the picture moved for 13 frames (max 12)"
+    },
+    {
+     "shot": "6.3",
+     "frame": 2932,
+     "check": "animation.frozen",
+     "message": "no part of the picture moved for 20 frames (max 12)"
+    },
+    {
+     "shot": "6.4",
+     "frame": 3009,
+     "check": "animation.frozen",
+     "message": "no part of the picture moved for 37 frames (max 12)"
+    },
+    {
+     "shot": "7.2",
+     "frame": 3154,
+     "check": "animation.frozen",
+     "message": "no part of the picture moved for 19 frames (max 12)"
+    },
+    {
+     "shot": "7.3",
+     "frame": 3214,
+     "check": "animation.frozen",
+     "message": "no part of the picture moved for 26 frames (max 12)"
+    },
+    {
+     "shot": "7.4",
+     "frame": 3277,
+     "check": "animation.frozen",
+     "message": "no part of the picture moved for 16 frames (max 12)"
+    },
+    {
+     "shot": "7.5",
+     "frame": 3300,
+     "check": "animation.frozen",
+     "message": "no part of the picture moved for 16 frames (max 12)"
+    },
+    {
+     "shot": "7.6",
+     "frame": 3400,
+     "check": "animation.frozen",
+     "message": "no part of the picture moved for 18 frames (max 12)"
+    },
+    {
+     "shot": "8.3",
+     "frame": 3722,
+     "check": "animation.frozen",
+     "message": "no part of the picture moved for 13 frames (max 12)"
+    },
+    {
+     "shot": "8.3",
+     "frame": 3735,
+     "check": "animation.frozen",
+     "message": "no part of the picture moved for 14 frames (max 12)"
+    },
+    {
+     "shot": "8.4",
+     "frame": 3833,
+     "check": "animation.frozen",
+     "message": "no part of the picture moved for 22 frames (max 12)"
+    }
+   ],
+   "info": {
+    "block_threshold": 3.0,
+    "block": 32,
+    "frames": 3855
+   }
+  },
+  "logic.captions": {
+   "passed": false,
+   "failures": [
+    {
+     "shot": "?",
+     "frame": 0,
+     "check": "logic.captions",
+     "message": "the check itself crashed: TypeError: cannot use 'dict' as a dict key (unhashable type: 'dict')"
+    }
+   ],
+   "info": {
+    "traceback": "Traceback (most recent call last):\n  File \"/home/runner/work/kael-ep1-render/kael-ep1-render/tools/checks/review.py\", line 60, in main\n    domains.append(fn(lib.stream_frames(args.video), shots, lib.shot_at))\n                   ~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/kael-ep1-render/kael-ep1-render/tools/checks/captions.py\", line 110, in check\n    base = baseline.setdefault(shot, ink)\nTypeError: cannot use 'dict' as a dict key (unhashable type: 'dict')\n"
+   }
+  }
+ },
+ "passed": false,
+ "failure_count": 43
+}

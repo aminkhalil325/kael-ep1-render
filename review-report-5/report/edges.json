@@ -1,0 +1,1963 @@
+{
+ "check": "face_at_edge",
+ "frames": 257,
+ "pass_": false,
+ "rejected": {
+  "size": 23038,
+  "shape": 77,
+  "no ink": 29,
+  "not at an edge": 167
+ },
+ "failures": [
+  {
+   "frame": 165,
+   "seconds": 5.5,
+   "scene": 1,
+   "shot": "1.3",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "right"
+   ],
+   "area": 35204,
+   "box": [
+    453,
+    428,
+    718,
+    637
+   ],
+   "marks": 6,
+   "file": "scene1/f0165_t005.50.jpg",
+   "message": "a face (265x209 px, 6 dark mark(s)) is cut by the right edge"
+  },
+  {
+   "frame": 210,
+   "seconds": 7.0,
+   "scene": 1,
+   "shot": "1.3",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "right"
+   ],
+   "area": 10158,
+   "box": [
+    579,
+    521,
+    720,
+    630
+   ],
+   "marks": 6,
+   "file": "scene1/f0210_t007.00.jpg",
+   "message": "a face (141x109 px, 6 dark mark(s)) is cut by the right edge"
+  },
+  {
+   "frame": 225,
+   "seconds": 7.5,
+   "scene": 1,
+   "shot": "1.3",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "right"
+   ],
+   "area": 9701,
+   "box": [
+    599,
+    499,
+    720,
+    624
+   ],
+   "marks": 6,
+   "file": "scene1/f0225_t007.50.jpg",
+   "message": "a face (121x125 px, 6 dark mark(s)) is cut by the right edge"
+  },
+  {
+   "frame": 240,
+   "seconds": 8.0,
+   "scene": 1,
+   "shot": "1.4",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "right"
+   ],
+   "area": 8488,
+   "box": [
+    620,
+    474,
+    720,
+    615
+   ],
+   "marks": 6,
+   "file": "scene1/f0240_t008.00.jpg",
+   "message": "a face (100x141 px, 6 dark mark(s)) is cut by the right edge"
+  },
+  {
+   "frame": 255,
+   "seconds": 8.5,
+   "scene": 1,
+   "shot": "1.4",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "right"
+   ],
+   "area": 7399,
+   "box": [
+    631,
+    451,
+    720,
+    593
+   ],
+   "marks": 4,
+   "file": "scene1/f0255_t008.50.jpg",
+   "message": "a face (89x142 px, 4 dark mark(s)) is cut by the right edge"
+  },
+  {
+   "frame": 345,
+   "seconds": 11.5,
+   "scene": 1,
+   "shot": "1.5",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "left"
+   ],
+   "area": 20287,
+   "box": [
+    0,
+    321,
+    145,
+    520
+   ],
+   "marks": 6,
+   "file": "scene1/f0345_t011.50.jpg",
+   "message": "a face (145x199 px, 6 dark mark(s)) is cut by the left edge"
+  },
+  {
+   "frame": 375,
+   "seconds": 12.5,
+   "scene": 1,
+   "shot": "1.5",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "left"
+   ],
+   "area": 14641,
+   "box": [
+    0,
+    380,
+    120,
+    561
+   ],
+   "marks": 5,
+   "file": "scene1/f0375_t012.50.jpg",
+   "message": "a face (120x181 px, 5 dark mark(s)) is cut by the left edge"
+  },
+  {
+   "frame": 570,
+   "seconds": 19.0,
+   "scene": 1,
+   "shot": "1.8",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "left"
+   ],
+   "area": 34401,
+   "box": [
+    0,
+    577,
+    296,
+    754
+   ],
+   "marks": 3,
+   "file": "scene1/f0570_t019.00.jpg",
+   "message": "a face (296x177 px, 3 dark mark(s)) is cut by the left edge"
+  },
+  {
+   "frame": 585,
+   "seconds": 19.5,
+   "scene": 1,
+   "shot": "1.8",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "left"
+   ],
+   "area": 34225,
+   "box": [
+    0,
+    577,
+    297,
+    752
+   ],
+   "marks": 3,
+   "file": "scene1/f0585_t019.50.jpg",
+   "message": "a face (297x175 px, 3 dark mark(s)) is cut by the left edge"
+  },
+  {
+   "frame": 600,
+   "seconds": 20.0,
+   "scene": 1,
+   "shot": "1.8",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "left"
+   ],
+   "area": 34188,
+   "box": [
+    0,
+    577,
+    297,
+    752
+   ],
+   "marks": 3,
+   "file": "scene1/f0600_t020.00.jpg",
+   "message": "a face (297x175 px, 3 dark mark(s)) is cut by the left edge"
+  },
+  {
+   "frame": 615,
+   "seconds": 20.5,
+   "scene": 1,
+   "shot": "1.8",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "left"
+   ],
+   "area": 34341,
+   "box": [
+    0,
+    577,
+    297,
+    753
+   ],
+   "marks": 3,
+   "file": "scene1/f0615_t020.50.jpg",
+   "message": "a face (297x176 px, 3 dark mark(s)) is cut by the left edge"
+  },
+  {
+   "frame": 735,
+   "seconds": 24.5,
+   "scene": 2,
+   "shot": "2.2",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "right"
+   ],
+   "area": 35802,
+   "box": [
+    417,
+    207,
+    720,
+    498
+   ],
+   "marks": 2,
+   "file": "scene2/f0735_t024.50.jpg",
+   "message": "a face (303x291 px, 2 dark mark(s)) is cut by the right edge"
+  },
+  {
+   "frame": 750,
+   "seconds": 25.0,
+   "scene": 2,
+   "shot": "2.2",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "right"
+   ],
+   "area": 41926,
+   "box": [
+    468,
+    175,
+    720,
+    479
+   ],
+   "marks": 2,
+   "file": "scene2/f0750_t025.00.jpg",
+   "message": "a face (252x304 px, 2 dark mark(s)) is cut by the right edge"
+  },
+  {
+   "frame": 1005,
+   "seconds": 33.5,
+   "scene": 2,
+   "shot": "2.5",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "left"
+   ],
+   "area": 51815,
+   "box": [
+    0,
+    499,
+    289,
+    741
+   ],
+   "marks": 8,
+   "file": "scene2/f1005_t033.50.jpg",
+   "message": "a face (289x242 px, 8 dark mark(s)) is cut by the left edge"
+  },
+  {
+   "frame": 1020,
+   "seconds": 34.0,
+   "scene": 2,
+   "shot": "2.6",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "left"
+   ],
+   "area": 51807,
+   "box": [
+    0,
+    498,
+    289,
+    741
+   ],
+   "marks": 8,
+   "file": "scene2/f1020_t034.00.jpg",
+   "message": "a face (289x243 px, 8 dark mark(s)) is cut by the left edge"
+  },
+  {
+   "frame": 1035,
+   "seconds": 34.5,
+   "scene": 2,
+   "shot": "2.6",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "left"
+   ],
+   "area": 51801,
+   "box": [
+    0,
+    496,
+    289,
+    739
+   ],
+   "marks": 8,
+   "file": "scene2/f1035_t034.50.jpg",
+   "message": "a face (289x243 px, 8 dark mark(s)) is cut by the left edge"
+  },
+  {
+   "frame": 1050,
+   "seconds": 35.0,
+   "scene": 2,
+   "shot": "2.6",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "left"
+   ],
+   "area": 51821,
+   "box": [
+    0,
+    495,
+    289,
+    738
+   ],
+   "marks": 8,
+   "file": "scene2/f1050_t035.00.jpg",
+   "message": "a face (289x243 px, 8 dark mark(s)) is cut by the left edge"
+  },
+  {
+   "frame": 1065,
+   "seconds": 35.5,
+   "scene": 2,
+   "shot": "2.6",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "left"
+   ],
+   "area": 51803,
+   "box": [
+    0,
+    496,
+    289,
+    739
+   ],
+   "marks": 8,
+   "file": "scene2/f1065_t035.50.jpg",
+   "message": "a face (289x243 px, 8 dark mark(s)) is cut by the left edge"
+  },
+  {
+   "frame": 1080,
+   "seconds": 36.0,
+   "scene": 2,
+   "shot": "2.6",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "right"
+   ],
+   "area": 27256,
+   "box": [
+    325,
+    63,
+    720,
+    599
+   ],
+   "marks": 3,
+   "file": "scene2/f1080_t036.00.jpg",
+   "message": "a face (395x536 px, 3 dark mark(s)) is cut by the right edge"
+  },
+  {
+   "frame": 1080,
+   "seconds": 36.0,
+   "scene": 2,
+   "shot": "2.6",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "left"
+   ],
+   "area": 139322,
+   "box": [
+    0,
+    169,
+    283,
+    815
+   ],
+   "marks": 3,
+   "file": "scene2/f1080_t036.00.jpg",
+   "message": "a face (283x646 px, 3 dark mark(s)) is cut by the left edge"
+  },
+  {
+   "frame": 1395,
+   "seconds": 46.5,
+   "scene": 3,
+   "shot": "3.4",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "left",
+    "top"
+   ],
+   "area": 133880,
+   "box": [
+    0,
+    4,
+    386,
+    448
+   ],
+   "marks": 5,
+   "file": "scene3/f1395_t046.50.jpg",
+   "message": "a face (386x444 px, 5 dark mark(s)) is cut by the left and top edge"
+  },
+  {
+   "frame": 1410,
+   "seconds": 47.0,
+   "scene": 3,
+   "shot": "3.4",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "left",
+    "top"
+   ],
+   "area": 131774,
+   "box": [
+    0,
+    4,
+    377,
+    446
+   ],
+   "marks": 4,
+   "file": "scene3/f1410_t047.00.jpg",
+   "message": "a face (377x442 px, 4 dark mark(s)) is cut by the left and top edge"
+  },
+  {
+   "frame": 1425,
+   "seconds": 47.5,
+   "scene": 3,
+   "shot": "3.4",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "left",
+    "top"
+   ],
+   "area": 126444,
+   "box": [
+    0,
+    4,
+    365,
+    441
+   ],
+   "marks": 4,
+   "file": "scene3/f1425_t047.50.jpg",
+   "message": "a face (365x437 px, 4 dark mark(s)) is cut by the left and top edge"
+  },
+  {
+   "frame": 1440,
+   "seconds": 48.0,
+   "scene": 3,
+   "shot": "3.4",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "left",
+    "top"
+   ],
+   "area": 121972,
+   "box": [
+    0,
+    4,
+    354,
+    444
+   ],
+   "marks": 4,
+   "file": "scene3/f1440_t048.00.jpg",
+   "message": "a face (354x440 px, 4 dark mark(s)) is cut by the left and top edge"
+  },
+  {
+   "frame": 1455,
+   "seconds": 48.5,
+   "scene": 3,
+   "shot": "3.4",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "left",
+    "top"
+   ],
+   "area": 119893,
+   "box": [
+    0,
+    4,
+    348,
+    449
+   ],
+   "marks": 4,
+   "file": "scene3/f1455_t048.50.jpg",
+   "message": "a face (348x445 px, 4 dark mark(s)) is cut by the left and top edge"
+  },
+  {
+   "frame": 1725,
+   "seconds": 57.5,
+   "scene": 3,
+   "shot": "3.7",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "right"
+   ],
+   "area": 13313,
+   "box": [
+    441,
+    788,
+    720,
+    961
+   ],
+   "marks": 2,
+   "file": "scene3/f1725_t057.50.jpg",
+   "message": "a face (279x173 px, 2 dark mark(s)) is cut by the right edge"
+  },
+  {
+   "frame": 1725,
+   "seconds": 57.5,
+   "scene": 3,
+   "shot": "3.7",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "right",
+    "bottom"
+   ],
+   "area": 107443,
+   "box": [
+    42,
+    915,
+    720,
+    1280
+   ],
+   "marks": 7,
+   "file": "scene3/f1725_t057.50.jpg",
+   "message": "a face (678x365 px, 7 dark mark(s)) is cut by the right and bottom edge"
+  },
+  {
+   "frame": 1740,
+   "seconds": 58.0,
+   "scene": 3,
+   "shot": "3.8",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "right"
+   ],
+   "area": 12652,
+   "box": [
+    441,
+    789,
+    720,
+    956
+   ],
+   "marks": 2,
+   "file": "scene3/f1740_t058.00.jpg",
+   "message": "a face (279x167 px, 2 dark mark(s)) is cut by the right edge"
+  },
+  {
+   "frame": 1740,
+   "seconds": 58.0,
+   "scene": 3,
+   "shot": "3.8",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "right",
+    "bottom"
+   ],
+   "area": 109824,
+   "box": [
+    42,
+    910,
+    720,
+    1280
+   ],
+   "marks": 6,
+   "file": "scene3/f1740_t058.00.jpg",
+   "message": "a face (678x370 px, 6 dark mark(s)) is cut by the right and bottom edge"
+  },
+  {
+   "frame": 1755,
+   "seconds": 58.5,
+   "scene": 3,
+   "shot": "3.8",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "right"
+   ],
+   "area": 12168,
+   "box": [
+    441,
+    789,
+    720,
+    953
+   ],
+   "marks": 2,
+   "file": "scene3/f1755_t058.50.jpg",
+   "message": "a face (279x164 px, 2 dark mark(s)) is cut by the right edge"
+  },
+  {
+   "frame": 1755,
+   "seconds": 58.5,
+   "scene": 3,
+   "shot": "3.8",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "right",
+    "bottom"
+   ],
+   "area": 111099,
+   "box": [
+    42,
+    908,
+    720,
+    1280
+   ],
+   "marks": 6,
+   "file": "scene3/f1755_t058.50.jpg",
+   "message": "a face (678x372 px, 6 dark mark(s)) is cut by the right and bottom edge"
+  },
+  {
+   "frame": 1770,
+   "seconds": 59.0,
+   "scene": 3,
+   "shot": "3.8",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "right"
+   ],
+   "area": 12344,
+   "box": [
+    440,
+    791,
+    720,
+    955
+   ],
+   "marks": 2,
+   "file": "scene3/f1770_t059.00.jpg",
+   "message": "a face (280x164 px, 2 dark mark(s)) is cut by the right edge"
+  },
+  {
+   "frame": 1770,
+   "seconds": 59.0,
+   "scene": 3,
+   "shot": "3.8",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "right",
+    "bottom"
+   ],
+   "area": 109861,
+   "box": [
+    42,
+    910,
+    720,
+    1280
+   ],
+   "marks": 7,
+   "file": "scene3/f1770_t059.00.jpg",
+   "message": "a face (678x370 px, 7 dark mark(s)) is cut by the right and bottom edge"
+  },
+  {
+   "frame": 1785,
+   "seconds": 59.5,
+   "scene": 3,
+   "shot": "3.8",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "right"
+   ],
+   "area": 12883,
+   "box": [
+    441,
+    792,
+    720,
+    961
+   ],
+   "marks": 2,
+   "file": "scene3/f1785_t059.50.jpg",
+   "message": "a face (279x169 px, 2 dark mark(s)) is cut by the right edge"
+  },
+  {
+   "frame": 1785,
+   "seconds": 59.5,
+   "scene": 3,
+   "shot": "3.8",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "right",
+    "bottom"
+   ],
+   "area": 107512,
+   "box": [
+    42,
+    915,
+    720,
+    1280
+   ],
+   "marks": 7,
+   "file": "scene3/f1785_t059.50.jpg",
+   "message": "a face (678x365 px, 7 dark mark(s)) is cut by the right and bottom edge"
+  },
+  {
+   "frame": 1800,
+   "seconds": 60.0,
+   "scene": 3,
+   "shot": "3.8",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "left"
+   ],
+   "area": 33163,
+   "box": [
+    0,
+    500,
+    260,
+    682
+   ],
+   "marks": 9,
+   "file": "scene3/f1800_t060.00.jpg",
+   "message": "a face (260x182 px, 9 dark mark(s)) is cut by the left edge"
+  },
+  {
+   "frame": 1815,
+   "seconds": 60.5,
+   "scene": 3,
+   "shot": "3.9",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "left"
+   ],
+   "area": 33166,
+   "box": [
+    0,
+    499,
+    260,
+    681
+   ],
+   "marks": 9,
+   "file": "scene3/f1815_t060.50.jpg",
+   "message": "a face (260x182 px, 9 dark mark(s)) is cut by the left edge"
+  },
+  {
+   "frame": 1830,
+   "seconds": 61.0,
+   "scene": 3,
+   "shot": "3.9",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "left"
+   ],
+   "area": 33169,
+   "box": [
+    0,
+    498,
+    260,
+    681
+   ],
+   "marks": 9,
+   "file": "scene3/f1830_t061.00.jpg",
+   "message": "a face (260x183 px, 9 dark mark(s)) is cut by the left edge"
+  },
+  {
+   "frame": 1845,
+   "seconds": 61.5,
+   "scene": 3,
+   "shot": "3.9",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "left"
+   ],
+   "area": 33155,
+   "box": [
+    0,
+    498,
+    260,
+    681
+   ],
+   "marks": 9,
+   "file": "scene3/f1845_t061.50.jpg",
+   "message": "a face (260x183 px, 9 dark mark(s)) is cut by the left edge"
+  },
+  {
+   "frame": 1860,
+   "seconds": 62.0,
+   "scene": 3,
+   "shot": "3.9",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "left"
+   ],
+   "area": 33151,
+   "box": [
+    0,
+    499,
+    260,
+    681
+   ],
+   "marks": 9,
+   "file": "scene3/f1860_t062.00.jpg",
+   "message": "a face (260x182 px, 9 dark mark(s)) is cut by the left edge"
+  },
+  {
+   "frame": 1950,
+   "seconds": 65.0,
+   "scene": 3,
+   "shot": "3.10",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "right"
+   ],
+   "area": 60161,
+   "box": [
+    428,
+    379,
+    720,
+    681
+   ],
+   "marks": 6,
+   "file": "scene3/f1950_t065.00.jpg",
+   "message": "a face (292x302 px, 6 dark mark(s)) is cut by the right edge"
+  },
+  {
+   "frame": 1965,
+   "seconds": 65.5,
+   "scene": 4,
+   "shot": "3.10",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "right"
+   ],
+   "area": 29667,
+   "box": [
+    487,
+    365,
+    720,
+    595
+   ],
+   "marks": 7,
+   "file": "scene4/f1965_t065.50.jpg",
+   "message": "a face (233x230 px, 7 dark mark(s)) is cut by the right edge"
+  },
+  {
+   "frame": 1980,
+   "seconds": 66.0,
+   "scene": 4,
+   "shot": "4.1",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "right"
+   ],
+   "area": 29837,
+   "box": [
+    487,
+    364,
+    720,
+    594
+   ],
+   "marks": 6,
+   "file": "scene4/f1980_t066.00.jpg",
+   "message": "a face (233x230 px, 6 dark mark(s)) is cut by the right edge"
+  },
+  {
+   "frame": 1995,
+   "seconds": 66.5,
+   "scene": 4,
+   "shot": "4.1",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "right"
+   ],
+   "area": 30043,
+   "box": [
+    488,
+    359,
+    720,
+    593
+   ],
+   "marks": 6,
+   "file": "scene4/f1995_t066.50.jpg",
+   "message": "a face (232x234 px, 6 dark mark(s)) is cut by the right edge"
+  },
+  {
+   "frame": 2010,
+   "seconds": 67.0,
+   "scene": 4,
+   "shot": "4.2",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "right"
+   ],
+   "area": 30267,
+   "box": [
+    488,
+    352,
+    720,
+    591
+   ],
+   "marks": 6,
+   "file": "scene4/f2010_t067.00.jpg",
+   "message": "a face (232x239 px, 6 dark mark(s)) is cut by the right edge"
+  },
+  {
+   "frame": 2025,
+   "seconds": 67.5,
+   "scene": 4,
+   "shot": "4.2",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "right"
+   ],
+   "area": 30373,
+   "box": [
+    490,
+    348,
+    720,
+    588
+   ],
+   "marks": 6,
+   "file": "scene4/f2025_t067.50.jpg",
+   "message": "a face (230x240 px, 6 dark mark(s)) is cut by the right edge"
+  },
+  {
+   "frame": 2040,
+   "seconds": 68.0,
+   "scene": 4,
+   "shot": "4.2",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "right"
+   ],
+   "area": 30395,
+   "box": [
+    490,
+    347,
+    720,
+    591
+   ],
+   "marks": 5,
+   "file": "scene4/f2040_t068.00.jpg",
+   "message": "a face (230x244 px, 5 dark mark(s)) is cut by the right edge"
+  },
+  {
+   "frame": 2055,
+   "seconds": 68.5,
+   "scene": 4,
+   "shot": "4.2",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "right"
+   ],
+   "area": 32384,
+   "box": [
+    476,
+    353,
+    720,
+    587
+   ],
+   "marks": 4,
+   "file": "scene4/f2055_t068.50.jpg",
+   "message": "a face (244x234 px, 4 dark mark(s)) is cut by the right edge"
+  },
+  {
+   "frame": 2070,
+   "seconds": 69.0,
+   "scene": 4,
+   "shot": "4.2",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "right"
+   ],
+   "area": 20123,
+   "box": [
+    528,
+    147,
+    720,
+    294
+   ],
+   "marks": 8,
+   "file": "scene4/f2070_t069.00.jpg",
+   "message": "a face (192x147 px, 8 dark mark(s)) is cut by the right edge"
+  },
+  {
+   "frame": 2085,
+   "seconds": 69.5,
+   "scene": 4,
+   "shot": "4.3",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "right"
+   ],
+   "area": 20155,
+   "box": [
+    528,
+    147,
+    720,
+    294
+   ],
+   "marks": 8,
+   "file": "scene4/f2085_t069.50.jpg",
+   "message": "a face (192x147 px, 8 dark mark(s)) is cut by the right edge"
+  },
+  {
+   "frame": 2100,
+   "seconds": 70.0,
+   "scene": 4,
+   "shot": "4.3",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "right"
+   ],
+   "area": 20152,
+   "box": [
+    528,
+    146,
+    720,
+    293
+   ],
+   "marks": 8,
+   "file": "scene4/f2100_t070.00.jpg",
+   "message": "a face (192x147 px, 8 dark mark(s)) is cut by the right edge"
+  },
+  {
+   "frame": 2115,
+   "seconds": 70.5,
+   "scene": 4,
+   "shot": "4.3",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "right"
+   ],
+   "area": 20116,
+   "box": [
+    528,
+    145,
+    720,
+    292
+   ],
+   "marks": 8,
+   "file": "scene4/f2115_t070.50.jpg",
+   "message": "a face (192x147 px, 8 dark mark(s)) is cut by the right edge"
+  },
+  {
+   "frame": 2145,
+   "seconds": 71.5,
+   "scene": 4,
+   "shot": "4.4",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "left"
+   ],
+   "area": 10551,
+   "box": [
+    0,
+    307,
+    100,
+    455
+   ],
+   "marks": 4,
+   "file": "scene4/f2145_t071.50.jpg",
+   "message": "a face (100x148 px, 4 dark mark(s)) is cut by the left edge"
+  },
+  {
+   "frame": 2160,
+   "seconds": 72.0,
+   "scene": 4,
+   "shot": "4.4",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "left"
+   ],
+   "area": 16492,
+   "box": [
+    0,
+    310,
+    150,
+    462
+   ],
+   "marks": 3,
+   "file": "scene4/f2160_t072.00.jpg",
+   "message": "a face (150x152 px, 3 dark mark(s)) is cut by the left edge"
+  },
+  {
+   "frame": 2175,
+   "seconds": 72.5,
+   "scene": 4,
+   "shot": "4.4",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "left"
+   ],
+   "area": 10957,
+   "box": [
+    0,
+    331,
+    120,
+    468
+   ],
+   "marks": 6,
+   "file": "scene4/f2175_t072.50.jpg",
+   "message": "a face (120x137 px, 6 dark mark(s)) is cut by the left edge"
+  },
+  {
+   "frame": 2190,
+   "seconds": 73.0,
+   "scene": 4,
+   "shot": "4.4",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "left"
+   ],
+   "area": 10972,
+   "box": [
+    0,
+    331,
+    120,
+    467
+   ],
+   "marks": 6,
+   "file": "scene4/f2190_t073.00.jpg",
+   "message": "a face (120x136 px, 6 dark mark(s)) is cut by the left edge"
+  },
+  {
+   "frame": 2205,
+   "seconds": 73.5,
+   "scene": 4,
+   "shot": "4.5a",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "left"
+   ],
+   "area": 7194,
+   "box": [
+    0,
+    530,
+    113,
+    624
+   ],
+   "marks": 6,
+   "file": "scene4/f2205_t073.50.jpg",
+   "message": "a face (113x94 px, 6 dark mark(s)) is cut by the left edge"
+  },
+  {
+   "frame": 2220,
+   "seconds": 74.0,
+   "scene": 4,
+   "shot": "4.5a",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "left"
+   ],
+   "area": 7020,
+   "box": [
+    0,
+    529,
+    110,
+    625
+   ],
+   "marks": 6,
+   "file": "scene4/f2220_t074.00.jpg",
+   "message": "a face (110x96 px, 6 dark mark(s)) is cut by the left edge"
+  },
+  {
+   "frame": 2235,
+   "seconds": 74.5,
+   "scene": 4,
+   "shot": "4.5a",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "left"
+   ],
+   "area": 6811,
+   "box": [
+    0,
+    538,
+    109,
+    625
+   ],
+   "marks": 8,
+   "file": "scene4/f2235_t074.50.jpg",
+   "message": "a face (109x87 px, 8 dark mark(s)) is cut by the left edge"
+  },
+  {
+   "frame": 2250,
+   "seconds": 75.0,
+   "scene": 4,
+   "shot": "4.5a",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "left"
+   ],
+   "area": 6819,
+   "box": [
+    0,
+    539,
+    108,
+    625
+   ],
+   "marks": 8,
+   "file": "scene4/f2250_t075.00.jpg",
+   "message": "a face (108x86 px, 8 dark mark(s)) is cut by the left edge"
+  },
+  {
+   "frame": 2265,
+   "seconds": 75.5,
+   "scene": 4,
+   "shot": "4.5a",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "right"
+   ],
+   "area": 11802,
+   "box": [
+    587,
+    333,
+    720,
+    458
+   ],
+   "marks": 2,
+   "file": "scene4/f2265_t075.50.jpg",
+   "message": "a face (133x125 px, 2 dark mark(s)) is cut by the right edge"
+  },
+  {
+   "frame": 2280,
+   "seconds": 76.0,
+   "scene": 4,
+   "shot": "4.5b",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "right"
+   ],
+   "area": 11789,
+   "box": [
+    587,
+    332,
+    720,
+    457
+   ],
+   "marks": 2,
+   "file": "scene4/f2280_t076.00.jpg",
+   "message": "a face (133x125 px, 2 dark mark(s)) is cut by the right edge"
+  },
+  {
+   "frame": 2295,
+   "seconds": 76.5,
+   "scene": 4,
+   "shot": "4.5b",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "right"
+   ],
+   "area": 11777,
+   "box": [
+    587,
+    332,
+    720,
+    457
+   ],
+   "marks": 2,
+   "file": "scene4/f2295_t076.50.jpg",
+   "message": "a face (133x125 px, 2 dark mark(s)) is cut by the right edge"
+  },
+  {
+   "frame": 2610,
+   "seconds": 87.0,
+   "scene": 5,
+   "shot": "5.5",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "left"
+   ],
+   "area": 92065,
+   "box": [
+    0,
+    180,
+    398,
+    513
+   ],
+   "marks": 8,
+   "file": "scene5/f2610_t087.00.jpg",
+   "message": "a face (398x333 px, 8 dark mark(s)) is cut by the left edge"
+  },
+  {
+   "frame": 2625,
+   "seconds": 87.5,
+   "scene": 5,
+   "shot": "5.5",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "left"
+   ],
+   "area": 92067,
+   "box": [
+    0,
+    181,
+    398,
+    513
+   ],
+   "marks": 8,
+   "file": "scene5/f2625_t087.50.jpg",
+   "message": "a face (398x332 px, 8 dark mark(s)) is cut by the left edge"
+  },
+  {
+   "frame": 2640,
+   "seconds": 88.0,
+   "scene": 5,
+   "shot": "5.5",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "left"
+   ],
+   "area": 92081,
+   "box": [
+    0,
+    182,
+    398,
+    514
+   ],
+   "marks": 8,
+   "file": "scene5/f2640_t088.00.jpg",
+   "message": "a face (398x332 px, 8 dark mark(s)) is cut by the left edge"
+  },
+  {
+   "frame": 2655,
+   "seconds": 88.5,
+   "scene": 5,
+   "shot": "5.5",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "left"
+   ],
+   "area": 92091,
+   "box": [
+    0,
+    183,
+    398,
+    515
+   ],
+   "marks": 8,
+   "file": "scene5/f2655_t088.50.jpg",
+   "message": "a face (398x332 px, 8 dark mark(s)) is cut by the left edge"
+  },
+  {
+   "frame": 2700,
+   "seconds": 90.0,
+   "scene": 5,
+   "shot": "5.6",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "left"
+   ],
+   "area": 64517,
+   "box": [
+    0,
+    77,
+    233,
+    447
+   ],
+   "marks": 4,
+   "file": "scene5/f2700_t090.00.jpg",
+   "message": "a face (233x370 px, 4 dark mark(s)) is cut by the left edge"
+  },
+  {
+   "frame": 2715,
+   "seconds": 90.5,
+   "scene": 5,
+   "shot": "5.6",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "left"
+   ],
+   "area": 64519,
+   "box": [
+    0,
+    79,
+    233,
+    448
+   ],
+   "marks": 4,
+   "file": "scene5/f2715_t090.50.jpg",
+   "message": "a face (233x369 px, 4 dark mark(s)) is cut by the left edge"
+  },
+  {
+   "frame": 2970,
+   "seconds": 99.0,
+   "scene": 6,
+   "shot": "6.4",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "left"
+   ],
+   "area": 32570,
+   "box": [
+    0,
+    937,
+    235,
+    1153
+   ],
+   "marks": 7,
+   "file": "scene6/f2970_t099.00.jpg",
+   "message": "a face (235x216 px, 7 dark mark(s)) is cut by the left edge"
+  },
+  {
+   "frame": 2985,
+   "seconds": 99.5,
+   "scene": 6,
+   "shot": "6.4",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "left"
+   ],
+   "area": 32574,
+   "box": [
+    0,
+    941,
+    231,
+    1158
+   ],
+   "marks": 7,
+   "file": "scene6/f2985_t099.50.jpg",
+   "message": "a face (231x217 px, 7 dark mark(s)) is cut by the left edge"
+  },
+  {
+   "frame": 3000,
+   "seconds": 100.0,
+   "scene": 6,
+   "shot": "6.4",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "left"
+   ],
+   "area": 36150,
+   "box": [
+    0,
+    944,
+    229,
+    1162
+   ],
+   "marks": 6,
+   "file": "scene6/f3000_t100.00.jpg",
+   "message": "a face (229x218 px, 6 dark mark(s)) is cut by the left edge"
+  },
+  {
+   "frame": 3015,
+   "seconds": 100.5,
+   "scene": 6,
+   "shot": "6.4",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "left"
+   ],
+   "area": 36134,
+   "box": [
+    0,
+    945,
+    229,
+    1162
+   ],
+   "marks": 6,
+   "file": "scene6/f3015_t100.50.jpg",
+   "message": "a face (229x217 px, 6 dark mark(s)) is cut by the left edge"
+  },
+  {
+   "frame": 3030,
+   "seconds": 101.0,
+   "scene": 6,
+   "shot": "6.4",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "left"
+   ],
+   "area": 36164,
+   "box": [
+    0,
+    943,
+    229,
+    1161
+   ],
+   "marks": 6,
+   "file": "scene6/f3030_t101.00.jpg",
+   "message": "a face (229x218 px, 6 dark mark(s)) is cut by the left edge"
+  },
+  {
+   "frame": 3120,
+   "seconds": 104.0,
+   "scene": 7,
+   "shot": "7.1",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "left"
+   ],
+   "area": 8835,
+   "box": [
+    0,
+    503,
+    113,
+    625
+   ],
+   "marks": 5,
+   "file": "scene7/f3120_t104.00.jpg",
+   "message": "a face (113x122 px, 5 dark mark(s)) is cut by the left edge"
+  },
+  {
+   "frame": 3135,
+   "seconds": 104.5,
+   "scene": 7,
+   "shot": "7.1",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "left"
+   ],
+   "area": 8853,
+   "box": [
+    0,
+    503,
+    114,
+    626
+   ],
+   "marks": 5,
+   "file": "scene7/f3135_t104.50.jpg",
+   "message": "a face (114x123 px, 5 dark mark(s)) is cut by the left edge"
+  },
+  {
+   "frame": 3210,
+   "seconds": 107.0,
+   "scene": 7,
+   "shot": "7.3",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "left"
+   ],
+   "area": 53473,
+   "box": [
+    0,
+    235,
+    308,
+    485
+   ],
+   "marks": 10,
+   "file": "scene7/f3210_t107.00.jpg",
+   "message": "a face (308x250 px, 10 dark mark(s)) is cut by the left edge"
+  },
+  {
+   "frame": 3210,
+   "seconds": 107.0,
+   "scene": 7,
+   "shot": "7.3",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "right"
+   ],
+   "area": 34696,
+   "box": [
+    518,
+    238,
+    720,
+    483
+   ],
+   "marks": 6,
+   "file": "scene7/f3210_t107.00.jpg",
+   "message": "a face (202x245 px, 6 dark mark(s)) is cut by the right edge"
+  },
+  {
+   "frame": 3225,
+   "seconds": 107.5,
+   "scene": 7,
+   "shot": "7.3",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "left"
+   ],
+   "area": 53431,
+   "box": [
+    0,
+    237,
+    308,
+    486
+   ],
+   "marks": 10,
+   "file": "scene7/f3225_t107.50.jpg",
+   "message": "a face (308x249 px, 10 dark mark(s)) is cut by the left edge"
+  },
+  {
+   "frame": 3225,
+   "seconds": 107.5,
+   "scene": 7,
+   "shot": "7.3",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "right"
+   ],
+   "area": 34684,
+   "box": [
+    518,
+    238,
+    720,
+    484
+   ],
+   "marks": 6,
+   "file": "scene7/f3225_t107.50.jpg",
+   "message": "a face (202x246 px, 6 dark mark(s)) is cut by the right edge"
+  },
+  {
+   "frame": 3240,
+   "seconds": 108.0,
+   "scene": 7,
+   "shot": "7.3",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "left"
+   ],
+   "area": 54291,
+   "box": [
+    0,
+    450,
+    185,
+    835
+   ],
+   "marks": 4,
+   "file": "scene7/f3240_t108.00.jpg",
+   "message": "a face (185x385 px, 4 dark mark(s)) is cut by the left edge"
+  },
+  {
+   "frame": 3255,
+   "seconds": 108.5,
+   "scene": 7,
+   "shot": "7.4",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "left"
+   ],
+   "area": 54279,
+   "box": [
+    0,
+    450,
+    185,
+    834
+   ],
+   "marks": 4,
+   "file": "scene7/f3255_t108.50.jpg",
+   "message": "a face (185x384 px, 4 dark mark(s)) is cut by the left edge"
+  },
+  {
+   "frame": 3270,
+   "seconds": 109.0,
+   "scene": 7,
+   "shot": "7.4",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "left"
+   ],
+   "area": 54306,
+   "box": [
+    0,
+    447,
+    185,
+    832
+   ],
+   "marks": 4,
+   "file": "scene7/f3270_t109.00.jpg",
+   "message": "a face (185x385 px, 4 dark mark(s)) is cut by the left edge"
+  },
+  {
+   "frame": 3285,
+   "seconds": 109.5,
+   "scene": 7,
+   "shot": "7.4",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "left"
+   ],
+   "area": 54272,
+   "box": [
+    0,
+    444,
+    184,
+    830
+   ],
+   "marks": 4,
+   "file": "scene7/f3285_t109.50.jpg",
+   "message": "a face (184x386 px, 4 dark mark(s)) is cut by the left edge"
+  },
+  {
+   "frame": 3300,
+   "seconds": 110.0,
+   "scene": 7,
+   "shot": "7.5",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "left"
+   ],
+   "area": 54218,
+   "box": [
+    0,
+    442,
+    182,
+    830
+   ],
+   "marks": 4,
+   "file": "scene7/f3300_t110.00.jpg",
+   "message": "a face (182x388 px, 4 dark mark(s)) is cut by the left edge"
+  },
+  {
+   "frame": 3315,
+   "seconds": 110.5,
+   "scene": 7,
+   "shot": "7.5",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "left"
+   ],
+   "area": 54181,
+   "box": [
+    0,
+    442,
+    181,
+    832
+   ],
+   "marks": 4,
+   "file": "scene7/f3315_t110.50.jpg",
+   "message": "a face (181x390 px, 4 dark mark(s)) is cut by the left edge"
+  },
+  {
+   "frame": 3330,
+   "seconds": 111.0,
+   "scene": 7,
+   "shot": "7.5",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "left"
+   ],
+   "area": 54090,
+   "box": [
+    0,
+    442,
+    180,
+    834
+   ],
+   "marks": 3,
+   "file": "scene7/f3330_t111.00.jpg",
+   "message": "a face (180x392 px, 3 dark mark(s)) is cut by the left edge"
+  },
+  {
+   "frame": 3345,
+   "seconds": 111.5,
+   "scene": 7,
+   "shot": "7.5",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "left"
+   ],
+   "area": 53973,
+   "box": [
+    0,
+    440,
+    178,
+    833
+   ],
+   "marks": 3,
+   "file": "scene7/f3345_t111.50.jpg",
+   "message": "a face (178x393 px, 3 dark mark(s)) is cut by the left edge"
+  },
+  {
+   "frame": 3360,
+   "seconds": 112.0,
+   "scene": 7,
+   "shot": "7.5",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "left"
+   ],
+   "area": 53841,
+   "box": [
+    0,
+    436,
+    177,
+    831
+   ],
+   "marks": 3,
+   "file": "scene7/f3360_t112.00.jpg",
+   "message": "a face (177x395 px, 3 dark mark(s)) is cut by the left edge"
+  },
+  {
+   "frame": 3375,
+   "seconds": 112.5,
+   "scene": 7,
+   "shot": "7.5",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "left"
+   ],
+   "area": 53681,
+   "box": [
+    0,
+    432,
+    175,
+    829
+   ],
+   "marks": 3,
+   "file": "scene7/f3375_t112.50.jpg",
+   "message": "a face (175x397 px, 3 dark mark(s)) is cut by the left edge"
+  },
+  {
+   "frame": 3390,
+   "seconds": 113.0,
+   "scene": 7,
+   "shot": "7.6",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "left"
+   ],
+   "area": 53466,
+   "box": [
+    0,
+    430,
+    174,
+    828
+   ],
+   "marks": 2,
+   "file": "scene7/f3390_t113.00.jpg",
+   "message": "a face (174x398 px, 2 dark mark(s)) is cut by the left edge"
+  },
+  {
+   "frame": 3405,
+   "seconds": 113.5,
+   "scene": 7,
+   "shot": "7.6",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "left"
+   ],
+   "area": 53300,
+   "box": [
+    0,
+    431,
+    173,
+    830
+   ],
+   "marks": 2,
+   "file": "scene7/f3405_t113.50.jpg",
+   "message": "a face (173x399 px, 2 dark mark(s)) is cut by the left edge"
+  },
+  {
+   "frame": 3420,
+   "seconds": 114.0,
+   "scene": 7,
+   "shot": "7.6",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "left"
+   ],
+   "area": 53244,
+   "box": [
+    0,
+    432,
+    173,
+    832
+   ],
+   "marks": 2,
+   "file": "scene7/f3420_t114.00.jpg",
+   "message": "a face (173x400 px, 2 dark mark(s)) is cut by the left edge"
+  },
+  {
+   "frame": 3540,
+   "seconds": 118.0,
+   "scene": 8,
+   "shot": "8.1",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "left"
+   ],
+   "area": 149578,
+   "box": [
+    0,
+    129,
+    326,
+    747
+   ],
+   "marks": 4,
+   "file": "scene8/f3540_t118.00.jpg",
+   "message": "a face (326x618 px, 4 dark mark(s)) is cut by the left edge"
+  },
+  {
+   "frame": 3555,
+   "seconds": 118.5,
+   "scene": 8,
+   "shot": "8.2",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "left"
+   ],
+   "area": 152346,
+   "box": [
+    0,
+    118,
+    327,
+    744
+   ],
+   "marks": 4,
+   "file": "scene8/f3555_t118.50.jpg",
+   "message": "a face (327x626 px, 4 dark mark(s)) is cut by the left edge"
+  },
+  {
+   "frame": 3570,
+   "seconds": 119.0,
+   "scene": 8,
+   "shot": "8.2",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "left"
+   ],
+   "area": 156705,
+   "box": [
+    0,
+    100,
+    330,
+    737
+   ],
+   "marks": 4,
+   "file": "scene8/f3570_t119.00.jpg",
+   "message": "a face (330x637 px, 4 dark mark(s)) is cut by the left edge"
+  },
+  {
+   "frame": 3585,
+   "seconds": 119.5,
+   "scene": 8,
+   "shot": "8.2",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "left"
+   ],
+   "area": 161658,
+   "box": [
+    0,
+    83,
+    333,
+    731
+   ],
+   "marks": 4,
+   "file": "scene8/f3585_t119.50.jpg",
+   "message": "a face (333x648 px, 4 dark mark(s)) is cut by the left edge"
+  }
+ ]
+}
