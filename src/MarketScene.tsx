@@ -18,6 +18,7 @@ import { VPAL, vGround, VLand, VSky, Dust } from './village';
 import { timingOf, sceneByN, sceneDur } from './episode/timeline';
 import { Probe, setProbeAnchors } from './probe';
 import { fitSubject, boxAt } from './fit';
+import { FitBoxes } from './fitboxes';
 
 export const MFPS = 30;
 export const MDUR = sceneDur(2);
@@ -46,32 +47,44 @@ const VEND: V3 = [-3.0, vGround(-3.0, -5.9), -5.9];
 // The caravan is the subject of the opening shot, so the shot is solved from the cart's own box: 2.4 m of cart and
 // banner, fitted to 72% of frame with the ground's horizon in the upper third. The camera keeps the bearing the shot
 // was written with (from the near kerb, slightly to its left) and its distance and height come out of the fit.
-const CART_BOX = boxAt([1.2, 0, -13.5], [1.2, 2.6, 1.7]);
+// the cart's real extents, read off market.tsx rather than guessed: wheels to +/-1.27 across, the bed 1.3 deep, the
+// banner pole to 2.7 m and the banner itself to 2.8. The old box was 3.4 m deep and 2.6 tall, so the fit was fitting
+// empty space in front of the cart and a little air above it.
+const CART_BOX = { min: [-0.07, 0, -14.3] as V3, max: [2.47, 2.8, -12.7] as V3 };
 const CART_A = fitSubject({ box: CART_BOX, fov: 46, from: [0.65, 0.48, -6.6] });
 const CART_B = fitSubject({ box: CART_BOX, fov: 46, from: [0.85, 0.50, -8.2] });
 
 type Key = { t: number; p: V3; l: V3; f: number; ap?: number; fd?: number; cut?: boolean };
-const KEYS: Key[] = [
+const KEYS_READING: Key[] = [
   // shot 1: low tracking with the caravan wheels as it comes in (lines 8-9)
   { t: 0.0, p: CART_A.p, l: CART_A.l, f: 46, ap: 10, fd: CART_A.d },
   { t: vo(10), p: CART_B.p, l: CART_B.l, f: 46, ap: 10, fd: CART_B.d },
   // shot 2: the crowd pulling its sacks aside to open the road (line 9)
-  { t: vo(9), cut: true, p: [0.20, 0.78, -4.00], l: [0.90, 0.62, -8.50], f: 44, ap: 11, fd: 3.4 },
+  // hand-placed: 4 m from the guard at chest height, so he fills about three fifths of the frame with the cart behind
+  // him and the ground only in the bottom fifth. The fitted camera sat 8.6 m back and left him a quarter of the frame.
+  { t: vo(9), cut: true, p: [1.35, 1.15, -8.40], l: [1.90, 0.95, -12.40], f: 44, ap: 4.1, fd: 4.1 },
   // shot 3: eighteen degree pan to the guard stepping down (line 10)
-  { t: vo(10), cut: true, p: [1.00, 1.05, -8.90], l: [1.30, 1.22, -12.2], f: 56, ap: 11, fd: 3.4 },
-  { t: vo(11), p: [0.95, 1.06, -8.85], l: [1.60, 1.24, -12.4], f: 56, ap: 11, fd: 3.3 },
+  { t: vo(10), cut: true, p: [0.90, 1.00, -9.60], l: [1.45, 1.15, -12.2], f: 48, ap: 11, fd: 3.0 },
+  { t: vo(11), p: [0.85, 1.02, -9.55], l: [1.90, 1.18, -12.4], f: 48, ap: 11, fd: 2.9 },
   // shot 3: cut close on the coin touching the dirt (line 11)
   { t: vo(11), cut: true, p: [-0.70, 0.55, -3.60], l: [-1.20, 0.20, -4.60], f: 40, ap: 12, fd: 1.1 },
   { t: vo(12), p: [-0.74, 0.53, -3.66], l: [-1.20, 0.20, -4.60], f: 39, ap: 12, fd: 1.0 },
   // shot 5: near-frontal close-up of his father and Kael (line 12)
-  { t: vo(12), cut: true, p: [-0.90, 1.35, -2.40], l: [-2.40, 1.20, -4.00], f: 46, ap: 11, fd: 2.2 },
+  // distance from the painted ink (about 2.1 m at his scale) for a 0.65 fill, not a scene distance: at 2.2 m the two
+  // heads filled the frame and lost their tops.
+  { t: vo(12), cut: true, p: [0.20, 1.46, -1.23], l: [-2.40, 1.20, -4.00], f: 46, ap: 11, fd: 3.8 },
   // shot 6: his father says the line, looking at the guard, not the lens (line 13)
-  { t: vo(13), cut: true, p: [-1.10, 1.35, -2.90], l: [-2.50, 1.28, -4.30], f: 44, ap: 11, fd: 1.8 },
+  // 4.0 m on the same aim: full ink with air, no chin on the frame edge.
+  { t: vo(13), cut: true, p: [0.33, 1.42, -1.47], l: [-2.50, 1.28, -4.30], f: 44, ap: 11, fd: 4.0 },
   // shot 7: Kael did not understand, but he kept the sentence (line 14)
   { t: vo(14), cut: true, p: [-1.50, 1.30, -2.50], l: [-2.00, 1.25, -3.70], f: 42, ap: 11, fd: 1.4 },
   { t: vo(14) + 2.4, p: [-1.44, 1.29, -2.42], l: [-1.55, 1.24, -5.60], f: 43, ap: 11, fd: 1.9 },
   { t: SDUR, p: [-1.40, 1.28, -2.36], l: [-1.45, 1.23, -6.20], f: 44, ap: 12, fd: 2.1 },
 ];
+// The keys are written in reading order, not in time order: the cart key for line 10 sits above the crowd key for
+// line 9, and the coin key for line 11 sits above the pan that ends on the guard. segStart walks the array as written,
+// so it picks the wrong cut and the wrong pair of keys. Sort a stable copy by time and cut the shots from that.
+const KEYS: Key[] = (KEYS_READING as Key[]).map((k, i) => ({ k, i })).sort((a, b) => a.k.t - b.k.t || a.i - b.i).map((z) => z.k);
 const segStart = (t: number) => { let s = 0; for (let i = 0; i < KEYS.length; i++) if (KEYS[i].cut && t >= KEYS[i].t) s = i; return s; };
 const herm = (t: number, get: (k: Key) => number) => {
   const s0 = segStart(t);
@@ -159,6 +172,7 @@ export const MarketScene: React.FC<{ t: number; frame: number }> = ({ t, frame }
         shadow-camera-near={sDist - 150} shadow-camera-far={sDist + 150} shadow-bias={-0.0004} shadow-radius={2.5} />
       <VSky t={t} cam={c.p} />
       <VLand />
+      <FitBoxes boxes={[CART_BOX]} />
       <MarketSet t={t} />
       <Dust t={t} />
       {actors.map((a) => <Char key={a.id} a={a} cam={c.p} />)}
