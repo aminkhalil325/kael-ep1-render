@@ -68,12 +68,14 @@ jobs:
           for i, (s, d) in enumerate(zip(starts, durs), start=1):
               print(i, s, d)
           PY
-          while read -r n start dur; do
+          # fd 3, not stdin: the tools in the loop (ffmpeg inside head.py) inherit stdin and eat the rest of the list,
+          # which is why scenes 2-8 produced no head data at all and the report looked like scene 1 was the only scene.
+          while read -r n start dur <&3; do
             echo "== scene $n from $start for $dur s"
             ffmpeg -nostdin -v error -y -ss "$start" -t "$dur" -i "$FILM" -c copy "out/scene$n.mp4" || { echo "slice failed for scene $n"; continue; }
             python3 tools/checks/head.py --video "out/scene$n.mp4" --shots out/shots_flat.json \
               --json-out "out/report/head_s$n.json" || echo "head check failed on scene $n" | tee "out/report/head_s$n.txt"
-          done < out/scene_windows.txt
+          done 3< out/scene_windows.txt
       - name: the source-level checks, captured as text
         continue-on-error: true
         run: |
