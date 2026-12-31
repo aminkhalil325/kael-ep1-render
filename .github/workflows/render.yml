@@ -76,8 +76,16 @@ jobs:
           mkdir -p out
           npx remotion render Episode "out/shard_${{ matrix.shard }}.mp4" \
             --frames="$FROM-$TO" --concurrency=1 --gl=swangle
-          ffprobe -v error -count_frames -select_streams v:0 \
-            -show_entries stream=nb_read_frames -of csv=p=0 "out/shard_${{ matrix.shard }}.mp4"
+          # ffprobe is not installed on the shard runner (only the join job installs ffmpeg), and asking for it
+          # here failed every shard with exit 127 after it had already rendered its 193 frames. The frame count is
+          # verified in the join job against the clock, so this is a local read when ffprobe happens to be there.
+          if command -v ffprobe >/dev/null 2>&1; then
+            ffprobe -v error -count_frames -select_streams v:0 \
+              -show_entries stream=nb_read_frames -of csv=p=0 "out/shard_${{ matrix.shard }}.mp4"
+          else
+            echo "ffprobe not on the shard runner: the join job verifies the frame count against the clock"
+            ls -la "out/shard_${{ matrix.shard }}.mp4"
+          fi
 
       - uses: actions/upload-artifact@v4
         with:
