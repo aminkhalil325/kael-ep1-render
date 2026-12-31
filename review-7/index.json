@@ -1,0 +1,40 @@
+{
+  "when": "2026-12-31T14:47:12.167Z",
+  "results": [
+    {
+      "n": 7,
+      "id": "Gate",
+      "out": "/home/runner/work/kael-ep1-render/kael-ep1-render/out/stills/s7_cand_A_fitgroup.jpg",
+      "ok": true,
+      "seconds": "29.8"
+    },
+    {
+      "n": 7,
+      "id": "Gate",
+      "out": "/home/runner/work/kael-ep1-render/kael-ep1-render/out/stills/s7_cand_B_wide54.jpg",
+      "ok": true,
+      "seconds": "25.3"
+    },
+    {
+      "n": 7,
+      "id": "Gate",
+      "out": "/home/runner/work/kael-ep1-render/kael-ep1-render/out/stills/s7_cand_C_wide56.jpg",
+      "ok": true,
+      "seconds": "25.1"
+    },
+    {
+      "n": 7,
+      "id": "Gate",
+      "out": "/home/runner/work/kael-ep1-render/kael-ep1-render/out/stills/s7_cand_D_kaelfit.jpg",
+      "ok": true,
+      "seconds": "31.2"
+    },
+    {
+      "n": 7,
+      "id": "Gate",
+      "out": "/home/runner/work/kael-ep1-render/kael-ep1-render/out/stills/s7_cand_E_kaelhand.jpg",
+      "ok": true,
+      "seconds": "31.3"
+    }
+  ]
+}
