@@ -20,7 +20,11 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
+      # the branch is pinned: this workflow exists on main only so the Actions UI will list it, but the work and the
+      # code it renders are on render/12851
       - uses: actions/checkout@v4
+        with:
+          ref: render/12851
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
