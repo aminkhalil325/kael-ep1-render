@@ -1,0 +1,52 @@
+name: frames-from-run
+
+# Sample frames out of a finished film, from the artifact a run left behind. The join's own frames come from the file
+# the join produced, which is the only way to show that the shards really did come back together as one picture.
+
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: 'run id whose episode1 artifact to sample'
+        required: true
+      times:
+        description: 'seconds:name pairs, comma separated, e.g. 102.6:tower,104.2:gate'
+        required: true
+
+jobs:
+  frames:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: ffmpeg
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends ffmpeg
+          ffmpeg -version | head -1
+      - name: the film from that run
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh run download "${{ inputs.run_id }}" -R "${{ github.repository }}" -n episode1 -D film
+          ls -la film
+      - name: frames
+        run: |
+          set -euo pipefail
+          mkdir -p frames
+          FILM=$(find film -name '*.mp4' | head -1)
+          echo "film: $FILM"
+          ffprobe -v error -show_entries format=duration,size -of default=nw=1 "$FILM"
+          ffprobe -v error -count_frames -select_streams v:0 -show_entries stream=nb_read_frames,r_frame_rate -of default=nw=1 "$FILM"
+          IFS=',' read -ra PAIRS <<< "${{ inputs.times }}"
+          for spec in "${PAIRS[@]}"; do
+            t=${spec%%:*}; n=${spec##*:}
+            ffmpeg -y -v error -ss "$t" -i "$FILM" -frames:v 1 -q:v 3 "frames/$n.jpg"
+          done
+          ls -la frames
+      - uses: actions/upload-artifact@v4
+        with:
+          name: frames-joined
+          path: frames
+          retention-days: 2
+          if-no-files-found: error
