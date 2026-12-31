@@ -101,8 +101,8 @@ def check(stream, shots, shot_at, lines=None, texts=None):
                 cover[cue['line']][0] += 1
                 learned[shot] = (extent, ink)
             elif i > cue['from_frame'] + TOL and i < cue['to_frame'] - TOL:
-                d.add(i, 'logic.caption_missing',
-                      f"cue says line {cue['line']} is on screen here and the caption band is empty (ink {ink})")
+                d.fail(shot or '?', i, 'logic.caption_missing',
+                       f"cue says line {cue['line']} is on screen here and the caption band is empty (ink {ink})")
         else:
             # no cue: only a fault if this is the caption we already saw in this shot, still sitting there, and only
             # in a shot whose band is dark enough for the measurement to mean anything. A shot with a pale wall in the
@@ -115,16 +115,18 @@ def check(stream, shots, shot_at, lines=None, texts=None):
                 same_span = abs(extent[0] - ref[0][0]) <= MATCH_EXTENT and abs(extent[1] - ref[0][1]) <= MATCH_EXTENT
                 same_weight = abs(ink - ref[1]) <= MATCH_WEIGHT * max(ref[1], 1)
                 if same_span and same_weight:
-                    d.add(i, 'logic.caption_extra',
-                          f"caption still on screen with no line running (ink {ink}, the same block as line "
-                          f"{next((c['line'] for c in reversed(cues) if c['to_frame'] <= i), '?')})")
+                    d.fail(shot or '?', i, 'logic.caption_extra',
+                           f"caption still on screen with no line running (ink {ink}, the same block as line "
+                           f"{next((c['line'] for c in reversed(cues) if c['to_frame'] <= i), '?')})")
 
     if skipped_extra:
-        d.add(None, 'logic.caption_extra_unjudged',
-              f"{skipped_extra} frame(s) with no cue and a bright caption band: the extra test cannot tell a caption "
-              f"from scenery there, so those frames are not judged either way")
+        # a note, not a failure: these frames are outside what this check can judge, and a note says so without
+        # putting a row in the work list that nobody can act on
+        d.info['extra_unjudged'] = (f"{skipped_extra} frame(s) with no cue and a bright caption band: the extra test "
+                                    f"cannot tell a caption from scenery there, so those frames are judged neither way")
     for n, (hit, total) in cover.items():
         if total and hit / total < PRESENCE:
-            d.add(None, 'logic.caption_presence',
-                  f"line {n}: a caption was on screen for {hit} of its {total} frames")
+            first = next((l['from_frame'] for l in lines if l['n'] == n), 0)
+            d.fail('?', first, 'logic.caption_presence',
+                   f"line {n}: a caption was on screen for {hit} of its {total} frames")
     return d
