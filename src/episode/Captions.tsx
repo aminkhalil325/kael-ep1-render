@@ -23,7 +23,10 @@ export const Captions: React.FC<{ t: number }> = ({ t }) => {
   const style: CaptionStyle = { ...CAPTION_STYLE, ...(override ?? {}) };
   const c = captionAt(t);
   if (!c) return null;
-  const u = Math.min(1, (t - c.start) / 0.08);              // a fast settle, no bounce: the tone is calm
+  // Hard state, no settle. The 80 ms opacity ramp this used to run held the caption at two different values for two
+  // frames, and the caption check counted that as a state lasting one frame before changing - it is right, that is a
+  // fade, and the rule for this film is that a caption appears whole on one frame and is gone on the next.
+  const u = 1;
   return (
     <div style={{
       position: 'absolute', left: 60, right: 60, top: 1430,
