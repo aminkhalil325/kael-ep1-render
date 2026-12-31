@@ -1,0 +1,61 @@
+{
+  "when": "2026-12-31T05:14:53.561Z",
+  "results": [
+    {
+      "n": 1,
+      "id": "VillageB",
+      "out": "/home/runner/work/kael-ep1-render/kael-ep1-render/out/stills/s1_village.jpg",
+      "ok": true,
+      "seconds": "40.4"
+    },
+    {
+      "n": 2,
+      "id": "Market",
+      "out": "/home/runner/work/kael-ep1-render/kael-ep1-render/out/stills/s2_market.jpg",
+      "ok": true,
+      "seconds": "40.7"
+    },
+    {
+      "n": 3,
+      "id": "Square",
+      "out": "/home/runner/work/kael-ep1-render/kael-ep1-render/out/stills/s3_square.jpg",
+      "ok": true,
+      "seconds": "29.2"
+    },
+    {
+      "n": 4,
+      "id": "Home",
+      "out": "/home/runner/work/kael-ep1-render/kael-ep1-render/out/stills/s4_price.jpg",
+      "ok": true,
+      "seconds": "29.9"
+    },
+    {
+      "n": 5,
+      "id": "Stone",
+      "out": "/home/runner/work/kael-ep1-render/kael-ep1-render/out/stills/s5_stone.jpg",
+      "ok": true,
+      "seconds": "33.3"
+    },
+    {
+      "n": 6,
+      "id": "Road",
+      "out": "/home/runner/work/kael-ep1-render/kael-ep1-render/out/stills/s6_road.jpg",
+      "ok": true,
+      "seconds": "43.1"
+    },
+    {
+      "n": 7,
+      "id": "Gate",
+      "out": "/home/runner/work/kael-ep1-render/kael-ep1-render/out/stills/s7_gate.jpg",
+      "ok": true,
+      "seconds": "41.8"
+    },
+    {
+      "n": 8,
+      "id": "Scene8",
+      "out": "/home/runner/work/kael-ep1-render/kael-ep1-render/out/stills/s8_test.jpg",
+      "ok": true,
+      "seconds": "45.7"
+    }
+  ]
+}
