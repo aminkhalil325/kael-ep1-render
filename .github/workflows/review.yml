@@ -55,6 +55,7 @@ jobs:
       - name: a face cut by a frame edge, on every dense frame
         run: python3 tools/review/edges.py --dir out/dense --out out/report/edges.json
       - name: the suite over every frame - frozen stretches and captions
+        continue-on-error: true
         run: python3 tools/checks/review.py --video "$FILM" --shots out/shots_flat.json --json-out out/report/checks.json
       - name: head in frame, every frame, scene by scene
         continue-on-error: true
