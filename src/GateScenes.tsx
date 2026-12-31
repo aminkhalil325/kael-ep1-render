@@ -97,23 +97,24 @@ const KEYS7: Key[] = [
   // shot 1: low-angle push-in on the tower above the gate
   { t: 0.0, p: [0.30, 0.55, 8.40], l: [0.10, 9.00, -4.00], f: 40, ap: 12, fd: 14 },
   { t: 2.4, p: [0.25, 0.62, 7.10], l: [0.10, 8.20, -4.00], f: 42, ap: 12, fd: 11 },
-  // shot 2: medium profile of him walking to the gate (line 39)
-  // the fit put this lens inside a body: at 6.7 s the frame was two heads at the glass, one cropped. The queue band
-  // and the step edge are geometry, so the lens stands clear of both by hand and about four metres off the two
-  // figures: outside the queue (x 3.9 against a band that ends at 2.8) and above the top step.
-  { t: 2.4, cut: true, p: [3.95, 1.98, 2.95], l: [0.50, 1.30, 1.30], f: 46, ap: 11, fd: 3.9 },
-  { t: (2.4 + vo7(40)) / 2, p: [3.90, 1.96, 2.88], l: [0.50, 1.30, 1.30], f: 46, ap: 11, fd: 3.8 },
-  { t: vo7(40), p: [3.85, 1.94, 2.80], l: [0.50, 1.30, 1.30], f: 46, ap: 11, fd: 3.7 },
-  // shot 3: close on the guard stopping him (line 41)
-  { t: vo7(41), cut: true, p: [1.62, 1.46, 1.92], l: [0.55, 1.30, 0.72], f: 40, ap: 11, fd: 1.5 },
-  { t: vo7(42), p: [1.58, 1.44, 1.84], l: [0.55, 1.28, 0.72], f: 40, ap: 11, fd: 1.45 },
+  // shot 2: the three of them at the gate (line 39). The fit's seed put the lens 1.2 m from Kael, so heads filled
+  // the frame and the step edge filled the bottom. Every camera in this scene now stands outside the step plan
+  // (z 2.25 to 3.9) or above its top tread, outside the queue line (x -0.55 to 0.75), and at least 2.5 m from any
+  // character, so nobody is a head at the glass. The reach comes from the lens, not from walking into the crowd.
+  // Framing checked by projecting the three heads through a 46-degree vertical lens: x -0.64 to +0.71 of frame.
+  { t: 2.4, cut: true, p: [1.35, 2.40, 5.55], l: [1.05, 1.22, 1.30], f: 46, ap: 11, fd: 5.2 },
+  { t: (2.4 + vo7(40)) / 2, p: [1.34, 2.39, 5.45], l: [1.04, 1.21, 1.30], f: 46, ap: 11, fd: 5.1 },
+  { t: vo7(40), p: [1.32, 2.38, 5.32], l: [1.03, 1.20, 1.30], f: 46, ap: 11, fd: 5.0 },
+  // shot 3: the guard stopping him (line 41), from the front right so Kael is not the thing in front of the guard
+  { t: vo7(41), cut: true, p: [1.95, 1.78, 4.35], l: [0.60, 1.52, 0.75], f: 16, ap: 11, fd: 4.0 },
+  { t: vo7(42), p: [1.92, 1.76, 4.22], l: [0.58, 1.50, 0.75], f: 16, ap: 11, fd: 3.9 },
   // shot 4: back to Kael answering (line 42)
-  { t: vo7(42), cut: true, p: [1.15, 1.42, 3.25], l: [0.55, 1.36, 1.90], f: 46, ap: 11, fd: 2.2 },
+  { t: vo7(42), cut: true, p: [2.10, 1.85, 4.20], l: [0.55, 1.42, 1.85], f: 26, ap: 11, fd: 3.6 },
   // shot 5: the guard looks down at the stone (line 43)
-  { t: vo7(43), cut: true, p: [0.62, 1.15, 3.15], l: [0.52, 0.90, 1.50], f: 44, ap: 12, fd: 2.0 },
+  { t: vo7(43), cut: true, p: [2.00, 2.00, 3.95], l: [0.55, 1.52, 0.70], f: 18, ap: 12, fd: 3.6 },
   // back to Kael, who is about to answer with the stone (the hand-off into scene 8)
-  { t: vo7(43) + 1.8, cut: true, p: [1.15, 1.42, 3.25], l: [0.55, 1.30, 1.90], f: 44, ap: 11, fd: 2.0 },
-  { t: SDUR7, p: [1.12, 1.40, 3.15], l: [0.55, 1.28, 1.90], f: 43, ap: 11, fd: 1.9 },
+  { t: vo7(43) + 1.8, cut: true, p: [2.05, 1.82, 4.10], l: [0.55, 1.40, 1.85], f: 28, ap: 11, fd: 3.5 },
+  { t: SDUR7, p: [2.02, 1.80, 3.98], l: [0.55, 1.38, 1.85], f: 28, ap: 11, fd: 3.4 },
 ];
 // scene 8: his palm opens, the stone shakes, the queue goes quiet, the camera climbs to the king
 const KEYS8: Key[] = [
