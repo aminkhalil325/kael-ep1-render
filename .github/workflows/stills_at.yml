@@ -1,0 +1,60 @@
+name: stills-at
+
+# Render named frames of named compositions, nothing else. This exists because the full twenty-shard render was used
+# twice tonight as a testing tool, at three and a half hours a go. A fix that changes a camera, a set or a caption can
+# be looked at in two minutes here, at the exact frames the defect was found on, before anything expensive runs.
+
+on:
+  workflow_dispatch:
+    inputs:
+      comps:
+        description: 'composition and frames, semicolon separated: Scene1:390,450; Scene3:1161,1267'
+        required: true
+      scale:
+        description: 'output scale, 1 = full 1080x1920'
+        default: '1'
+        required: false
+
+jobs:
+  stills:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+      - name: system libraries and fonts
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            libnss3 libatk1.0-0 libatk-bridge2.0-0 libcups2 libdrm2 libgbm-dev \
+            libgtk-3-0 libasound2t64 libxkbcommon0 libxcomposite1 libxdamage1 \
+            libxfixes3 libxrandr2 libpango-1.0-0 libcairo2 libatspi2.0-0 || true
+          sudo apt-get install -y --no-install-recommends fonts-noto-core fonts-kacst fonts-dejavu-core || true
+          fc-cache -f || true
+      - run: npm ci
+      - run: npx remotion browser ensure
+      - name: the frames
+        env:
+          COMPS: ${{ inputs.comps }}
+          SCALE: ${{ inputs.scale }}
+        run: |
+          set -euo pipefail
+          mkdir -p out/stills
+          echo "$COMPS" | tr ';' '\n' | while IFS=: read -r comp frames; do
+            comp=$(echo "$comp" | tr -d ' ')
+            [ -z "$comp" ] && continue
+            for f in $(echo "$frames" | tr ',' ' '); do
+              echo "== $comp frame $f"
+              npx remotion still "$comp" "out/stills/${comp}_f${f}.png" --frame="$f" --scale="$SCALE" --gl=swangle
+            done
+          done
+          ls -l out/stills
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: stills-at
+          path: out/stills/*.png
+          if-no-files-found: error
