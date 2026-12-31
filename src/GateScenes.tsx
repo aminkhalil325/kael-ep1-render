@@ -83,6 +83,12 @@ const THREE_A = fitSubject({ ...GATE_FIT, from: [5.60, 1.90, 4.30] });
 const THREE_B = fitSubject({ ...GATE_FIT, from: [5.45, 1.88, 4.05] });
 const THREE_C = fitSubject({ ...GATE_FIT, from: [5.30, 1.86, 3.80] });
 
+// The stop: the plan keeps both bodies in this shot (a stop needs two), and only Kael's face is toward the lens.
+// It was hand-authored three times and cropped a head each time, so it is solved from the two cards' own extents.
+const STOP_BOX = unionBox([cardBox(KAEL, 1, 31, 434), cardBox(GUARD, 1.12, 31, 434)]);
+const STOP_A = fitSubject({ box: STOP_BOX, fov: 44, headroom: 0.08, groundShare: 0.10, minCamAbove: 1.2, from: [3.60, 1.60, 3.90] });
+const STOP_B = fitSubject({ box: STOP_BOX, fov: 44, headroom: 0.08, groundShare: 0.10, minCamAbove: 1.2, from: [3.45, 1.60, 3.70] });
+
 // scene 7: he climbs the steps, a student laughs at the red shirt, he grips his stone, the guard asks who he is
 const KEYS7: Key[] = [
   // shot 1: low-angle push-in on the tower above the gate
@@ -93,8 +99,8 @@ const KEYS7: Key[] = [
   { t: (2.4 + vo7(40)) / 2, p: [4.25, 1.78, 2.70], l: [0.50, 1.30, 1.85], f: 44, ap: 11, fd: 3.9 },
   { t: vo7(40), p: [4.10, 1.76, 2.50], l: [0.50, 1.30, 1.85], f: 44, ap: 11, fd: 3.8 },
   // shot 3: close on the guard stopping him (line 41)
-  { t: vo7(41), cut: true, p: [3.60, 1.60, 3.90], l: [0.85, 1.35, 0.75], f: 46, ap: 11, fd: 4.2 },
-  { t: vo7(42), p: [3.55, 1.58, 3.80], l: [0.85, 1.33, 0.75], f: 46, ap: 11, fd: 4.1 },
+  { t: vo7(41), cut: true, p: STOP_A.p, l: STOP_A.l, f: 44, ap: 11, fd: STOP_A.d },
+  { t: vo7(42), p: STOP_B.p, l: STOP_B.l, f: 44, ap: 11, fd: STOP_B.d },
   // shot 4: back to Kael answering (line 42)
   { t: vo7(42), cut: true, p: [1.15, 1.42, 3.25], l: [0.55, 1.36, 1.90], f: 46, ap: 11, fd: 2.2 },
   // shot 5: the guard looks down at the stone (line 43)
