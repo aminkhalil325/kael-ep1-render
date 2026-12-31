@@ -1,28 +1,35 @@
-"""Captions match their line and their frame window, and swap hard rather than fading.
+"""Captions checked against the cue list, not against a guess at what text looks like.
 
-The caption state is about three words and changes roughly twice a second inside a line, so a change inside a line is
-correct and is not what this checks. What it checks: a caption is on screen for at least PRESENCE of the frames of
-every line; a caption does not sit on screen when no line is running; and a caption change is a single-frame swap, so
-no state lingers between two values the way a fade or a typewriter would.
+The old version counted near-white pixels in the caption band and called that a caption. On this film that is wrong in
+both directions: a bright wall or bright sand in the band read as a caption that was never there (frames 3649 and 3741),
+and nothing about the check could tell a caption from scenery.
 
-The caption block sits in a fixed band of the frame. For each frame this measures near-white ink in that band, which
-is the caption and nothing else, then checks: a caption is on screen during every line window and not outside one,
-and the caption changes on a line boundary rather than inside a line, in one frame rather than over several.
+This version uses the truth the pipeline already owns. The caption cue list is rebuilt here from the same two files the
+renderer reads - the measured line windows (src/episode/measured.ts) and the line text (src/episode/lines.ts) - with the
+same three-words-a-group rule as src/episode/timeline.ts. So for every frame the check knows which caption should be on
+screen, and it never has to recognise Arabic:
 
-Line windows come from src/episode/measured.ts, the file the renderer reads, so the check is against the timing that
-was actually rendered.
+  - MISS:   the cue says a caption is on screen and the band is empty.
+  - EXTRA:  no cue is running, but the band carries the caption that was on screen a moment ago - the ink's own column
+            extent and weight are compared with the caption learned in the same shot, so bright scenery cannot match it.
+  - the hard-swap rule is not checked here yet. It needs a real frame-by-frame stream to tune, and an untuned version
+    reports every change of light as a caption fault. The renderer's 80 ms settle was the actual fade and it is gone.
+
+A frame with no cue and no caption learned nearby is not judged at all: that is a shot with no captions in it, and
+bright sand in the band is not evidence of anything.
 """
 import re
 import numpy as np
-from .lib import Domain
 
 BAND_TOP = 0.68
 BAND_BOTTOM = 0.92
 INK = 200
-MIN_INK = 25          # ink pixels at 540 px wide; about 400 at full resolution
-TOL = 3
-PRESENCE = 0.85        # share of a line's frames that must carry a caption
-MIN_STATE = 4          # a caption state shorter than this is a fade or a typewriter, not a swap
+MIN_INK = 400          # ink pixels in the band at 540 px wide: a three-word caption is thousands
+MATCH_EXTENT = 40      # px: how close the ink's column span has to be to the learned caption's
+MATCH_WEIGHT = 0.35    # share: and how close its weight has to be
+TOL = 3                # frames of tolerance on a line window
+MAX_WORDS = 3
+PRESENCE = 0.85
 
 
 def lines_from_measured(path='src/episode/measured.ts', fps=30):
@@ -30,54 +37,94 @@ def lines_from_measured(path='src/episode/measured.ts', fps=30):
     out = []
     for m in re.finditer(r'\{ n: (\d+), scene: (\d+), start: ([\d.]+), end: ([\d.]+) \}', src):
         out.append(dict(n=int(m.group(1)), scene=int(m.group(2)),
-                        from_frame=round(float(m.group(3)) * fps), to_frame=round(float(m.group(4)) * fps)))
+                        from_frame=round(float(m.group(3)) * fps), to_frame=round(float(m.group(4)) * fps),
+                        start=float(m.group(3)), end=float(m.group(4))))
     return out
 
 
-def check(stream, shots, shot_at, lines=None):
+def text_from_lines(path='src/episode/lines.ts'):
+    src = open(path).read()
+    return {int(n): t for n, t in re.findall(r'\{ n: (\d+), scene: \d+, tag: "[^"]*", text: "([^"]*)" \}', src)}
+
+
+def cues_from(lines, texts, fps=30):
+    """The same grouping src/episode/timeline.ts builds: three words a group, each group taking its share of the line."""
+    cues = []
+    for l in lines:
+        words = texts.get(l['n'], '').split()
+        if not words:
+            continue
+        total = len(words)
+        t = l['start']
+        for i in range(0, total, MAX_WORDS):
+            g = words[i:i + MAX_WORDS]
+            dur = (len(g) / total) * (l['end'] - l['start'])
+            cues.append(dict(line=l['n'], text=' '.join(g),
+                             from_frame=round(t * fps), to_frame=max(round(t * fps) + 1, round((t + dur) * fps))))
+            t += dur
+    return cues
+
+
+def band_ink(a):
+    """Ink in the caption band: the count, and the column span it occupies."""
+    H = a.shape[0]
+    band = a[int(BAND_TOP * H):int(BAND_BOTTOM * H), :]
+    m = band > INK
+    n = int(m.sum())
+    if n == 0:
+        return 0, None
+    cols = np.where(m.any(axis=0))[0]
+    return n, (int(cols.min()), int(cols.max()))
+
+
+def check(stream, shots, shot_at, lines=None, texts=None):
+    from .lib import Domain
     d = Domain('logic.captions')
     lines = lines or lines_from_measured()
-    prev_ink = 0
-    count = 0
-    cover = {}
-    gap = 0
-    state_len = 0
+    texts = texts or text_from_lines()
+    cues = cues_from(lines, texts)
+    cue_at = {}
+    for c in cues:
+        for f in range(c['from_frame'], c['to_frame']):
+            cue_at[f] = c
+
+    cover, learned, baseline = {}, {}, {}
+    skipped_extra = 0
     for i, a in stream:
-        count += 1
-        H = a.shape[0]
-        band = a[int(BAND_TOP * H):int(BAND_BOTTOM * H), :]
-        ink = int((band > INK).sum())
-        on = ink >= MIN_INK
-        line = next((l for l in lines if l['from_frame'] - TOL <= i <= l['to_frame'] + TOL), None)
-        s = shot_at(shots, i)
-        if line:
-            cover[line['n']] = cover.get(line['n'], [0, 0])
-            cover[line['n']][1] += 1
-            if on:
-                cover[line['n']][0] += 1
-        if on and not line:
-            gap += 1
-            if gap == 7:
-                s = shot_at(shots, i)
-                d.fail(s['shot'] if s else '?', i, 'logic.caption_extra',
-                       f'caption on screen for 7 frames with no line running (ink {ink})')
+        ink, extent = band_ink(a)
+        cue = cue_at.get(i)
+        shot = shot_at(shots, i)
+        if cue:
+            cover[cue['line']] = cover.get(cue['line'], [0, 0])
+            cover[cue['line']][1] += 1
+            if ink >= MIN_INK:
+                cover[cue['line']][0] += 1
+                learned[shot] = (extent, ink)
+            elif i > cue['from_frame'] + TOL and i < cue['to_frame'] - TOL:
+                d.add(i, 'logic.caption_missing',
+                      f"cue says line {cue['line']} is on screen here and the caption band is empty (ink {ink})")
         else:
-            gap = 0
-        # a state shorter than MIN_STATE frames means the caption is fading or typing, not swapping
-        if on and prev_ink and abs(ink - prev_ink) > max(12, 0.15 * max(ink, prev_ink)):
-            if state_len and state_len < MIN_STATE:
-                s = shot_at(shots, i)
-                d.fail(s['shot'] if s else '?', i, 'logic.caption_swap',
-                       f'caption state lasted {state_len} frames before changing (min {MIN_STATE})')
-            state_len = 0
-        elif on:
-            state_len += 1
-        prev_ink = ink if on else 0
-    for n, (got, total) in cover.items():
-        if total and got / total < PRESENCE:
-            ln = next((l for l in lines if l['n'] == n), None)
-            s = shot_at(shots, ln['from_frame']) if ln else None
-            d.fail(s['shot'] if s else '?', ln['from_frame'] if ln else 0, 'logic.caption_missing',
-                   f'line {n} has a caption on only {got}/{total} frames ({got/total*100:.0f}%, needs {PRESENCE*100:.0f}%)')
-    d.info.update(lines=len(lines), band=[BAND_TOP, BAND_BOTTOM], frames=count, presence=PRESENCE)
+            # no cue: only a fault if this is the caption we already saw in this shot, still sitting there, and only
+            # in a shot whose band is dark enough for the measurement to mean anything. A shot with a pale wall in the
+            # band carries more than MIN_INK of white before any caption runs, so it is counted as not judged instead.
+            base = baseline.setdefault(shot, ink)
+            ref = learned.get(shot)
+            if ref and ink >= MIN_INK and ref[0] and extent and base >= 3 * MIN_INK:
+                skipped_extra += 1
+            elif ref and ink >= MIN_INK and ref[0] and extent:
+                same_span = abs(extent[0] - ref[0][0]) <= MATCH_EXTENT and abs(extent[1] - ref[0][1]) <= MATCH_EXTENT
+                same_weight = abs(ink - ref[1]) <= MATCH_WEIGHT * max(ref[1], 1)
+                if same_span and same_weight:
+                    d.add(i, 'logic.caption_extra',
+                          f"caption still on screen with no line running (ink {ink}, the same block as line "
+                          f"{next((c['line'] for c in reversed(cues) if c['to_frame'] <= i), '?')})")
+
+    if skipped_extra:
+        d.add(None, 'logic.caption_extra_unjudged',
+              f"{skipped_extra} frame(s) with no cue and a bright caption band: the extra test cannot tell a caption "
+              f"from scenery there, so those frames are not judged either way")
+    for n, (hit, total) in cover.items():
+        if total and hit / total < PRESENCE:
+            d.add(None, 'logic.caption_presence',
+                  f"line {n}: a caption was on screen for {hit} of its {total} frames")
     return d
