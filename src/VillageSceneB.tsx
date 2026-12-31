@@ -166,9 +166,8 @@ const Room: React.FC = () => {
       <mesh material={clay} position={[2.34, 0.23, -1.95]} castShadow receiveShadow>
         <cylinderGeometry args={[0.14, 0.19, 0.46, 14]} />
       </mesh>
-      <mesh material={cloth} position={[-1.95, 0.09, -1.75]} rotation={[0, 0.35, Math.PI / 2]} castShadow>
-        <cylinderGeometry args={[0.09, 0.09, 0.72, 10]} />
-      </mesh>
+      {/* the rolled mat was here and read as a log floating a hand's width off the floor: taken out rather than
+          dressed with a second wrong shadow. The room keeps the chest, the jars, the shelf, the water jar and the stool. */}
       <mesh material={wood} position={[0.34, 0.22, -1.95]} castShadow receiveShadow>
         <boxGeometry args={[0.34, 0.44, 0.3]} />
       </mesh>
