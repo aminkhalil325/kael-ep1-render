@@ -1,0 +1,10 @@
+Called `getInputProps()` on the server. This function is not available server-side and has returned an empty object.
+To hide this warning, don't call this function on the server:
+  typeof window === 'undefined' ? {} : getInputProps()
+scene 1: frames 0-631 (632)
+face changes 56, caption changes 40, total 96
+mean gap between changes: 6.6 frames
+longest gaps: 17 (f37-f54), 17 (f440-f457), 16 (f5-f21), 16 (f21-f37), 16 (f54-f70)
+no two characters change on the same frame
+no stretch over 20 frames
+CHARACTER DEAD: 49@f412, 21@f521
