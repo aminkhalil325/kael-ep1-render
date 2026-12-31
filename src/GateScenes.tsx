@@ -107,17 +107,19 @@ const KEYS7: Key[] = [
   { t: 2.4, cut: true, p: [1.90, 2.90, 6.00], l: [1.00, 1.45, 1.30], f: 46, ap: 11, fd: 5.6 },
   { t: (2.4 + vo7(40)) / 2, p: [1.88, 2.89, 5.92], l: [1.00, 1.44, 1.30], f: 46, ap: 11, fd: 5.5 },
   { t: vo7(40), p: [1.85, 2.88, 5.85], l: [1.00, 1.44, 1.30], f: 46, ap: 11, fd: 5.4 },
+  // The drawn head sits about 0.35 m in front of the card's own position on -z, so every aim here is offset
+  // toward -z to put the head on the axis instead of the card's origin. Learned from the round that cropped him.
   // shot 3: the guard stopping him (line 41), shot from his own left side, where nothing stands between the lens
   // and him. The 26-degree lens is the close-up; the camera stays 2.8 m away so no card can be in the glass.
-  { t: vo7(41), cut: true, p: [-1.85, 1.52, 0.95], l: [0.55, 1.42, 0.70], f: 26, ap: 11, fd: 2.6 },
-  { t: vo7(42), p: [-1.82, 1.51, 0.92], l: [0.55, 1.41, 0.70], f: 26, ap: 11, fd: 2.6 },
+  { t: vo7(41), cut: true, p: [-1.90, 1.58, 1.20], l: [0.55, 1.50, 0.35], f: 34, ap: 11, fd: 2.9 },
+  { t: vo7(42), p: [-1.88, 1.57, 1.17], l: [0.55, 1.49, 0.35], f: 34, ap: 11, fd: 2.9 },
   // shot 4: back to Kael answering (line 42)
-  { t: vo7(42), cut: true, p: [2.10, 1.85, 4.20], l: [0.55, 1.42, 1.85], f: 26, ap: 11, fd: 3.6 },
+  { t: vo7(42), cut: true, p: [2.10, 1.85, 4.60], l: [0.55, 1.45, 1.50], f: 30, ap: 11, fd: 3.9 },
   // shot 5: the guard looks down at the stone (line 43)
-  { t: vo7(43), cut: true, p: [-1.75, 1.85, 1.15], l: [0.55, 1.45, 0.72], f: 26, ap: 12, fd: 2.8 },
+  { t: vo7(43), cut: true, p: [-1.80, 1.88, 1.35], l: [0.55, 1.48, 0.37], f: 34, ap: 12, fd: 3.0 },
   // back to Kael, who is about to answer with the stone (the hand-off into scene 8)
-  { t: vo7(43) + 1.8, cut: true, p: [2.05, 1.82, 4.10], l: [0.55, 1.40, 1.85], f: 28, ap: 11, fd: 3.5 },
-  { t: SDUR7, p: [2.02, 1.80, 3.98], l: [0.55, 1.38, 1.85], f: 28, ap: 11, fd: 3.4 },
+  { t: vo7(43) + 1.8, cut: true, p: [2.05, 1.82, 4.45], l: [0.55, 1.43, 1.52], f: 30, ap: 11, fd: 3.8 },
+  { t: SDUR7, p: [2.02, 1.80, 4.33], l: [0.55, 1.41, 1.52], f: 30, ap: 11, fd: 3.7 },
 ];
 // scene 8: his palm opens, the stone shakes, the queue goes quiet, the camera climbs to the king
 const KEYS8: Key[] = [
