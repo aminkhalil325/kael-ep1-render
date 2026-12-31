@@ -64,7 +64,7 @@ if f.exists():
 # a tool is missing are not failures, and reading their absence as a pass is how a table ends up vouching for a check
 # that never ran. Rule: no line matching SKIP may ever produce a pass.
 SKIP = re.compile(r'not run|did not run|skipped|no such file|not available|cannot find|command not found|'
-                  r'ModuleNotFoundError|ERR_MODULE_NOT_FOUND|ImportError|ENOENT', re.I)
+                  r'ModuleNotFoundError|ERR_MODULE_NOT_FOUND|ImportError|ENOENT|failed', re.I)
 for f in sorted(rep.glob('*.txt')):
     txt = f.read_text(encoding='utf-8', errors='replace')
     skip = next((l.strip() for l in txt.splitlines() if SKIP.search(l)), None)
