@@ -93,7 +93,9 @@ def check(stream, shots, shot_at, lines=None, texts=None):
     for i, a in stream:
         ink, extent = band_ink(a)
         cue = cue_at.get(i)
-        shot = shot_at(shots, i)
+        # shot_at returns the shot RECORD, not its name: the first version keyed a dict on it and crashed the check
+        rec = shot_at(shots, i)
+        shot = (rec or {}).get('shot', '?') if isinstance(rec, dict) else (rec or '?')
         if cue:
             cover[cue['line']] = cover.get(cue['line'], [0, 0])
             cover[cue['line']][1] += 1
