@@ -108,6 +108,9 @@ const Room: React.FC = () => {
   const wall = useMemo(() => new THREE.MeshStandardMaterial({ color: '#8A6A48', roughness: 1 }), []);
   const floor = useMemo(() => new THREE.MeshStandardMaterial({ color: '#6A4E34', roughness: 1 }), []);
   const bench = useMemo(() => new THREE.MeshStandardMaterial({ color: '#7A5A3A', roughness: 0.95 }), []);
+  const wood = useMemo(() => new THREE.MeshStandardMaterial({ color: '#8B6640', roughness: 0.9 }), []);
+  const clay = useMemo(() => new THREE.MeshStandardMaterial({ color: '#9C6B47', roughness: 0.85 }), []);
+  const cloth = useMemo(() => new THREE.MeshStandardMaterial({ color: '#5A3F2E', roughness: 1 }), []);
   return (
     <group position={ROOM}>
       <mesh material={floor} rotation={[-Math.PI / 2, 0, 0]} receiveShadow><planeGeometry args={[6, 6]} /></mesh>
@@ -128,6 +131,50 @@ const Room: React.FC = () => {
         <boxGeometry args={[1.25, 0.06, 0.26]} />
       </mesh>
       {/* no bench is modelled here: hers is drawn into her card, at her hips, so it cannot be occluded from underneath */}
+      {/* the room has to be lived in, not a bare box: everything here sits behind her mark (z below -1.6), so nothing
+          can come between the lens and her in either of her two shots, and it is all boxes and cylinders, no assets */}
+      <mesh material={cloth} position={[0.55, 1.42, -2.94]} rotation={[0, 0, 0.03]} castShadow>
+        <planeGeometry args={[0.86, 1.32]} />
+      </mesh>
+      <mesh material={wood} position={[1.72, 1.34, -2.92]} castShadow>
+        <boxGeometry args={[0.5, 0.05, 0.2]} />
+      </mesh>
+      <mesh material={clay} position={[1.58, 1.45, -2.92]} castShadow>
+        <cylinderGeometry args={[0.07, 0.055, 0.17, 12]} />
+      </mesh>
+      <mesh material={clay} position={[1.86, 1.43, -2.92]} castShadow>
+        <cylinderGeometry args={[0.055, 0.045, 0.13, 12]} />
+      </mesh>
+      {/* the shelf by the window, carrying three jars */}
+      <mesh material={clay} position={[-1.58, 1.16, -2.88]} castShadow>
+        <cylinderGeometry args={[0.06, 0.05, 0.13, 12]} />
+      </mesh>
+      <mesh material={clay} position={[-1.14, 1.19, -2.88]} castShadow>
+        <cylinderGeometry args={[0.05, 0.045, 0.19, 12]} />
+      </mesh>
+      <mesh material={clay} position={[-0.72, 1.14, -2.88]} castShadow>
+        <cylinderGeometry args={[0.075, 0.06, 0.1, 12]} />
+      </mesh>
+      {/* the chest against the back wall, and a bowl on it */}
+      <mesh material={wood} position={[1.12, 0.19, -2.35]} castShadow receiveShadow>
+        <boxGeometry args={[0.78, 0.38, 0.46]} />
+      </mesh>
+      <mesh material={clay} position={[1.12, 0.44, -2.35]} castShadow>
+        <cylinderGeometry args={[0.14, 0.09, 0.11, 14]} />
+      </mesh>
+      {/* the water jar by the doorway, a rolled mat and a low stool */}
+      <mesh material={clay} position={[2.34, 0.23, -1.95]} castShadow receiveShadow>
+        <cylinderGeometry args={[0.14, 0.19, 0.46, 14]} />
+      </mesh>
+      <mesh material={cloth} position={[-1.95, 0.09, -1.75]} rotation={[0, 0.35, Math.PI / 2]} castShadow>
+        <cylinderGeometry args={[0.09, 0.09, 0.72, 10]} />
+      </mesh>
+      <mesh material={wood} position={[0.34, 0.22, -1.95]} castShadow receiveShadow>
+        <boxGeometry args={[0.34, 0.44, 0.3]} />
+      </mesh>
+      <mesh material={cloth} position={[0.34, 0.46, -1.95]} castShadow>
+        <boxGeometry args={[0.36, 0.03, 0.32]} />
+      </mesh>
     </group>
   );
 };
