@@ -1,0 +1,17 @@
+head_in_frame: 270 failure(s) over 389 frames
+  shot 1.1: head 14.2-18.2% of frame, smallest top margin 16.8%
+  shot 1.2: head 18.2-19.2% of frame, smallest top margin 15.0%
+  shot 1.4: head 25.2-28.0% of frame, smallest top margin 10.4%
+  shot 1.5: head 0.3-28.7% of frame, smallest top margin 0.1%
+  FAIL shot 1.2 frame 101: no head found in frame
+  FAIL shot 1.2 frame 102: no head found in frame
+  FAIL shot 1.2 frame 103: no head found in frame
+  FAIL shot 1.2 frame 104: no head found in frame
+  FAIL shot 1.2 frame 105: no head found in frame
+  FAIL shot 1.2 frame 106: no head found in frame
+  FAIL shot 1.2 frame 107: no head found in frame
+  FAIL shot 1.2 frame 108: no head found in frame
+  FAIL shot 1.2 frame 109: no head found in frame
+  FAIL shot 1.2 frame 110: no head found in frame
+  FAIL shot 1.2 frame 111: no head found in frame
+  FAIL shot 1.2 frame 112: no head found in frame
