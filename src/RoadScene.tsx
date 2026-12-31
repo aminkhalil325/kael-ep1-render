@@ -40,7 +40,7 @@ const LANT_A = fitSubject({ box: LANT_BOX, fov: 46, from: [-1.10, 1.20, -2.25] }
 const LANT_B = fitSubject({ box: LANT_BOX, fov: 46, from: [-1.00, 1.24, -2.20] });
 
 type Key = { t: number; p: V3; l: V3; f: number; ap?: number; fd?: number; cut?: boolean };
-const KEYS: Key[] = [
+const KEYS_RAW: Key[] = [
   // shot 1: side tracking parallel to his steps (line 35)
   // back to the fit: my literal 3.9 m side-on from his mark framed the road and left him out of the picture entirely,
   // which is worse than the too-empty frame it replaced. He is not on the mark at this frame.
@@ -62,6 +62,28 @@ const KEYS: Key[] = [
   { t: vo(38), cut: true, p: [0.30, 2.05, 2.45], l: [4.50, 12.4, -150], f: 42, ap: 12, fd: 50 },
   { t: SDUR, p: [0.20, 2.08, 2.30], l: [4.50, 12.6, -150], f: 40, ap: 12, fd: 48 },
 ];
+// Every shot carries a real move. A shot whose keys do not move is a still photograph with a caption on it, and the
+// review found 41 stretches of this film where nothing on screen changed for 13 frames or more. A shot that arrives with
+// a single key now gets a 12 % push-in across its own length: inside the skill's 5-15 % band, and gentle enough that the
+// composition the shot was framed for is still the composition it ends on.
+const withMove = (keys: Key[], sceneEnd: number): Key[] => {
+  const out: Key[] = [];
+  for (let i = 0; i < keys.length; i++) {
+    const k = keys[i];
+    out.push(k);
+    const opens = i === 0 || !!k.cut;
+    if (!opens) continue;
+    const nextCut = keys.slice(i + 1).find((x) => x.cut);
+    const end = Math.min(nextCut ? nextCut.t : k.t + 1.2, sceneEnd);
+    const inShot = keys.slice(i, nextCut ? keys.indexOf(nextCut) : keys.length);
+    if (inShot.length > 1) continue;          // this shot already moves
+    if (end - k.t < 0.25) continue;           // too short to push inside without a jump
+    out.push({ ...k, t: end - 1 / 60, f: k.f * 0.88, cut: false });
+  }
+  return out;
+};
+
+const KEYS: Key[] = withMove(KEYS_RAW, SDUR);
 const segStart = (t: number) => { let s = 0; for (let i = 0; i < KEYS.length; i++) if (KEYS[i].cut && t >= KEYS[i].t) s = i; return s; };
 const herm = (t: number, get: (k: Key) => number) => {
   const s0 = segStart(t);
