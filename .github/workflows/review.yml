@@ -1,0 +1,118 @@
+name: review
+
+# The review of a finished cut, over every frame rather than a sample, plus one image every half second so the film can
+# be walked scene by scene. Nothing here changes the film; it only looks at it and writes down what is wrong.
+#
+#   run_id    - the run whose episode1 artifact is the cut to review
+#   dense_fps - frames per second for the dense extraction, 2 = one frame every half second
+
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: 'run id whose episode1 artifact to review'
+        required: true
+      dense_fps:
+        description: 'dense extraction rate, 2 = one frame every half second'
+        default: '2'
+        required: false
+
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+      - name: ffmpeg and the python the checks need
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends ffmpeg python3-pip
+          python3 -m pip install --quiet numpy pillow scipy
+          ffmpeg -version | head -1
+          python3 -c 'import numpy, PIL, scipy; print("numpy", numpy.__version__, "scipy", scipy.__version__)'
+      - name: the cut, from that run
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p film out/report
+          gh run download "${{ inputs.run_id }}" -R "${{ github.repository }}" -n episode1 -D film
+          FILM=$(find film -name '*.mp4' | head -1)
+          echo "FILM=$FILM" >> "$GITHUB_ENV"
+          ffprobe -v error -show_entries format=duration,size -of default=nw=1 "$FILM"
+          ffprobe -v error -count_frames -select_streams v:0 -show_entries stream=nb_read_frames,r_frame_rate,width,height -of default=nw=1 "$FILM" | tee out/report/probe.txt
+          ffprobe -v error -show_entries stream=codec_type -of csv=p=0 "$FILM" | sort | uniq -c | tee -a out/report/probe.txt
+      - name: the shot list the checks read
+        run: python3 tools/review/plan_to_shots.py shots.json out/shots_flat.json
+      - name: one frame every half second, sorted into scene folders
+        run: python3 tools/review/dense_frames.py --video "$FILM" --out out/dense --step $(python3 -c "print(1/${{ inputs.dense_fps }})") --shots shots.json
+      - name: a face cut by a frame edge, on every dense frame
+        run: python3 tools/review/edges.py --dir out/dense --out out/report/edges.json
+      - name: the suite over every frame - frozen stretches and captions
+        run: python3 tools/checks/review.py --video "$FILM" --shots out/shots_flat.json --json-out out/report/checks.json
+      - name: head in frame, every frame, scene by scene
+        continue-on-error: true
+        run: |
+          set -uo pipefail
+          python3 - <<'PY' > out/scene_windows.txt
+          import sys
+          sys.path.insert(0, '.')
+          from tools.review.scenes import windows
+          durs, starts = windows()
+          for i, (s, d) in enumerate(zip(starts, durs), start=1):
+              print(i, s, d)
+          PY
+          while read -r n start dur; do
+            echo "== scene $n from $start for $dur s"
+            ffmpeg -v error -y -ss "$start" -t "$dur" -i "$FILM" -c copy "out/scene$n.mp4" || continue
+            python3 tools/checks/head.py --video "out/scene$n.mp4" --shots out/shots_flat.json \
+              --json-out "out/report/head_s$n.json" || echo "head check failed on scene $n" | tee "out/report/head_s$n.txt"
+          done < out/scene_windows.txt
+      - name: the source-level checks, captured as text
+        continue-on-error: true
+        run: |
+          set -uo pipefail
+          node tools/facecheck.mjs > out/report/facecheck.txt 2>&1 || true
+          node tools/density_check.mjs > out/report/density.txt 2>&1 || true
+          node tools/camcheck.mjs > out/report/camcheck.txt 2>&1 || true
+          for f in out/report/facecheck.txt out/report/density.txt out/report/camcheck.txt; do
+            echo "== $f"; tail -20 "$f" || true
+          done
+      - name: the written list
+        run: python3 tools/review/report.py --report out/report --plan shots.json --md out/review.md --json out/review.json
+      - name: what this run did not cover
+        run: |
+          cat >> out/review.md <<'MD'
+
+          ## Domains this run did not cover, and why
+
+          - `physics.contact`, `physics.overlap`, `physics.floating`, `physics.prop_follows`, `animation.prop_pop`,
+            `camera.body_in_frame`, `camera.caption_over_face`: these need the per-character ID pass over the render,
+            which the repo has never built. The repo's own `tools/checks/review.py` lists them as "needs the ID pass".
+            They were not run and must not be read as passed.
+          - `camera.head_in_frame` measures the top edge only. The left and right edges are covered by
+            `camera.face_at_edge` on the dense frames, which is a candidate detector: every hit needs an eye on it.
+          - The four-way review (Gate 2 in RULES.md) is not this run. This is the automated half of it.
+          MD
+          cat out/review.md
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: review-report
+          path: |
+            out/review.md
+            out/review.json
+            out/report/**
+          retention-days: 30
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: review-frames
+          path: out/dense/**
+          retention-days: 30
+          if-no-files-found: error
