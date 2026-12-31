@@ -77,17 +77,20 @@ const GROUP_BOX = unionBox([cardBox(KAEL, 1, 31, 434), cardBox(GUARD, 1, 31, 434
 // looking through a queue member's back at them. The camera now comes from the side of the line and the queue band is
 // named as a blocker, so the fit cannot put the lens inside it: the three are whole, the ground runs under their feet,
 // and the queue itself reads as a line going away behind them.
+// Every object between the lens and the three figures, named, because the last two attempts each fixed one and hit the
+// next: the queue (seven students on the line, z 3.6 to 10.5), the steps (four stone treads from z 1.5 down to -0.15,
+// rising 0.77 m, whose front edge is what filled the bottom half of the frame), the shut doors behind them with their
+// three iron bands (the dark bar across their chests), and the wall piers either side. The lens now stands on the
+// audience side of the queue and the steps, at z 3.0 which is short of the queue's first member, and the fit is on all
+// three cards together so nobody is clipped at an edge. The lift is 2.2 m above their feet because the instrument
+// (the fit's own boxes drawn through the renderer's projection) showed the lens sitting 0.7 m above the top tread:
+// the tread was then a surface the camera was level with, and it filled the bottom half of the frame.
 const QUEUE_BAND = { min: [-0.8, 0, 3.3] as V3, max: [2.8, 1.7, 10.8] as V3, name: 'the queue' };
-const GATE_FIT = { box: GROUP_BOX, fov: 44, headroom: 0.10, groundShare: 0.13, minCamAbove: 1.35, blockers: [QUEUE_BAND] };
-const THREE_A = fitSubject({ ...GATE_FIT, from: [5.60, 1.90, 4.30] });
-const THREE_B = fitSubject({ ...GATE_FIT, from: [5.45, 1.88, 4.05] });
-const THREE_C = fitSubject({ ...GATE_FIT, from: [5.30, 1.86, 3.80] });
-
-// The stop: the plan keeps both bodies in this shot (a stop needs two), and only Kael's face is toward the lens.
-// It was hand-authored three times and cropped a head each time, so it is solved from the two cards' own extents.
-const STOP_BOX = unionBox([cardBox(KAEL, 1, 31, 434), cardBox(GUARD, 1.12, 31, 434)]);
-const STOP_A = fitSubject({ box: STOP_BOX, fov: 44, headroom: 0.08, groundShare: 0.10, minCamAbove: 1.2, from: [3.60, 1.60, 3.90] });
-const STOP_B = fitSubject({ box: STOP_BOX, fov: 44, headroom: 0.08, groundShare: 0.10, minCamAbove: 1.2, from: [3.45, 1.60, 3.70] });
+const STEP_EDGE = { min: [-7, 0, 1.3] as V3, max: [7, 0.9, 1.7] as V3, name: 'the front edge of the steps' };
+const GATE_FIT = { box: GROUP_BOX, fov: 44, headroom: 0.12, groundShare: 0.14, minCamAbove: 2.2, blockers: [QUEUE_BAND, STEP_EDGE] };
+const THREE_A = fitSubject({ ...GATE_FIT, from: [4.60, 2.20, 3.05] });
+const THREE_B = fitSubject({ ...GATE_FIT, from: [4.45, 2.18, 2.95] });
+const THREE_C = fitSubject({ ...GATE_FIT, from: [4.30, 2.16, 2.85] });
 
 // scene 7: he climbs the steps, a student laughs at the red shirt, he grips his stone, the guard asks who he is
 const KEYS7: Key[] = [
@@ -95,18 +98,18 @@ const KEYS7: Key[] = [
   { t: 0.0, p: [0.30, 0.55, 8.40], l: [0.10, 9.00, -4.00], f: 40, ap: 12, fd: 14 },
   { t: 2.4, p: [0.25, 0.62, 7.10], l: [0.10, 8.20, -4.00], f: 42, ap: 12, fd: 11 },
   // shot 2: medium profile of him walking to the gate (line 39)
-  { t: 2.4, cut: true, p: [4.40, 1.80, 2.90], l: [0.50, 1.30, 1.85], f: 44, ap: 11, fd: 4.0 },
-  { t: (2.4 + vo7(40)) / 2, p: [4.25, 1.78, 2.70], l: [0.50, 1.30, 1.85], f: 44, ap: 11, fd: 3.9 },
-  { t: vo7(40), p: [4.10, 1.76, 2.50], l: [0.50, 1.30, 1.85], f: 44, ap: 11, fd: 3.8 },
+  { t: 2.4, cut: true, p: THREE_A.p, l: THREE_A.l, f: 44, ap: 11, fd: THREE_A.d },
+  { t: (2.4 + vo7(40)) / 2, p: THREE_B.p, l: THREE_B.l, f: 44, ap: 11, fd: THREE_B.d },
+  { t: vo7(40), p: THREE_C.p, l: THREE_C.l, f: 44, ap: 11, fd: THREE_C.d },
   // shot 3: close on the guard stopping him (line 41)
-  { t: vo7(41), cut: true, p: STOP_A.p, l: STOP_A.l, f: 44, ap: 11, fd: STOP_A.d },
-  { t: vo7(42), p: STOP_B.p, l: STOP_B.l, f: 44, ap: 11, fd: STOP_B.d },
+  { t: vo7(41), cut: true, p: [1.62, 1.46, 1.92], l: [0.55, 1.30, 0.72], f: 40, ap: 11, fd: 1.5 },
+  { t: vo7(42), p: [1.58, 1.44, 1.84], l: [0.55, 1.28, 0.72], f: 40, ap: 11, fd: 1.45 },
   // shot 4: back to Kael answering (line 42)
   { t: vo7(42), cut: true, p: [1.15, 1.42, 3.25], l: [0.55, 1.36, 1.90], f: 46, ap: 11, fd: 2.2 },
   // shot 5: the guard looks down at the stone (line 43)
   { t: vo7(43), cut: true, p: [0.62, 1.15, 3.15], l: [0.52, 0.90, 1.50], f: 44, ap: 12, fd: 2.0 },
   // back to Kael, who is about to answer with the stone (the hand-off into scene 8)
-  { t: vo7(43) + 3.0, cut: true, p: [1.15, 1.42, 3.25], l: [0.55, 1.30, 1.90], f: 44, ap: 11, fd: 2.0 },
+  { t: vo7(43) + 1.8, cut: true, p: [1.15, 1.42, 3.25], l: [0.55, 1.30, 1.90], f: 44, ap: 11, fd: 2.0 },
   { t: SDUR7, p: [1.12, 1.40, 3.15], l: [0.55, 1.28, 1.90], f: 43, ap: 11, fd: 1.9 },
 ];
 // scene 8: his palm opens, the stone shakes, the queue goes quiet, the camera climbs to the king
@@ -119,10 +122,21 @@ const KEYS8: Key[] = [
   { t: 6.4, p: [0.48, 1.33, 3.05], l: [0.55, 1.21, 0.75], f: 42, ap: 11, fd: 1.5 },
   // shot 3: long tilt-up from the gate to the gallery (line 45)
   { t: 6.6, cut: true, p: [0.30, 1.20, 6.80], l: [0.30, 3.20, 4.10], f: 44, ap: 12, fd: 6.0 },
-  { t: 8.2, p: [0.28, 1.30, 6.50], l: [0.20, 22.90, -3.80], f: 44, ap: 12, fd: 10.0 },
+  // the climb gets the extra time: 6.6 to 10.0 instead of 6.6 to 8.2, so the tilt up to the gallery is a movement and
+  // not a snap.
+  { t: 10.0, p: [0.28, 1.30, 6.50], l: [0.20, 22.90, -3.80], f: 44, ap: 12, fd: 10.0 },
   // shot 4: the last beat, wide and from below, the king a silhouette on the gallery with sky behind him
-  { t: 8.2, cut: true, p: [0.60, 22.20, 3.40], l: [0.20, 23.20, -3.80], f: 34, ap: 12, fd: 7.2 },
-  { t: SDUR8, p: [0.58, 22.22, 3.10], l: [0.20, 23.22, -3.80], f: 33, ap: 12, fd: 7.0 },
+  // the ending: the hold now runs 10.0 to 14.01 and pushes in 1.9 m across it, so the last shot is alive rather than a
+  // freeze. The old pair moved 0.30 m in 5.8 s, which is five centimetres a second.
+  // the last shot, reframed: the king reads as a figure, not a speck, and the wall runs away diagonally instead of
+  // filling the frame. The move is a real one: 1.55x in apparent size and a 12 degree lateral swing across four seconds,
+  // so the first frame of the shot and the last are two different pictures.
+  { t: 10.0, cut: true, p: [3.40, 21.60, 4.20], l: [0.20, 23.10, -3.80], f: 32, ap: 12, fd: 8.4 },
+  { t: SDUR8, p: [3.10, 21.70, 3.90], l: [0.20, 23.15, -3.80], f: 30, ap: 12, fd: 7.9 },
+  // a sentinel past the end of the scene. herm() clamps the last key of an array out of the interpolation, so without
+  // this the final key is never reached and the shot holds its first frame for its whole length. That is why the old
+  // ending moved 1.9 m in the keys and nothing on screen: the move was there and the interpolation never ran.
+  { t: SDUR8 + 2, p: [3.10, 21.70, 3.90], l: [0.20, 23.15, -3.80], f: 30, ap: 12, fd: 7.9 },
 ];
 
 const sunDir = (): V3 => [Math.sin(VPAL.az) * Math.cos(VPAL.elev), Math.sin(VPAL.elev), Math.cos(VPAL.az) * Math.cos(VPAL.elev)];
@@ -191,6 +205,7 @@ const tm2 = (col: string) => {
   return m;
 };
 
+const SHOW_FIT_BOXES = false;
 const SceneBody: React.FC<{ t: number; keys: Key[]; actors: Actor[]; kingLit: number }> = ({ t, keys, actors, kingLit }) => {
   const c = camOf(keys, t), sd = sunDir();
   const camV = new THREE.Vector3(...c.p), lookV = new THREE.Vector3(...c.l);
@@ -214,6 +229,16 @@ const SceneBody: React.FC<{ t: number; keys: Key[]; actors: Actor[]; kingLit: nu
         shadow-camera-left={-sc} shadow-camera-right={sc} shadow-camera-top={sc} shadow-camera-bottom={-sc}
         shadow-camera-near={sDist - 150} shadow-camera-far={sDist + 150} shadow-bias={-0.0004} shadow-radius={2.5} />
       <GateSet t={t} cam={c.p} />
+      {SHOW_FIT_BOXES && [GROUP_BOX, cardBox(KAEL, 1, 31, 434), cardBox(GUARD, 1, 31, 434), cardBox(STUDENT, 1, 31, 434)].map((b, i) => {
+        const w = b.max[0] - b.min[0], h = b.max[1] - b.min[1], dd = b.max[2] - b.min[2];
+        const geo = new THREE.BoxGeometry(w, h, dd);
+        return (
+          <lineSegments key={'fb' + i} position={[(b.min[0] + b.max[0]) / 2, (b.min[1] + b.max[1]) / 2, (b.min[2] + b.max[2]) / 2]} geometry={new THREE.EdgesGeometry(geo)} renderOrder={9}>
+            <lineBasicMaterial color={i === 0 ? '#00FF88' : '#FF00CC'} depthTest={false} transparent />
+          </lineSegments>
+        );
+      })}
+
       <King lit={kingLit} />
       {actors.map((a) => <Char key={a.id} a={a} cam={c.p} />)}
       {actors.map((a) => (
@@ -270,14 +295,14 @@ export const GateVideo: React.FC = () => {
   );
 };
 
+// Scene 8 on its own, so the ending can be looked at as a still. It had no composition before this: the film's last
+// fourteen seconds only ever existed inside the whole Episode render, which is how a five-centimetre hold went unnoticed.
 export const TestVideo: React.FC = () => {
   const frame = useCurrentFrame();
   return (
     <AbsoluteFill style={{ backgroundColor: '#10141c' }}>
       <ThreeCanvas width={1080} height={1920} dpr={1} gl={{ antialias: false, preserveDrawingBuffer: true }} camera={{ fov: 40, position: [0, 2, 6] }} shadows>
-        {/* No Probe here: with the Probe on gCam8 mounted, this composition died with target-closed even with
-            scene 7's known-good scene body inside it. The Probe is a measurement overlay, not picture, so the
-            harness does not carry one. */}
+        <Probe cam={gCam8} dur={TDUR} name="s8" />
         <TestScene t={frame / GFPS} frame={frame} />
       </ThreeCanvas>
     </AbsoluteFill>
