@@ -85,10 +85,11 @@ const KEYS_READING: Key[] = [
 // line 9, and the coin key for line 11 sits above the pan that ends on the guard. segStart walks the array as written,
 // so it picks the wrong cut and the wrong pair of keys. Sort a stable copy by time and cut the shots from that.
 const KEYS_RAW: Key[] = (KEYS_READING as Key[]).map((k, i) => ({ k, i })).sort((a, b) => a.k.t - b.k.t || a.i - b.i).map((z) => z.k);
-// Every shot carries a real move. A shot whose keys do not move is a still photograph with a caption on it, and the
-// review found 41 stretches of this film where nothing on screen changed for 13 frames or more. A shot that arrives with
-// a single key now gets a 12 % push-in across its own length: inside the skill's 5-15 % band, and gentle enough that the
-// composition the shot was framed for is still the composition it ends on.
+// Every shot carries a real move, measured rather than assumed. The skill's numbers: a push-in of 5-15 % of field of
+// view, or a dolly of 0.6-1.5 m, or a pan or orbit of 8-25 degrees, and anything under 0.6 m or 8 degrees is rejected.
+// A shot that arrives with one key is a still; a shot that arrives with several keys that barely differ is a still with
+// paperwork. So the test is on the numbers, not on how many keys the shot happens to have: if the shot does not clear
+// the floor, it gets a 12 % push-in (vertical field of view, which is what three.js takes) across its own length.
 const withMove = (keys: Key[], sceneEnd: number): Key[] => {
   const out: Key[] = [];
   for (let i = 0; i < keys.length; i++) {
@@ -99,9 +100,17 @@ const withMove = (keys: Key[], sceneEnd: number): Key[] => {
     const nextCut = keys.slice(i + 1).find((x) => x.cut);
     const end = Math.min(nextCut ? nextCut.t : k.t + 1.2, sceneEnd);
     const inShot = keys.slice(i, nextCut ? keys.indexOf(nextCut) : keys.length);
-    if (inShot.length > 1) continue;          // this shot already moves
+    const last = inShot[inShot.length - 1];
+    const df = Math.abs(last.f - k.f) / Math.max(k.f, 1);
+    const dp = Math.hypot(last.p[0] - k.p[0], last.p[1] - k.p[1], last.p[2] - k.p[2]);
+    const a0 = Math.atan2(k.l[2] - k.p[2], k.l[0] - k.p[0]);
+    const a1 = Math.atan2(last.l[2] - last.p[2], last.l[0] - last.p[0]);
+    let da = (Math.abs(a1 - a0) * 180) / Math.PI;
+    if (da > 180) da = 360 - da;
+    const qualifies = df >= 0.05 || dp >= 0.6 || da >= 8;
+    if (qualifies) continue;                  // this shot already moves enough
     if (end - k.t < 0.25) continue;           // too short to push inside without a jump
-    out.push({ ...k, t: end - 1 / 60, f: k.f * 0.88, cut: false });
+    out.push({ ...last, t: end - 1 / 60, f: last.f * 0.88, cut: false });
   }
   return out;
 };
