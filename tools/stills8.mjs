@@ -16,13 +16,22 @@ const failFast = !args.includes('--keep-going');
 // the frame each still is taken at: the moment the scene's main beat is on screen
 const SCENES = [
   { n: 1, id: 'VillageB', frame: 150, name: 'village', why: 'his mother and the gate drawing (the master cut)' },
+  { n: 1, id: 'VillageB', frame: 500, name: 'village_late', why: 'the workshop beat, late in scene 1' },
   { n: 2, id: 'Market', frame: 210, name: 'market', why: 'the coin in the dirt under the guard' },
+  { n: 2, id: 'Market', frame: 380, name: 'market_late', why: 'the father and Kael after the sentence' },
   { n: 3, id: 'Square', frame: 75, name: 'square', why: 'the sealed board and the crowd' },
+  { n: 3, id: 'Square', frame: 500, name: 'square_late', why: 'the clerk, the marks and the king portrait' },
   { n: 4, id: 'Home', frame: 200, name: 'price', why: 'the tools laid out on their cloth' },
+  { n: 4, id: 'Home', frame: 330, name: 'price_late', why: 'the goodbye, late in scene 4' },
   { n: 5, id: 'Stone', frame: 165, name: 'stone', why: 'the stone moving toward his hand' },
+  { n: 5, id: 'Stone', frame: 300, name: 'stone_late', why: 'his father reaction, late in scene 5' },
+  { n: 6, id: 'Road', frame: 150, name: 'road_early', why: 'the caravan and the ice box on the road' },
   { n: 6, id: 'Road', frame: 300, name: 'road', why: 'the city and the academy on the hill' },
-  { n: 7, id: 'Gate', frame: 200, name: 'gate', why: 'Kael at the gate, tight, the step across the bottom' },
-  { n: 8, id: 'Scene8', frame: 250, name: 'test', why: 'the tilt up to the king' },
+  { n: 7, id: 'Gate', frame: 120, name: 'gate_early', why: 'the towers above the gate, scene 7 opens' },
+  { n: 7, id: 'Gate', frame: 200, name: 'gate', why: 'the profile of him walking, before the guard stops him' },
+  { n: 7, id: 'Gate', frame: 320, name: 'gate_late', why: 'the guard stop and his answer, late in scene 7' },
+  { n: 8, id: 'Scene8', frame: 200, name: 'test_early', why: 'the stone in his palm, scene 8 opens' },
+  { n: 8, id: 'Scene8', frame: 340, name: 'test', why: 'the king on his gallery' },
 ];
 
 const outDir = path.join(root, 'out/stills');
