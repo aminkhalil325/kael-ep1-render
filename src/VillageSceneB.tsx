@@ -408,7 +408,10 @@ export const VillageSceneB: React.FC<{ t: number; frame: number; cast?: SceneCas
         armR: 0.55, armL: 0.75 } },
   ];
   console.log('ACTORS t=' + t.toFixed(2) + ' ' + actors.map((a) => a.id + '@' + a.pos.map((v) => v.toFixed(2)).join(',')).join(' | '));
-  const castActors = (cast ? castLookOf(cast, t, c.p) : actors).filter((a) => kaelIn || a.id !== 'kael_1b');
+  // her room is a separate place on the map (x 40) and the cast table only knows the lane: in the room the table
+  // returned the lane's three, forty metres away, so the room shots rendered the set with nobody in it for five and a
+  // half seconds (frames 384-563). In the room the local cast is the cast.
+  const castActors = (cast && !inRoom ? castLookOf(cast, t, c.p) : actors).filter((a) => kaelIn || a.id !== 'kael_1b');
   setProbeAnchors(castActors.map((a) => ({ name: a.id, pos: a.pos as number[] })));
 
   const card: CardLight[] = [{ dir: sd, col: VPAL.sun, i: VPAL.sunI * 1.12, rim: 0 }];
