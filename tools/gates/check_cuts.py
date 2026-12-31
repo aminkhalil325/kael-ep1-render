@@ -33,6 +33,11 @@ for scene, (fname, table) in SCENE_FILES.items():
     text = read(SRC / fname)
     blocks = re.findall(r'const %s: Key\[\] = \[(.*?)\n\];' % table, text, re.S)
     if not blocks:
+        # the key tables were renamed <NAME>_RAW when every shot gained a push-in, and the table the camera uses is now
+        # derived from them. These are still the keys to check: the derived ones are computed to land inside the window
+        # by construction, so a key past the end can only come from here.
+        blocks = re.findall(r'const %s_RAW: Key\[\] = \[(.*?)\n\];' % table, text, re.S)
+    if not blocks:
         fail.append(f'scene {scene}: no {table} table in {fname}')
         continue
     # GateScenes holds two scenes; take the block whose cuts fall inside this scene's window
