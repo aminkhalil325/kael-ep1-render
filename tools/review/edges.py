@@ -27,7 +27,7 @@ ap.add_argument('--out', default='out/report/edges.json')
 ap.add_argument('--min-area', type=int, default=6000, help='px: smaller than this cannot be a head at this size')
 ap.add_argument('--max-area-share', type=float, default=0.18, help='share of the frame: bigger than this is scenery')
 ap.add_argument('--touch', type=int, default=4, help='pixels: how close to the edge counts as touching')
-ap.add_argument('--min-ink', type=int, default=1, help='dark marks required inside the region')
+ap.add_argument('--min-ink', type=int, default=2, help='dark marks required inside the region: one is a sand patch')
 a = ap.parse_args()
 
 root = pathlib.Path(a.dir)
