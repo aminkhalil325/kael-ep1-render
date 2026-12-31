@@ -60,9 +60,18 @@ if f.exists():
     for x in d['failures']:
         add(x.get('frame'), x['check'], x['message'], scene=x.get('scene'), shot=x.get('shot'))
 
-# source-level checks, captured as text
+# source-level checks, captured as text. A check that did not run must print as a skip: the words a runner writes when
+# a tool is missing are not failures, and reading their absence as a pass is how a table ends up vouching for a check
+# that never ran. Rule: no line matching SKIP may ever produce a pass.
+SKIP = re.compile(r'not run|did not run|skipped|no such file|not available|cannot find|command not found|'
+                  r'ModuleNotFoundError|ERR_MODULE_NOT_FOUND|ImportError|ENOENT', re.I)
 for f in sorted(rep.glob('*.txt')):
     txt = f.read_text(encoding='utf-8', errors='replace')
+    skip = next((l.strip() for l in txt.splitlines() if SKIP.search(l)), None)
+    if skip:
+        domains[f.stem] = dict(passed=None, failures=0, skipped=True, reason=skip[:300])
+        not_covered.append((f.stem, f'not run this time. The check itself printed: "{skip[:300]}". A skip is not a pass.'))
+        continue
     hits = [l for l in txt.splitlines() if re.search(r'\b(FAIL|LEAK|FLAP|STILL|error)\b', l, re.I)]
     domains[f.stem] = dict(passed=not hits, failures=len(hits))
     for l in hits:
@@ -105,7 +114,8 @@ lines = [f"# Review of the cut", '',
          f"{plan.get('totalFrames')} frames, {plan.get('totalSeconds')} s at {FPS} fps.", '',
          '## Domains', '', '| domain | result | failures |', '|---|---|---|']
 for k, v in domains.items():
-    lines.append(f"| {k} | {'pass' if v['passed'] else 'FAIL'} | {v['failures']} |")
+    verdict = 'SKIP' if v['passed'] is None else ('pass' if v['passed'] else 'FAIL')
+    lines.append(f"| {k} | {verdict} | {v['failures']} |")
 lines += ['', f"## Every error, by frame ({len(rows)})", '',
           '| frame | time | scene | shot | check | what is wrong |', '|---|---|---|---|---|---|']
 for r in rows:
@@ -118,4 +128,4 @@ for k, v in (out['not_covered'] or []):
 pathlib.Path(a.md).write_text('\n'.join(lines) + '\n', encoding='utf-8')
 print(f'{len(rows)} failure(s) written to {a.md}')
 for k, v in domains.items():
-    print(f"  {k}: {'pass' if v['passed'] else 'FAIL'} ({v['failures']})")
+    print(f"  {k}: {'SKIP' if v['passed'] is None else ('pass' if v['passed'] else 'FAIL')} ({v['failures']})")
