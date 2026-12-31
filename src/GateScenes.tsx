@@ -98,7 +98,7 @@ const THREE_C = fitSubject({ ...GATE_FIT, from: [4.30, 2.16, 2.85] });
 // hand aim, 5.4 Kael fitted, 6.4 Kael hand. The winner replaces the ladder before the film is rendered.
 const KAEL_BOX = cardBox(KAEL, 1, 31, 434);
 const KAEL_FIT = fitSubject({ box: KAEL_BOX, fov: 30, from: [2.10, 1.85, 4.60], minCamAbove: 1.2, blockers: [QUEUE_BAND, STEP_EDGE] });
-const KEYS7: Key[] = [
+const KEYS7_RAW: Key[] = [
   { t: 0.0, p: [2.30, 0.55, 8.40], l: [0.00, 17.00, -10.00], f: 40, ap: 12, fd: 14 },
   { t: 2.4, p: [2.26, 0.62, 7.10], l: [0.00, 16.20, -10.00], f: 42, ap: 12, fd: 11 },
   // A: the fitted group (all three cards solved together, 44 degree lens)
@@ -115,7 +115,7 @@ const KEYS7: Key[] = [
   { t: SDUR7 + 2, p: [1.86, 1.79, 3.95], l: [0.50, 1.44, 1.60], f: 36, ap: 11, fd: 3.3 },
 ];
 // scene 8: his palm opens, the stone shakes, the queue goes quiet, the camera climbs to the king
-const KEYS8: Key[] = [
+const KEYS8_RAW: Key[] = [
   // shot 1: macro push-in 10% on the stone in his palm (line 44)
   { t: 0.0, p: [0.52, 1.05, 2.95], l: [0.50, 0.98, 1.75], f: 38, ap: 11, fd: 1.1 },
   { t: 3.2, p: [0.51, 1.02, 2.78], l: [0.50, 0.96, 1.75], f: 36, ap: 11, fd: 1.0 },
@@ -140,6 +140,30 @@ const KEYS8: Key[] = [
   // ending moved 1.9 m in the keys and nothing on screen: the move was there and the interpolation never ran.
   { t: SDUR8 + 2, p: [3.10, 21.70, 3.90], l: [0.20, 23.15, -3.80], f: 30, ap: 12, fd: 7.9 },
 ];
+// Every shot carries a real move. A shot whose keys do not move is a still photograph with a caption on it, and the
+// review found 41 stretches of this film where nothing on screen changed for 13 frames or more. A shot that arrives with
+// a single key now gets a 12 % push-in across its own length: inside the skill's 5-15 % band, and gentle enough that the
+// composition the shot was framed for is still the composition it ends on.
+const withMove = (keys: Key[], sceneEnd: number): Key[] => {
+  const out: Key[] = [];
+  for (let i = 0; i < keys.length; i++) {
+    const k = keys[i];
+    out.push(k);
+    const opens = i === 0 || !!k.cut;
+    if (!opens) continue;
+    const nextCut = keys.slice(i + 1).find((x) => x.cut);
+    const end = Math.min(nextCut ? nextCut.t : k.t + 1.2, sceneEnd);
+    const inShot = keys.slice(i, nextCut ? keys.indexOf(nextCut) : keys.length);
+    if (inShot.length > 1) continue;          // this shot already moves
+    if (end - k.t < 0.25) continue;           // too short to push inside without a jump
+    out.push({ ...k, t: end - 1 / 60, f: k.f * 0.88, cut: false });
+  }
+  return out;
+};
+
+const KEYS7: Key[] = withMove(KEYS7_RAW, SDUR7);
+const KEYS8: Key[] = withMove(KEYS8_RAW, SDUR8);
+
 
 const sunDir = (): V3 => [Math.sin(VPAL.az) * Math.cos(VPAL.elev), Math.sin(VPAL.elev), Math.cos(VPAL.az) * Math.cos(VPAL.elev)];
 const sunTarget = new THREE.Object3D();
