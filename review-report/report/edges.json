@@ -1,0 +1,5147 @@
+{
+ "check": "face_at_edge",
+ "frames": 257,
+ "pass_": false,
+ "failures": [
+  {
+   "frame": 165,
+   "seconds": 5.5,
+   "scene": 1,
+   "shot": "1.3",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "right"
+   ],
+   "area": 79501,
+   "box": [
+    678,
+    642,
+    1077,
+    955
+   ],
+   "file": "scene1/f0165_t005.50.jpg",
+   "message": "a pale face-sized region (79501 px) is cut by the right edge"
+  },
+  {
+   "frame": 180,
+   "seconds": 6.0,
+   "scene": 1,
+   "shot": "1.3",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "left"
+   ],
+   "area": 4693,
+   "box": [
+    0,
+    619,
+    704,
+    680
+   ],
+   "file": "scene1/f0180_t006.00.jpg",
+   "message": "a pale face-sized region (4693 px) is cut by the left edge"
+  },
+  {
+   "frame": 195,
+   "seconds": 6.5,
+   "scene": 1,
+   "shot": "1.3",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "left"
+   ],
+   "area": 4538,
+   "box": [
+    0,
+    614,
+    694,
+    677
+   ],
+   "file": "scene1/f0195_t006.50.jpg",
+   "message": "a pale face-sized region (4538 px) is cut by the left edge"
+  },
+  {
+   "frame": 210,
+   "seconds": 7.0,
+   "scene": 1,
+   "shot": "1.3",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "right"
+   ],
+   "area": 22925,
+   "box": [
+    868,
+    781,
+    1080,
+    946
+   ],
+   "file": "scene1/f0210_t007.00.jpg",
+   "message": "a pale face-sized region (22925 px) is cut by the right edge"
+  },
+  {
+   "frame": 225,
+   "seconds": 7.5,
+   "scene": 1,
+   "shot": "1.3",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "right"
+   ],
+   "area": 21847,
+   "box": [
+    900,
+    749,
+    1080,
+    935
+   ],
+   "file": "scene1/f0225_t007.50.jpg",
+   "message": "a pale face-sized region (21847 px) is cut by the right edge"
+  },
+  {
+   "frame": 240,
+   "seconds": 8.0,
+   "scene": 1,
+   "shot": "1.4",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "right"
+   ],
+   "area": 19065,
+   "box": [
+    929,
+    711,
+    1080,
+    923
+   ],
+   "file": "scene1/f0240_t008.00.jpg",
+   "message": "a pale face-sized region (19065 px) is cut by the right edge"
+  },
+  {
+   "frame": 240,
+   "seconds": 8.0,
+   "scene": 1,
+   "shot": "1.4",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "left"
+   ],
+   "area": 8291,
+   "box": [
+    0,
+    740,
+    194,
+    810
+   ],
+   "file": "scene1/f0240_t008.00.jpg",
+   "message": "a pale face-sized region (8291 px) is cut by the left edge"
+  },
+  {
+   "frame": 255,
+   "seconds": 8.5,
+   "scene": 1,
+   "shot": "1.4",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "right"
+   ],
+   "area": 16666,
+   "box": [
+    947,
+    677,
+    1080,
+    890
+   ],
+   "file": "scene1/f0255_t008.50.jpg",
+   "message": "a pale face-sized region (16666 px) is cut by the right edge"
+  },
+  {
+   "frame": 255,
+   "seconds": 8.5,
+   "scene": 1,
+   "shot": "1.4",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "left"
+   ],
+   "area": 4041,
+   "box": [
+    0,
+    730,
+    104,
+    788
+   ],
+   "file": "scene1/f0255_t008.50.jpg",
+   "message": "a pale face-sized region (4041 px) is cut by the left edge"
+  },
+  {
+   "frame": 255,
+   "seconds": 8.5,
+   "scene": 1,
+   "shot": "1.4",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "left"
+   ],
+   "area": 3481,
+   "box": [
+    0,
+    818,
+    95,
+    870
+   ],
+   "file": "scene1/f0255_t008.50.jpg",
+   "message": "a pale face-sized region (3481 px) is cut by the left edge"
+  },
+  {
+   "frame": 345,
+   "seconds": 11.5,
+   "scene": 1,
+   "shot": "1.5",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "left"
+   ],
+   "area": 45871,
+   "box": [
+    0,
+    482,
+    217,
+    780
+   ],
+   "file": "scene1/f0345_t011.50.jpg",
+   "message": "a pale face-sized region (45871 px) is cut by the left edge"
+  },
+  {
+   "frame": 360,
+   "seconds": 12.0,
+   "scene": 1,
+   "shot": "1.5",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "left"
+   ],
+   "area": 13892,
+   "box": [
+    0,
+    495,
+    76,
+    750
+   ],
+   "file": "scene1/f0360_t012.00.jpg",
+   "message": "a pale face-sized region (13892 px) is cut by the left edge"
+  },
+  {
+   "frame": 375,
+   "seconds": 12.5,
+   "scene": 1,
+   "shot": "1.5",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "left"
+   ],
+   "area": 33111,
+   "box": [
+    0,
+    570,
+    180,
+    841
+   ],
+   "file": "scene1/f0375_t012.50.jpg",
+   "message": "a pale face-sized region (33111 px) is cut by the left edge"
+  },
+  {
+   "frame": 390,
+   "seconds": 13.0,
+   "scene": 1,
+   "shot": "1.5",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "left",
+    "right"
+   ],
+   "area": 615541,
+   "box": [
+    0,
+    6,
+    1080,
+    591
+   ],
+   "file": "scene1/f0390_t013.00.jpg",
+   "message": "a pale face-sized region (615541 px) is cut by the left and right edge"
+  },
+  {
+   "frame": 390,
+   "seconds": 13.0,
+   "scene": 1,
+   "shot": "1.5",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "left"
+   ],
+   "area": 4177,
+   "box": [
+    0,
+    716,
+    25,
+    977
+   ],
+   "file": "scene1/f0390_t013.00.jpg",
+   "message": "a pale face-sized region (4177 px) is cut by the left edge"
+  },
+  {
+   "frame": 390,
+   "seconds": 13.0,
+   "scene": 1,
+   "shot": "1.5",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "left",
+    "right",
+    "bottom"
+   ],
+   "area": 500660,
+   "box": [
+    0,
+    1426,
+    1080,
+    1920
+   ],
+   "file": "scene1/f0390_t013.00.jpg",
+   "message": "a pale face-sized region (500660 px) is cut by the left and right and bottom edge"
+  },
+  {
+   "frame": 405,
+   "seconds": 13.5,
+   "scene": 1,
+   "shot": "1.6",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "left",
+    "right"
+   ],
+   "area": 615361,
+   "box": [
+    0,
+    6,
+    1080,
+    591
+   ],
+   "file": "scene1/f0405_t013.50.jpg",
+   "message": "a pale face-sized region (615361 px) is cut by the left and right edge"
+  },
+  {
+   "frame": 405,
+   "seconds": 13.5,
+   "scene": 1,
+   "shot": "1.6",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "left"
+   ],
+   "area": 4113,
+   "box": [
+    0,
+    716,
+    25,
+    977
+   ],
+   "file": "scene1/f0405_t013.50.jpg",
+   "message": "a pale face-sized region (4113 px) is cut by the left edge"
+  },
+  {
+   "frame": 405,
+   "seconds": 13.5,
+   "scene": 1,
+   "shot": "1.6",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "left",
+    "right",
+    "bottom"
+   ],
+   "area": 500582,
+   "box": [
+    0,
+    1427,
+    1080,
+    1920
+   ],
+   "file": "scene1/f0405_t013.50.jpg",
+   "message": "a pale face-sized region (500582 px) is cut by the left and right and bottom edge"
+  },
+  {
+   "frame": 420,
+   "seconds": 14.0,
+   "scene": 1,
+   "shot": "1.6",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "left",
+    "right"
+   ],
+   "area": 615341,
+   "box": [
+    0,
+    6,
+    1080,
+    591
+   ],
+   "file": "scene1/f0420_t014.00.jpg",
+   "message": "a pale face-sized region (615341 px) is cut by the left and right edge"
+  },
+  {
+   "frame": 420,
+   "seconds": 14.0,
+   "scene": 1,
+   "shot": "1.6",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "left"
+   ],
+   "area": 4113,
+   "box": [
+    0,
+    716,
+    25,
+    977
+   ],
+   "file": "scene1/f0420_t014.00.jpg",
+   "message": "a pale face-sized region (4113 px) is cut by the left edge"
+  },
+  {
+   "frame": 420,
+   "seconds": 14.0,
+   "scene": 1,
+   "shot": "1.6",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "left",
+    "right",
+    "bottom"
+   ],
+   "area": 500565,
+   "box": [
+    0,
+    1427,
+    1080,
+    1920
+   ],
+   "file": "scene1/f0420_t014.00.jpg",
+   "message": "a pale face-sized region (500565 px) is cut by the left and right and bottom edge"
+  },
+  {
+   "frame": 435,
+   "seconds": 14.5,
+   "scene": 1,
+   "shot": "1.6",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "left",
+    "right"
+   ],
+   "area": 615312,
+   "box": [
+    0,
+    6,
+    1080,
+    591
+   ],
+   "file": "scene1/f0435_t014.50.jpg",
+   "message": "a pale face-sized region (615312 px) is cut by the left and right edge"
+  },
+  {
+   "frame": 435,
+   "seconds": 14.5,
+   "scene": 1,
+   "shot": "1.6",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "left"
+   ],
+   "area": 4113,
+   "box": [
+    0,
+    716,
+    25,
+    977
+   ],
+   "file": "scene1/f0435_t014.50.jpg",
+   "message": "a pale face-sized region (4113 px) is cut by the left edge"
+  },
+  {
+   "frame": 435,
+   "seconds": 14.5,
+   "scene": 1,
+   "shot": "1.6",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "left",
+    "right",
+    "bottom"
+   ],
+   "area": 500573,
+   "box": [
+    0,
+    1427,
+    1080,
+    1920
+   ],
+   "file": "scene1/f0435_t014.50.jpg",
+   "message": "a pale face-sized region (500573 px) is cut by the left and right and bottom edge"
+  },
+  {
+   "frame": 450,
+   "seconds": 15.0,
+   "scene": 1,
+   "shot": "1.6",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "left",
+    "right"
+   ],
+   "area": 271815,
+   "box": [
+    0,
+    6,
+    1080,
+    264
+   ],
+   "file": "scene1/f0450_t015.00.jpg",
+   "message": "a pale face-sized region (271815 px) is cut by the left and right edge"
+  },
+  {
+   "frame": 450,
+   "seconds": 15.0,
+   "scene": 1,
+   "shot": "1.6",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "right"
+   ],
+   "area": 121069,
+   "box": [
+    891,
+    572,
+    1080,
+    1280
+   ],
+   "file": "scene1/f0450_t015.00.jpg",
+   "message": "a pale face-sized region (121069 px) is cut by the right edge"
+  },
+  {
+   "frame": 465,
+   "seconds": 15.5,
+   "scene": 1,
+   "shot": "1.7",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "left",
+    "right"
+   ],
+   "area": 271773,
+   "box": [
+    0,
+    6,
+    1080,
+    264
+   ],
+   "file": "scene1/f0465_t015.50.jpg",
+   "message": "a pale face-sized region (271773 px) is cut by the left and right edge"
+  },
+  {
+   "frame": 465,
+   "seconds": 15.5,
+   "scene": 1,
+   "shot": "1.7",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "right"
+   ],
+   "area": 121005,
+   "box": [
+    891,
+    572,
+    1080,
+    1280
+   ],
+   "file": "scene1/f0465_t015.50.jpg",
+   "message": "a pale face-sized region (121005 px) is cut by the right edge"
+  },
+  {
+   "frame": 480,
+   "seconds": 16.0,
+   "scene": 1,
+   "shot": "1.7",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "left",
+    "right"
+   ],
+   "area": 271756,
+   "box": [
+    0,
+    6,
+    1080,
+    264
+   ],
+   "file": "scene1/f0480_t016.00.jpg",
+   "message": "a pale face-sized region (271756 px) is cut by the left and right edge"
+  },
+  {
+   "frame": 480,
+   "seconds": 16.0,
+   "scene": 1,
+   "shot": "1.7",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "right"
+   ],
+   "area": 121005,
+   "box": [
+    891,
+    572,
+    1080,
+    1280
+   ],
+   "file": "scene1/f0480_t016.00.jpg",
+   "message": "a pale face-sized region (121005 px) is cut by the right edge"
+  },
+  {
+   "frame": 495,
+   "seconds": 16.5,
+   "scene": 1,
+   "shot": "1.7",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "left",
+    "right"
+   ],
+   "area": 271769,
+   "box": [
+    0,
+    6,
+    1080,
+    264
+   ],
+   "file": "scene1/f0495_t016.50.jpg",
+   "message": "a pale face-sized region (271769 px) is cut by the left and right edge"
+  },
+  {
+   "frame": 495,
+   "seconds": 16.5,
+   "scene": 1,
+   "shot": "1.7",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "right"
+   ],
+   "area": 121005,
+   "box": [
+    891,
+    572,
+    1080,
+    1280
+   ],
+   "file": "scene1/f0495_t016.50.jpg",
+   "message": "a pale face-sized region (121005 px) is cut by the right edge"
+  },
+  {
+   "frame": 510,
+   "seconds": 17.0,
+   "scene": 1,
+   "shot": "1.7",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "left",
+    "right"
+   ],
+   "area": 271756,
+   "box": [
+    0,
+    6,
+    1080,
+    264
+   ],
+   "file": "scene1/f0510_t017.00.jpg",
+   "message": "a pale face-sized region (271756 px) is cut by the left and right edge"
+  },
+  {
+   "frame": 510,
+   "seconds": 17.0,
+   "scene": 1,
+   "shot": "1.7",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "right"
+   ],
+   "area": 121005,
+   "box": [
+    891,
+    572,
+    1080,
+    1280
+   ],
+   "file": "scene1/f0510_t017.00.jpg",
+   "message": "a pale face-sized region (121005 px) is cut by the right edge"
+  },
+  {
+   "frame": 525,
+   "seconds": 17.5,
+   "scene": 1,
+   "shot": "1.7",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "left",
+    "right"
+   ],
+   "area": 271761,
+   "box": [
+    0,
+    6,
+    1080,
+    264
+   ],
+   "file": "scene1/f0525_t017.50.jpg",
+   "message": "a pale face-sized region (271761 px) is cut by the left and right edge"
+  },
+  {
+   "frame": 525,
+   "seconds": 17.5,
+   "scene": 1,
+   "shot": "1.7",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "right"
+   ],
+   "area": 121025,
+   "box": [
+    891,
+    572,
+    1080,
+    1280
+   ],
+   "file": "scene1/f0525_t017.50.jpg",
+   "message": "a pale face-sized region (121025 px) is cut by the right edge"
+  },
+  {
+   "frame": 540,
+   "seconds": 18.0,
+   "scene": 1,
+   "shot": "1.7",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "left",
+    "right"
+   ],
+   "area": 271724,
+   "box": [
+    0,
+    6,
+    1080,
+    264
+   ],
+   "file": "scene1/f0540_t018.00.jpg",
+   "message": "a pale face-sized region (271724 px) is cut by the left and right edge"
+  },
+  {
+   "frame": 540,
+   "seconds": 18.0,
+   "scene": 1,
+   "shot": "1.7",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "right"
+   ],
+   "area": 121025,
+   "box": [
+    891,
+    572,
+    1080,
+    1280
+   ],
+   "file": "scene1/f0540_t018.00.jpg",
+   "message": "a pale face-sized region (121025 px) is cut by the right edge"
+  },
+  {
+   "frame": 555,
+   "seconds": 18.5,
+   "scene": 1,
+   "shot": "1.7",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "left",
+    "right"
+   ],
+   "area": 271748,
+   "box": [
+    0,
+    6,
+    1080,
+    264
+   ],
+   "file": "scene1/f0555_t018.50.jpg",
+   "message": "a pale face-sized region (271748 px) is cut by the left and right edge"
+  },
+  {
+   "frame": 555,
+   "seconds": 18.5,
+   "scene": 1,
+   "shot": "1.7",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "right"
+   ],
+   "area": 120995,
+   "box": [
+    891,
+    571,
+    1080,
+    1280
+   ],
+   "file": "scene1/f0555_t018.50.jpg",
+   "message": "a pale face-sized region (120995 px) is cut by the right edge"
+  },
+  {
+   "frame": 570,
+   "seconds": 19.0,
+   "scene": 1,
+   "shot": "1.8",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "right"
+   ],
+   "area": 3144,
+   "box": [
+    752,
+    399,
+    1080,
+    533
+   ],
+   "file": "scene1/f0570_t019.00.jpg",
+   "message": "a pale face-sized region (3144 px) is cut by the right edge"
+  },
+  {
+   "frame": 570,
+   "seconds": 19.0,
+   "scene": 1,
+   "shot": "1.8",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "left"
+   ],
+   "area": 77625,
+   "box": [
+    0,
+    866,
+    445,
+    1131
+   ],
+   "file": "scene1/f0570_t019.00.jpg",
+   "message": "a pale face-sized region (77625 px) is cut by the left edge"
+  },
+  {
+   "frame": 585,
+   "seconds": 19.5,
+   "scene": 1,
+   "shot": "1.8",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "right"
+   ],
+   "area": 3315,
+   "box": [
+    749,
+    398,
+    1080,
+    532
+   ],
+   "file": "scene1/f0585_t019.50.jpg",
+   "message": "a pale face-sized region (3315 px) is cut by the right edge"
+  },
+  {
+   "frame": 585,
+   "seconds": 19.5,
+   "scene": 1,
+   "shot": "1.8",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "left"
+   ],
+   "area": 77217,
+   "box": [
+    0,
+    866,
+    445,
+    1128
+   ],
+   "file": "scene1/f0585_t019.50.jpg",
+   "message": "a pale face-sized region (77217 px) is cut by the left edge"
+  },
+  {
+   "frame": 600,
+   "seconds": 20.0,
+   "scene": 1,
+   "shot": "1.8",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "right"
+   ],
+   "area": 3250,
+   "box": [
+    744,
+    396,
+    1080,
+    529
+   ],
+   "file": "scene1/f0600_t020.00.jpg",
+   "message": "a pale face-sized region (3250 px) is cut by the right edge"
+  },
+  {
+   "frame": 600,
+   "seconds": 20.0,
+   "scene": 1,
+   "shot": "1.8",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "left"
+   ],
+   "area": 77135,
+   "box": [
+    0,
+    866,
+    445,
+    1128
+   ],
+   "file": "scene1/f0600_t020.00.jpg",
+   "message": "a pale face-sized region (77135 px) is cut by the left edge"
+  },
+  {
+   "frame": 615,
+   "seconds": 20.5,
+   "scene": 1,
+   "shot": "1.8",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "right"
+   ],
+   "area": 3268,
+   "box": [
+    739,
+    395,
+    1080,
+    527
+   ],
+   "file": "scene1/f0615_t020.50.jpg",
+   "message": "a pale face-sized region (3268 px) is cut by the right edge"
+  },
+  {
+   "frame": 615,
+   "seconds": 20.5,
+   "scene": 1,
+   "shot": "1.8",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "left"
+   ],
+   "area": 77536,
+   "box": [
+    0,
+    866,
+    445,
+    1130
+   ],
+   "file": "scene1/f0615_t020.50.jpg",
+   "message": "a pale face-sized region (77536 px) is cut by the left edge"
+  },
+  {
+   "frame": 630,
+   "seconds": 21.0,
+   "scene": 1,
+   "shot": "1.8",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "left",
+    "right"
+   ],
+   "area": 236658,
+   "box": [
+    0,
+    342,
+    1080,
+    627
+   ],
+   "file": "scene1/f0630_t021.00.jpg",
+   "message": "a pale face-sized region (236658 px) is cut by the left and right edge"
+  },
+  {
+   "frame": 645,
+   "seconds": 21.5,
+   "scene": 2,
+   "shot": "2.1",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "left",
+    "right"
+   ],
+   "area": 236940,
+   "box": [
+    0,
+    342,
+    1080,
+    627
+   ],
+   "file": "scene2/f0645_t021.50.jpg",
+   "message": "a pale face-sized region (236940 px) is cut by the left and right edge"
+  },
+  {
+   "frame": 660,
+   "seconds": 22.0,
+   "scene": 2,
+   "shot": "2.1",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "left",
+    "right"
+   ],
+   "area": 236751,
+   "box": [
+    0,
+    342,
+    1080,
+    627
+   ],
+   "file": "scene2/f0660_t022.00.jpg",
+   "message": "a pale face-sized region (236751 px) is cut by the left and right edge"
+  },
+  {
+   "frame": 675,
+   "seconds": 22.5,
+   "scene": 2,
+   "shot": "2.1",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "left",
+    "right"
+   ],
+   "area": 236358,
+   "box": [
+    0,
+    342,
+    1080,
+    627
+   ],
+   "file": "scene2/f0675_t022.50.jpg",
+   "message": "a pale face-sized region (236358 px) is cut by the left and right edge"
+  },
+  {
+   "frame": 690,
+   "seconds": 23.0,
+   "scene": 2,
+   "shot": "2.1",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "left",
+    "right"
+   ],
+   "area": 236199,
+   "box": [
+    0,
+    342,
+    1080,
+    627
+   ],
+   "file": "scene2/f0690_t023.00.jpg",
+   "message": "a pale face-sized region (236199 px) is cut by the left and right edge"
+  },
+  {
+   "frame": 705,
+   "seconds": 23.5,
+   "scene": 2,
+   "shot": "2.1",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "left",
+    "right"
+   ],
+   "area": 236380,
+   "box": [
+    0,
+    342,
+    1080,
+    627
+   ],
+   "file": "scene2/f0705_t023.50.jpg",
+   "message": "a pale face-sized region (236380 px) is cut by the left and right edge"
+  },
+  {
+   "frame": 720,
+   "seconds": 24.0,
+   "scene": 2,
+   "shot": "2.1",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "right"
+   ],
+   "area": 41829,
+   "box": [
+    716,
+    522,
+    1080,
+    739
+   ],
+   "file": "scene2/f0720_t024.00.jpg",
+   "message": "a pale face-sized region (41829 px) is cut by the right edge"
+  },
+  {
+   "frame": 720,
+   "seconds": 24.0,
+   "scene": 2,
+   "shot": "2.1",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "left"
+   ],
+   "area": 3924,
+   "box": [
+    0,
+    592,
+    63,
+    730
+   ],
+   "file": "scene2/f0720_t024.00.jpg",
+   "message": "a pale face-sized region (3924 px) is cut by the left edge"
+  },
+  {
+   "frame": 720,
+   "seconds": 24.0,
+   "scene": 2,
+   "shot": "2.1",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "left"
+   ],
+   "area": 9847,
+   "box": [
+    0,
+    787,
+    120,
+    870
+   ],
+   "file": "scene2/f0720_t024.00.jpg",
+   "message": "a pale face-sized region (9847 px) is cut by the left edge"
+  },
+  {
+   "frame": 720,
+   "seconds": 24.0,
+   "scene": 2,
+   "shot": "2.1",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "right"
+   ],
+   "area": 24651,
+   "box": [
+    758,
+    790,
+    1080,
+    869
+   ],
+   "file": "scene2/f0720_t024.00.jpg",
+   "message": "a pale face-sized region (24651 px) is cut by the right edge"
+  },
+  {
+   "frame": 735,
+   "seconds": 24.5,
+   "scene": 2,
+   "shot": "2.2",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "right"
+   ],
+   "area": 79314,
+   "box": [
+    625,
+    207,
+    1080,
+    747
+   ],
+   "file": "scene2/f0735_t024.50.jpg",
+   "message": "a pale face-sized region (79314 px) is cut by the right edge"
+  },
+  {
+   "frame": 735,
+   "seconds": 24.5,
+   "scene": 2,
+   "shot": "2.2",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "left"
+   ],
+   "area": 29044,
+   "box": [
+    0,
+    528,
+    173,
+    745
+   ],
+   "file": "scene2/f0735_t024.50.jpg",
+   "message": "a pale face-sized region (29044 px) is cut by the left edge"
+  },
+  {
+   "frame": 750,
+   "seconds": 25.0,
+   "scene": 2,
+   "shot": "2.2",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "right"
+   ],
+   "area": 96513,
+   "box": [
+    702,
+    263,
+    1080,
+    718
+   ],
+   "file": "scene2/f0750_t025.00.jpg",
+   "message": "a pale face-sized region (96513 px) is cut by the right edge"
+  },
+  {
+   "frame": 750,
+   "seconds": 25.0,
+   "scene": 2,
+   "shot": "2.2",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "left"
+   ],
+   "area": 83520,
+   "box": [
+    0,
+    438,
+    337,
+    720
+   ],
+   "file": "scene2/f0750_t025.00.jpg",
+   "message": "a pale face-sized region (83520 px) is cut by the left edge"
+  },
+  {
+   "frame": 765,
+   "seconds": 25.5,
+   "scene": 2,
+   "shot": "2.2",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "left",
+    "right"
+   ],
+   "area": 208381,
+   "box": [
+    0,
+    331,
+    1080,
+    661
+   ],
+   "file": "scene2/f0765_t025.50.jpg",
+   "message": "a pale face-sized region (208381 px) is cut by the left and right edge"
+  },
+  {
+   "frame": 780,
+   "seconds": 26.0,
+   "scene": 2,
+   "shot": "2.2",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "left",
+    "right"
+   ],
+   "area": 228131,
+   "box": [
+    0,
+    351,
+    1080,
+    634
+   ],
+   "file": "scene2/f0780_t026.00.jpg",
+   "message": "a pale face-sized region (228131 px) is cut by the left and right edge"
+  },
+  {
+   "frame": 795,
+   "seconds": 26.5,
+   "scene": 2,
+   "shot": "2.2",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "left"
+   ],
+   "area": 27155,
+   "box": [
+    0,
+    909,
+    189,
+    1055
+   ],
+   "file": "scene2/f0795_t026.50.jpg",
+   "message": "a pale face-sized region (27155 px) is cut by the left edge"
+  },
+  {
+   "frame": 810,
+   "seconds": 27.0,
+   "scene": 2,
+   "shot": "2.3",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "left"
+   ],
+   "area": 14038,
+   "box": [
+    0,
+    911,
+    99,
+    1056
+   ],
+   "file": "scene2/f0810_t027.00.jpg",
+   "message": "a pale face-sized region (14038 px) is cut by the left edge"
+  },
+  {
+   "frame": 810,
+   "seconds": 27.0,
+   "scene": 2,
+   "shot": "2.3",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "right"
+   ],
+   "area": 6187,
+   "box": [
+    1041,
+    935,
+    1080,
+    1098
+   ],
+   "file": "scene2/f0810_t027.00.jpg",
+   "message": "a pale face-sized region (6187 px) is cut by the right edge"
+  },
+  {
+   "frame": 825,
+   "seconds": 27.5,
+   "scene": 2,
+   "shot": "2.3",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "right"
+   ],
+   "area": 24895,
+   "box": [
+    920,
+    938,
+    1080,
+    1097
+   ],
+   "file": "scene2/f0825_t027.50.jpg",
+   "message": "a pale face-sized region (24895 px) is cut by the right edge"
+  },
+  {
+   "frame": 840,
+   "seconds": 28.0,
+   "scene": 2,
+   "shot": "2.3",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "right"
+   ],
+   "area": 5250,
+   "box": [
+    842,
+    729,
+    1080,
+    890
+   ],
+   "file": "scene2/f0840_t028.00.jpg",
+   "message": "a pale face-sized region (5250 px) is cut by the right edge"
+  },
+  {
+   "frame": 840,
+   "seconds": 28.0,
+   "scene": 2,
+   "shot": "2.3",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "left"
+   ],
+   "area": 9341,
+   "box": [
+    0,
+    918,
+    97,
+    1061
+   ],
+   "file": "scene2/f0840_t028.00.jpg",
+   "message": "a pale face-sized region (9341 px) is cut by the left edge"
+  },
+  {
+   "frame": 840,
+   "seconds": 28.0,
+   "scene": 2,
+   "shot": "2.3",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "right"
+   ],
+   "area": 35468,
+   "box": [
+    843,
+    940,
+    1080,
+    1096
+   ],
+   "file": "scene2/f0840_t028.00.jpg",
+   "message": "a pale face-sized region (35468 px) is cut by the right edge"
+  },
+  {
+   "frame": 855,
+   "seconds": 28.5,
+   "scene": 2,
+   "shot": "2.4",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "left"
+   ],
+   "area": 33323,
+   "box": [
+    0,
+    6,
+    249,
+    144
+   ],
+   "file": "scene2/f0855_t028.50.jpg",
+   "message": "a pale face-sized region (33323 px) is cut by the left edge"
+  },
+  {
+   "frame": 855,
+   "seconds": 28.5,
+   "scene": 2,
+   "shot": "2.4",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "right"
+   ],
+   "area": 18297,
+   "box": [
+    896,
+    42,
+    1080,
+    146
+   ],
+   "file": "scene2/f0855_t028.50.jpg",
+   "message": "a pale face-sized region (18297 px) is cut by the right edge"
+  },
+  {
+   "frame": 870,
+   "seconds": 29.0,
+   "scene": 2,
+   "shot": "2.4",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "left"
+   ],
+   "area": 30347,
+   "box": [
+    0,
+    6,
+    241,
+    136
+   ],
+   "file": "scene2/f0870_t029.00.jpg",
+   "message": "a pale face-sized region (30347 px) is cut by the left edge"
+  },
+  {
+   "frame": 870,
+   "seconds": 29.0,
+   "scene": 2,
+   "shot": "2.4",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "right"
+   ],
+   "area": 18885,
+   "box": [
+    894,
+    31,
+    1080,
+    138
+   ],
+   "file": "scene2/f0870_t029.00.jpg",
+   "message": "a pale face-sized region (18885 px) is cut by the right edge"
+  },
+  {
+   "frame": 885,
+   "seconds": 29.5,
+   "scene": 2,
+   "shot": "2.4",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "left"
+   ],
+   "area": 26502,
+   "box": [
+    0,
+    6,
+    229,
+    124
+   ],
+   "file": "scene2/f0885_t029.50.jpg",
+   "message": "a pale face-sized region (26502 px) is cut by the left edge"
+  },
+  {
+   "frame": 885,
+   "seconds": 29.5,
+   "scene": 2,
+   "shot": "2.4",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "right"
+   ],
+   "area": 19750,
+   "box": [
+    892,
+    18,
+    1080,
+    128
+   ],
+   "file": "scene2/f0885_t029.50.jpg",
+   "message": "a pale face-sized region (19750 px) is cut by the right edge"
+  },
+  {
+   "frame": 900,
+   "seconds": 30.0,
+   "scene": 2,
+   "shot": "2.4",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "left"
+   ],
+   "area": 23635,
+   "box": [
+    0,
+    6,
+    220,
+    117
+   ],
+   "file": "scene2/f0900_t030.00.jpg",
+   "message": "a pale face-sized region (23635 px) is cut by the left edge"
+  },
+  {
+   "frame": 900,
+   "seconds": 30.0,
+   "scene": 2,
+   "shot": "2.4",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "right"
+   ],
+   "area": 20310,
+   "box": [
+    891,
+    7,
+    1080,
+    120
+   ],
+   "file": "scene2/f0900_t030.00.jpg",
+   "message": "a pale face-sized region (20310 px) is cut by the right edge"
+  },
+  {
+   "frame": 915,
+   "seconds": 30.5,
+   "scene": 2,
+   "shot": "2.4",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "right"
+   ],
+   "area": 12237,
+   "box": [
+    994,
+    241,
+    1080,
+    833
+   ],
+   "file": "scene2/f0915_t030.50.jpg",
+   "message": "a pale face-sized region (12237 px) is cut by the right edge"
+  },
+  {
+   "frame": 930,
+   "seconds": 31.0,
+   "scene": 2,
+   "shot": "2.5",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "right"
+   ],
+   "area": 12239,
+   "box": [
+    994,
+    241,
+    1080,
+    833
+   ],
+   "file": "scene2/f0930_t031.00.jpg",
+   "message": "a pale face-sized region (12239 px) is cut by the right edge"
+  },
+  {
+   "frame": 945,
+   "seconds": 31.5,
+   "scene": 2,
+   "shot": "2.5",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "right"
+   ],
+   "area": 12239,
+   "box": [
+    994,
+    241,
+    1080,
+    833
+   ],
+   "file": "scene2/f0945_t031.50.jpg",
+   "message": "a pale face-sized region (12239 px) is cut by the right edge"
+  },
+  {
+   "frame": 960,
+   "seconds": 32.0,
+   "scene": 2,
+   "shot": "2.5",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "right"
+   ],
+   "area": 12123,
+   "box": [
+    998,
+    243,
+    1080,
+    833
+   ],
+   "file": "scene2/f0960_t032.00.jpg",
+   "message": "a pale face-sized region (12123 px) is cut by the right edge"
+  },
+  {
+   "frame": 975,
+   "seconds": 32.5,
+   "scene": 2,
+   "shot": "2.5",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "right"
+   ],
+   "area": 12142,
+   "box": [
+    998,
+    243,
+    1080,
+    833
+   ],
+   "file": "scene2/f0975_t032.50.jpg",
+   "message": "a pale face-sized region (12142 px) is cut by the right edge"
+  },
+  {
+   "frame": 990,
+   "seconds": 33.0,
+   "scene": 2,
+   "shot": "2.5",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "right"
+   ],
+   "area": 12165,
+   "box": [
+    998,
+    243,
+    1080,
+    833
+   ],
+   "file": "scene2/f0990_t033.00.jpg",
+   "message": "a pale face-sized region (12165 px) is cut by the right edge"
+  },
+  {
+   "frame": 1005,
+   "seconds": 33.5,
+   "scene": 2,
+   "shot": "2.5",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "right"
+   ],
+   "area": 6653,
+   "box": [
+    1035,
+    278,
+    1080,
+    904
+   ],
+   "file": "scene2/f1005_t033.50.jpg",
+   "message": "a pale face-sized region (6653 px) is cut by the right edge"
+  },
+  {
+   "frame": 1005,
+   "seconds": 33.5,
+   "scene": 2,
+   "shot": "2.5",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "left"
+   ],
+   "area": 116665,
+   "box": [
+    0,
+    748,
+    433,
+    1112
+   ],
+   "file": "scene2/f1005_t033.50.jpg",
+   "message": "a pale face-sized region (116665 px) is cut by the left edge"
+  },
+  {
+   "frame": 1020,
+   "seconds": 34.0,
+   "scene": 2,
+   "shot": "2.6",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "right"
+   ],
+   "area": 6652,
+   "box": [
+    1035,
+    278,
+    1080,
+    904
+   ],
+   "file": "scene2/f1020_t034.00.jpg",
+   "message": "a pale face-sized region (6652 px) is cut by the right edge"
+  },
+  {
+   "frame": 1020,
+   "seconds": 34.0,
+   "scene": 2,
+   "shot": "2.6",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "left"
+   ],
+   "area": 116668,
+   "box": [
+    0,
+    747,
+    433,
+    1111
+   ],
+   "file": "scene2/f1020_t034.00.jpg",
+   "message": "a pale face-sized region (116668 px) is cut by the left edge"
+  },
+  {
+   "frame": 1035,
+   "seconds": 34.5,
+   "scene": 2,
+   "shot": "2.6",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "right"
+   ],
+   "area": 6667,
+   "box": [
+    1035,
+    278,
+    1080,
+    904
+   ],
+   "file": "scene2/f1035_t034.50.jpg",
+   "message": "a pale face-sized region (6667 px) is cut by the right edge"
+  },
+  {
+   "frame": 1035,
+   "seconds": 34.5,
+   "scene": 2,
+   "shot": "2.6",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "left"
+   ],
+   "area": 116629,
+   "box": [
+    0,
+    745,
+    433,
+    1108
+   ],
+   "file": "scene2/f1035_t034.50.jpg",
+   "message": "a pale face-sized region (116629 px) is cut by the left edge"
+  },
+  {
+   "frame": 1050,
+   "seconds": 35.0,
+   "scene": 2,
+   "shot": "2.6",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "right"
+   ],
+   "area": 6670,
+   "box": [
+    1035,
+    278,
+    1080,
+    904
+   ],
+   "file": "scene2/f1050_t035.00.jpg",
+   "message": "a pale face-sized region (6670 px) is cut by the right edge"
+  },
+  {
+   "frame": 1050,
+   "seconds": 35.0,
+   "scene": 2,
+   "shot": "2.6",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "left"
+   ],
+   "area": 116681,
+   "box": [
+    0,
+    743,
+    433,
+    1107
+   ],
+   "file": "scene2/f1050_t035.00.jpg",
+   "message": "a pale face-sized region (116681 px) is cut by the left edge"
+  },
+  {
+   "frame": 1065,
+   "seconds": 35.5,
+   "scene": 2,
+   "shot": "2.6",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "right"
+   ],
+   "area": 6671,
+   "box": [
+    1035,
+    278,
+    1080,
+    904
+   ],
+   "file": "scene2/f1065_t035.50.jpg",
+   "message": "a pale face-sized region (6671 px) is cut by the right edge"
+  },
+  {
+   "frame": 1065,
+   "seconds": 35.5,
+   "scene": 2,
+   "shot": "2.6",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "left"
+   ],
+   "area": 116674,
+   "box": [
+    0,
+    744,
+    433,
+    1108
+   ],
+   "file": "scene2/f1065_t035.50.jpg",
+   "message": "a pale face-sized region (116674 px) is cut by the left edge"
+  },
+  {
+   "frame": 1080,
+   "seconds": 36.0,
+   "scene": 2,
+   "shot": "2.6",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "right"
+   ],
+   "area": 61023,
+   "box": [
+    485,
+    51,
+    1080,
+    898
+   ],
+   "file": "scene2/f1080_t036.00.jpg",
+   "message": "a pale face-sized region (61023 px) is cut by the right edge"
+  },
+  {
+   "frame": 1080,
+   "seconds": 36.0,
+   "scene": 2,
+   "shot": "2.6",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "left"
+   ],
+   "area": 313534,
+   "box": [
+    0,
+    253,
+    425,
+    1222
+   ],
+   "file": "scene2/f1080_t036.00.jpg",
+   "message": "a pale face-sized region (313534 px) is cut by the left edge"
+  },
+  {
+   "frame": 1095,
+   "seconds": 36.5,
+   "scene": 2,
+   "shot": "2.7",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "right"
+   ],
+   "area": 151261,
+   "box": [
+    130,
+    136,
+    1080,
+    922
+   ],
+   "file": "scene2/f1095_t036.50.jpg",
+   "message": "a pale face-sized region (151261 px) is cut by the right edge"
+  },
+  {
+   "frame": 1095,
+   "seconds": 36.5,
+   "scene": 2,
+   "shot": "2.7",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "left"
+   ],
+   "area": 17327,
+   "box": [
+    0,
+    471,
+    57,
+    935
+   ],
+   "file": "scene2/f1095_t036.50.jpg",
+   "message": "a pale face-sized region (17327 px) is cut by the left edge"
+  },
+  {
+   "frame": 1110,
+   "seconds": 37.0,
+   "scene": 2,
+   "shot": "2.7",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "left",
+    "right"
+   ],
+   "area": 195509,
+   "box": [
+    0,
+    220,
+    1080,
+    944
+   ],
+   "file": "scene2/f1110_t037.00.jpg",
+   "message": "a pale face-sized region (195509 px) is cut by the left and right edge"
+  },
+  {
+   "frame": 1125,
+   "seconds": 37.5,
+   "scene": 2,
+   "shot": "2.7",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "left",
+    "right"
+   ],
+   "area": 208323,
+   "box": [
+    0,
+    312,
+    1080,
+    956
+   ],
+   "file": "scene2/f1125_t037.50.jpg",
+   "message": "a pale face-sized region (208323 px) is cut by the left and right edge"
+  },
+  {
+   "frame": 1140,
+   "seconds": 38.0,
+   "scene": 2,
+   "shot": "2.7",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "left",
+    "right"
+   ],
+   "area": 219875,
+   "box": [
+    0,
+    364,
+    1080,
+    961
+   ],
+   "file": "scene2/f1140_t038.00.jpg",
+   "message": "a pale face-sized region (219875 px) is cut by the left and right edge"
+  },
+  {
+   "frame": 1395,
+   "seconds": 46.5,
+   "scene": 3,
+   "shot": "3.4",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "left"
+   ],
+   "area": 301292,
+   "box": [
+    0,
+    6,
+    579,
+    673
+   ],
+   "file": "scene3/f1395_t046.50.jpg",
+   "message": "a pale face-sized region (301292 px) is cut by the left edge"
+  },
+  {
+   "frame": 1410,
+   "seconds": 47.0,
+   "scene": 3,
+   "shot": "3.4",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "left"
+   ],
+   "area": 296494,
+   "box": [
+    0,
+    6,
+    566,
+    668
+   ],
+   "file": "scene3/f1410_t047.00.jpg",
+   "message": "a pale face-sized region (296494 px) is cut by the left edge"
+  },
+  {
+   "frame": 1425,
+   "seconds": 47.5,
+   "scene": 3,
+   "shot": "3.4",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "left"
+   ],
+   "area": 284611,
+   "box": [
+    0,
+    6,
+    548,
+    662
+   ],
+   "file": "scene3/f1425_t047.50.jpg",
+   "message": "a pale face-sized region (284611 px) is cut by the left edge"
+  },
+  {
+   "frame": 1440,
+   "seconds": 48.0,
+   "scene": 3,
+   "shot": "3.4",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "left"
+   ],
+   "area": 274534,
+   "box": [
+    0,
+    6,
+    531,
+    666
+   ],
+   "file": "scene3/f1440_t048.00.jpg",
+   "message": "a pale face-sized region (274534 px) is cut by the left edge"
+  },
+  {
+   "frame": 1455,
+   "seconds": 48.5,
+   "scene": 3,
+   "shot": "3.4",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "left"
+   ],
+   "area": 269882,
+   "box": [
+    0,
+    6,
+    522,
+    674
+   ],
+   "file": "scene3/f1455_t048.50.jpg",
+   "message": "a pale face-sized region (269882 px) is cut by the left edge"
+  },
+  {
+   "frame": 1725,
+   "seconds": 57.5,
+   "scene": 3,
+   "shot": "3.7",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "right"
+   ],
+   "area": 29999,
+   "box": [
+    661,
+    1182,
+    1080,
+    1441
+   ],
+   "file": "scene3/f1725_t057.50.jpg",
+   "message": "a pale face-sized region (29999 px) is cut by the right edge"
+  },
+  {
+   "frame": 1725,
+   "seconds": 57.5,
+   "scene": 3,
+   "shot": "3.7",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "right"
+   ],
+   "area": 105040,
+   "box": [
+    169,
+    1280,
+    1080,
+    1586
+   ],
+   "file": "scene3/f1725_t057.50.jpg",
+   "message": "a pale face-sized region (105040 px) is cut by the right edge"
+  },
+  {
+   "frame": 1725,
+   "seconds": 57.5,
+   "scene": 3,
+   "shot": "3.7",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "right",
+    "bottom"
+   ],
+   "area": 241150,
+   "box": [
+    64,
+    1372,
+    1080,
+    1920
+   ],
+   "file": "scene3/f1725_t057.50.jpg",
+   "message": "a pale face-sized region (241150 px) is cut by the right and bottom edge"
+  },
+  {
+   "frame": 1740,
+   "seconds": 58.0,
+   "scene": 3,
+   "shot": "3.8",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "right"
+   ],
+   "area": 28512,
+   "box": [
+    661,
+    1183,
+    1080,
+    1433
+   ],
+   "file": "scene3/f1740_t058.00.jpg",
+   "message": "a pale face-sized region (28512 px) is cut by the right edge"
+  },
+  {
+   "frame": 1740,
+   "seconds": 58.0,
+   "scene": 3,
+   "shot": "3.8",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "right"
+   ],
+   "area": 104438,
+   "box": [
+    169,
+    1273,
+    1080,
+    1579
+   ],
+   "file": "scene3/f1740_t058.00.jpg",
+   "message": "a pale face-sized region (104438 px) is cut by the right edge"
+  },
+  {
+   "frame": 1740,
+   "seconds": 58.0,
+   "scene": 3,
+   "shot": "3.8",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "right",
+    "bottom"
+   ],
+   "area": 246714,
+   "box": [
+    64,
+    1365,
+    1080,
+    1920
+   ],
+   "file": "scene3/f1740_t058.00.jpg",
+   "message": "a pale face-sized region (246714 px) is cut by the right and bottom edge"
+  },
+  {
+   "frame": 1755,
+   "seconds": 58.5,
+   "scene": 3,
+   "shot": "3.8",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "right"
+   ],
+   "area": 27382,
+   "box": [
+    662,
+    1184,
+    1080,
+    1429
+   ],
+   "file": "scene3/f1755_t058.50.jpg",
+   "message": "a pale face-sized region (27382 px) is cut by the right edge"
+  },
+  {
+   "frame": 1755,
+   "seconds": 58.5,
+   "scene": 3,
+   "shot": "3.8",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "right"
+   ],
+   "area": 105814,
+   "box": [
+    169,
+    1269,
+    1080,
+    1574
+   ],
+   "file": "scene3/f1755_t058.50.jpg",
+   "message": "a pale face-sized region (105814 px) is cut by the right edge"
+  },
+  {
+   "frame": 1755,
+   "seconds": 58.5,
+   "scene": 3,
+   "shot": "3.8",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "right",
+    "bottom"
+   ],
+   "area": 249800,
+   "box": [
+    64,
+    1362,
+    1080,
+    1920
+   ],
+   "file": "scene3/f1755_t058.50.jpg",
+   "message": "a pale face-sized region (249800 px) is cut by the right and bottom edge"
+  },
+  {
+   "frame": 1770,
+   "seconds": 59.0,
+   "scene": 3,
+   "shot": "3.8",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "right"
+   ],
+   "area": 27813,
+   "box": [
+    662,
+    1186,
+    1080,
+    1434
+   ],
+   "file": "scene3/f1770_t059.00.jpg",
+   "message": "a pale face-sized region (27813 px) is cut by the right edge"
+  },
+  {
+   "frame": 1770,
+   "seconds": 59.0,
+   "scene": 3,
+   "shot": "3.8",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "right"
+   ],
+   "area": 105070,
+   "box": [
+    170,
+    1274,
+    1080,
+    1579
+   ],
+   "file": "scene3/f1770_t059.00.jpg",
+   "message": "a pale face-sized region (105070 px) is cut by the right edge"
+  },
+  {
+   "frame": 1770,
+   "seconds": 59.0,
+   "scene": 3,
+   "shot": "3.8",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "right",
+    "bottom"
+   ],
+   "area": 246832,
+   "box": [
+    64,
+    1365,
+    1080,
+    1920
+   ],
+   "file": "scene3/f1770_t059.00.jpg",
+   "message": "a pale face-sized region (246832 px) is cut by the right and bottom edge"
+  },
+  {
+   "frame": 1785,
+   "seconds": 59.5,
+   "scene": 3,
+   "shot": "3.8",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "right"
+   ],
+   "area": 29058,
+   "box": [
+    661,
+    1188,
+    1080,
+    1441
+   ],
+   "file": "scene3/f1785_t059.50.jpg",
+   "message": "a pale face-sized region (29058 px) is cut by the right edge"
+  },
+  {
+   "frame": 1785,
+   "seconds": 59.5,
+   "scene": 3,
+   "shot": "3.8",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "right"
+   ],
+   "area": 103874,
+   "box": [
+    170,
+    1280,
+    1080,
+    1586
+   ],
+   "file": "scene3/f1785_t059.50.jpg",
+   "message": "a pale face-sized region (103874 px) is cut by the right edge"
+  },
+  {
+   "frame": 1785,
+   "seconds": 59.5,
+   "scene": 3,
+   "shot": "3.8",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "right",
+    "bottom"
+   ],
+   "area": 241463,
+   "box": [
+    62,
+    1373,
+    1080,
+    1920
+   ],
+   "file": "scene3/f1785_t059.50.jpg",
+   "message": "a pale face-sized region (241463 px) is cut by the right and bottom edge"
+  },
+  {
+   "frame": 1800,
+   "seconds": 60.0,
+   "scene": 3,
+   "shot": "3.8",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "left"
+   ],
+   "area": 74899,
+   "box": [
+    0,
+    749,
+    391,
+    1023
+   ],
+   "file": "scene3/f1800_t060.00.jpg",
+   "message": "a pale face-sized region (74899 px) is cut by the left edge"
+  },
+  {
+   "frame": 1815,
+   "seconds": 60.5,
+   "scene": 3,
+   "shot": "3.9",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "left"
+   ],
+   "area": 74836,
+   "box": [
+    0,
+    748,
+    391,
+    1022
+   ],
+   "file": "scene3/f1815_t060.50.jpg",
+   "message": "a pale face-sized region (74836 px) is cut by the left edge"
+  },
+  {
+   "frame": 1830,
+   "seconds": 61.0,
+   "scene": 3,
+   "shot": "3.9",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "left"
+   ],
+   "area": 74895,
+   "box": [
+    0,
+    747,
+    391,
+    1021
+   ],
+   "file": "scene3/f1830_t061.00.jpg",
+   "message": "a pale face-sized region (74895 px) is cut by the left edge"
+  },
+  {
+   "frame": 1845,
+   "seconds": 61.5,
+   "scene": 3,
+   "shot": "3.9",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "left"
+   ],
+   "area": 74872,
+   "box": [
+    0,
+    747,
+    391,
+    1021
+   ],
+   "file": "scene3/f1845_t061.50.jpg",
+   "message": "a pale face-sized region (74872 px) is cut by the left edge"
+  },
+  {
+   "frame": 1860,
+   "seconds": 62.0,
+   "scene": 3,
+   "shot": "3.9",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "left"
+   ],
+   "area": 74884,
+   "box": [
+    0,
+    748,
+    391,
+    1022
+   ],
+   "file": "scene3/f1860_t062.00.jpg",
+   "message": "a pale face-sized region (74884 px) is cut by the left edge"
+  },
+  {
+   "frame": 1950,
+   "seconds": 65.0,
+   "scene": 3,
+   "shot": "3.10",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "left"
+   ],
+   "area": 160667,
+   "box": [
+    0,
+    560,
+    686,
+    858
+   ],
+   "file": "scene3/f1950_t065.00.jpg",
+   "message": "a pale face-sized region (160667 px) is cut by the left edge"
+  },
+  {
+   "frame": 1950,
+   "seconds": 65.0,
+   "scene": 3,
+   "shot": "3.10",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "right"
+   ],
+   "area": 135375,
+   "box": [
+    643,
+    569,
+    1080,
+    1021
+   ],
+   "file": "scene3/f1950_t065.00.jpg",
+   "message": "a pale face-sized region (135375 px) is cut by the right edge"
+  },
+  {
+   "frame": 1965,
+   "seconds": 65.5,
+   "scene": 4,
+   "shot": "3.10",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "right"
+   ],
+   "area": 67052,
+   "box": [
+    731,
+    548,
+    1080,
+    890
+   ],
+   "file": "scene4/f1965_t065.50.jpg",
+   "message": "a pale face-sized region (67052 px) is cut by the right edge"
+  },
+  {
+   "frame": 1980,
+   "seconds": 66.0,
+   "scene": 4,
+   "shot": "4.1",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "right"
+   ],
+   "area": 67253,
+   "box": [
+    731,
+    546,
+    1080,
+    892
+   ],
+   "file": "scene4/f1980_t066.00.jpg",
+   "message": "a pale face-sized region (67253 px) is cut by the right edge"
+  },
+  {
+   "frame": 1995,
+   "seconds": 66.5,
+   "scene": 4,
+   "shot": "4.1",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "right"
+   ],
+   "area": 67582,
+   "box": [
+    732,
+    538,
+    1080,
+    891
+   ],
+   "file": "scene4/f1995_t066.50.jpg",
+   "message": "a pale face-sized region (67582 px) is cut by the right edge"
+  },
+  {
+   "frame": 2010,
+   "seconds": 67.0,
+   "scene": 4,
+   "shot": "4.2",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "right"
+   ],
+   "area": 68031,
+   "box": [
+    733,
+    529,
+    1080,
+    888
+   ],
+   "file": "scene4/f2010_t067.00.jpg",
+   "message": "a pale face-sized region (68031 px) is cut by the right edge"
+  },
+  {
+   "frame": 2025,
+   "seconds": 67.5,
+   "scene": 4,
+   "shot": "4.2",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "right"
+   ],
+   "area": 68407,
+   "box": [
+    733,
+    522,
+    1080,
+    885
+   ],
+   "file": "scene4/f2025_t067.50.jpg",
+   "message": "a pale face-sized region (68407 px) is cut by the right edge"
+  },
+  {
+   "frame": 2040,
+   "seconds": 68.0,
+   "scene": 4,
+   "shot": "4.2",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "right"
+   ],
+   "area": 68453,
+   "box": [
+    734,
+    520,
+    1080,
+    886
+   ],
+   "file": "scene4/f2040_t068.00.jpg",
+   "message": "a pale face-sized region (68453 px) is cut by the right edge"
+  },
+  {
+   "frame": 2055,
+   "seconds": 68.5,
+   "scene": 4,
+   "shot": "4.2",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "right"
+   ],
+   "area": 72922,
+   "box": [
+    715,
+    529,
+    1080,
+    881
+   ],
+   "file": "scene4/f2055_t068.50.jpg",
+   "message": "a pale face-sized region (72922 px) is cut by the right edge"
+  },
+  {
+   "frame": 2070,
+   "seconds": 69.0,
+   "scene": 4,
+   "shot": "4.2",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "right"
+   ],
+   "area": 45357,
+   "box": [
+    791,
+    221,
+    1080,
+    442
+   ],
+   "file": "scene4/f2070_t069.00.jpg",
+   "message": "a pale face-sized region (45357 px) is cut by the right edge"
+  },
+  {
+   "frame": 2085,
+   "seconds": 69.5,
+   "scene": 4,
+   "shot": "4.3",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "right"
+   ],
+   "area": 45316,
+   "box": [
+    792,
+    220,
+    1080,
+    441
+   ],
+   "file": "scene4/f2085_t069.50.jpg",
+   "message": "a pale face-sized region (45316 px) is cut by the right edge"
+  },
+  {
+   "frame": 2100,
+   "seconds": 70.0,
+   "scene": 4,
+   "shot": "4.3",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "right"
+   ],
+   "area": 45362,
+   "box": [
+    792,
+    218,
+    1080,
+    439
+   ],
+   "file": "scene4/f2100_t070.00.jpg",
+   "message": "a pale face-sized region (45362 px) is cut by the right edge"
+  },
+  {
+   "frame": 2115,
+   "seconds": 70.5,
+   "scene": 4,
+   "shot": "4.3",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "right"
+   ],
+   "area": 45329,
+   "box": [
+    791,
+    218,
+    1080,
+    439
+   ],
+   "file": "scene4/f2115_t070.50.jpg",
+   "message": "a pale face-sized region (45329 px) is cut by the right edge"
+  },
+  {
+   "frame": 2130,
+   "seconds": 71.0,
+   "scene": 4,
+   "shot": "4.3",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "left",
+    "right"
+   ],
+   "area": 66941,
+   "box": [
+    0,
+    205,
+    1080,
+    450
+   ],
+   "file": "scene4/f2130_t071.00.jpg",
+   "message": "a pale face-sized region (66941 px) is cut by the left and right edge"
+  },
+  {
+   "frame": 2130,
+   "seconds": 71.0,
+   "scene": 4,
+   "shot": "4.3",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "left"
+   ],
+   "area": 3672,
+   "box": [
+    0,
+    620,
+    91,
+    665
+   ],
+   "file": "scene4/f2130_t071.00.jpg",
+   "message": "a pale face-sized region (3672 px) is cut by the left edge"
+  },
+  {
+   "frame": 2145,
+   "seconds": 71.5,
+   "scene": 4,
+   "shot": "4.4",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "left",
+    "right"
+   ],
+   "area": 190497,
+   "box": [
+    0,
+    218,
+    1080,
+    608
+   ],
+   "file": "scene4/f2145_t071.50.jpg",
+   "message": "a pale face-sized region (190497 px) is cut by the left and right edge"
+  },
+  {
+   "frame": 2145,
+   "seconds": 71.5,
+   "scene": 4,
+   "shot": "4.4",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "left"
+   ],
+   "area": 23753,
+   "box": [
+    0,
+    460,
+    150,
+    682
+   ],
+   "file": "scene4/f2145_t071.50.jpg",
+   "message": "a pale face-sized region (23753 px) is cut by the left edge"
+  },
+  {
+   "frame": 2160,
+   "seconds": 72.0,
+   "scene": 4,
+   "shot": "4.4",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "left",
+    "right"
+   ],
+   "area": 250117,
+   "box": [
+    0,
+    278,
+    1080,
+    668
+   ],
+   "file": "scene4/f2160_t072.00.jpg",
+   "message": "a pale face-sized region (250117 px) is cut by the left and right edge"
+  },
+  {
+   "frame": 2160,
+   "seconds": 72.0,
+   "scene": 4,
+   "shot": "4.4",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "left"
+   ],
+   "area": 36909,
+   "box": [
+    0,
+    464,
+    226,
+    692
+   ],
+   "file": "scene4/f2160_t072.00.jpg",
+   "message": "a pale face-sized region (36909 px) is cut by the left edge"
+  },
+  {
+   "frame": 2175,
+   "seconds": 72.5,
+   "scene": 4,
+   "shot": "4.4",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "left",
+    "right"
+   ],
+   "area": 268878,
+   "box": [
+    0,
+    304,
+    1080,
+    691
+   ],
+   "file": "scene4/f2175_t072.50.jpg",
+   "message": "a pale face-sized region (268878 px) is cut by the left and right edge"
+  },
+  {
+   "frame": 2175,
+   "seconds": 72.5,
+   "scene": 4,
+   "shot": "4.4",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "left"
+   ],
+   "area": 24584,
+   "box": [
+    0,
+    497,
+    178,
+    702
+   ],
+   "file": "scene4/f2175_t072.50.jpg",
+   "message": "a pale face-sized region (24584 px) is cut by the left edge"
+  },
+  {
+   "frame": 2190,
+   "seconds": 73.0,
+   "scene": 4,
+   "shot": "4.4",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "left",
+    "right"
+   ],
+   "area": 268534,
+   "box": [
+    0,
+    304,
+    1080,
+    691
+   ],
+   "file": "scene4/f2190_t073.00.jpg",
+   "message": "a pale face-sized region (268534 px) is cut by the left and right edge"
+  },
+  {
+   "frame": 2190,
+   "seconds": 73.0,
+   "scene": 4,
+   "shot": "4.4",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "left"
+   ],
+   "area": 24653,
+   "box": [
+    0,
+    496,
+    178,
+    701
+   ],
+   "file": "scene4/f2190_t073.00.jpg",
+   "message": "a pale face-sized region (24653 px) is cut by the left edge"
+  },
+  {
+   "frame": 2205,
+   "seconds": 73.5,
+   "scene": 4,
+   "shot": "4.5a",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "left",
+    "right"
+   ],
+   "area": 107088,
+   "box": [
+    0,
+    556,
+    1080,
+    922
+   ],
+   "file": "scene4/f2205_t073.50.jpg",
+   "message": "a pale face-sized region (107088 px) is cut by the left and right edge"
+  },
+  {
+   "frame": 2205,
+   "seconds": 73.5,
+   "scene": 4,
+   "shot": "4.5a",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "left"
+   ],
+   "area": 16379,
+   "box": [
+    0,
+    794,
+    169,
+    937
+   ],
+   "file": "scene4/f2205_t073.50.jpg",
+   "message": "a pale face-sized region (16379 px) is cut by the left edge"
+  },
+  {
+   "frame": 2220,
+   "seconds": 74.0,
+   "scene": 4,
+   "shot": "4.5a",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "left",
+    "right"
+   ],
+   "area": 106812,
+   "box": [
+    0,
+    553,
+    1080,
+    921
+   ],
+   "file": "scene4/f2220_t074.00.jpg",
+   "message": "a pale face-sized region (106812 px) is cut by the left and right edge"
+  },
+  {
+   "frame": 2220,
+   "seconds": 74.0,
+   "scene": 4,
+   "shot": "4.5a",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "left"
+   ],
+   "area": 15926,
+   "box": [
+    0,
+    793,
+    165,
+    937
+   ],
+   "file": "scene4/f2220_t074.00.jpg",
+   "message": "a pale face-sized region (15926 px) is cut by the left edge"
+  },
+  {
+   "frame": 2235,
+   "seconds": 74.5,
+   "scene": 4,
+   "shot": "4.5a",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "left",
+    "right"
+   ],
+   "area": 106581,
+   "box": [
+    0,
+    550,
+    1080,
+    920
+   ],
+   "file": "scene4/f2235_t074.50.jpg",
+   "message": "a pale face-sized region (106581 px) is cut by the left and right edge"
+  },
+  {
+   "frame": 2235,
+   "seconds": 74.5,
+   "scene": 4,
+   "shot": "4.5a",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "left"
+   ],
+   "area": 15489,
+   "box": [
+    0,
+    807,
+    162,
+    938
+   ],
+   "file": "scene4/f2235_t074.50.jpg",
+   "message": "a pale face-sized region (15489 px) is cut by the left edge"
+  },
+  {
+   "frame": 2250,
+   "seconds": 75.0,
+   "scene": 4,
+   "shot": "4.5a",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "left",
+    "right"
+   ],
+   "area": 107004,
+   "box": [
+    0,
+    550,
+    1080,
+    920
+   ],
+   "file": "scene4/f2250_t075.00.jpg",
+   "message": "a pale face-sized region (107004 px) is cut by the left and right edge"
+  },
+  {
+   "frame": 2250,
+   "seconds": 75.0,
+   "scene": 4,
+   "shot": "4.5a",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "left"
+   ],
+   "area": 15509,
+   "box": [
+    0,
+    808,
+    163,
+    938
+   ],
+   "file": "scene4/f2250_t075.00.jpg",
+   "message": "a pale face-sized region (15509 px) is cut by the left edge"
+  },
+  {
+   "frame": 2265,
+   "seconds": 75.5,
+   "scene": 4,
+   "shot": "4.5a",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "right"
+   ],
+   "area": 7439,
+   "box": [
+    72,
+    263,
+    1080,
+    346
+   ],
+   "file": "scene4/f2265_t075.50.jpg",
+   "message": "a pale face-sized region (7439 px) is cut by the right edge"
+  },
+  {
+   "frame": 2265,
+   "seconds": 75.5,
+   "scene": 4,
+   "shot": "4.5a",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "right"
+   ],
+   "area": 26511,
+   "box": [
+    881,
+    500,
+    1080,
+    687
+   ],
+   "file": "scene4/f2265_t075.50.jpg",
+   "message": "a pale face-sized region (26511 px) is cut by the right edge"
+  },
+  {
+   "frame": 2280,
+   "seconds": 76.0,
+   "scene": 4,
+   "shot": "4.5b",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "right"
+   ],
+   "area": 7439,
+   "box": [
+    72,
+    263,
+    1080,
+    346
+   ],
+   "file": "scene4/f2280_t076.00.jpg",
+   "message": "a pale face-sized region (7439 px) is cut by the right edge"
+  },
+  {
+   "frame": 2280,
+   "seconds": 76.0,
+   "scene": 4,
+   "shot": "4.5b",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "right"
+   ],
+   "area": 26511,
+   "box": [
+    881,
+    499,
+    1080,
+    686
+   ],
+   "file": "scene4/f2280_t076.00.jpg",
+   "message": "a pale face-sized region (26511 px) is cut by the right edge"
+  },
+  {
+   "frame": 2295,
+   "seconds": 76.5,
+   "scene": 4,
+   "shot": "4.5b",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "right"
+   ],
+   "area": 7521,
+   "box": [
+    16,
+    246,
+    1080,
+    346
+   ],
+   "file": "scene4/f2295_t076.50.jpg",
+   "message": "a pale face-sized region (7521 px) is cut by the right edge"
+  },
+  {
+   "frame": 2295,
+   "seconds": 76.5,
+   "scene": 4,
+   "shot": "4.5b",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "right"
+   ],
+   "area": 26461,
+   "box": [
+    881,
+    498,
+    1080,
+    686
+   ],
+   "file": "scene4/f2295_t076.50.jpg",
+   "message": "a pale face-sized region (26461 px) is cut by the right edge"
+  },
+  {
+   "frame": 2310,
+   "seconds": 77.0,
+   "scene": 4,
+   "shot": "4.5c",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "left"
+   ],
+   "area": 456744,
+   "box": [
+    0,
+    7,
+    541,
+    1085
+   ],
+   "file": "scene4/f2310_t077.00.jpg",
+   "message": "a pale face-sized region (456744 px) is cut by the left edge"
+  },
+  {
+   "frame": 2310,
+   "seconds": 77.0,
+   "scene": 4,
+   "shot": "4.5c",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "right"
+   ],
+   "area": 3931,
+   "box": [
+    621,
+    500,
+    1080,
+    541
+   ],
+   "file": "scene4/f2310_t077.00.jpg",
+   "message": "a pale face-sized region (3931 px) is cut by the right edge"
+  },
+  {
+   "frame": 2325,
+   "seconds": 77.5,
+   "scene": 4,
+   "shot": "4.5c",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "left"
+   ],
+   "area": 459630,
+   "box": [
+    0,
+    7,
+    541,
+    1094
+   ],
+   "file": "scene4/f2325_t077.50.jpg",
+   "message": "a pale face-sized region (459630 px) is cut by the left edge"
+  },
+  {
+   "frame": 2325,
+   "seconds": 77.5,
+   "scene": 4,
+   "shot": "4.5c",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "right"
+   ],
+   "area": 3989,
+   "box": [
+    622,
+    500,
+    1080,
+    541
+   ],
+   "file": "scene4/f2325_t077.50.jpg",
+   "message": "a pale face-sized region (3989 px) is cut by the right edge"
+  },
+  {
+   "frame": 2610,
+   "seconds": 87.0,
+   "scene": 5,
+   "shot": "5.5",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "left"
+   ],
+   "area": 207474,
+   "box": [
+    0,
+    270,
+    598,
+    769
+   ],
+   "file": "scene5/f2610_t087.00.jpg",
+   "message": "a pale face-sized region (207474 px) is cut by the left edge"
+  },
+  {
+   "frame": 2625,
+   "seconds": 87.5,
+   "scene": 5,
+   "shot": "5.5",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "left"
+   ],
+   "area": 207454,
+   "box": [
+    0,
+    271,
+    598,
+    769
+   ],
+   "file": "scene5/f2625_t087.50.jpg",
+   "message": "a pale face-sized region (207454 px) is cut by the left edge"
+  },
+  {
+   "frame": 2640,
+   "seconds": 88.0,
+   "scene": 5,
+   "shot": "5.5",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "left"
+   ],
+   "area": 207548,
+   "box": [
+    0,
+    273,
+    598,
+    771
+   ],
+   "file": "scene5/f2640_t088.00.jpg",
+   "message": "a pale face-sized region (207548 px) is cut by the left edge"
+  },
+  {
+   "frame": 2655,
+   "seconds": 88.5,
+   "scene": 5,
+   "shot": "5.5",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "left"
+   ],
+   "area": 207468,
+   "box": [
+    0,
+    274,
+    598,
+    772
+   ],
+   "file": "scene5/f2655_t088.50.jpg",
+   "message": "a pale face-sized region (207468 px) is cut by the left edge"
+  },
+  {
+   "frame": 2700,
+   "seconds": 90.0,
+   "scene": 5,
+   "shot": "5.6",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "left"
+   ],
+   "area": 145237,
+   "box": [
+    0,
+    116,
+    350,
+    670
+   ],
+   "file": "scene5/f2700_t090.00.jpg",
+   "message": "a pale face-sized region (145237 px) is cut by the left edge"
+  },
+  {
+   "frame": 2715,
+   "seconds": 90.5,
+   "scene": 5,
+   "shot": "5.6",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "left"
+   ],
+   "area": 145187,
+   "box": [
+    0,
+    118,
+    350,
+    672
+   ],
+   "file": "scene5/f2715_t090.50.jpg",
+   "message": "a pale face-sized region (145187 px) is cut by the left edge"
+  },
+  {
+   "frame": 2730,
+   "seconds": 91.0,
+   "scene": 6,
+   "shot": "6.1",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "left"
+   ],
+   "area": 29061,
+   "box": [
+    0,
+    568,
+    192,
+    864
+   ],
+   "file": "scene6/f2730_t091.00.jpg",
+   "message": "a pale face-sized region (29061 px) is cut by the left edge"
+  },
+  {
+   "frame": 2730,
+   "seconds": 91.0,
+   "scene": 6,
+   "shot": "6.1",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "right"
+   ],
+   "area": 111878,
+   "box": [
+    541,
+    606,
+    1080,
+    864
+   ],
+   "file": "scene6/f2730_t091.00.jpg",
+   "message": "a pale face-sized region (111878 px) is cut by the right edge"
+  },
+  {
+   "frame": 2745,
+   "seconds": 91.5,
+   "scene": 6,
+   "shot": "6.1",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "left"
+   ],
+   "area": 23708,
+   "box": [
+    0,
+    588,
+    143,
+    864
+   ],
+   "file": "scene6/f2745_t091.50.jpg",
+   "message": "a pale face-sized region (23708 px) is cut by the left edge"
+  },
+  {
+   "frame": 2745,
+   "seconds": 91.5,
+   "scene": 6,
+   "shot": "6.1",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "right"
+   ],
+   "area": 117100,
+   "box": [
+    507,
+    600,
+    1080,
+    864
+   ],
+   "file": "scene6/f2745_t091.50.jpg",
+   "message": "a pale face-sized region (117100 px) is cut by the right edge"
+  },
+  {
+   "frame": 2760,
+   "seconds": 92.0,
+   "scene": 6,
+   "shot": "6.1",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "left"
+   ],
+   "area": 18457,
+   "box": [
+    0,
+    578,
+    131,
+    864
+   ],
+   "file": "scene6/f2760_t092.00.jpg",
+   "message": "a pale face-sized region (18457 px) is cut by the left edge"
+  },
+  {
+   "frame": 2760,
+   "seconds": 92.0,
+   "scene": 6,
+   "shot": "6.1",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "right"
+   ],
+   "area": 122066,
+   "box": [
+    513,
+    623,
+    1080,
+    864
+   ],
+   "file": "scene6/f2760_t092.00.jpg",
+   "message": "a pale face-sized region (122066 px) is cut by the right edge"
+  },
+  {
+   "frame": 2775,
+   "seconds": 92.5,
+   "scene": 6,
+   "shot": "6.1",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "left"
+   ],
+   "area": 13306,
+   "box": [
+    0,
+    575,
+    110,
+    864
+   ],
+   "file": "scene6/f2775_t092.50.jpg",
+   "message": "a pale face-sized region (13306 px) is cut by the left edge"
+  },
+  {
+   "frame": 2775,
+   "seconds": 92.5,
+   "scene": 6,
+   "shot": "6.1",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "right"
+   ],
+   "area": 127250,
+   "box": [
+    492,
+    623,
+    1080,
+    864
+   ],
+   "file": "scene6/f2775_t092.50.jpg",
+   "message": "a pale face-sized region (127250 px) is cut by the right edge"
+  },
+  {
+   "frame": 2790,
+   "seconds": 93.0,
+   "scene": 6,
+   "shot": "6.1",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "left"
+   ],
+   "area": 8127,
+   "box": [
+    0,
+    560,
+    112,
+    864
+   ],
+   "file": "scene6/f2790_t093.00.jpg",
+   "message": "a pale face-sized region (8127 px) is cut by the left edge"
+  },
+  {
+   "frame": 2790,
+   "seconds": 93.0,
+   "scene": 6,
+   "shot": "6.1",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "right"
+   ],
+   "area": 132334,
+   "box": [
+    465,
+    618,
+    1080,
+    864
+   ],
+   "file": "scene6/f2790_t093.00.jpg",
+   "message": "a pale face-sized region (132334 px) is cut by the right edge"
+  },
+  {
+   "frame": 2805,
+   "seconds": 93.5,
+   "scene": 6,
+   "shot": "6.2",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "right"
+   ],
+   "area": 9344,
+   "box": [
+    263,
+    387,
+    1080,
+    627
+   ],
+   "file": "scene6/f2805_t093.50.jpg",
+   "message": "a pale face-sized region (9344 px) is cut by the right edge"
+  },
+  {
+   "frame": 2820,
+   "seconds": 94.0,
+   "scene": 6,
+   "shot": "6.2",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "right"
+   ],
+   "area": 3445,
+   "box": [
+    848,
+    496,
+    1080,
+    696
+   ],
+   "file": "scene6/f2820_t094.00.jpg",
+   "message": "a pale face-sized region (3445 px) is cut by the right edge"
+  },
+  {
+   "frame": 2850,
+   "seconds": 95.0,
+   "scene": 6,
+   "shot": "6.2",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "left",
+    "right"
+   ],
+   "area": 9020,
+   "box": [
+    0,
+    384,
+    1080,
+    475
+   ],
+   "file": "scene6/f2850_t095.00.jpg",
+   "message": "a pale face-sized region (9020 px) is cut by the left and right edge"
+  },
+  {
+   "frame": 2865,
+   "seconds": 95.5,
+   "scene": 6,
+   "shot": "6.2",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "left",
+    "right"
+   ],
+   "area": 11882,
+   "box": [
+    0,
+    325,
+    1080,
+    410
+   ],
+   "file": "scene6/f2865_t095.50.jpg",
+   "message": "a pale face-sized region (11882 px) is cut by the left and right edge"
+  },
+  {
+   "frame": 2880,
+   "seconds": 96.0,
+   "scene": 6,
+   "shot": "6.2",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "left",
+    "right"
+   ],
+   "area": 14111,
+   "box": [
+    0,
+    294,
+    1080,
+    379
+   ],
+   "file": "scene6/f2880_t096.00.jpg",
+   "message": "a pale face-sized region (14111 px) is cut by the left and right edge"
+  },
+  {
+   "frame": 2895,
+   "seconds": 96.5,
+   "scene": 6,
+   "shot": "6.3",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "right"
+   ],
+   "area": 6906,
+   "box": [
+    720,
+    618,
+    1080,
+    864
+   ],
+   "file": "scene6/f2895_t096.50.jpg",
+   "message": "a pale face-sized region (6906 px) is cut by the right edge"
+  },
+  {
+   "frame": 2895,
+   "seconds": 96.5,
+   "scene": 6,
+   "shot": "6.3",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "right"
+   ],
+   "area": 7434,
+   "box": [
+    925,
+    1517,
+    1080,
+    1580
+   ],
+   "file": "scene6/f2895_t096.50.jpg",
+   "message": "a pale face-sized region (7434 px) is cut by the right edge"
+  },
+  {
+   "frame": 2910,
+   "seconds": 97.0,
+   "scene": 6,
+   "shot": "6.3",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "right"
+   ],
+   "area": 6849,
+   "box": [
+    720,
+    618,
+    1080,
+    864
+   ],
+   "file": "scene6/f2910_t097.00.jpg",
+   "message": "a pale face-sized region (6849 px) is cut by the right edge"
+  },
+  {
+   "frame": 2910,
+   "seconds": 97.0,
+   "scene": 6,
+   "shot": "6.3",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "right"
+   ],
+   "area": 7434,
+   "box": [
+    925,
+    1517,
+    1080,
+    1580
+   ],
+   "file": "scene6/f2910_t097.00.jpg",
+   "message": "a pale face-sized region (7434 px) is cut by the right edge"
+  },
+  {
+   "frame": 2925,
+   "seconds": 97.5,
+   "scene": 6,
+   "shot": "6.3",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "right"
+   ],
+   "area": 6849,
+   "box": [
+    720,
+    618,
+    1080,
+    864
+   ],
+   "file": "scene6/f2925_t097.50.jpg",
+   "message": "a pale face-sized region (6849 px) is cut by the right edge"
+  },
+  {
+   "frame": 2925,
+   "seconds": 97.5,
+   "scene": 6,
+   "shot": "6.3",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "right"
+   ],
+   "area": 7433,
+   "box": [
+    925,
+    1517,
+    1080,
+    1580
+   ],
+   "file": "scene6/f2925_t097.50.jpg",
+   "message": "a pale face-sized region (7433 px) is cut by the right edge"
+  },
+  {
+   "frame": 2940,
+   "seconds": 98.0,
+   "scene": 6,
+   "shot": "6.3",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "right"
+   ],
+   "area": 6850,
+   "box": [
+    720,
+    618,
+    1080,
+    864
+   ],
+   "file": "scene6/f2940_t098.00.jpg",
+   "message": "a pale face-sized region (6850 px) is cut by the right edge"
+  },
+  {
+   "frame": 2940,
+   "seconds": 98.0,
+   "scene": 6,
+   "shot": "6.3",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "right"
+   ],
+   "area": 7433,
+   "box": [
+    925,
+    1517,
+    1080,
+    1580
+   ],
+   "file": "scene6/f2940_t098.00.jpg",
+   "message": "a pale face-sized region (7433 px) is cut by the right edge"
+  },
+  {
+   "frame": 2955,
+   "seconds": 98.5,
+   "scene": 6,
+   "shot": "6.3",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "right"
+   ],
+   "area": 6849,
+   "box": [
+    720,
+    618,
+    1080,
+    864
+   ],
+   "file": "scene6/f2955_t098.50.jpg",
+   "message": "a pale face-sized region (6849 px) is cut by the right edge"
+  },
+  {
+   "frame": 2955,
+   "seconds": 98.5,
+   "scene": 6,
+   "shot": "6.3",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "right"
+   ],
+   "area": 7434,
+   "box": [
+    925,
+    1517,
+    1080,
+    1580
+   ],
+   "file": "scene6/f2955_t098.50.jpg",
+   "message": "a pale face-sized region (7434 px) is cut by the right edge"
+  },
+  {
+   "frame": 2970,
+   "seconds": 99.0,
+   "scene": 6,
+   "shot": "6.4",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "right"
+   ],
+   "area": 5290,
+   "box": [
+    704,
+    661,
+    1080,
+    898
+   ],
+   "file": "scene6/f2970_t099.00.jpg",
+   "message": "a pale face-sized region (5290 px) is cut by the right edge"
+  },
+  {
+   "frame": 2970,
+   "seconds": 99.0,
+   "scene": 6,
+   "shot": "6.4",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "left"
+   ],
+   "area": 73277,
+   "box": [
+    0,
+    1405,
+    353,
+    1729
+   ],
+   "file": "scene6/f2970_t099.00.jpg",
+   "message": "a pale face-sized region (73277 px) is cut by the left edge"
+  },
+  {
+   "frame": 2970,
+   "seconds": 99.0,
+   "scene": 6,
+   "shot": "6.4",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "right"
+   ],
+   "area": 4673,
+   "box": [
+    973,
+    1477,
+    1080,
+    1544
+   ],
+   "file": "scene6/f2970_t099.00.jpg",
+   "message": "a pale face-sized region (4673 px) is cut by the right edge"
+  },
+  {
+   "frame": 2985,
+   "seconds": 99.5,
+   "scene": 6,
+   "shot": "6.4",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "right"
+   ],
+   "area": 5306,
+   "box": [
+    704,
+    661,
+    1080,
+    898
+   ],
+   "file": "scene6/f2985_t099.50.jpg",
+   "message": "a pale face-sized region (5306 px) is cut by the right edge"
+  },
+  {
+   "frame": 2985,
+   "seconds": 99.5,
+   "scene": 6,
+   "shot": "6.4",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "left"
+   ],
+   "area": 73228,
+   "box": [
+    0,
+    1412,
+    346,
+    1737
+   ],
+   "file": "scene6/f2985_t099.50.jpg",
+   "message": "a pale face-sized region (73228 px) is cut by the left edge"
+  },
+  {
+   "frame": 2985,
+   "seconds": 99.5,
+   "scene": 6,
+   "shot": "6.4",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "right"
+   ],
+   "area": 4670,
+   "box": [
+    973,
+    1477,
+    1080,
+    1544
+   ],
+   "file": "scene6/f2985_t099.50.jpg",
+   "message": "a pale face-sized region (4670 px) is cut by the right edge"
+  },
+  {
+   "frame": 3000,
+   "seconds": 100.0,
+   "scene": 6,
+   "shot": "6.4",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "right"
+   ],
+   "area": 5298,
+   "box": [
+    704,
+    661,
+    1080,
+    898
+   ],
+   "file": "scene6/f3000_t100.00.jpg",
+   "message": "a pale face-sized region (5298 px) is cut by the right edge"
+  },
+  {
+   "frame": 3000,
+   "seconds": 100.0,
+   "scene": 6,
+   "shot": "6.4",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "left"
+   ],
+   "area": 81203,
+   "box": [
+    0,
+    1416,
+    344,
+    1743
+   ],
+   "file": "scene6/f3000_t100.00.jpg",
+   "message": "a pale face-sized region (81203 px) is cut by the left edge"
+  },
+  {
+   "frame": 3000,
+   "seconds": 100.0,
+   "scene": 6,
+   "shot": "6.4",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "right"
+   ],
+   "area": 4670,
+   "box": [
+    973,
+    1477,
+    1080,
+    1544
+   ],
+   "file": "scene6/f3000_t100.00.jpg",
+   "message": "a pale face-sized region (4670 px) is cut by the right edge"
+  },
+  {
+   "frame": 3015,
+   "seconds": 100.5,
+   "scene": 6,
+   "shot": "6.4",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "right"
+   ],
+   "area": 5298,
+   "box": [
+    704,
+    661,
+    1080,
+    898
+   ],
+   "file": "scene6/f3015_t100.50.jpg",
+   "message": "a pale face-sized region (5298 px) is cut by the right edge"
+  },
+  {
+   "frame": 3015,
+   "seconds": 100.5,
+   "scene": 6,
+   "shot": "6.4",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "left"
+   ],
+   "area": 81229,
+   "box": [
+    0,
+    1417,
+    343,
+    1744
+   ],
+   "file": "scene6/f3015_t100.50.jpg",
+   "message": "a pale face-sized region (81229 px) is cut by the left edge"
+  },
+  {
+   "frame": 3015,
+   "seconds": 100.5,
+   "scene": 6,
+   "shot": "6.4",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "right"
+   ],
+   "area": 4670,
+   "box": [
+    973,
+    1477,
+    1080,
+    1544
+   ],
+   "file": "scene6/f3015_t100.50.jpg",
+   "message": "a pale face-sized region (4670 px) is cut by the right edge"
+  },
+  {
+   "frame": 3030,
+   "seconds": 101.0,
+   "scene": 6,
+   "shot": "6.4",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "right"
+   ],
+   "area": 5298,
+   "box": [
+    704,
+    661,
+    1080,
+    898
+   ],
+   "file": "scene6/f3030_t101.00.jpg",
+   "message": "a pale face-sized region (5298 px) is cut by the right edge"
+  },
+  {
+   "frame": 3030,
+   "seconds": 101.0,
+   "scene": 6,
+   "shot": "6.4",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "left"
+   ],
+   "area": 81187,
+   "box": [
+    0,
+    1416,
+    343,
+    1742
+   ],
+   "file": "scene6/f3030_t101.00.jpg",
+   "message": "a pale face-sized region (81187 px) is cut by the left edge"
+  },
+  {
+   "frame": 3030,
+   "seconds": 101.0,
+   "scene": 6,
+   "shot": "6.4",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "right"
+   ],
+   "area": 4670,
+   "box": [
+    973,
+    1477,
+    1080,
+    1544
+   ],
+   "file": "scene6/f3030_t101.00.jpg",
+   "message": "a pale face-sized region (4670 px) is cut by the right edge"
+  },
+  {
+   "frame": 3120,
+   "seconds": 104.0,
+   "scene": 7,
+   "shot": "7.1",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "left"
+   ],
+   "area": 41829,
+   "box": [
+    0,
+    919,
+    244,
+    1151
+   ],
+   "file": "scene7/f3120_t104.00.jpg",
+   "message": "a pale face-sized region (41829 px) is cut by the left edge"
+  },
+  {
+   "frame": 3135,
+   "seconds": 104.5,
+   "scene": 7,
+   "shot": "7.1",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "left"
+   ],
+   "area": 42275,
+   "box": [
+    0,
+    918,
+    236,
+    1157
+   ],
+   "file": "scene7/f3135_t104.50.jpg",
+   "message": "a pale face-sized region (42275 px) is cut by the left edge"
+  },
+  {
+   "frame": 3150,
+   "seconds": 105.0,
+   "scene": 7,
+   "shot": "7.2",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "left"
+   ],
+   "area": 33893,
+   "box": [
+    0,
+    889,
+    176,
+    1158
+   ],
+   "file": "scene7/f3150_t105.00.jpg",
+   "message": "a pale face-sized region (33893 px) is cut by the left edge"
+  },
+  {
+   "frame": 3165,
+   "seconds": 105.5,
+   "scene": 7,
+   "shot": "7.2",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "left"
+   ],
+   "area": 33723,
+   "box": [
+    0,
+    889,
+    174,
+    1159
+   ],
+   "file": "scene7/f3165_t105.50.jpg",
+   "message": "a pale face-sized region (33723 px) is cut by the left edge"
+  },
+  {
+   "frame": 3180,
+   "seconds": 106.0,
+   "scene": 7,
+   "shot": "7.2",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "left"
+   ],
+   "area": 33463,
+   "box": [
+    0,
+    887,
+    171,
+    1158
+   ],
+   "file": "scene7/f3180_t106.00.jpg",
+   "message": "a pale face-sized region (33463 px) is cut by the left edge"
+  },
+  {
+   "frame": 3195,
+   "seconds": 106.5,
+   "scene": 7,
+   "shot": "7.2",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "left"
+   ],
+   "area": 33227,
+   "box": [
+    0,
+    885,
+    168,
+    1158
+   ],
+   "file": "scene7/f3195_t106.50.jpg",
+   "message": "a pale face-sized region (33227 px) is cut by the left edge"
+  },
+  {
+   "frame": 3210,
+   "seconds": 107.0,
+   "scene": 7,
+   "shot": "7.3",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "left"
+   ],
+   "area": 32957,
+   "box": [
+    0,
+    884,
+    164,
+    1158
+   ],
+   "file": "scene7/f3210_t107.00.jpg",
+   "message": "a pale face-sized region (32957 px) is cut by the left edge"
+  },
+  {
+   "frame": 3225,
+   "seconds": 107.5,
+   "scene": 7,
+   "shot": "7.3",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "left"
+   ],
+   "area": 32716,
+   "box": [
+    0,
+    884,
+    161,
+    1160
+   ],
+   "file": "scene7/f3225_t107.50.jpg",
+   "message": "a pale face-sized region (32716 px) is cut by the left edge"
+  },
+  {
+   "frame": 3240,
+   "seconds": 108.0,
+   "scene": 7,
+   "shot": "7.3",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "left"
+   ],
+   "area": 32499,
+   "box": [
+    0,
+    885,
+    159,
+    1162
+   ],
+   "file": "scene7/f3240_t108.00.jpg",
+   "message": "a pale face-sized region (32499 px) is cut by the left edge"
+  },
+  {
+   "frame": 3255,
+   "seconds": 108.5,
+   "scene": 7,
+   "shot": "7.4",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "left"
+   ],
+   "area": 32390,
+   "box": [
+    0,
+    885,
+    158,
+    1162
+   ],
+   "file": "scene7/f3255_t108.50.jpg",
+   "message": "a pale face-sized region (32390 px) is cut by the left edge"
+  },
+  {
+   "frame": 3270,
+   "seconds": 109.0,
+   "scene": 7,
+   "shot": "7.4",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "left"
+   ],
+   "area": 75374,
+   "box": [
+    0,
+    679,
+    186,
+    1224
+   ],
+   "file": "scene7/f3270_t109.00.jpg",
+   "message": "a pale face-sized region (75374 px) is cut by the left edge"
+  },
+  {
+   "frame": 3270,
+   "seconds": 109.0,
+   "scene": 7,
+   "shot": "7.4",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "right"
+   ],
+   "area": 108474,
+   "box": [
+    772,
+    743,
+    1080,
+    1301
+   ],
+   "file": "scene7/f3270_t109.00.jpg",
+   "message": "a pale face-sized region (108474 px) is cut by the right edge"
+  },
+  {
+   "frame": 3285,
+   "seconds": 109.5,
+   "scene": 7,
+   "shot": "7.4",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "left"
+   ],
+   "area": 74837,
+   "box": [
+    0,
+    673,
+    185,
+    1219
+   ],
+   "file": "scene7/f3285_t109.50.jpg",
+   "message": "a pale face-sized region (74837 px) is cut by the left edge"
+  },
+  {
+   "frame": 3285,
+   "seconds": 109.5,
+   "scene": 7,
+   "shot": "7.4",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "right"
+   ],
+   "area": 108446,
+   "box": [
+    773,
+    743,
+    1080,
+    1304
+   ],
+   "file": "scene7/f3285_t109.50.jpg",
+   "message": "a pale face-sized region (108446 px) is cut by the right edge"
+  },
+  {
+   "frame": 3300,
+   "seconds": 110.0,
+   "scene": 7,
+   "shot": "7.5",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "left"
+   ],
+   "area": 73934,
+   "box": [
+    0,
+    667,
+    182,
+    1215
+   ],
+   "file": "scene7/f3300_t110.00.jpg",
+   "message": "a pale face-sized region (73934 px) is cut by the left edge"
+  },
+  {
+   "frame": 3300,
+   "seconds": 110.0,
+   "scene": 7,
+   "shot": "7.5",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "right"
+   ],
+   "area": 108144,
+   "box": [
+    776,
+    739,
+    1080,
+    1303
+   ],
+   "file": "scene7/f3300_t110.00.jpg",
+   "message": "a pale face-sized region (108144 px) is cut by the right edge"
+  },
+  {
+   "frame": 3315,
+   "seconds": 110.5,
+   "scene": 7,
+   "shot": "7.5",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "left"
+   ],
+   "area": 72766,
+   "box": [
+    0,
+    664,
+    180,
+    1213
+   ],
+   "file": "scene7/f3315_t110.50.jpg",
+   "message": "a pale face-sized region (72766 px) is cut by the left edge"
+  },
+  {
+   "frame": 3315,
+   "seconds": 110.5,
+   "scene": 7,
+   "shot": "7.5",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "right"
+   ],
+   "area": 107639,
+   "box": [
+    780,
+    730,
+    1080,
+    1299
+   ],
+   "file": "scene7/f3315_t110.50.jpg",
+   "message": "a pale face-sized region (107639 px) is cut by the right edge"
+  },
+  {
+   "frame": 3330,
+   "seconds": 111.0,
+   "scene": 7,
+   "shot": "7.5",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "left"
+   ],
+   "area": 71408,
+   "box": [
+    0,
+    659,
+    176,
+    1211
+   ],
+   "file": "scene7/f3330_t111.00.jpg",
+   "message": "a pale face-sized region (71408 px) is cut by the left edge"
+  },
+  {
+   "frame": 3330,
+   "seconds": 111.0,
+   "scene": 7,
+   "shot": "7.5",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "right"
+   ],
+   "area": 107097,
+   "box": [
+    784,
+    717,
+    1080,
+    1285
+   ],
+   "file": "scene7/f3330_t111.00.jpg",
+   "message": "a pale face-sized region (107097 px) is cut by the right edge"
+  },
+  {
+   "frame": 3345,
+   "seconds": 111.5,
+   "scene": 7,
+   "shot": "7.5",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "left"
+   ],
+   "area": 69850,
+   "box": [
+    0,
+    650,
+    172,
+    1204
+   ],
+   "file": "scene7/f3345_t111.50.jpg",
+   "message": "a pale face-sized region (69850 px) is cut by the left edge"
+  },
+  {
+   "frame": 3345,
+   "seconds": 111.5,
+   "scene": 7,
+   "shot": "7.5",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "right"
+   ],
+   "area": 106527,
+   "box": [
+    788,
+    707,
+    1080,
+    1277
+   ],
+   "file": "scene7/f3345_t111.50.jpg",
+   "message": "a pale face-sized region (106527 px) is cut by the right edge"
+  },
+  {
+   "frame": 3360,
+   "seconds": 112.0,
+   "scene": 7,
+   "shot": "7.5",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "left"
+   ],
+   "area": 68256,
+   "box": [
+    0,
+    639,
+    169,
+    1194
+   ],
+   "file": "scene7/f3360_t112.00.jpg",
+   "message": "a pale face-sized region (68256 px) is cut by the left edge"
+  },
+  {
+   "frame": 3360,
+   "seconds": 112.0,
+   "scene": 7,
+   "shot": "7.5",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "right"
+   ],
+   "area": 106069,
+   "box": [
+    794,
+    701,
+    1080,
+    1267
+   ],
+   "file": "scene7/f3360_t112.00.jpg",
+   "message": "a pale face-sized region (106069 px) is cut by the right edge"
+  },
+  {
+   "frame": 3375,
+   "seconds": 112.5,
+   "scene": 7,
+   "shot": "7.5",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "left"
+   ],
+   "area": 66747,
+   "box": [
+    0,
+    628,
+    165,
+    1184
+   ],
+   "file": "scene7/f3375_t112.50.jpg",
+   "message": "a pale face-sized region (66747 px) is cut by the left edge"
+  },
+  {
+   "frame": 3375,
+   "seconds": 112.5,
+   "scene": 7,
+   "shot": "7.5",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "right"
+   ],
+   "area": 105621,
+   "box": [
+    796,
+    695,
+    1080,
+    1262
+   ],
+   "file": "scene7/f3375_t112.50.jpg",
+   "message": "a pale face-sized region (105621 px) is cut by the right edge"
+  },
+  {
+   "frame": 3390,
+   "seconds": 113.0,
+   "scene": 7,
+   "shot": "7.6",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "left"
+   ],
+   "area": 65376,
+   "box": [
+    0,
+    622,
+    162,
+    1179
+   ],
+   "file": "scene7/f3390_t113.00.jpg",
+   "message": "a pale face-sized region (65376 px) is cut by the left edge"
+  },
+  {
+   "frame": 3390,
+   "seconds": 113.0,
+   "scene": 7,
+   "shot": "7.6",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "right"
+   ],
+   "area": 105089,
+   "box": [
+    800,
+    686,
+    1080,
+    1254
+   ],
+   "file": "scene7/f3390_t113.00.jpg",
+   "message": "a pale face-sized region (105089 px) is cut by the right edge"
+  },
+  {
+   "frame": 3405,
+   "seconds": 113.5,
+   "scene": 7,
+   "shot": "7.6",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "left"
+   ],
+   "area": 64337,
+   "box": [
+    0,
+    620,
+    159,
+    1178
+   ],
+   "file": "scene7/f3405_t113.50.jpg",
+   "message": "a pale face-sized region (64337 px) is cut by the left edge"
+  },
+  {
+   "frame": 3405,
+   "seconds": 113.5,
+   "scene": 7,
+   "shot": "7.6",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "right"
+   ],
+   "area": 105098,
+   "box": [
+    804,
+    677,
+    1080,
+    1246
+   ],
+   "file": "scene7/f3405_t113.50.jpg",
+   "message": "a pale face-sized region (105098 px) is cut by the right edge"
+  },
+  {
+   "frame": 3420,
+   "seconds": 114.0,
+   "scene": 7,
+   "shot": "7.6",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "left"
+   ],
+   "area": 63747,
+   "box": [
+    0,
+    620,
+    158,
+    1179
+   ],
+   "file": "scene7/f3420_t114.00.jpg",
+   "message": "a pale face-sized region (63747 px) is cut by the left edge"
+  },
+  {
+   "frame": 3420,
+   "seconds": 114.0,
+   "scene": 7,
+   "shot": "7.6",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "right"
+   ],
+   "area": 104752,
+   "box": [
+    805,
+    671,
+    1080,
+    1238
+   ],
+   "file": "scene7/f3420_t114.00.jpg",
+   "message": "a pale face-sized region (104752 px) is cut by the right edge"
+  },
+  {
+   "frame": 3435,
+   "seconds": 114.5,
+   "scene": 8,
+   "shot": "7.6",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "left"
+   ],
+   "area": 120470,
+   "box": [
+    0,
+    6,
+    465,
+    401
+   ],
+   "file": "scene8/f3435_t114.50.jpg",
+   "message": "a pale face-sized region (120470 px) is cut by the left edge"
+  },
+  {
+   "frame": 3450,
+   "seconds": 115.0,
+   "scene": 8,
+   "shot": "8.1",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "left"
+   ],
+   "area": 109062,
+   "box": [
+    0,
+    6,
+    451,
+    381
+   ],
+   "file": "scene8/f3450_t115.00.jpg",
+   "message": "a pale face-sized region (109062 px) is cut by the left edge"
+  },
+  {
+   "frame": 3465,
+   "seconds": 115.5,
+   "scene": 8,
+   "shot": "8.1",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "left"
+   ],
+   "area": 85473,
+   "box": [
+    0,
+    6,
+    417,
+    332
+   ],
+   "file": "scene8/f3465_t115.50.jpg",
+   "message": "a pale face-sized region (85473 px) is cut by the left edge"
+  },
+  {
+   "frame": 3480,
+   "seconds": 116.0,
+   "scene": 8,
+   "shot": "8.1",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "left"
+   ],
+   "area": 57275,
+   "box": [
+    0,
+    6,
+    364,
+    269
+   ],
+   "file": "scene8/f3480_t116.00.jpg",
+   "message": "a pale face-sized region (57275 px) is cut by the left edge"
+  },
+  {
+   "frame": 3495,
+   "seconds": 116.5,
+   "scene": 8,
+   "shot": "8.1",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "left"
+   ],
+   "area": 34396,
+   "box": [
+    0,
+    6,
+    298,
+    207
+   ],
+   "file": "scene8/f3495_t116.50.jpg",
+   "message": "a pale face-sized region (34396 px) is cut by the left edge"
+  },
+  {
+   "frame": 3510,
+   "seconds": 117.0,
+   "scene": 8,
+   "shot": "8.1",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "left"
+   ],
+   "area": 21066,
+   "box": [
+    0,
+    6,
+    243,
+    160
+   ],
+   "file": "scene8/f3510_t117.00.jpg",
+   "message": "a pale face-sized region (21066 px) is cut by the left edge"
+  },
+  {
+   "frame": 3525,
+   "seconds": 117.5,
+   "scene": 8,
+   "shot": "8.1",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "left"
+   ],
+   "area": 18513,
+   "box": [
+    0,
+    6,
+    227,
+    152
+   ],
+   "file": "scene8/f3525_t117.50.jpg",
+   "message": "a pale face-sized region (18513 px) is cut by the left edge"
+  },
+  {
+   "frame": 3540,
+   "seconds": 118.0,
+   "scene": 8,
+   "shot": "8.1",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "left"
+   ],
+   "area": 336622,
+   "box": [
+    0,
+    193,
+    489,
+    1121
+   ],
+   "file": "scene8/f3540_t118.00.jpg",
+   "message": "a pale face-sized region (336622 px) is cut by the left edge"
+  },
+  {
+   "frame": 3555,
+   "seconds": 118.5,
+   "scene": 8,
+   "shot": "8.2",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "left"
+   ],
+   "area": 342907,
+   "box": [
+    0,
+    176,
+    491,
+    1115
+   ],
+   "file": "scene8/f3555_t118.50.jpg",
+   "message": "a pale face-sized region (342907 px) is cut by the left edge"
+  },
+  {
+   "frame": 3570,
+   "seconds": 119.0,
+   "scene": 8,
+   "shot": "8.2",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "left"
+   ],
+   "area": 352679,
+   "box": [
+    0,
+    149,
+    495,
+    1105
+   ],
+   "file": "scene8/f3570_t119.00.jpg",
+   "message": "a pale face-sized region (352679 px) is cut by the left edge"
+  },
+  {
+   "frame": 3585,
+   "seconds": 119.5,
+   "scene": 8,
+   "shot": "8.2",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "left"
+   ],
+   "area": 363754,
+   "box": [
+    0,
+    124,
+    499,
+    1097
+   ],
+   "file": "scene8/f3585_t119.50.jpg",
+   "message": "a pale face-sized region (363754 px) is cut by the left edge"
+  },
+  {
+   "frame": 3600,
+   "seconds": 120.0,
+   "scene": 8,
+   "shot": "8.2",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "left"
+   ],
+   "area": 373518,
+   "box": [
+    0,
+    108,
+    503,
+    1099
+   ],
+   "file": "scene8/f3600_t120.00.jpg",
+   "message": "a pale face-sized region (373518 px) is cut by the left edge"
+  },
+  {
+   "frame": 3615,
+   "seconds": 120.5,
+   "scene": 8,
+   "shot": "8.2",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "left"
+   ],
+   "area": 379129,
+   "box": [
+    0,
+    105,
+    506,
+    1103
+   ],
+   "file": "scene8/f3615_t120.50.jpg",
+   "message": "a pale face-sized region (379129 px) is cut by the left edge"
+  },
+  {
+   "frame": 3735,
+   "seconds": 124.5,
+   "scene": 8,
+   "shot": "8.3",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "left"
+   ],
+   "area": 34513,
+   "box": [
+    0,
+    1184,
+    104,
+    1592
+   ],
+   "file": "scene8/f3735_t124.50.jpg",
+   "message": "a pale face-sized region (34513 px) is cut by the left edge"
+  },
+  {
+   "frame": 3750,
+   "seconds": 125.0,
+   "scene": 8,
+   "shot": "8.3",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "left"
+   ],
+   "area": 33119,
+   "box": [
+    0,
+    1168,
+    100,
+    1597
+   ],
+   "file": "scene8/f3750_t125.00.jpg",
+   "message": "a pale face-sized region (33119 px) is cut by the left edge"
+  },
+  {
+   "frame": 3765,
+   "seconds": 125.5,
+   "scene": 8,
+   "shot": "8.4",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "left"
+   ],
+   "area": 30079,
+   "box": [
+    0,
+    1152,
+    91,
+    1609
+   ],
+   "file": "scene8/f3765_t125.50.jpg",
+   "message": "a pale face-sized region (30079 px) is cut by the left edge"
+  },
+  {
+   "frame": 3780,
+   "seconds": 126.0,
+   "scene": 8,
+   "shot": "8.4",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "left"
+   ],
+   "area": 25882,
+   "box": [
+    0,
+    1184,
+    78,
+    1623
+   ],
+   "file": "scene8/f3780_t126.00.jpg",
+   "message": "a pale face-sized region (25882 px) is cut by the left edge"
+  },
+  {
+   "frame": 3795,
+   "seconds": 126.5,
+   "scene": 8,
+   "shot": "8.4",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "left"
+   ],
+   "area": 20867,
+   "box": [
+    0,
+    1184,
+    64,
+    1640
+   ],
+   "file": "scene8/f3795_t126.50.jpg",
+   "message": "a pale face-sized region (20867 px) is cut by the left edge"
+  },
+  {
+   "frame": 3810,
+   "seconds": 127.0,
+   "scene": 8,
+   "shot": "8.4",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "left"
+   ],
+   "area": 15721,
+   "box": [
+    0,
+    1199,
+    50,
+    1656
+   ],
+   "file": "scene8/f3810_t127.00.jpg",
+   "message": "a pale face-sized region (15721 px) is cut by the left edge"
+  },
+  {
+   "frame": 3825,
+   "seconds": 127.5,
+   "scene": 8,
+   "shot": "8.4",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "left"
+   ],
+   "area": 11169,
+   "box": [
+    0,
+    1199,
+    40,
+    1668
+   ],
+   "file": "scene8/f3825_t127.50.jpg",
+   "message": "a pale face-sized region (11169 px) is cut by the left edge"
+  },
+  {
+   "frame": 3840,
+   "seconds": 128.0,
+   "scene": 8,
+   "shot": "8.4",
+   "check": "camera.face_at_edge",
+   "sides": [
+    "left"
+   ],
+   "area": 8112,
+   "box": [
+    0,
+    1236,
+    31,
+    1675
+   ],
+   "file": "scene8/f3840_t128.00.jpg",
+   "message": "a pale face-sized region (8112 px) is cut by the left edge"
+  }
+ ]
+}
