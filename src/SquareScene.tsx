@@ -79,12 +79,12 @@ const KEYS_RAW: Key[] = [
   // the lens stands to Kael's left, not beside him: at x -0.55 he was a metre and a half to the right of it and his
   // coat filled a third of the frame out of focus. Aiming lower puts the lantern above the caption band instead of
   // under it, so the caption is not written across the blown highlight.
-  // The lantern stands 0.7 m from the fire student's card and 1.5 m from Kael's, so the square is dense right here:
-  // shot from the wall side or from close in, the lens ended up inside one of the two and the frame was a coat. This is
-  // the angle that holds: to the left of both, looking down over the lamp to the square's floor, the students' legs and
-  // their shadows. The caption sits below the glow, not across it.
-  { t: vo(19), cut: true, p: [-1.10, 1.45, -1.90], l: [0.30, 0.40, -3.40], f: 44, ap: 11, fd: 2.6 },
-  { t: vo(20) - 0.05, p: [-1.02, 1.44, -2.02], l: [0.30, 0.38, -3.40], f: 44, ap: 11, fd: 2.5 },
+  // The lantern stands 0.7 m from the fire student's card, so every lens near the lamp was inside a character and the
+  // frame was a coat or a capsule. The shot's idea changes rather than its angle: it is now the two students and the
+  // lamp they are showing off - solved from her card and the lamp's box together, from the far left of the square,
+  // with Kael out of frame. Lines 18-19 are about the two of them, not about the lantern on its own.
+  { t: vo(19), cut: true, p: [-4.48, 1.39, -0.10], l: [-0.03, 0.57, -3.59], f: 40, ap: 11, fd: 5.7 },
+  { t: vo(20) - 0.05, p: [-4.35, 1.38, -0.28], l: [-0.03, 0.56, -3.59], f: 40, ap: 11, fd: 5.6 },
   // line 20: he steps up to the notice, over his shoulder to the board and the clerk
   { t: vo(20), cut: true, p: [1.75, 2.55, 1.90], l: [0.20, 1.15, -4.60], f: 46, ap: 11, fd: 5.5 },
   { t: vo(21) - 0.05, p: [1.68, 2.52, 1.75], l: [0.20, 1.12, -4.60], f: 46, ap: 11, fd: 5.3 },
