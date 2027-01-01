@@ -1,0 +1,4321 @@
+{
+ "check": "head_in_frame",
+ "frames": 814,
+ "pass_": false,
+ "failures": [
+  {
+   "shot": "1.1",
+   "frame": 1,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.1",
+   "frame": 2,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.1",
+   "frame": 3,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.1",
+   "frame": 4,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.1",
+   "frame": 5,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.1",
+   "frame": 6,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.1",
+   "frame": 7,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.1",
+   "frame": 8,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.1",
+   "frame": 9,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.1",
+   "frame": 10,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.1",
+   "frame": 11,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.1",
+   "frame": 12,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.1",
+   "frame": 13,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.1",
+   "frame": 14,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.1",
+   "frame": 15,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.1",
+   "frame": 16,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.1",
+   "frame": 17,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.1",
+   "frame": 18,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.1",
+   "frame": 19,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.1",
+   "frame": 20,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.1",
+   "frame": 21,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.1",
+   "frame": 22,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.1",
+   "frame": 23,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.1",
+   "frame": 24,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.1",
+   "frame": 25,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.1",
+   "frame": 26,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.1",
+   "frame": 27,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.1",
+   "frame": 28,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.1",
+   "frame": 29,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.1",
+   "frame": 30,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.1",
+   "frame": 31,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.1",
+   "frame": 32,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.1",
+   "frame": 33,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.1",
+   "frame": 34,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.1",
+   "frame": 35,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.1",
+   "frame": 36,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.1",
+   "frame": 37,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.1",
+   "frame": 38,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.1",
+   "frame": 39,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.1",
+   "frame": 40,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.1",
+   "frame": 41,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.1",
+   "frame": 42,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.1",
+   "frame": 43,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.1",
+   "frame": 44,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.1",
+   "frame": 45,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.1",
+   "frame": 46,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.1",
+   "frame": 47,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.1",
+   "frame": 48,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.1",
+   "frame": 49,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.1",
+   "frame": 50,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.1",
+   "frame": 51,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.1",
+   "frame": 52,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.1",
+   "frame": 53,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.1",
+   "frame": 54,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.2",
+   "frame": 55,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.2",
+   "frame": 56,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.2",
+   "frame": 57,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.2",
+   "frame": 58,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.2",
+   "frame": 59,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.2",
+   "frame": 60,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.2",
+   "frame": 61,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.2",
+   "frame": 62,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.2",
+   "frame": 63,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.2",
+   "frame": 64,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.2",
+   "frame": 65,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.2",
+   "frame": 66,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.2",
+   "frame": 67,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.2",
+   "frame": 68,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.2",
+   "frame": 69,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.2",
+   "frame": 70,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.2",
+   "frame": 71,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.2",
+   "frame": 72,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.2",
+   "frame": 73,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.2",
+   "frame": 74,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.2",
+   "frame": 75,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.2",
+   "frame": 76,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.2",
+   "frame": 77,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.2",
+   "frame": 78,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.2",
+   "frame": 79,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.2",
+   "frame": 80,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.2",
+   "frame": 81,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.2",
+   "frame": 82,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.2",
+   "frame": 83,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.2",
+   "frame": 84,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.2",
+   "frame": 85,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.2",
+   "frame": 86,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.2",
+   "frame": 87,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.2",
+   "frame": 88,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.2",
+   "frame": 89,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.2",
+   "frame": 90,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.2",
+   "frame": 91,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.2",
+   "frame": 92,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.2",
+   "frame": 93,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.2",
+   "frame": 94,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.2",
+   "frame": 95,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.2",
+   "frame": 96,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.2",
+   "frame": 97,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.2",
+   "frame": 98,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.2",
+   "frame": 99,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.2",
+   "frame": 100,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.2",
+   "frame": 101,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.2",
+   "frame": 102,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.2",
+   "frame": 103,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.2",
+   "frame": 104,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.2",
+   "frame": 105,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.2",
+   "frame": 106,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.2",
+   "frame": 107,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.2",
+   "frame": 108,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.2",
+   "frame": 109,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.2",
+   "frame": 110,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.3",
+   "frame": 175,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.3",
+   "frame": 176,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.3",
+   "frame": 177,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.3",
+   "frame": 178,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.3",
+   "frame": 179,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.3",
+   "frame": 180,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.3",
+   "frame": 181,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.3",
+   "frame": 182,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.3",
+   "frame": 183,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.3",
+   "frame": 184,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.3",
+   "frame": 185,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.3",
+   "frame": 186,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.3",
+   "frame": 187,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.3",
+   "frame": 188,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.3",
+   "frame": 189,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.3",
+   "frame": 190,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.3",
+   "frame": 191,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.3",
+   "frame": 192,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.3",
+   "frame": 193,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.3",
+   "frame": 194,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.3",
+   "frame": 195,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.3",
+   "frame": 196,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.3",
+   "frame": 197,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.3",
+   "frame": 198,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.3",
+   "frame": 199,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.3",
+   "frame": 200,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.3",
+   "frame": 201,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.3",
+   "frame": 202,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.3",
+   "frame": 203,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.3",
+   "frame": 204,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.3",
+   "frame": 205,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.3",
+   "frame": 206,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.3",
+   "frame": 207,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.3",
+   "frame": 208,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.3",
+   "frame": 209,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.3",
+   "frame": 210,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.3",
+   "frame": 211,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.3",
+   "frame": 212,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.3",
+   "frame": 213,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.3",
+   "frame": 214,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.3",
+   "frame": 215,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.3",
+   "frame": 216,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.3",
+   "frame": 217,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.3",
+   "frame": 218,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.3",
+   "frame": 219,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.3",
+   "frame": 220,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.3",
+   "frame": 221,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.3",
+   "frame": 222,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.3",
+   "frame": 223,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.3",
+   "frame": 224,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.3",
+   "frame": 225,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.3",
+   "frame": 226,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.3",
+   "frame": 227,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.3",
+   "frame": 228,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.3",
+   "frame": 229,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.3",
+   "frame": 230,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.4",
+   "frame": 231,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.4",
+   "frame": 232,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.4",
+   "frame": 233,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.4",
+   "frame": 234,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.4",
+   "frame": 235,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.4",
+   "frame": 236,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.4",
+   "frame": 237,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.4",
+   "frame": 238,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.4",
+   "frame": 239,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.4",
+   "frame": 240,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.4",
+   "frame": 241,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.4",
+   "frame": 242,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.4",
+   "frame": 243,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.4",
+   "frame": 244,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.4",
+   "frame": 245,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.4",
+   "frame": 246,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.4",
+   "frame": 247,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.4",
+   "frame": 248,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.4",
+   "frame": 249,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.4",
+   "frame": 250,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.4",
+   "frame": 251,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.4",
+   "frame": 252,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.4",
+   "frame": 253,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.4",
+   "frame": 254,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.4",
+   "frame": 255,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.4",
+   "frame": 256,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.4",
+   "frame": 257,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.4",
+   "frame": 258,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.4",
+   "frame": 259,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.4",
+   "frame": 260,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.4",
+   "frame": 261,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.4",
+   "frame": 262,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.4",
+   "frame": 263,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.4",
+   "frame": 264,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.4",
+   "frame": 265,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.4",
+   "frame": 266,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.4",
+   "frame": 267,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.4",
+   "frame": 268,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.4",
+   "frame": 269,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.4",
+   "frame": 270,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.4",
+   "frame": 271,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.4",
+   "frame": 272,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.4",
+   "frame": 273,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.4",
+   "frame": 274,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.4",
+   "frame": 275,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.4",
+   "frame": 276,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.4",
+   "frame": 277,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.4",
+   "frame": 278,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.4",
+   "frame": 279,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.4",
+   "frame": 280,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.4",
+   "frame": 281,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.4",
+   "frame": 282,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.4",
+   "frame": 283,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.4",
+   "frame": 284,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.4",
+   "frame": 285,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.4",
+   "frame": 286,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.4",
+   "frame": 287,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.4",
+   "frame": 288,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.4",
+   "frame": 289,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.4",
+   "frame": 290,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.4",
+   "frame": 291,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.4",
+   "frame": 292,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.4",
+   "frame": 293,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.4",
+   "frame": 294,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.4",
+   "frame": 295,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.4",
+   "frame": 296,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.4",
+   "frame": 297,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.4",
+   "frame": 298,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.4",
+   "frame": 299,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.4",
+   "frame": 300,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.4",
+   "frame": 301,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.4",
+   "frame": 302,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.4",
+   "frame": 303,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.4",
+   "frame": 304,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.4",
+   "frame": 305,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.4",
+   "frame": 306,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.4",
+   "frame": 307,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.4",
+   "frame": 308,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.4",
+   "frame": 309,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.4",
+   "frame": 310,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.4",
+   "frame": 311,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.5",
+   "frame": 312,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.5",
+   "frame": 313,
+   "check": "camera.head_in_frame",
+   "message": "top of head 0.1% from the top edge, needs 2%",
+   "head_pct": 3.9
+  },
+  {
+   "shot": "1.5",
+   "frame": 313,
+   "check": "camera.head_size",
+   "message": "head is 3.9% of frame height, outside 8-60%",
+   "head_pct": 3.9
+  },
+  {
+   "shot": "1.5",
+   "frame": 314,
+   "check": "camera.head_in_frame",
+   "message": "top of head 0.1% from the top edge, needs 2%",
+   "head_pct": 3.9
+  },
+  {
+   "shot": "1.5",
+   "frame": 314,
+   "check": "camera.head_size",
+   "message": "head is 3.9% of frame height, outside 8-60%",
+   "head_pct": 3.9
+  },
+  {
+   "shot": "1.5",
+   "frame": 315,
+   "check": "camera.head_in_frame",
+   "message": "top of head 0.1% from the top edge, needs 2%",
+   "head_pct": 3.9
+  },
+  {
+   "shot": "1.5",
+   "frame": 315,
+   "check": "camera.head_size",
+   "message": "head is 3.9% of frame height, outside 8-60%",
+   "head_pct": 3.9
+  },
+  {
+   "shot": "1.5",
+   "frame": 316,
+   "check": "camera.head_in_frame",
+   "message": "top of head 0.1% from the top edge, needs 2%",
+   "head_pct": 3.9
+  },
+  {
+   "shot": "1.5",
+   "frame": 316,
+   "check": "camera.head_size",
+   "message": "head is 3.9% of frame height, outside 8-60%",
+   "head_pct": 3.9
+  },
+  {
+   "shot": "1.5",
+   "frame": 317,
+   "check": "camera.head_in_frame",
+   "message": "top of head 0.1% from the top edge, needs 2%",
+   "head_pct": 3.9
+  },
+  {
+   "shot": "1.5",
+   "frame": 317,
+   "check": "camera.head_size",
+   "message": "head is 3.9% of frame height, outside 8-60%",
+   "head_pct": 3.9
+  },
+  {
+   "shot": "1.5",
+   "frame": 318,
+   "check": "camera.head_in_frame",
+   "message": "top of head 0.1% from the top edge, needs 2%",
+   "head_pct": 3.9
+  },
+  {
+   "shot": "1.5",
+   "frame": 318,
+   "check": "camera.head_size",
+   "message": "head is 3.9% of frame height, outside 8-60%",
+   "head_pct": 3.9
+  },
+  {
+   "shot": "1.5",
+   "frame": 319,
+   "check": "camera.head_in_frame",
+   "message": "top of head 0.1% from the top edge, needs 2%",
+   "head_pct": 3.8
+  },
+  {
+   "shot": "1.5",
+   "frame": 319,
+   "check": "camera.head_size",
+   "message": "head is 3.8% of frame height, outside 8-60%",
+   "head_pct": 3.8
+  },
+  {
+   "shot": "1.5",
+   "frame": 320,
+   "check": "camera.head_in_frame",
+   "message": "top of head 0.1% from the top edge, needs 2%",
+   "head_pct": 3.8
+  },
+  {
+   "shot": "1.5",
+   "frame": 320,
+   "check": "camera.head_size",
+   "message": "head is 3.8% of frame height, outside 8-60%",
+   "head_pct": 3.8
+  },
+  {
+   "shot": "1.5",
+   "frame": 321,
+   "check": "camera.head_in_frame",
+   "message": "top of head 0.1% from the top edge, needs 2%",
+   "head_pct": 3.7
+  },
+  {
+   "shot": "1.5",
+   "frame": 321,
+   "check": "camera.head_size",
+   "message": "head is 3.7% of frame height, outside 8-60%",
+   "head_pct": 3.7
+  },
+  {
+   "shot": "1.5",
+   "frame": 322,
+   "check": "camera.head_in_frame",
+   "message": "top of head 0.1% from the top edge, needs 2%",
+   "head_pct": 3.7
+  },
+  {
+   "shot": "1.5",
+   "frame": 322,
+   "check": "camera.head_size",
+   "message": "head is 3.7% of frame height, outside 8-60%",
+   "head_pct": 3.7
+  },
+  {
+   "shot": "1.5",
+   "frame": 323,
+   "check": "camera.head_in_frame",
+   "message": "top of head 0.1% from the top edge, needs 2%",
+   "head_pct": 3.6
+  },
+  {
+   "shot": "1.5",
+   "frame": 323,
+   "check": "camera.head_size",
+   "message": "head is 3.6% of frame height, outside 8-60%",
+   "head_pct": 3.6
+  },
+  {
+   "shot": "1.5",
+   "frame": 324,
+   "check": "camera.head_in_frame",
+   "message": "top of head 0.1% from the top edge, needs 2%",
+   "head_pct": 3.5
+  },
+  {
+   "shot": "1.5",
+   "frame": 324,
+   "check": "camera.head_size",
+   "message": "head is 3.5% of frame height, outside 8-60%",
+   "head_pct": 3.5
+  },
+  {
+   "shot": "1.5",
+   "frame": 325,
+   "check": "camera.head_in_frame",
+   "message": "top of head 0.1% from the top edge, needs 2%",
+   "head_pct": 3.5
+  },
+  {
+   "shot": "1.5",
+   "frame": 325,
+   "check": "camera.head_size",
+   "message": "head is 3.5% of frame height, outside 8-60%",
+   "head_pct": 3.5
+  },
+  {
+   "shot": "1.5",
+   "frame": 326,
+   "check": "camera.head_in_frame",
+   "message": "top of head 0.1% from the top edge, needs 2%",
+   "head_pct": 3.4
+  },
+  {
+   "shot": "1.5",
+   "frame": 326,
+   "check": "camera.head_size",
+   "message": "head is 3.4% of frame height, outside 8-60%",
+   "head_pct": 3.4
+  },
+  {
+   "shot": "1.5",
+   "frame": 327,
+   "check": "camera.head_in_frame",
+   "message": "top of head 0.1% from the top edge, needs 2%",
+   "head_pct": 3.4
+  },
+  {
+   "shot": "1.5",
+   "frame": 327,
+   "check": "camera.head_size",
+   "message": "head is 3.4% of frame height, outside 8-60%",
+   "head_pct": 3.4
+  },
+  {
+   "shot": "1.5",
+   "frame": 328,
+   "check": "camera.head_in_frame",
+   "message": "top of head 0.1% from the top edge, needs 2%",
+   "head_pct": 3.3
+  },
+  {
+   "shot": "1.5",
+   "frame": 328,
+   "check": "camera.head_size",
+   "message": "head is 3.3% of frame height, outside 8-60%",
+   "head_pct": 3.3
+  },
+  {
+   "shot": "1.5",
+   "frame": 329,
+   "check": "camera.head_in_frame",
+   "message": "top of head 0.1% from the top edge, needs 2%",
+   "head_pct": 3.2
+  },
+  {
+   "shot": "1.5",
+   "frame": 329,
+   "check": "camera.head_size",
+   "message": "head is 3.2% of frame height, outside 8-60%",
+   "head_pct": 3.2
+  },
+  {
+   "shot": "1.5",
+   "frame": 330,
+   "check": "camera.head_in_frame",
+   "message": "top of head 0.1% from the top edge, needs 2%",
+   "head_pct": 3.1
+  },
+  {
+   "shot": "1.5",
+   "frame": 330,
+   "check": "camera.head_size",
+   "message": "head is 3.1% of frame height, outside 8-60%",
+   "head_pct": 3.1
+  },
+  {
+   "shot": "1.5",
+   "frame": 331,
+   "check": "camera.head_in_frame",
+   "message": "top of head 0.1% from the top edge, needs 2%",
+   "head_pct": 3.0
+  },
+  {
+   "shot": "1.5",
+   "frame": 331,
+   "check": "camera.head_size",
+   "message": "head is 3.0% of frame height, outside 8-60%",
+   "head_pct": 3.0
+  },
+  {
+   "shot": "1.5",
+   "frame": 332,
+   "check": "camera.head_in_frame",
+   "message": "top of head 0.1% from the top edge, needs 2%",
+   "head_pct": 2.9
+  },
+  {
+   "shot": "1.5",
+   "frame": 332,
+   "check": "camera.head_size",
+   "message": "head is 2.9% of frame height, outside 8-60%",
+   "head_pct": 2.9
+  },
+  {
+   "shot": "1.5",
+   "frame": 333,
+   "check": "camera.head_in_frame",
+   "message": "top of head 0.1% from the top edge, needs 2%",
+   "head_pct": 2.8
+  },
+  {
+   "shot": "1.5",
+   "frame": 333,
+   "check": "camera.head_size",
+   "message": "head is 2.8% of frame height, outside 8-60%",
+   "head_pct": 2.8
+  },
+  {
+   "shot": "1.5",
+   "frame": 334,
+   "check": "camera.head_in_frame",
+   "message": "top of head 0.1% from the top edge, needs 2%",
+   "head_pct": 2.8
+  },
+  {
+   "shot": "1.5",
+   "frame": 334,
+   "check": "camera.head_size",
+   "message": "head is 2.8% of frame height, outside 8-60%",
+   "head_pct": 2.8
+  },
+  {
+   "shot": "1.5",
+   "frame": 335,
+   "check": "camera.head_in_frame",
+   "message": "top of head 0.1% from the top edge, needs 2%",
+   "head_pct": 2.7
+  },
+  {
+   "shot": "1.5",
+   "frame": 335,
+   "check": "camera.head_size",
+   "message": "head is 2.7% of frame height, outside 8-60%",
+   "head_pct": 2.7
+  },
+  {
+   "shot": "1.5",
+   "frame": 336,
+   "check": "camera.head_in_frame",
+   "message": "top of head 0.1% from the top edge, needs 2%",
+   "head_pct": 2.5
+  },
+  {
+   "shot": "1.5",
+   "frame": 336,
+   "check": "camera.head_size",
+   "message": "head is 2.5% of frame height, outside 8-60%",
+   "head_pct": 2.5
+  },
+  {
+   "shot": "1.5",
+   "frame": 337,
+   "check": "camera.head_in_frame",
+   "message": "top of head 0.1% from the top edge, needs 2%",
+   "head_pct": 2.4
+  },
+  {
+   "shot": "1.5",
+   "frame": 337,
+   "check": "camera.head_size",
+   "message": "head is 2.4% of frame height, outside 8-60%",
+   "head_pct": 2.4
+  },
+  {
+   "shot": "1.5",
+   "frame": 338,
+   "check": "camera.head_in_frame",
+   "message": "top of head 0.1% from the top edge, needs 2%",
+   "head_pct": 2.3
+  },
+  {
+   "shot": "1.5",
+   "frame": 338,
+   "check": "camera.head_size",
+   "message": "head is 2.3% of frame height, outside 8-60%",
+   "head_pct": 2.3
+  },
+  {
+   "shot": "1.5",
+   "frame": 339,
+   "check": "camera.head_in_frame",
+   "message": "top of head 0.1% from the top edge, needs 2%",
+   "head_pct": 2.2
+  },
+  {
+   "shot": "1.5",
+   "frame": 339,
+   "check": "camera.head_size",
+   "message": "head is 2.2% of frame height, outside 8-60%",
+   "head_pct": 2.2
+  },
+  {
+   "shot": "1.5",
+   "frame": 340,
+   "check": "camera.head_in_frame",
+   "message": "top of head 0.1% from the top edge, needs 2%",
+   "head_pct": 2.0
+  },
+  {
+   "shot": "1.5",
+   "frame": 340,
+   "check": "camera.head_size",
+   "message": "head is 2.0% of frame height, outside 8-60%",
+   "head_pct": 2.0
+  },
+  {
+   "shot": "1.5",
+   "frame": 341,
+   "check": "camera.head_in_frame",
+   "message": "top of head 0.1% from the top edge, needs 2%",
+   "head_pct": 1.9
+  },
+  {
+   "shot": "1.5",
+   "frame": 341,
+   "check": "camera.head_size",
+   "message": "head is 1.9% of frame height, outside 8-60%",
+   "head_pct": 1.9
+  },
+  {
+   "shot": "1.5",
+   "frame": 342,
+   "check": "camera.head_in_frame",
+   "message": "top of head 0.1% from the top edge, needs 2%",
+   "head_pct": 1.8
+  },
+  {
+   "shot": "1.5",
+   "frame": 342,
+   "check": "camera.head_size",
+   "message": "head is 1.8% of frame height, outside 8-60%",
+   "head_pct": 1.8
+  },
+  {
+   "shot": "1.5",
+   "frame": 343,
+   "check": "camera.head_in_frame",
+   "message": "top of head 0.1% from the top edge, needs 2%",
+   "head_pct": 1.7
+  },
+  {
+   "shot": "1.5",
+   "frame": 343,
+   "check": "camera.head_size",
+   "message": "head is 1.7% of frame height, outside 8-60%",
+   "head_pct": 1.7
+  },
+  {
+   "shot": "1.5",
+   "frame": 344,
+   "check": "camera.head_in_frame",
+   "message": "top of head 0.1% from the top edge, needs 2%",
+   "head_pct": 1.6
+  },
+  {
+   "shot": "1.5",
+   "frame": 344,
+   "check": "camera.head_size",
+   "message": "head is 1.6% of frame height, outside 8-60%",
+   "head_pct": 1.6
+  },
+  {
+   "shot": "1.5",
+   "frame": 345,
+   "check": "camera.head_in_frame",
+   "message": "top of head 0.1% from the top edge, needs 2%",
+   "head_pct": 0.8
+  },
+  {
+   "shot": "1.5",
+   "frame": 345,
+   "check": "camera.head_size",
+   "message": "head is 0.8% of frame height, outside 8-60%",
+   "head_pct": 0.8
+  },
+  {
+   "shot": "1.5",
+   "frame": 346,
+   "check": "camera.head_in_frame",
+   "message": "top of head 0.1% from the top edge, needs 2%",
+   "head_pct": 1.3
+  },
+  {
+   "shot": "1.5",
+   "frame": 346,
+   "check": "camera.head_size",
+   "message": "head is 1.3% of frame height, outside 8-60%",
+   "head_pct": 1.3
+  },
+  {
+   "shot": "1.5",
+   "frame": 347,
+   "check": "camera.head_in_frame",
+   "message": "top of head 0.1% from the top edge, needs 2%",
+   "head_pct": 0.6
+  },
+  {
+   "shot": "1.5",
+   "frame": 347,
+   "check": "camera.head_size",
+   "message": "head is 0.6% of frame height, outside 8-60%",
+   "head_pct": 0.6
+  },
+  {
+   "shot": "1.6",
+   "frame": 422,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.6",
+   "frame": 423,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.6",
+   "frame": 424,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.6",
+   "frame": 425,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.6",
+   "frame": 426,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.6",
+   "frame": 427,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.6",
+   "frame": 428,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.6",
+   "frame": 429,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.6",
+   "frame": 430,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.6",
+   "frame": 431,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.6",
+   "frame": 432,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.6",
+   "frame": 433,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.6",
+   "frame": 434,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.6",
+   "frame": 435,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.6",
+   "frame": 436,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.6",
+   "frame": 437,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.6",
+   "frame": 438,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.6",
+   "frame": 439,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.6",
+   "frame": 440,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.6",
+   "frame": 441,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.6",
+   "frame": 442,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.6",
+   "frame": 443,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.6",
+   "frame": 444,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.6",
+   "frame": 445,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.6",
+   "frame": 446,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.6",
+   "frame": 447,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.6",
+   "frame": 448,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.6",
+   "frame": 449,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.6",
+   "frame": 450,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.6",
+   "frame": 451,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.6",
+   "frame": 452,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.6",
+   "frame": 453,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.6",
+   "frame": 454,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.6",
+   "frame": 455,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.6",
+   "frame": 456,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.7",
+   "frame": 457,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.7",
+   "frame": 458,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.7",
+   "frame": 459,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.7",
+   "frame": 460,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.7",
+   "frame": 461,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.7",
+   "frame": 462,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.7",
+   "frame": 463,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.7",
+   "frame": 464,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.7",
+   "frame": 465,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.7",
+   "frame": 466,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.7",
+   "frame": 467,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.7",
+   "frame": 468,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.7",
+   "frame": 469,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.7",
+   "frame": 470,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.7",
+   "frame": 471,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.7",
+   "frame": 472,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.7",
+   "frame": 473,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.7",
+   "frame": 474,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.7",
+   "frame": 475,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.7",
+   "frame": 476,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.7",
+   "frame": 477,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.7",
+   "frame": 478,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.7",
+   "frame": 479,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.7",
+   "frame": 480,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.7",
+   "frame": 481,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.7",
+   "frame": 482,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.7",
+   "frame": 483,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.7",
+   "frame": 484,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.7",
+   "frame": 485,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.7",
+   "frame": 486,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.7",
+   "frame": 487,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.7",
+   "frame": 488,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.7",
+   "frame": 489,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.7",
+   "frame": 490,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.7",
+   "frame": 491,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.7",
+   "frame": 492,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.7",
+   "frame": 501,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.7",
+   "frame": 502,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.7",
+   "frame": 503,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.7",
+   "frame": 504,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.7",
+   "frame": 505,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.7",
+   "frame": 506,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.7",
+   "frame": 507,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.7",
+   "frame": 508,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.7",
+   "frame": 509,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.7",
+   "frame": 510,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.7",
+   "frame": 511,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.7",
+   "frame": 512,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.7",
+   "frame": 513,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.7",
+   "frame": 514,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.7",
+   "frame": 515,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.7",
+   "frame": 516,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.7",
+   "frame": 517,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.7",
+   "frame": 518,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.7",
+   "frame": 519,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.7",
+   "frame": 520,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.7",
+   "frame": 521,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.7",
+   "frame": 522,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.7",
+   "frame": 523,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.7",
+   "frame": 524,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.7",
+   "frame": 525,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.7",
+   "frame": 526,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.7",
+   "frame": 527,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.7",
+   "frame": 528,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.7",
+   "frame": 529,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.7",
+   "frame": 530,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.7",
+   "frame": 531,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.7",
+   "frame": 532,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.7",
+   "frame": 533,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.7",
+   "frame": 534,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.7",
+   "frame": 535,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.7",
+   "frame": 536,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.7",
+   "frame": 537,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.7",
+   "frame": 538,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.7",
+   "frame": 539,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.7",
+   "frame": 540,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.7",
+   "frame": 541,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.7",
+   "frame": 542,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.7",
+   "frame": 543,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.7",
+   "frame": 544,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.7",
+   "frame": 545,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.7",
+   "frame": 546,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.7",
+   "frame": 547,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.7",
+   "frame": 548,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.7",
+   "frame": 549,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.7",
+   "frame": 550,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.7",
+   "frame": 551,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.7",
+   "frame": 552,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.7",
+   "frame": 553,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.7",
+   "frame": 554,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.7",
+   "frame": 555,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.7",
+   "frame": 556,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.7",
+   "frame": 557,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.7",
+   "frame": 558,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.7",
+   "frame": 559,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.7",
+   "frame": 560,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.7",
+   "frame": 561,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.7",
+   "frame": 562,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.7",
+   "frame": 563,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.8",
+   "frame": 564,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.8",
+   "frame": 565,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.8",
+   "frame": 566,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.8",
+   "frame": 567,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.8",
+   "frame": 568,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.8",
+   "frame": 569,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.8",
+   "frame": 570,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.8",
+   "frame": 571,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.8",
+   "frame": 572,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.8",
+   "frame": 573,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.8",
+   "frame": 574,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.8",
+   "frame": 575,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.8",
+   "frame": 576,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.8",
+   "frame": 577,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.8",
+   "frame": 578,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.8",
+   "frame": 579,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.8",
+   "frame": 580,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.8",
+   "frame": 581,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.8",
+   "frame": 582,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.8",
+   "frame": 583,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.8",
+   "frame": 584,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.8",
+   "frame": 585,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.8",
+   "frame": 586,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.8",
+   "frame": 587,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.8",
+   "frame": 588,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.8",
+   "frame": 589,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.8",
+   "frame": 590,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.8",
+   "frame": 591,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.8",
+   "frame": 592,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.8",
+   "frame": 593,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.8",
+   "frame": 594,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.8",
+   "frame": 595,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.8",
+   "frame": 596,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.8",
+   "frame": 597,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.8",
+   "frame": 598,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.8",
+   "frame": 599,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.8",
+   "frame": 600,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.8",
+   "frame": 601,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.8",
+   "frame": 602,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.8",
+   "frame": 603,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.8",
+   "frame": 604,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.8",
+   "frame": 605,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.8",
+   "frame": 606,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.8",
+   "frame": 607,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.8",
+   "frame": 608,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.8",
+   "frame": 609,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.8",
+   "frame": 610,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.8",
+   "frame": 611,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.8",
+   "frame": 612,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.8",
+   "frame": 613,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.8",
+   "frame": 614,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.8",
+   "frame": 615,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.8",
+   "frame": 616,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.8",
+   "frame": 617,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.8",
+   "frame": 618,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.8",
+   "frame": 619,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.8",
+   "frame": 620,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.8",
+   "frame": 621,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.8",
+   "frame": 622,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.8",
+   "frame": 623,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.8",
+   "frame": 624,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.8",
+   "frame": 625,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.8",
+   "frame": 626,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.8",
+   "frame": 627,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.8",
+   "frame": 628,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.8",
+   "frame": 629,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.8",
+   "frame": 630,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.8",
+   "frame": 631,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "1.8",
+   "frame": 632,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "2.1",
+   "frame": 633,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "2.1",
+   "frame": 634,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "2.1",
+   "frame": 635,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "2.1",
+   "frame": 636,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "2.1",
+   "frame": 637,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "2.1",
+   "frame": 638,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "2.1",
+   "frame": 639,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "2.1",
+   "frame": 640,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "2.1",
+   "frame": 641,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "2.1",
+   "frame": 642,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "2.1",
+   "frame": 643,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "2.1",
+   "frame": 644,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "2.1",
+   "frame": 645,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "2.1",
+   "frame": 646,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "2.1",
+   "frame": 647,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "2.1",
+   "frame": 648,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "2.1",
+   "frame": 649,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "2.1",
+   "frame": 650,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "2.1",
+   "frame": 651,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "2.1",
+   "frame": 652,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "2.1",
+   "frame": 653,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "2.1",
+   "frame": 654,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "2.1",
+   "frame": 655,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "2.1",
+   "frame": 656,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "2.1",
+   "frame": 657,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "2.1",
+   "frame": 658,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "2.1",
+   "frame": 659,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "2.1",
+   "frame": 660,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "2.1",
+   "frame": 661,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "2.1",
+   "frame": 662,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "2.1",
+   "frame": 663,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "2.1",
+   "frame": 664,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "2.1",
+   "frame": 665,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "2.1",
+   "frame": 666,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "2.1",
+   "frame": 667,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "2.1",
+   "frame": 668,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "2.1",
+   "frame": 669,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "2.1",
+   "frame": 670,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "2.1",
+   "frame": 671,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "2.1",
+   "frame": 672,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "2.1",
+   "frame": 673,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "2.1",
+   "frame": 674,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "2.1",
+   "frame": 675,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "2.1",
+   "frame": 676,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "2.1",
+   "frame": 677,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "2.1",
+   "frame": 678,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "2.1",
+   "frame": 679,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "2.1",
+   "frame": 680,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "2.1",
+   "frame": 681,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "2.1",
+   "frame": 682,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "2.1",
+   "frame": 683,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "2.1",
+   "frame": 684,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "2.1",
+   "frame": 685,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "2.1",
+   "frame": 686,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "2.1",
+   "frame": 687,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "2.1",
+   "frame": 688,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "2.1",
+   "frame": 689,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "2.1",
+   "frame": 690,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "2.1",
+   "frame": 691,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "2.1",
+   "frame": 692,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "2.1",
+   "frame": 693,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "2.1",
+   "frame": 694,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "2.1",
+   "frame": 695,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "2.1",
+   "frame": 696,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "2.1",
+   "frame": 697,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "2.1",
+   "frame": 698,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "2.1",
+   "frame": 699,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "2.1",
+   "frame": 700,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "2.1",
+   "frame": 701,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "2.1",
+   "frame": 702,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "2.1",
+   "frame": 703,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "2.1",
+   "frame": 704,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "2.1",
+   "frame": 705,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "2.1",
+   "frame": 706,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "2.1",
+   "frame": 707,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "2.1",
+   "frame": 708,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "2.1",
+   "frame": 709,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "2.1",
+   "frame": 710,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "2.1",
+   "frame": 711,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "2.1",
+   "frame": 712,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "2.1",
+   "frame": 713,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "2.1",
+   "frame": 714,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "2.1",
+   "frame": 715,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "2.1",
+   "frame": 716,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "2.1",
+   "frame": 717,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "2.1",
+   "frame": 718,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "2.1",
+   "frame": 719,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "2.1",
+   "frame": 720,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "2.1",
+   "frame": 721,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "2.1",
+   "frame": 722,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "2.1",
+   "frame": 723,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "2.1",
+   "frame": 724,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "2.2",
+   "frame": 725,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "2.2",
+   "frame": 726,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "2.2",
+   "frame": 727,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "2.2",
+   "frame": 728,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "2.2",
+   "frame": 729,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "2.2",
+   "frame": 730,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "2.2",
+   "frame": 731,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "2.2",
+   "frame": 732,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "2.2",
+   "frame": 733,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "2.2",
+   "frame": 734,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "2.2",
+   "frame": 735,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "2.2",
+   "frame": 736,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "2.2",
+   "frame": 737,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "2.2",
+   "frame": 738,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "2.2",
+   "frame": 739,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "2.2",
+   "frame": 740,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "2.2",
+   "frame": 741,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "2.2",
+   "frame": 742,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "2.2",
+   "frame": 743,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "2.2",
+   "frame": 744,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "2.2",
+   "frame": 745,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "2.2",
+   "frame": 746,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "2.2",
+   "frame": 747,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "2.2",
+   "frame": 748,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "2.2",
+   "frame": 749,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "2.2",
+   "frame": 750,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "2.2",
+   "frame": 751,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "2.2",
+   "frame": 752,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "2.2",
+   "frame": 753,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "2.2",
+   "frame": 754,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "2.2",
+   "frame": 755,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "2.2",
+   "frame": 756,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "2.2",
+   "frame": 757,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "2.2",
+   "frame": 758,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "2.2",
+   "frame": 759,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "2.2",
+   "frame": 760,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "2.2",
+   "frame": 761,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "2.2",
+   "frame": 762,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "2.2",
+   "frame": 763,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "2.2",
+   "frame": 764,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "2.2",
+   "frame": 765,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "2.2",
+   "frame": 766,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "2.2",
+   "frame": 767,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "2.2",
+   "frame": 768,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "2.2",
+   "frame": 769,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "2.2",
+   "frame": 770,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "2.2",
+   "frame": 771,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "2.2",
+   "frame": 772,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "2.2",
+   "frame": 773,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "2.2",
+   "frame": 774,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "2.2",
+   "frame": 775,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "2.2",
+   "frame": 776,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "2.2",
+   "frame": 777,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "2.2",
+   "frame": 778,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "2.2",
+   "frame": 779,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "2.2",
+   "frame": 780,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "2.2",
+   "frame": 781,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "2.2",
+   "frame": 782,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "2.2",
+   "frame": 783,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "2.2",
+   "frame": 784,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "2.2",
+   "frame": 785,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "2.2",
+   "frame": 786,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "2.2",
+   "frame": 787,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "2.2",
+   "frame": 788,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "2.2",
+   "frame": 789,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "2.2",
+   "frame": 790,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "2.2",
+   "frame": 791,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "2.2",
+   "frame": 792,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "2.2",
+   "frame": 793,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "2.2",
+   "frame": 794,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "2.2",
+   "frame": 795,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "2.2",
+   "frame": 796,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "2.3",
+   "frame": 797,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "2.3",
+   "frame": 798,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "2.3",
+   "frame": 799,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "2.3",
+   "frame": 800,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "2.3",
+   "frame": 801,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "2.3",
+   "frame": 802,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "2.3",
+   "frame": 803,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "2.3",
+   "frame": 804,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "2.3",
+   "frame": 805,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "2.3",
+   "frame": 806,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "2.3",
+   "frame": 807,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "2.3",
+   "frame": 808,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "2.3",
+   "frame": 809,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "2.3",
+   "frame": 810,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "2.3",
+   "frame": 811,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  },
+  {
+   "shot": "2.3",
+   "frame": 812,
+   "check": "camera.head_in_frame",
+   "message": "no head found in frame"
+  }
+ ],
+ "shots": {
+  "1.2": {
+   "min_pct": 39.8,
+   "max_pct": 43.1,
+   "min_margin": 13.2,
+   "frames": 35
+  },
+  "1.3": {
+   "min_pct": 43.2,
+   "max_pct": 45.9,
+   "min_margin": 10.7,
+   "frames": 29
+  },
+  "1.5": {
+   "min_pct": 0.6,
+   "max_pct": 29.5,
+   "min_margin": 0.1,
+   "frames": 86
+  },
+  "1.6": {
+   "min_pct": 28.3,
+   "max_pct": 30.3,
+   "min_margin": 37.0,
+   "frames": 23
+  },
+  "1.7": {
+   "min_pct": 22.3,
+   "max_pct": 22.4,
+   "min_margin": 39.1,
+   "frames": 8
+  },
+  "2.3": {
+   "min_pct": 12.0,
+   "max_pct": 12.0,
+   "min_margin": 71.1,
+   "frames": 2
+  }
+ }
+}
