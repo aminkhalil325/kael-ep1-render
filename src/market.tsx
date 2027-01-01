@@ -121,7 +121,7 @@ export const Coin: React.FC<{ p: V3 }> = ({ p }) => {
 // ---------------------------------------------------------------- the set: a market street, stalls on both sides
 export const MarketSet: React.FC<{ t: number }> = ({ t }) => (
   <>
-    <Stall p={[-3.4, 0, -2.0]} yaw={Math.PI / 2 - 0.1} cloth="#C8553D" />
+    <Stall p={[-4.15, 0, -2.35]} yaw={Math.PI / 2 - 0.1} cloth="#C8553D" />
     <Stall p={[-3.5, 0, -6.0]} yaw={Math.PI / 2 + 0.06} cloth="#B8442F" />
     <Stall p={[-3.3, 0, -10.5]} yaw={Math.PI / 2 - 0.14} cloth="#C8553D" />
     <Stall p={[3.6, 0, -4.0]} yaw={-Math.PI / 2 + 0.08} cloth="#9C4A3A" />
