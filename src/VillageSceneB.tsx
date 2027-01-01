@@ -260,7 +260,7 @@ export const VillageSetB: React.FC<{ t: number; cam: V3 }> = ({ t, cam }) => (
 // CONVENTION (FILM_CRAFT §3): `f` is the VERTICAL field of view in degrees, in a 1080x1920 frame, because that is what
 // three.js takes. Every other angle in the docs is derived from it once, here. `p` is the lens, `l` the aim point, both
 // in metres. A key marked `cut: true` starts a new shot; the camera does not interpolate across it.
-type Key = { t: number; p: V3; l: V3; f: number; ap?: number; fd?: number; cut?: boolean };
+type Key = { t: number; p: V3; l: V3; f: number; ap?: number; fd?: number; cut?: boolean; lin?: boolean };
 // The bucket action sits on line 4: grip on frame 396, set-down on 462, release on 466 (the cast table's beats).
 // The well shot holds past the release and the workshop shot cuts in before his father's lean starts on frame 470,
 // so the cut is measured from the line the action sits on and moves with the take.
@@ -372,7 +372,7 @@ const withMove = (keys: Key[], sceneEnd: number): Key[] => {
     const qualifies = df >= 0.05 || dp >= 0.6 || da >= 8;
     if (qualifies) continue;                  // this shot already moves enough
     if (end - k.t < 0.25) continue;           // too short to push inside without a jump
-    out.push({ ...last, t: end - 1 / 60, f: last.f * 0.88, cut: false });
+    out.push({ ...last, t: end - 1 / 60, f: last.f * 0.88, cut: false, lin: true });
   }
   return out;
 };
@@ -390,7 +390,9 @@ const herm = (t: number, get: (k: Key) => number) => {
   let i = s0; while (i < e2 - 1 && t > KEYS[i + 1].t) i++;
   const a = KEYS[i], b = KEYS[Math.min(i + 1, e2 - 1)];
   if (b.t === a.t) return get(b);
-  const u = clamp((t - a.t) / (b.t - a.t)), e = u * u * (3 - 2 * u);
+  // a key marked lin interpolates at a constant rate: an eased push stalls for the first and last fifteen frames
+    // of a long shot, which is a frozen stretch the motion check is right to flag.
+    const u = clamp((t - a.t) / (b.t - a.t)), e = (a.lin || b.lin) ? u : u * u * (3 - 2 * u);
   return get(a) + (get(b) - get(a)) * e;
 };
 export const vbCam = (t: number) => {
