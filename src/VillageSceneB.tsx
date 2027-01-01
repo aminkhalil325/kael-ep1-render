@@ -319,11 +319,14 @@ const KEYS_RAW: Key[] = [
   // One frame for the whole beat: Kael, the bucket and the spot it lands on all stay inside it, so the grip,
   // the carry and the set-down are one action rather than three crops. The camera leads the move slightly
   // instead of chasing the bucket, and the aim sits high enough to keep his head in frame throughout.
-  { t: vo(4), cut: true, p: [2.30, 1.85, 0.30], l: [2.35, 0.85, -3.00], f: 52, ap: 11, fd: 3.4 },
+  // frame 355 measured off the still: his head sat 418 px left of the axis (about 12 degrees) and 285 px high, so the
+  // aim was on empty lane while the man it is about hung off the left edge. The aim moves onto his head at
+  // [1.18, 1.37, -3.00]; the bucket he is setting down stays near the centre of the frame.
+  { t: vo(4), cut: true, p: [2.30, 1.85, 0.30], l: [1.18, 1.37, -3.00], f: 52, ap: 11, fd: 3.4 },
   // the frame holds dead still through the reach and the grip (grip is frame 396) and only starts to travel once the
   // hand has closed on the handle, so the grip reads before any camera motion does. Then one slow lateral track.
-  { t: vo(4) + 1.63, p: [1.95, 1.90, 0.75], l: [1.95, 0.85, -3.00], f: 52, ap: 11, fd: 3.6 },
-  { t: BUCKET_CUT, p: [1.95, 1.90, 0.75], l: [1.95, 0.85, -3.00], f: 52, ap: 11, fd: 3.6 },
+  { t: vo(4) + 1.63, p: [1.95, 1.90, 0.75], l: [1.18, 1.37, -3.00], f: 52, ap: 11, fd: 3.6 },
+  { t: BUCKET_CUT, p: [1.95, 1.90, 0.75], l: [1.18, 1.37, -3.00], f: 52, ap: 11, fd: 3.6 },
   // shot 4: cut to the workshop: his father strikes and holds his lean, Kael pushes the rock (line 4).
   // The camera sits off the workshop post that was eating the left third; his father is the look target, so he
   // is centred in the frame and the shed reads behind him.
@@ -465,12 +468,8 @@ export const VillageSceneB: React.FC<{ t: number; frame: number; cast?: SceneCas
   const look = lookV.clone().sub(camV).normalize().multiplyScalar(Math.min(dist, 40)).add(camV);
   const sDist = 300, halfView = Math.tan(((c.f * Math.PI) / 180) / 2) * Math.min(dist, 60);
   const sc = clamp(halfView * 1.7 + 3, 4, 60);
-  // He used to leave the well at vo(4)+0.85, three seconds before the camera did, so the bucket shot filmed an empty
-  // lane with half of him hanging off the left edge (frame 355): measured, he was 30 degrees left of that axis, outside
-  // a 15.3 degree half-frame. He now stays at the well until the bucket shot ends and is at the rock from the cut on,
-  // which is what the next shot's own note says he is.
-  const atRock = t >= BUCKET_CUT;
-  const atWell = t >= vo(4) && t < BUCKET_CUT;
+  const atRock = t >= vo(4) + 0.85 && t < vo(5) + 0.9;
+  const atWell = t >= vo(4) && t < vo(4) + 0.85;
   // [EST] the empty establishing head: the lane is on screen with nobody in it for 0.35 s before he walks in from
   // behind the well. A new place gets its own image before anyone uses it, and this one costs 11 frames of nothing.
   const EST = vo(2) + 0.35;
