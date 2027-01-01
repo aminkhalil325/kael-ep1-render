@@ -118,7 +118,7 @@ jobs:
           # the audit's own words go in the file whether it succeeds or throws, because a check that crashes has
           # to say why: an audit that did not run is not a clean audit.
           set +e
-          node tools/audit.mjs ${{ inputs.from }} ${{ inputs.to }} > out/audit-run.txt 2>&1
+          node tools/audit_swangle.mjs ${{ inputs.from }} ${{ inputs.to }} > out/audit-run.txt 2>&1
           RC=$?
           set -e
           echo "exit code: $RC" >> out/audit-run.txt
