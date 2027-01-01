@@ -1,0 +1,91 @@
+name: deliver-test
+
+# Proves the delivery route end to end with a file that is not the film: build ten seconds of test pattern,
+# upload it from the runner to no-account hosts, fetch each link back into the runner, and compare the hashes.
+# Writes the result into deliver-test.txt so it can be read without a token.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: render/12851
+
+      - name: ffmpeg
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends ffmpeg curl
+
+      - name: ten seconds of test pattern, not the film
+        run: |
+          set -euo pipefail
+          ffmpeg -y -v error -f lavfi -i testsrc=size=640x360:rate=30:duration=10 \
+            -f lavfi -i sine=frequency=440:duration=10 -c:v libx264 -pix_fmt yuv420p -c:a aac -shortest test.mp4
+          ls -l test.mp4
+          sha256sum test.mp4 | tee want.sha
+
+      - name: upload and fetch back
+        run: |
+          set -euo pipefail
+          UA="kael-render-test/1.0 (github actions)"
+          : > deliver-test.txt
+          echo "test file: $(stat -c%s test.mp4) bytes, sha256 $(cut -d' ' -f1 want.sha)" >> deliver-test.txt
+
+          check () { # name url
+            name="$1"; url="$2"
+            echo "" >> deliver-test.txt
+            echo "$name: $url" >> deliver-test.txt
+            if curl -sSL --max-time 180 -o back.bin "$url"; then
+              echo "  fetched $(stat -c%s back.bin) bytes" >> deliver-test.txt
+              got=$(sha256sum back.bin | cut -d' ' -f1); want=$(cut -d' ' -f1 want.sha)
+              if [ "$got" = "$want" ]; then echo "  intact: hash matches" >> deliver-test.txt
+              else echo "  CORRUPT: hash $got" >> deliver-test.txt; fi
+            else
+              echo "  fetch failed" >> deliver-test.txt
+            fi
+          }
+
+          echo "== 0x0.st" >> deliver-test.txt
+          U1=$(curl -sS --max-time 120 -A "$UA" -F "file=@test.mp4" https://0x0.st || true)
+          echo "  response: ${U1:0:200}" >> deliver-test.txt
+          case "$U1" in https://*) check "0x0.st" "$U1";; esac
+
+          echo "" >> deliver-test.txt
+          echo "== catbox.moe" >> deliver-test.txt
+          U2=$(curl -sS --max-time 180 -F "reqtype=fileupload" -F "fileToUpload=@test.mp4" https://catbox.moe/user/api.php || true)
+          echo "  response: ${U2:0:200}" >> deliver-test.txt
+          case "$U2" in https://*) check "catbox" "$U2";; esac
+
+          echo "" >> deliver-test.txt
+          echo "== gofile" >> deliver-test.txt
+          SRV=$(curl -sS --max-time 60 https://api.gofile.io/servers | sed -n 's/.*"name":"\([^"]*\)".*/\1/p' | head -1 || true)
+          echo "  server: $SRV" >> deliver-test.txt
+          if [ -n "$SRV" ]; then
+            J=$(curl -sS --max-time 180 -F "file=@test.mp4" "https://${SRV}.gofile.io/contents/uploadfile" || true)
+            echo "  response: ${J:0:400}" >> deliver-test.txt
+            U3=$(echo "$J" | sed -n 's/.*"downloadPage":"\([^"]*\)".*/\1/p' | head -1)
+            echo "  download page: $U3" >> deliver-test.txt
+          fi
+
+          echo "" >> deliver-test.txt
+          echo "done" >> deliver-test.txt
+          cat deliver-test.txt
+
+      - name: keep the result in the repo
+        if: always()
+        run: |
+          set -euo pipefail
+          git config user.name "kael render"
+          git config user.email "render@example.invalid"
+          git add -f deliver-test.txt
+          git commit -m "deliver test: no-account hosts, round trip" || exit 0
+          git pull --rebase origin HEAD:render/12851 || true
+          git push origin HEAD:render/12851
