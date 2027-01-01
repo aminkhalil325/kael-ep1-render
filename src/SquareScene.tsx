@@ -79,8 +79,8 @@ const KEYS_RAW: Key[] = [
   // the lens stands to Kael's left, not beside him: at x -0.55 he was a metre and a half to the right of it and his
   // coat filled a third of the frame out of focus. Aiming lower puts the lantern above the caption band instead of
   // under it, so the caption is not written across the blown highlight.
-  { t: vo(19), cut: true, p: [-1.10, 1.45, -1.90], l: [0.30, 0.40, -3.40], f: 44, ap: 11, fd: 2.6 },
-  { t: vo(20) - 0.05, p: [-1.02, 1.44, -2.02], l: [0.30, 0.38, -3.40], f: 44, ap: 11, fd: 2.5 },
+  { t: vo(19), cut: true, p: [-0.40, 1.05, -2.30], l: [0.35, 0.85, -3.40], f: 44, ap: 11, fd: 2.2 },
+  { t: vo(20) - 0.05, p: [-0.30, 1.04, -2.42], l: [0.35, 0.83, -3.40], f: 44, ap: 11, fd: 2.1 },
   // line 20: he steps up to the notice, over his shoulder to the board and the clerk
   { t: vo(20), cut: true, p: [1.75, 2.55, 1.90], l: [0.20, 1.15, -4.60], f: 46, ap: 11, fd: 5.5 },
   { t: vo(21) - 0.05, p: [1.68, 2.52, 1.75], l: [0.20, 1.12, -4.60], f: 46, ap: 11, fd: 5.3 },
