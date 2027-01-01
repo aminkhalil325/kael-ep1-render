@@ -344,9 +344,14 @@ const KEYS_RAW: Key[] = [
   // shot 7: the rack off the paper to his face. He is at the rock by now, not at his starting mark, so the lens aims
   // at where he actually stands: these keys used to point at an empty patch of lane and the last three seconds of
   // the scene rendered as bare desert.
-  { t: vo(7), cut: true, p: [0.42, 1.49, -2.89], l: [-1.02, 1.36, -5.21], f: 44, ap: 11, fd: 2.7 },
-  { t: vo(7) + 3.4, p: [0.45, 1.49, -2.74], l: [-1.02, 1.36, -5.21], f: 42, ap: 11, fd: 2.9 },
-  { t: SDUR, p: [0.54, 1.49, -2.52], l: [-1.02, 1.36, -5.21], f: 39, ap: 11, fd: 3.1 },
+  // shot 7: rack focus off her and onto his face (line 7)
+  // the aim sat on his card's anchor, not on the figure: the drawn body stands 0.44 m left of that anchor, so
+  // at frame 570 his head was 0.6 of a half-width off the left edge and half of it was outside the frame.
+  // the aim moves onto the head itself (x -1.49, the figure's column) and the last key stops 0.2 m shorter so
+  // the head does not grow past half the frame width before the scene ends.
+  { t: vo(7), cut: true, p: [0.42, 1.49, -2.89], l: [-1.49, 1.36, -5.20], f: 44, ap: 11, fd: 2.7 },
+  { t: vo(7) + 3.4, p: [0.45, 1.49, -2.74], l: [-1.49, 1.36, -5.20], f: 42, ap: 11, fd: 2.9 },
+  { t: SDUR, p: [0.54, 1.49, -2.75], l: [-1.49, 1.36, -5.20], f: 39, ap: 11, fd: 3.1 },
 ];
 
 // Every shot carries a real move, measured rather than assumed. The skill's numbers: a push-in of 5-15 % of field of

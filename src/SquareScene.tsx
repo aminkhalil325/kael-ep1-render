@@ -86,12 +86,13 @@ const KEYS_RAW: Key[] = [
   { t: vo(19), cut: true, p: [-4.48, 1.39, -0.10], l: [-0.03, 0.57, -3.59], f: 40, ap: 11, fd: 5.7 },
   { t: vo(20) - 0.05, p: [-4.35, 1.38, -0.28], l: [-0.03, 0.56, -3.59], f: 40, ap: 11, fd: 5.6 },
   // line 20: he steps up to the notice, over his shoulder to the board and the clerk
-  // the student standing at the right of this frame had his head on the right edge (a 160-220 px face, cut).
+  // first pass: the student standing at the right had his head on the right edge (a 160-220 px face, cut).
   // measured off the still: the face centre sits ~600 px right of frame centre at about 5.5 m, so the aim
   // moves 0.48 m along the lens's own right vector and everything at that edge comes in. Kael stays whole on
-  // the left third, which is where a shoulder shot wants him.
-  { t: vo(20), cut: true, p: [2.22, 2.55, 1.79], l: [0.67, 1.15, -4.71], f: 46, ap: 11, fd: 5.5 },
-  { t: vo(21) - 0.05, p: [2.15, 2.52, 1.64], l: [0.67, 1.12, -4.71], f: 46, ap: 11, fd: 5.3 },
+  // the left third, which is where a shoulder shot wants him. The still then had Kael's own head on the LEFT
+  // edge, so the lens opens from 46 to 52 degrees: both heads come inside with margin and neither is cut.
+  { t: vo(20), cut: true, p: [2.22, 2.55, 1.79], l: [0.67, 1.15, -4.71], f: 52, ap: 11, fd: 5.5 },
+  { t: vo(21) - 0.05, p: [2.15, 2.52, 1.64], l: [0.67, 1.12, -4.71], f: 52, ap: 11, fd: 5.3 },
   // shot 6: the clerk's finger on the test line (line 21)
   { t: vo(21), cut: true, p: [-1.15, 1.45, -5.20], l: [-1.90, 1.35, -6.60], f: 42, ap: 11, fd: 1.3 },
   // shot 7: the king's portrait above the guard badge (line 22)
