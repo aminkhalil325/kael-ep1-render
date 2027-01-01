@@ -307,7 +307,11 @@ const KEYS_RAW: Key[] = [
   // hand-placed: 6.7 m out instead of 12, so the two of them are a third of the frame instead of a sixth, and low
   // enough that the empty road in front of them is out of the picture.
   // 4.3 m, not 6.7: at 6.7 the two of them were a sixth of the frame with the road doing nothing under them.
-  { t: vo(2), cut: true, p: [0.71, 1.34, 1.79], l: [1.00, 1.15, -2.50], f: 46, ap: 9, fd: 4.3 },
+  // the lane then had Kael's head on the right edge (frame 150: a 470 px face, cut). measured off that still:
+  // 3.5 m deep, half a metre right of the aim axis, so the lens steps back 1.2 m and 0.25 m to its own right -
+  // he lands at half the half-width with a 350 px face, which is the wide this shot was meant to be, and the
+  // villager on the left stays whole.
+  { t: vo(2), cut: true, p: [0.88, 1.39, 3.01], l: [1.25, 1.15, -2.48], f: 46, ap: 9, fd: 4.3 },
   // shot 3: cut to the village, tracking with him from the well toward the workshop (line 3)
   { t: vo(3), cut: true, p: [0.60, 1.50, 6.00], l: [1.20, 1.20, -2.00], f: 52, ap: 9, fd: 6.0 },
   { t: vo(4), p: [0.35, 1.36, 2.40], l: [1.35, 1.15, -1.40], f: 50, ap: 11, fd: 3.2 },
