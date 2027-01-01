@@ -19,17 +19,8 @@ on:
 on:
   workflow_dispatch:
     inputs:
-
-# Where does the sound actually stop, and how loud is it? Measures a finished cut's audio track so a silent tail can be
-
-# Does the last scene's voice take sit in the finished mix? Matches the take against the film's own audio envelope,
-# then reports every burst of speech in the take and what the film is doing at that moment. Reads one artifact.
-
-on:
-  workflow_dispatch:
-    inputs:
       run_id:
-        description: 'run id'
+        description: 'run id whose episode1 artifact to measure'
         required: true
 
 jobs:
@@ -37,70 +28,91 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
-      # this workflow lives on main so the Actions UI lists it; the film and the takes are on render/12851
+      # pinned: this workflow lives on main so the Actions UI lists it; the film and the voice takes are on render/12851
       - uses: actions/checkout@v4
         with:
           ref: render/12851
-      - run: sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends ffmpeg
+      - name: ffmpeg
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends ffmpeg
+          ffmpeg -version | head -1
       - name: the cut
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          set -euo pipefail
           mkdir -p film
           gh run download "${{ inputs.run_id }}" -R "${{ github.repository }}" -n episode1 -D film
           F=$(find film -name '*.mp4' | head -1)
           echo "FILM=$F" >> "$GITHUB_ENV"
-          echo "film: $F"
-      - name: the take against the mix
+          ls -l "$F"
+          ffprobe -v error -show_entries format=duration,size -of default=nw=1 "$F"
+          ffprobe -v error -select_streams a:0 -show_entries stream=codec_name,sample_rate,channels,duration -of default=nw=1 "$F"
+      - name: where the sound stops
+        run: |
+          set -uo pipefail
+          for n in -45dB -55dB -65dB; do
+            echo "== silencedetect at $n, 0.25 s"
+            ffmpeg -nostdin -v info -i "$FILM" -af silencedetect=noise=$n:d=0.25 -f null - 2>&1 | grep -E "silence_(start|end)" | tail -8 || echo "  no silence of 0.25 s or more at $n"
+          done
+      - name: sample level tail and per line energy
         run: |
           python3 - "$FILM" <<'PY'
-          import array, glob, math, subprocess, sys
-          sr = 8000
-          hop = 400
-          def pcm(path):
-              raw = subprocess.run(["ffmpeg","-v","error","-i",path,"-f","s16le","-ac","1","-ar",str(sr),"-"],capture_output=True).stdout
-              a = array.array('h'); a.frombytes(raw[:len(raw)//2*2]); return a
-          def env(a):
-              out = []
-              for i in range(0, len(a)-hop+1, hop):
-                  seg = a[i:i+hop]
-                  out.append(math.sqrt(sum(x*x for x in seg)/hop))
-              return out
-          takes = sorted(glob.glob("public/audio/vo/*.wav"))
-          print("takes on the branch: " + " ".join(t.split("/")[-1] for t in takes))
-          pick = [t for t in takes if t.endswith("s08.wav")]
-          if not pick:
-              print("no s08.wav"); sys.exit(0)
-          Ew = env(pcm(pick[0])); Em = env(pcm(sys.argv[1]))
-          n = len(Ew)
-          print("take %.2f s, film %.2f s" % (n*hop/sr, len(Em)*hop/sr))
-          best = (0, -1.0)
-          for lag in range(int(100*sr/hop), min(len(Em)-n, int(126*sr/hop))+1):
-              a1 = Ew; a2 = Em[lag:lag+n]
-              num = sum(x*y for x,y in zip(a1,a2))
-              d = math.sqrt(sum(x*x for x in a1))*math.sqrt(sum(y*y for y in a2))
-              c = num/d if d else 0.0
-              if c > best[1]:
-                  best = (lag, c)
-          off = best[0]*hop/sr
-          print("best lag %.2f s, correlation %.3f" % (off, best[1]))
-          top = max(Ew)
-          k = 0
-          while k < n:
-              if Ew[k] > 0.3*top:
-                  j = k
-                  while j < n and Ew[j] > 0.3*top:
-                      j += 1
-                  seg = Em[int((off+k*hop/sr)*sr/hop):int((off+j*hop/sr)*sr/hop)]
-                  print("take %.2f-%.2f s = film %.2f-%.2f s, take rms %.0f, film rms %.0f" % (k*hop/sr, j*hop/sr, off+k*hop/sr, off+j*hop/sr, sum(Ew[k:j])/(j-k), (sum(seg)/len(seg)) if seg else 0))
-                  k = j
-              else:
-                  k += 1
-          row = []
-          t = 121.0
-          while t < len(Em)*hop/sr:
-              seg = Em[int(t*sr/hop):int((t+1)*sr/hop)]
-              row.append("%.0f:%d" % (t, sum(seg)/len(seg) if seg else 0))
-              t += 1.0
-          print("bed alone, film rms per second from 121 s: " + " ".join(row))
+          import array, subprocess, sys
+          F = sys.argv[1]
+          sr = 48000
+          raw = subprocess.run(["ffmpeg","-v","error","-i",F,"-f","s16le","-ac","1","-ar",str(sr),"-"],capture_output=True).stdout
+          a = array.array('h'); a.frombytes(raw[:len(raw)//2*2])
+          n = len(a)
+          print("decoded %.3f s, %d samples at %d Hz mono" % (n/sr, n, sr))
+          for thr in (0,3,30,300,3000):
+              i = -1
+              for j in range(n-1,-1,-1):
+                  if abs(a[j]) > thr:
+                      i = j
+                      break
+              print("last sample above %5d of 32768: %.3f s" % (thr, i/sr if i >= 0 else -1))
+          lines = [(42,108.816,111.548),(43,111.568,114.3),(44,115.321,118.299),(45,118.319,120.955)]
+          print("== rms per measured line window")
+          for ln,s,e in lines:
+              seg = a[int(s*sr):int(e*sr)]
+              rms = (sum(x*x for x in seg)/max(1,len(seg)))**0.5
+              pk = max((abs(x) for x in seg), default=0)
+              print("line %d  %7.3f-%7.3f  rms %8.1f  peak %6d" % (ln,s,e,rms,pk))
+          print("== rms per 0.5 s, 110 s to the end")
+          t = 110.0
+          while t < n/sr:
+              seg = a[int(t*sr):int(min(n,(t+0.5)*sr))]
+              rms = (sum(x*x for x in seg)/max(1,len(seg)))**0.5
+              pk = max((abs(x) for x in seg), default=0)
+              print("%7.2f s  rms %8.1f  peak %6d" % (t,rms,pk))
+              t += 0.5
+          PY
+      - name: the voice source for the last scene
+        if: always()
+        run: |
+          set -uo pipefail
+          ls -l public/audio/vo || true
+          python3 - <<'PY'
+          import array, glob, subprocess
+          sr = 48000
+          for f in sorted(glob.glob("public/audio/vo/*.wav")):
+              raw = subprocess.run(["ffmpeg","-v","error","-i",f,"-f","s16le","-ac","1","-ar",str(sr),"-"],capture_output=True).stdout
+              a = array.array('h'); a.frombytes(raw[:len(raw)//2*2])
+              n = len(a)
+              i = -1
+              for j in range(n-1,-1,-1):
+                  if abs(a[j]) > 30:
+                      i = j
+                      break
+              print("%-40s %8.3f s  last non-silent %.3f s" % (f, n/sr, i/sr if i >= 0 else -1))
+              if f.endswith("s08.wav"):
+                  t = 0.0
+                  print("  == rms per 0.5 s across s08")
+                  while t < n/sr:
+                      seg = a[int(t*sr):int(min(n,(t+0.5)*sr))]
+                      rms = (sum(x*x for x in seg)/max(1,len(seg)))**0.5
+                      print("  %7.2f s  rms %8.1f" % (t,rms))
+                      t += 0.5
           PY
