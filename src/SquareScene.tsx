@@ -143,6 +143,10 @@ const withMove = (keys: Key[], sceneEnd: number): Key[] => {
     if (end - k.t < 0.25) continue;           // too short to push inside without a jump
     out.push({ ...last, t: end - 1 / 60, f: last.f * 0.88, cut: false, lin: true });
   }
+  // A shot whose own last key sits past the scene end gets its push key appended after that key, which leaves the
+  // array out of time order. The interpolator walks the array in order, so an unordered pair holds a constant value
+  // for a stretch of frames - a frozen picture with a move written into it. Sort before handing the keys on.
+  out.sort((a, b) => a.t - b.t);
   return out;
 };
 
