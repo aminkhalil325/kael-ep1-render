@@ -79,8 +79,11 @@ const KEYS_RAW: Key[] = [
   // the lens stands to Kael's left, not beside him: at x -0.55 he was a metre and a half to the right of it and his
   // coat filled a third of the frame out of focus. Aiming lower puts the lantern above the caption band instead of
   // under it, so the caption is not written across the blown highlight.
-  { t: vo(19), cut: true, p: [-0.10, 1.20, -0.60], l: [0.35, 0.45, -3.40], f: 34, ap: 11, fd: 3.2 },
-  { t: vo(20) - 0.05, p: [-0.02, 1.19, -0.74], l: [0.35, 0.44, -3.40], f: 34, ap: 11, fd: 3.1 },
+  // shot from the wall side, looking back across the square: on this side of the lantern there is Kael at (1.05, -1.9)
+  // and the ice student at (1.85, -4.5), and from anywhere in front of them the lens stood inside one of the two, so
+  // the frame was a coat or a capsule. From behind, the lantern is the subject and Kael is a figure in the depth behind.
+  { t: vo(19), cut: true, p: [1.50, 1.15, -5.60], l: [0.40, 0.50, -3.30], f: 44, ap: 11, fd: 2.6 },
+  { t: vo(20) - 0.05, p: [1.42, 1.14, -5.48], l: [0.40, 0.49, -3.30], f: 44, ap: 11, fd: 2.5 },
   // line 20: he steps up to the notice, over his shoulder to the board and the clerk
   { t: vo(20), cut: true, p: [1.75, 2.55, 1.90], l: [0.20, 1.15, -4.60], f: 46, ap: 11, fd: 5.5 },
   { t: vo(21) - 0.05, p: [1.68, 2.52, 1.75], l: [0.20, 1.12, -4.60], f: 46, ap: 11, fd: 5.3 },
