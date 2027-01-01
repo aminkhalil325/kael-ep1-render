@@ -96,7 +96,7 @@ const GATE_FIT = { box: GROUP_BOX, fov: 44, headroom: 0.12, groundShare: 0.14, m
 // stood in the near corner. From 3.4 m the steps fall away under the frame and the three stand on ground that reads.
 const GATE_FIT_HI = { ...GATE_FIT, minCamAbove: 3.4 };
 const GATE_R = fitSubject({ ...GATE_FIT_HI, from: [1.90, 4.90, 6.30] });
-const GATE_L = fitSubject({ ...GATE_FIT_HI, from: [-1.30, 4.70, 4.60] });
+const GATE_L = fitSubject({ ...GATE_FIT_HI, from: [2.90, 4.40, 4.20] });
 const KEYS7_RAW: Key[] = [
   { t: 0.0, p: [2.30, 0.55, 8.40], l: [0.00, 17.00, -10.00], f: 40, ap: 12, fd: 14 },
   { t: 2.4, p: [2.26, 0.62, 7.10], l: [0.00, 16.20, -10.00], f: 42, ap: 12, fd: 11 },
