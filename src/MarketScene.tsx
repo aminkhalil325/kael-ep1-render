@@ -54,7 +54,7 @@ const CART_BOX = { min: [-0.07, 0, -14.3] as V3, max: [2.47, 2.8, -12.7] as V3 }
 const CART_A = fitSubject({ box: CART_BOX, fov: 46, from: [0.65, 0.48, -6.6] });
 const CART_B = fitSubject({ box: CART_BOX, fov: 46, from: [0.85, 0.50, -8.2] });
 
-type Key = { t: number; p: V3; l: V3; f: number; ap?: number; fd?: number; cut?: boolean };
+type Key = { t: number; p: V3; l: V3; f: number; ap?: number; fd?: number; cut?: boolean; lin?: boolean };
 const KEYS_READING: Key[] = [
   // shot 1: low tracking with the caravan wheels as it comes in (lines 8-9)
   { t: 0.0, p: CART_A.p, l: CART_A.l, f: 46, ap: 10, fd: CART_A.d },
@@ -112,7 +112,7 @@ const withMove = (keys: Key[], sceneEnd: number): Key[] => {
     const qualifies = df >= 0.05 || dp >= 0.6 || da >= 8;
     if (qualifies) continue;                  // this shot already moves enough
     if (end - k.t < 0.25) continue;           // too short to push inside without a jump
-    out.push({ ...last, t: end - 1 / 60, f: last.f * 0.88, cut: false });
+    out.push({ ...last, t: end - 1 / 60, f: last.f * 0.88, cut: false, lin: true });
   }
   return out;
 };
@@ -130,7 +130,9 @@ const herm = (t: number, get: (k: Key) => number) => {
   let i = s0; while (i < e2 - 1 && t > KEYS[i + 1].t) i++;
   const a = KEYS[i], b = KEYS[Math.min(i + 1, e2 - 1)];
   if (b.t === a.t) return get(b);
-  const u = clamp((t - a.t) / (b.t - a.t)), e = u * u * (3 - 2 * u);
+  // a key marked lin interpolates at a constant rate: an eased push stalls for the first and last fifteen frames
+    // of a long shot, which is a frozen stretch the motion check is right to flag.
+    const u = clamp((t - a.t) / (b.t - a.t)), e = (a.lin || b.lin) ? u : u * u * (3 - 2 * u);
   return get(a) + (get(b) - get(a)) * e;
 };
 export const mCam = (t: number) => {
