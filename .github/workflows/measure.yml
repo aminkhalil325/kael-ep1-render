@@ -65,7 +65,7 @@ jobs:
             echo ""
             echo "EBU R128, integrated / loudness range / true peak:"
             ffmpeg -nostats -hide_banner -i "$MP4" -filter_complex ebur128=peak=true -f null - 2>&1 \
-              | sed -n '/Summary:/,$p' | sed -n '1,12p'
+              | sed -n '/Summary:/,$p' | sed -n '1,30p'
           } > loudness.txt
           cat loudness.txt
 
