@@ -179,7 +179,9 @@ export const fitSubject = (o: FitOpts): Fit => {
 
   if (d < minDist) { d = minDist; notes.push(`held at minDist ${minDist} m`); }
 
-  // Width: a subject wider than the frame at this distance pushes the camera back. The width is measured at the
+  // Width: a subject wider than the frame (the margin is 22% of the half-frame, not 14%: the shot also carries a
+  // push-in, and a 14% margin is exactly what a 12% push eats, which is how fitted shots came back with a face cut by
+  // an edge) at this distance pushes the camera back. The width is measured at the
   // subject's own depth (the corners' offset along the camera's right axis over the depth of the box's centre), not at
   // whichever corner happens to be nearest the lens: measured at the near face, a box with any depth reads far wider
   // than it is and the camera gets pushed back until the subject is small again.
@@ -203,8 +205,8 @@ export const fitSubject = (o: FitOpts): Fit => {
   };
   for (let i = 0; i < 6; i++) {
     const w = widestAt(d);
-    if (w <= 0.86) break;
-    d *= Math.min(w / 0.86, 2);
+    if (w <= 0.78) break;
+    d *= Math.min(w / 0.78, 2);
     if (i === 0) notes.push('pushed back so every corner of the subject is inside the frame width');
   }
 
