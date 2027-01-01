@@ -88,31 +88,18 @@ const GROUP_BOX = unionBox([cardBox(KAEL, 1, 31, 434), cardBox(GUARD, 1, 31, 434
 const QUEUE_BAND = { min: [-0.8, 0, 3.3] as V3, max: [2.8, 1.7, 10.8] as V3, name: 'the queue' };
 const STEP_EDGE = { min: [-7, 0, 1.3] as V3, max: [7, 0.9, 1.7] as V3, name: 'the front edge of the steps' };
 const GATE_FIT = { box: GROUP_BOX, fov: 44, headroom: 0.12, groundShare: 0.14, minCamAbove: 2.2, blockers: [QUEUE_BAND, STEP_EDGE] };
-const THREE_A = fitSubject({ ...GATE_FIT, from: [4.60, 2.20, 3.05] });
-const THREE_B = fitSubject({ ...GATE_FIT, from: [4.45, 2.18, 2.95] });
-const THREE_C = fitSubject({ ...GATE_FIT, from: [4.30, 2.16, 2.85] });
-
-// scene 7: he climbs the steps, a student laughs at the red shirt, he grips his stone, the guard asks who he is
-// CAMERA TEST LADDER - temporary. The two shots that matter are tried four ways each in one stills run, cut apart in
-// time, so the framing can be chosen from pictures instead of guessed: 2.4 fitted group, 3.4 wide hand aim, 4.4 wider
-// hand aim, 5.4 Kael fitted, 6.4 Kael hand. The winner replaces the ladder before the film is rendered.
-const KAEL_BOX = cardBox(KAEL, 1, 31, 434);
-const KAEL_FIT = fitSubject({ box: KAEL_BOX, fov: 30, from: [2.10, 1.85, 4.60], minCamAbove: 1.2, blockers: [QUEUE_BAND, STEP_EDGE] });
+// The gate confrontation is two shots, each solved from all three cards together so no face is cut by a frame edge,
+// and both from a lens above the counter so the three read as figures and not as faces over a plank. The camera stays
+// on the guard's side while the power is his (lines 39-41) and crosses to Kael's side when he answers (lines 42-43).
+const GATE_R = fitSubject({ ...GATE_FIT, from: [1.90, 2.90, 6.30] });
+const GATE_L = fitSubject({ ...GATE_FIT, from: [-1.30, 2.60, 4.60] });
 const KEYS7_RAW: Key[] = [
   { t: 0.0, p: [2.30, 0.55, 8.40], l: [0.00, 17.00, -10.00], f: 40, ap: 12, fd: 14 },
   { t: 2.4, p: [2.26, 0.62, 7.10], l: [0.00, 16.20, -10.00], f: 42, ap: 12, fd: 11 },
-  // A: the fitted group (all three cards solved together, 44 degree lens)
-  { t: 2.4, cut: true, p: THREE_A.p, l: THREE_A.l, f: 44, ap: 11, fd: 5.5 },
-  // B: wide hand aim, 54 degree lens, from further back
-  { t: 3.4, cut: true, p: [1.90, 2.90, 6.30], l: [0.70, 1.45, 1.25], f: 54, ap: 11, fd: 5.5 },
-  // C: wider still, 56 degree lens, from the left of the line
-  { t: 4.4, cut: true, p: [1.70, 2.95, 6.60], l: [0.55, 1.45, 1.20], f: 56, ap: 11, fd: 5.5 },
-  // D: Kael solved by the fitter, 30 degree lens
-  { t: 5.4, cut: true, p: KAEL_FIT.p, l: KAEL_FIT.l, f: 30, ap: 11, fd: 3.8 },
-  // E: Kael hand aim, closer, 36 degree lens
-  { t: 6.4, cut: true, p: [1.90, 1.80, 4.10], l: [0.50, 1.45, 1.60], f: 36, ap: 11, fd: 3.4 },
-  { t: SDUR7, p: [1.86, 1.79, 3.95], l: [0.50, 1.44, 1.60], f: 36, ap: 11, fd: 3.3 },
-  { t: SDUR7 + 2, p: [1.86, 1.79, 3.95], l: [0.50, 1.44, 1.60], f: 36, ap: 11, fd: 3.3 },
+  { t: 2.4, cut: true, p: GATE_R.p, l: GATE_R.l, f: 44, ap: 11, fd: 5.5 },
+  { t: vo7(42), cut: true, p: GATE_L.p, l: GATE_L.l, f: 44, ap: 11, fd: 5.5 },
+  { t: SDUR7, p: GATE_L.p, l: GATE_L.l, f: 44, ap: 11, fd: 5.5 },
+  { t: SDUR7 + 2, p: GATE_L.p, l: GATE_L.l, f: 44, ap: 11, fd: 5.5 },
 ];
 // scene 8: his palm opens, the stone shakes, the queue goes quiet, the camera climbs to the king
 const KEYS8_RAW: Key[] = [
@@ -152,8 +139,10 @@ const withMove = (keys: Key[], sceneEnd: number): Key[] => {
     out.push(k);
     const opens = i === 0 || !!k.cut;
     if (!opens) continue;
+    // The move runs the whole length of the shot. It used to stop after 1.2 s and hold for the rest, which left the
+    // long shots frozen after a short nudge - the defect the push-in was meant to fix.
     const nextCut = keys.slice(i + 1).find((x) => x.cut);
-    const end = Math.min(nextCut ? nextCut.t : k.t + 1.2, sceneEnd);
+    const end = Math.min(nextCut ? nextCut.t : sceneEnd, sceneEnd);
     const inShot = keys.slice(i, nextCut ? keys.indexOf(nextCut) : keys.length);
     const last = inShot[inShot.length - 1];
     const df = Math.abs(last.f - k.f) / Math.max(k.f, 1);
