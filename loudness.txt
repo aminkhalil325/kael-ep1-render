@@ -1,0 +1,23 @@
+loudness of the delivered master
+
+file: film/episode1_master.mp4
+codec_name=h264
+codec_name=aac
+sample_rate=48000
+channels=2
+duration=128.500000
+size=55389998
+
+EBU R128, integrated / loudness range / true peak:
+[Parsed_ebur128_0 @ 0x7f4d48002080] Summary:
+
+  Integrated loudness:
+    I:         -14.4 LUFS
+    Threshold: -24.7 LUFS
+
+  Loudness range:
+    LRA:         3.1 LU
+    Threshold: -34.7 LUFS
+    LRA low:   -16.3 LUFS
+    LRA high:  -13.2 LUFS
+
