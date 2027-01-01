@@ -50,7 +50,7 @@ const STONE_BOX = boxAt([0.5, 0, -1.15], [0.24, 0.22, 0.24]);
 const HAND_A = fitSubject({ box: STONE_BOX, fov: 40, from: [0.62, 0.36, -0.28] });
 const HAND_B = fitSubject({ box: STONE_BOX, fov: 40, from: [0.48, 0.34, -0.15] });
 
-type Key = { t: number; p: V3; l: V3; f: number; ap?: number; fd?: number; cut?: boolean };
+type Key = { t: number; p: V3; l: V3; f: number; ap?: number; fd?: number; cut?: boolean; lin?: boolean };
 const KEYS_RAW: Key[] = [
   // shot 1: he stands at the pile (line 30)
   { t: 0.0, p: PILE_A.p, l: PILE_A.l, f: 46, ap: 10, fd: PILE_A.d },
@@ -95,7 +95,7 @@ const withMove = (keys: Key[], sceneEnd: number): Key[] => {
     const qualifies = df >= 0.05 || dp >= 0.6 || da >= 8;
     if (qualifies) continue;                  // this shot already moves enough
     if (end - k.t < 0.25) continue;           // too short to push inside without a jump
-    out.push({ ...last, t: end - 1 / 60, f: last.f * 0.88, cut: false });
+    out.push({ ...last, t: end - 1 / 60, f: last.f * 0.88, cut: false, lin: true });
   }
   return out;
 };
@@ -113,7 +113,9 @@ const herm = (t: number, get: (k: Key) => number) => {
   let i = s0; while (i < e2 - 1 && t > KEYS[i + 1].t) i++;
   const a = KEYS[i], b = KEYS[Math.min(i + 1, e2 - 1)];
   if (b.t === a.t) return get(b);
-  const u = clamp((t - a.t) / (b.t - a.t)), e = u * u * (3 - 2 * u);
+  // a key marked lin interpolates at a constant rate: an eased push stalls for the first and last fifteen frames
+    // of a long shot, which is a frozen stretch the motion check is right to flag.
+    const u = clamp((t - a.t) / (b.t - a.t)), e = (a.lin || b.lin) ? u : u * u * (3 - 2 * u);
   return get(a) + (get(b) - get(a)) * e;
 };
 export const kCam = (t: number) => {
