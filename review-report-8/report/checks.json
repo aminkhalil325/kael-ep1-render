@@ -1,0 +1,67 @@
+{
+ "scene": null,
+ "domains": {
+  "animation.frozen": {
+   "passed": false,
+   "failures": [
+    {
+     "shot": "1.8",
+     "frame": 601,
+     "check": "animation.frozen",
+     "message": "no part of the picture moved for 17 frames (max 12)"
+    },
+    {
+     "shot": "3.1",
+     "frame": 1158,
+     "check": "animation.frozen",
+     "message": "no part of the picture moved for 17 frames (max 12)"
+    },
+    {
+     "shot": "3.1",
+     "frame": 1175,
+     "check": "animation.frozen",
+     "message": "no part of the picture moved for 15 frames (max 12)"
+    },
+    {
+     "shot": "3.1",
+     "frame": 1203,
+     "check": "animation.frozen",
+     "message": "no part of the picture moved for 23 frames (max 12)"
+    },
+    {
+     "shot": "8.3",
+     "frame": 3735,
+     "check": "animation.frozen",
+     "message": "no part of the picture moved for 14 frames (max 12)"
+    },
+    {
+     "shot": "8.4",
+     "frame": 3832,
+     "check": "animation.frozen",
+     "message": "no part of the picture moved for 23 frames (max 12)"
+    }
+   ],
+   "info": {
+    "block_threshold": 3.0,
+    "block": 32,
+    "frames": 3855
+   }
+  },
+  "logic.captions": {
+   "passed": false,
+   "failures": [
+    {
+     "shot": "8.2",
+     "frame": 3632,
+     "check": "logic.caption_extra",
+     "message": "caption still on screen with no line running (ink 654, the same block as line 45)"
+    }
+   ],
+   "info": {
+    "extra_unjudged": "7 frame(s) with no cue and a bright caption band: the extra test cannot tell a caption from scenery there, so those frames are judged neither way"
+   }
+  }
+ },
+ "passed": false,
+ "failure_count": 7
+}
