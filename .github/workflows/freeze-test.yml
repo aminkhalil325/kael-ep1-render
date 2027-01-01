@@ -19,6 +19,9 @@ on:
         default: '617'
         required: true
 
+permissions:
+  contents: write
+
 jobs:
   freeze:
     runs-on: ubuntu-latest
