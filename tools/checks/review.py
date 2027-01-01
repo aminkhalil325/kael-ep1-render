@@ -10,7 +10,11 @@ import argparse, os, sys
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
 from tools.checks import lib, frozen, captions
 
-BUILT = [('animation.frozen', frozen.check), ('logic.captions', captions.check)]
+# The frozen check reads the film at full width: its 32x32 block threshold of 3.0 was calibrated on 1080-wide frames,
+# and at the 540 the other checks use a slow push sits right on that number - which is how six calm stretches were
+# reported as frozen while the film's own frames were moving 40 to 200 blocks per pair. Captions stay at 540; they do
+# not measure motion.
+BUILT = [('animation.frozen', frozen.check, 1080), ('logic.captions', captions.check, 540)]
 MISSING = {
     'camera.head_in_frame': 'needs the ID pass',
     'camera.body_in_frame': 'needs the ID pass',
@@ -53,11 +57,11 @@ def main():
     args = ap.parse_args()
     shots = lib.shots_from_plan(args.shots)
     domains = []
-    for name, fn in BUILT:
+    for name, fn, width in BUILT:
         # one broken check must not delete the whole review. A crash becomes a reported failure that says so, and the
         # other checks still run and still write their rows.
         try:
-            domains.append(fn(lib.stream_frames(args.video), shots, lib.shot_at))
+            domains.append(fn(lib.stream_frames(args.video, width=width), shots, lib.shot_at))
         except Exception as e:  # noqa: BLE001 - the point is to catch anything a check can throw
             import traceback
             d = lib.Domain(name)
