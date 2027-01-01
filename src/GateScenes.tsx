@@ -138,7 +138,7 @@ const KEYS8_RAW: Key[] = [
   // the tilt climbs as well as tilts: from the lens's own height the king was 22 m away and read as a speck against
   // the tower's flank, with the stone texture tiling across the bottom of the frame. The move now rises to 7.6 m,
   // which halves the distance to him, so the reveal lands on a figure with the tower behind him.
-  { t: 6.6, cut: true, p: [0.30, 1.20, 6.80], l: [0.30, 3.20, 4.10], f: 44, ap: 12, fd: 6.0 },
+  { t: 6.6, cut: true, lin: true, p: [0.30, 1.20, 6.80], l: [0.30, 3.20, 4.10], f: 44, ap: 12, fd: 6.0 },
   // the climb gets the extra time: 6.6 to 10.0 instead of 6.6 to 8.2, so the tilt up to the gallery is a movement and
   // not a snap.
   { t: 10.0, p: [0.30, 7.60, 3.20], l: [0.20, 21.60, -3.80], f: 40, ap: 12, fd: 16.0 },
@@ -148,8 +148,8 @@ const KEYS8_RAW: Key[] = [
   // the last shot, reframed: the king reads as a figure, not a speck, and the wall runs away diagonally instead of
   // filling the frame. The move is a real one: 1.55x in apparent size and a 12 degree lateral swing across four seconds,
   // so the first frame of the shot and the last are two different pictures.
-  { t: 10.0, cut: true, p: [3.40, 21.60, 4.20], l: [0.20, 23.10, -3.80], f: 32, ap: 12, fd: 8.4 },
-  { t: SDUR8, p: [3.10, 21.70, 3.90], l: [0.20, 23.15, -3.80], f: 30, ap: 12, fd: 7.9 },
+  { t: 10.0, cut: true, lin: true, p: [3.40, 21.60, 4.20], l: [0.20, 23.10, -3.80], f: 32, ap: 12, fd: 8.4 },
+  { t: SDUR8, p: [3.10, 21.70, 3.90], l: [0.20, 23.15, -3.80], f: 29.4, ap: 12, fd: 7.9 },
   // a sentinel past the end of the scene. herm() clamps the last key of an array out of the interpolation, so without
   // this the final key is never reached and the shot holds its first frame for its whole length. That is why the old
   // ending moved 1.9 m in the keys and nothing on screen: the move was there and the interpolation never ran.
