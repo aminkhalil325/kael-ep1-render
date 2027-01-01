@@ -68,9 +68,13 @@ const KEYS_RAW: Key[] = [
   { t: vo(18), p: BOARD_D.p, l: BOARD_D.l, f: 50, ap: 10, fd: BOARD_D.d },
   // shot 3: the clerk reads the line out to the square (line 17)
   { t: vo(17), cut: true, p: [-0.40, 1.55, -4.40], l: [-1.60, 1.60, -6.50], f: 46, ap: 11, fd: 2.8 },
-  // shot 4: short tracking on the ice child's finger over the map (line 18)
-  { t: vo(18), cut: true, p: [1.05, 1.18, -3.15], l: [1.86, 0.98, -4.5], f: 44, ap: 11, fd: 1.6 },
-  { t: vo(19), p: [1.40, 1.16, -3.00], l: [1.90, 0.98, -4.5], f: 44, ap: 11, fd: 1.6 },
+  // shot 4: the ice child reading the map (line 18: "a child of ice read the map quickly").
+  // It used to be a 1.7 m lens on his finger with his head on the left edge, half of it outside the frame. The
+  // line is about him, so he stays whole: the lens steps back to 2.4 m, sits left of Kael so he is behind it,
+  // and aims between the head and the map so the face and the page are both in. The fire child is cropped at
+  // the left - line 18 is not about her.
+  { t: vo(18), cut: true, p: [-0.10, 1.60, -2.55], l: [1.45, 1.15, -4.45], f: 50, ap: 11, fd: 2.6 },
+  { t: vo(19), p: [-0.02, 1.57, -2.70], l: [1.47, 1.14, -4.45], f: 48, ap: 11, fd: 2.9 },
   // shot 5: twelve degree orbit round the lit lantern (line 19)
   // the lantern shot had the lens 1.2 m from the glass at 1.0 m high, so the frame was the lamp and a flat orange
   // ground behind it: no wall, no hand, nothing that says what the object is. It now stands back at 2.5 m and looks
