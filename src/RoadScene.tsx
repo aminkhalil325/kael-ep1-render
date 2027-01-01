@@ -39,7 +39,7 @@ const LANT_BOX = { min: [-2.95, 1.15, -5.35] as V3, max: [-1.75, 2.35, -4.65] as
 const LANT_A = fitSubject({ box: LANT_BOX, fov: 46, from: [-1.10, 1.20, -2.25] });
 const LANT_B = fitSubject({ box: LANT_BOX, fov: 46, from: [-1.00, 1.24, -2.20] });
 
-type Key = { t: number; p: V3; l: V3; f: number; ap?: number; fd?: number; cut?: boolean };
+type Key = { t: number; p: V3; l: V3; f: number; ap?: number; fd?: number; cut?: boolean; lin?: boolean };
 const KEYS_RAW: Key[] = [
   // shot 1: side tracking parallel to his steps (line 35)
   // back to the fit: my literal 3.9 m side-on from his mark framed the road and left him out of the picture entirely,
@@ -92,7 +92,7 @@ const withMove = (keys: Key[], sceneEnd: number): Key[] => {
     const qualifies = df >= 0.05 || dp >= 0.6 || da >= 8;
     if (qualifies) continue;                  // this shot already moves enough
     if (end - k.t < 0.25) continue;           // too short to push inside without a jump
-    out.push({ ...last, t: end - 1 / 60, f: last.f * 0.88, cut: false });
+    out.push({ ...last, t: end - 1 / 60, f: last.f * 0.88, cut: false, lin: true });
   }
   return out;
 };
@@ -110,7 +110,9 @@ const herm = (t: number, get: (k: Key) => number) => {
   let i = s0; while (i < e2 - 1 && t > KEYS[i + 1].t) i++;
   const a = KEYS[i], b = KEYS[Math.min(i + 1, e2 - 1)];
   if (b.t === a.t) return get(b);
-  const u = clamp((t - a.t) / (b.t - a.t)), e = u * u * (3 - 2 * u);
+  // a key marked lin interpolates at a constant rate: an eased push stalls for the first and last fifteen frames
+    // of a long shot, which is a frozen stretch the motion check is right to flag.
+    const u = clamp((t - a.t) / (b.t - a.t)), e = (a.lin || b.lin) ? u : u * u * (3 - 2 * u);
   return get(a) + (get(b) - get(a)) * e;
 };
 export const rCam = (t: number) => {
