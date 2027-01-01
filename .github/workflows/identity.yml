@@ -1,0 +1,51 @@
+name: identity
+
+# The delivered film's own numbers, without the film: downloads the episode1 artifact of a run and commits only
+# identity.json from it - sha256, bytes, duration, frames, and the phone copy's numbers. The mp4s are never
+# copied into the repository.
+
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: 'run id whose episode1 artifact to read the identity from'
+        required: true
+      dest:
+        description: 'file to write it to'
+        required: true
+        default: 'identity.json'
+
+permissions:
+  contents: write
+
+jobs:
+  identity:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: render/12851
+
+      - name: the artifact, and only its identity file
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p film
+          gh run download "${{ inputs.run_id }}" -R "${{ github.repository }}" -n episode1 -D film
+          ls -l film
+          ID=$(find film -name 'identity.json' | head -1)
+          test -n "$ID" || { echo "no identity.json in the artifact"; exit 1; }
+          cp "$ID" "${{ inputs.dest }}"
+          cat "${{ inputs.dest }}"
+
+      - name: keep the numbers, not the film
+        run: |
+          set -euo pipefail
+          git config user.name "kael render"
+          git config user.email "render@example.invalid"
+          git add -f "${{ inputs.dest }}"
+          git commit -m "identity: the delivered film's numbers from run ${{ inputs.run_id }}"
+          git pull --rebase origin HEAD:render/12851 || true
+          git push origin HEAD:render/12851
