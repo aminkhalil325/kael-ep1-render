@@ -1,0 +1,632 @@
+[40m Tab 3, node_modules/three/build/three.module.js:15885 [49m [31mTHREE.WebGLRenderer: A WebGL context could not be created. Reason:  Could not create a WebGL context, VENDOR = 0xffff, DEVICE = 0xffff, GL_VENDOR = Disabled, GL_RENDERER = Disabled, Sandboxed = no, Optimus = no, AMD switchable = no, Reset notification strategy = 0x0000, ErrorMessage = BindToCurrentSequence failed: .[39m
+[40m Tab 3, node_modules/three/build/three.module.js:15885 [49m [31mTHREE.WebGLRenderer: A WebGL context could not be created. Reason:  Could not create a WebGL context, VENDOR = 0xffff, DEVICE = 0xffff, GL_VENDOR = Disabled, GL_RENDERER = Disabled, Sandboxed = no, Optimus = no, AMD switchable = no, Reset notification strategy = 0x0000, ErrorMessage = BindToCurrentSequence failed: .[39m
+[40m Tab 3, node_modules/three/build/three.module.js:15226 [49m [31mTHREE.WebGLRenderer: Error creating WebGL context.[39m
+
+[33m💡 You might need to set the OpenGL renderer to "angle". Learn why at https://www.remotion.dev/docs/three[39m
+[33m💡 Check how it's done at https://www.remotion.dev/docs/chromium-flags#--gl[39m
+💡 Get help for this issue at https://remotion.dev/docs/troubleshooting/webgl2-context
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+SymbolicateableError: Error creating WebGL context.
+    at new WebGLRenderer (http://localhost:3000/bundle.js:74438:13)
+    at Object.configure (http://localhost:3000/bundle.js:79597:16)
+    at run (http://localhost:3000/bundle.js:80278:28)
+    at http://localhost:3000/bundle.js:80325:7
+    at commitHookEffectListMount (http://localhost:3000/bundle.js:109563:24)
+    at commitLayoutEffectOnFiber (http://localhost:3000/bundle.js:109983:20)
+    at recursivelyTraverseLayoutEffects (http://localhost:3000/bundle.js:110830:7)
+    at commitLayoutEffectOnFiber (http://localhost:3000/bundle.js:110090:7)
+    at recursivelyTraverseLayoutEffects (http://localhost:3000/bundle.js:110830:7)
+    at commitLayoutEffectOnFiber (http://localhost:3000/bundle.js:109986:7) {
+  stackFrame: [
+    {
+      columnNumber: 12,
+      fileName: 'http://localhost:3000/bundle.js',
+      functionName: 'WebGLRenderer',
+      lineNumber: 74437
+    },
+    {
+      columnNumber: 15,
+      fileName: 'http://localhost:3000/bundle.js',
+      functionName: 'configure',
+      lineNumber: 79596
+    },
+    {
+      columnNumber: 27,
+      fileName: 'http://localhost:3000/bundle.js',
+      functionName: 'run',
+      lineNumber: 80277
+    },
+    {
+      columnNumber: 6,
+      fileName: 'http://localhost:3000/bundle.js',
+      functionName: '',
+      lineNumber: 80324
+    },
+    {
+      columnNumber: 23,
+      fileName: 'http://localhost:3000/bundle.js',
+      functionName: 'commitHookEffectListMount',
+      lineNumber: 109562
+    },
+    {
+      columnNumber: 19,
+      fileName: 'http://localhost:3000/bundle.js',
+      functionName: 'commitLayoutEffectOnFiber',
+      lineNumber: 109982
+    },
+    {
+      columnNumber: 6,
+      fileName: 'http://localhost:3000/bundle.js',
+      functionName: 'recursivelyTraverseLayoutEffects',
+      lineNumber: 110829
+    },
+    {
+      columnNumber: 6,
+      fileName: 'http://localhost:3000/bundle.js',
+      functionName: 'commitLayoutEffectOnFiber',
+      lineNumber: 110089
+    },
+    {
+      columnNumber: 6,
+      fileName: 'http://localhost:3000/bundle.js',
+      functionName: 'recursivelyTraverseLayoutEffects',
+      lineNumber: 110829
+    },
+    {
+      columnNumber: 6,
+      fileName: 'http://localhost:3000/bundle.js',
+      functionName: 'commitLayoutEffectOnFiber',
+      lineNumber: 109985
+    },
+    {
+      columnNumber: 6,
+      fileName: 'http://localhost:3000/bundle.js',
+      functionName: 'recursivelyTraverseLayoutEffects',
+      lineNumber: 110829
+    },
+    {
+      columnNumber: 6,
+      fileName: 'http://localhost:3000/bundle.js',
+      functionName: 'commitLayoutEffectOnFiber',
+      lineNumber: 109981
+    },
+    {
+      columnNumber: 6,
+      fileName: 'http://localhost:3000/bundle.js',
+      functionName: 'recursivelyTraverseLayoutEffects',
+      lineNumber: 110829
+    },
+    {
+      columnNumber: 12,
+      fileName: 'http://localhost:3000/bundle.js',
+      functionName: 'commitLayoutEffectOnFiber',
+      lineNumber: 110081
+    },
+    {
+      columnNumber: 6,
+      fileName: 'http://localhost:3000/bundle.js',
+      functionName: 'recursivelyTraverseLayoutEffects',
+      lineNumber: 110829
+    },
+    {
+      columnNumber: 6,
+      fileName: 'http://localhost:3000/bundle.js',
+      functionName: 'commitLayoutEffectOnFiber',
+      lineNumber: 110053
+    },
+    {
+      columnNumber: 6,
+      fileName: 'http://localhost:3000/bundle.js',
+      functionName: 'recursivelyTraverseLayoutEffects',
+      lineNumber: 110829
+    },
+    {
+      columnNumber: 6,
+      fileName: 'http://localhost:3000/bundle.js',
+      functionName: 'commitLayoutEffectOnFiber',
+      lineNumber: 109981
+    },
+    {
+      columnNumber: 6,
+      fileName: 'http://localhost:3000/bundle.js',
+      functionName: 'recursivelyTraverseLayoutEffects',
+      lineNumber: 110829
+    },
+    {
+      columnNumber: 6,
+      fileName: 'http://localhost:3000/bundle.js',
+      functionName: 'commitLayoutEffectOnFiber',
+      lineNumber: 109981
+    },
+    {
+      columnNumber: 6,
+      fileName: 'http://localhost:3000/bundle.js',
+      functionName: 'recursivelyTraverseLayoutEffects',
+      lineNumber: 110829
+    },
+    {
+      columnNumber: 6,
+      fileName: 'http://localhost:3000/bundle.js',
+      functionName: 'commitLayoutEffectOnFiber',
+      lineNumber: 110089
+    },
+    {
+      columnNumber: 6,
+      fileName: 'http://localhost:3000/bundle.js',
+      functionName: 'recursivelyTraverseLayoutEffects',
+      lineNumber: 110829
+    },
+    {
+      columnNumber: 6,
+      fileName: 'http://localhost:3000/bundle.js',
+      functionName: 'commitLayoutEffectOnFiber',
+      lineNumber: 110089
+    },
+    {
+      columnNumber: 6,
+      fileName: 'http://localhost:3000/bundle.js',
+      functionName: 'recursivelyTraverseLayoutEffects',
+      lineNumber: 110829
+    },
+    {
+      columnNumber: 6,
+      fileName: 'http://localhost:3000/bundle.js',
+      functionName: 'commitLayoutEffectOnFiber',
+      lineNumber: 110089
+    },
+    {
+      columnNumber: 6,
+      fileName: 'http://localhost:3000/bundle.js',
+      functionName: 'recursivelyTraverseLayoutEffects',
+      lineNumber: 110829
+    },
+    {
+      columnNumber: 6,
+      fileName: 'http://localhost:3000/bundle.js',
+      functionName: 'commitLayoutEffectOnFiber',
+      lineNumber: 109981
+    },
+    {
+      columnNumber: 6,
+      fileName: 'http://localhost:3000/bundle.js',
+      functionName: 'recursivelyTraverseLayoutEffects',
+      lineNumber: 110829
+    },
+    {
+      columnNumber: 6,
+      fileName: 'http://localhost:3000/bundle.js',
+      functionName: 'commitLayoutEffectOnFiber',
+      lineNumber: 110089
+    },
+    {
+      columnNumber: 6,
+      fileName: 'http://localhost:3000/bundle.js',
+      functionName: 'recursivelyTraverseLayoutEffects',
+      lineNumber: 110829
+    },
+    {
+      columnNumber: 6,
+      fileName: 'http://localhost:3000/bundle.js',
+      functionName: 'commitLayoutEffectOnFiber',
+      lineNumber: 109981
+    },
+    {
+      columnNumber: 6,
+      fileName: 'http://localhost:3000/bundle.js',
+      functionName: 'recursivelyTraverseLayoutEffects',
+      lineNumber: 110829
+    },
+    {
+      columnNumber: 6,
+      fileName: 'http://localhost:3000/bundle.js',
+      functionName: 'commitLayoutEffectOnFiber',
+      lineNumber: 109981
+    },
+    {
+      columnNumber: 6,
+      fileName: 'http://localhost:3000/bundle.js',
+      functionName: 'recursivelyTraverseLayoutEffects',
+      lineNumber: 110829
+    },
+    {
+      columnNumber: 6,
+      fileName: 'http://localhost:3000/bundle.js',
+      functionName: 'commitLayoutEffectOnFiber',
+      lineNumber: 109981
+    },
+    {
+      columnNumber: 6,
+      fileName: 'http://localhost:3000/bundle.js',
+      functionName: 'recursivelyTraverseLayoutEffects',
+      lineNumber: 110829
+    },
+    {
+      columnNumber: 6,
+      fileName: 'http://localhost:3000/bundle.js',
+      functionName: 'commitLayoutEffectOnFiber',
+      lineNumber: 110089
+    },
+    {
+      columnNumber: 6,
+      fileName: 'http://localhost:3000/bundle.js',
+      functionName: 'recursivelyTraverseLayoutEffects',
+      lineNumber: 110829
+    },
+    {
+      columnNumber: 6,
+      fileName: 'http://localhost:3000/bundle.js',
+      functionName: 'commitLayoutEffectOnFiber',
+      lineNumber: 110089
+    },
+    {
+      columnNumber: 6,
+      fileName: 'http://localhost:3000/bundle.js',
+      functionName: 'recursivelyTraverseLayoutEffects',
+      lineNumber: 110829
+    },
+    {
+      columnNumber: 6,
+      fileName: 'http://localhost:3000/bundle.js',
+      functionName: 'commitLayoutEffectOnFiber',
+      lineNumber: 110089
+    },
+    {
+      columnNumber: 6,
+      fileName: 'http://localhost:3000/bundle.js',
+      functionName: 'recursivelyTraverseLayoutEffects',
+      lineNumber: 110829
+    },
+    {
+      columnNumber: 6,
+      fileName: 'http://localhost:3000/bundle.js',
+      functionName: 'commitLayoutEffectOnFiber',
+      lineNumber: 110089
+    },
+    {
+      columnNumber: 6,
+      fileName: 'http://localhost:3000/bundle.js',
+      functionName: 'recursivelyTraverseLayoutEffects',
+      lineNumber: 110829
+    },
+    {
+      columnNumber: 6,
+      fileName: 'http://localhost:3000/bundle.js',
+      functionName: 'commitLayoutEffectOnFiber',
+      lineNumber: 109981
+    },
+    {
+      columnNumber: 6,
+      fileName: 'http://localhost:3000/bundle.js',
+      functionName: 'recursivelyTraverseLayoutEffects',
+      lineNumber: 110829
+    },
+    {
+      columnNumber: 6,
+      fileName: 'http://localhost:3000/bundle.js',
+      functionName: 'commitLayoutEffectOnFiber',
+      lineNumber: 109981
+    },
+    {
+      columnNumber: 6,
+      fileName: 'http://localhost:3000/bundle.js',
+      functionName: 'recursivelyTraverseLayoutEffects',
+      lineNumber: 110829
+    },
+    {
+      columnNumber: 6,
+      fileName: 'http://localhost:3000/bundle.js',
+      functionName: 'commitLayoutEffectOnFiber',
+      lineNumber: 109981
+    },
+    {
+      columnNumber: 6,
+      fileName: 'http://localhost:3000/bundle.js',
+      functionName: 'recursivelyTraverseLayoutEffects',
+      lineNumber: 110829
+    },
+    {
+      columnNumber: 6,
+      fileName: 'http://localhost:3000/bundle.js',
+      functionName: 'commitLayoutEffectOnFiber',
+      lineNumber: 110045
+    },
+    {
+      columnNumber: 6,
+      fileName: 'http://localhost:3000/bundle.js',
+      functionName: 'recursivelyTraverseLayoutEffects',
+      lineNumber: 110829
+    },
+    {
+      columnNumber: 6,
+      fileName: 'http://localhost:3000/bundle.js',
+      functionName: 'commitLayoutEffectOnFiber',
+      lineNumber: 109981
+    },
+    {
+      columnNumber: 6,
+      fileName: 'http://localhost:3000/bundle.js',
+      functionName: 'recursivelyTraverseLayoutEffects',
+      lineNumber: 110829
+    },
+    {
+      columnNumber: 6,
+      fileName: 'http://localhost:3000/bundle.js',
+      functionName: 'commitLayoutEffectOnFiber',
+      lineNumber: 110089
+    },
+    {
+      columnNumber: 6,
+      fileName: 'http://localhost:3000/bundle.js',
+      functionName: 'recursivelyTraverseLayoutEffects',
+      lineNumber: 110829
+    },
+    {
+      columnNumber: 6,
+      fileName: 'http://localhost:3000/bundle.js',
+      functionName: 'commitLayoutEffectOnFiber',
+      lineNumber: 110089
+    },
+    {
+      columnNumber: 6,
+      fileName: 'http://localhost:3000/bundle.js',
+      functionName: 'recursivelyTraverseLayoutEffects',
+      lineNumber: 110829
+    },
+    {
+      columnNumber: 6,
+      fileName: 'http://localhost:3000/bundle.js',
+      functionName: 'commitLayoutEffectOnFiber',
+      lineNumber: 110089
+    },
+    {
+      columnNumber: 6,
+      fileName: 'http://localhost:3000/bundle.js',
+      functionName: 'recursivelyTraverseLayoutEffects',
+      lineNumber: 110829
+    },
+    {
+      columnNumber: 6,
+      fileName: 'http://localhost:3000/bundle.js',
+      functionName: 'commitLayoutEffectOnFiber',
+      lineNumber: 110089
+    },
+    {
+      columnNumber: 6,
+      fileName: 'http://localhost:3000/bundle.js',
+      functionName: 'recursivelyTraverseLayoutEffects',
+      lineNumber: 110829
+    },
+    {
+      columnNumber: 6,
+      fileName: 'http://localhost:3000/bundle.js',
+      functionName: 'commitLayoutEffectOnFiber',
+      lineNumber: 109981
+    },
+    {
+      columnNumber: 6,
+      fileName: 'http://localhost:3000/bundle.js',
+      functionName: 'recursivelyTraverseLayoutEffects',
+      lineNumber: 110829
+    },
+    {
+      columnNumber: 6,
+      fileName: 'http://localhost:3000/bundle.js',
+      functionName: 'commitLayoutEffectOnFiber',
+      lineNumber: 110089
+    },
+    {
+      columnNumber: 6,
+      fileName: 'http://localhost:3000/bundle.js',
+      functionName: 'recursivelyTraverseLayoutEffects',
+      lineNumber: 110829
+    },
+    {
+      columnNumber: 6,
+      fileName: 'http://localhost:3000/bundle.js',
+      functionName: 'commitLayoutEffectOnFiber',
+      lineNumber: 109981
+    },
+    {
+      columnNumber: 6,
+      fileName: 'http://localhost:3000/bundle.js',
+      functionName: 'recursivelyTraverseLayoutEffects',
+      lineNumber: 110829
+    },
+    {
+      columnNumber: 6,
+      fileName: 'http://localhost:3000/bundle.js',
+      functionName: 'commitLayoutEffectOnFiber',
+      lineNumber: 109981
+    },
+    {
+      columnNumber: 6,
+      fileName: 'http://localhost:3000/bundle.js',
+      functionName: 'recursivelyTraverseLayoutEffects',
+      lineNumber: 110829
+    },
+    {
+      columnNumber: 6,
+      fileName: 'http://localhost:3000/bundle.js',
+      functionName: 'commitLayoutEffectOnFiber',
+      lineNumber: 109981
+    },
+    {
+      columnNumber: 6,
+      fileName: 'http://localhost:3000/bundle.js',
+      functionName: 'recursivelyTraverseLayoutEffects',
+      lineNumber: 110829
+    },
+    {
+      columnNumber: 6,
+      fileName: 'http://localhost:3000/bundle.js',
+      functionName: 'commitLayoutEffectOnFiber',
+      lineNumber: 110089
+    },
+    {
+      columnNumber: 6,
+      fileName: 'http://localhost:3000/bundle.js',
+      functionName: 'recursivelyTraverseLayoutEffects',
+      lineNumber: 110829
+    },
+    {
+      columnNumber: 6,
+      fileName: 'http://localhost:3000/bundle.js',
+      functionName: 'commitLayoutEffectOnFiber',
+      lineNumber: 110089
+    },
+    {
+      columnNumber: 6,
+      fileName: 'http://localhost:3000/bundle.js',
+      functionName: 'recursivelyTraverseLayoutEffects',
+      lineNumber: 110829
+    },
+    {
+      columnNumber: 6,
+      fileName: 'http://localhost:3000/bundle.js',
+      functionName: 'commitLayoutEffectOnFiber',
+      lineNumber: 110089
+    },
+    {
+      columnNumber: 6,
+      fileName: 'http://localhost:3000/bundle.js',
+      functionName: 'recursivelyTraverseLayoutEffects',
+      lineNumber: 110829
+    },
+    {
+      columnNumber: 6,
+      fileName: 'http://localhost:3000/bundle.js',
+      functionName: 'commitLayoutEffectOnFiber',
+      lineNumber: 110089
+    },
+    {
+      columnNumber: 6,
+      fileName: 'http://localhost:3000/bundle.js',
+      functionName: 'recursivelyTraverseLayoutEffects',
+      lineNumber: 110829
+    },
+    {
+      columnNumber: 6,
+      fileName: 'http://localhost:3000/bundle.js',
+      functionName: 'commitLayoutEffectOnFiber',
+      lineNumber: 109981
+    },
+    {
+      columnNumber: 6,
+      fileName: 'http://localhost:3000/bundle.js',
+      functionName: 'recursivelyTraverseLayoutEffects',
+      lineNumber: 110829
+    },
+    {
+      columnNumber: 6,
+      fileName: 'http://localhost:3000/bundle.js',
+      functionName: 'commitLayoutEffectOnFiber',
+      lineNumber: 109981
+    },
+    {
+      columnNumber: 6,
+      fileName: 'http://localhost:3000/bundle.js',
+      functionName: 'recursivelyTraverseLayoutEffects',
+      lineNumber: 110829
+    },
+    {
+      columnNumber: 6,
+      fileName: 'http://localhost:3000/bundle.js',
+      functionName: 'commitLayoutEffectOnFiber',
+      lineNumber: 109981
+    },
+    {
+      columnNumber: 6,
+      fileName: 'http://localhost:3000/bundle.js',
+      functionName: 'recursivelyTraverseLayoutEffects',
+      lineNumber: 110829
+    },
+    {
+      columnNumber: 6,
+      fileName: 'http://localhost:3000/bundle.js',
+      functionName: 'commitLayoutEffectOnFiber',
+      lineNumber: 109981
+    },
+    {
+      columnNumber: 6,
+      fileName: 'http://localhost:3000/bundle.js',
+      functionName: 'recursivelyTraverseLayoutEffects',
+      lineNumber: 110829
+    },
+    {
+      columnNumber: 6,
+      fileName: 'http://localhost:3000/bundle.js',
+      functionName: 'commitLayoutEffectOnFiber',
+      lineNumber: 109981
+    },
+    {
+      columnNumber: 6,
+      fileName: 'http://localhost:3000/bundle.js',
+      functionName: 'recursivelyTraverseLayoutEffects',
+      lineNumber: 110829
+    },
+    {
+      columnNumber: 6,
+      fileName: 'http://localhost:3000/bundle.js',
+      functionName: 'commitLayoutEffectOnFiber',
+      lineNumber: 109981
+    },
+    {
+      columnNumber: 6,
+      fileName: 'http://localhost:3000/bundle.js',
+      functionName: 'recursivelyTraverseLayoutEffects',
+      lineNumber: 110829
+    },
+    {
+      columnNumber: 12,
+      fileName: 'http://localhost:3000/bundle.js',
+      functionName: 'commitLayoutEffectOnFiber',
+      lineNumber: 110081
+    },
+    {
+      columnNumber: 6,
+      fileName: 'http://localhost:3000/bundle.js',
+      functionName: 'recursivelyTraverseLayoutEffects',
+      lineNumber: 110829
+    },
+    {
+      columnNumber: 6,
+      fileName: 'http://localhost:3000/bundle.js',
+      functionName: 'commitLayoutEffectOnFiber',
+      lineNumber: 110053
+    },
+    {
+      columnNumber: 6,
+      fileName: 'http://localhost:3000/bundle.js',
+      functionName: 'recursivelyTraverseLayoutEffects',
+      lineNumber: 110829
+    },
+    {
+      columnNumber: 6,
+      fileName: 'http://localhost:3000/bundle.js',
+      functionName: 'commitLayoutEffectOnFiber',
+      lineNumber: 110089
+    },
+    {
+      columnNumber: 6,
+      fileName: 'http://localhost:3000/bundle.js',
+      functionName: 'recursivelyTraverseLayoutEffects',
+      lineNumber: 110829
+    },
+    {
+      columnNumber: 6,
+      fileName: 'http://localhost:3000/bundle.js',
+      functionName: 'commitLayoutEffectOnFiber',
+      lineNumber: 109981
+    },
+    ... 100 more items
+  ],
+  delayRenderCall: null,
+  frame: 3,
+  chunk: null
+}
+
+Node.js v22.24.0
+exit code: 1
