@@ -14,7 +14,7 @@ on:
 jobs:
   audio:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 25
     steps:
       # pinned: this workflow lives on main so the Actions UI lists it; the film and the voice takes are on render/12851
       - uses: actions/checkout@v4
@@ -34,23 +34,73 @@ jobs:
           gh run download "${{ inputs.run_id }}" -R "${{ github.repository }}" -n episode1 -D film
           F=$(find film -name '*.mp4' | head -1)
           echo "FILM=$F" >> "$GITHUB_ENV"
+          ls -l "$F"
           ffprobe -v error -show_entries format=duration,size -of default=nw=1 "$F"
           ffprobe -v error -select_streams a:0 -show_entries stream=codec_name,sample_rate,channels,duration -of default=nw=1 "$F"
       - name: where the sound stops
         run: |
           set -uo pipefail
-          echo "== every silence in the file, -45 dB, 0.25 s"
-          ffmpeg -nostdin -v info -i "$FILM" -af silencedetect=noise=-45dB:d=0.25 -f null - 2>&1 | grep -E "silence_(start|end)" | tail -20
-          echo "== the last 25 s reversed, the first silence found is the tail"
-          ffmpeg -nostdin -v info -sseof -25 -i "$FILM" -af "areverse,silencedetect=noise=-45dB:d=0.2" -f null - 2>&1 | grep -E "silence_(start|end)" | head -6
-          echo "== loudness, true peak, range"
-          ffmpeg -nostdin -v info -i "$FILM" -af ebur128=peak=true -f null - 2>&1 | tail -14
+          for n in -45dB -55dB -65dB; do
+            echo "== silencedetect at $n, 0.25 s"
+            ffmpeg -nostdin -v info -i "$FILM" -af silencedetect=noise=$n:d=0.25 -f null - 2>&1 | grep -E "silence_(start|end)" | tail -8 || echo "  no silence of 0.25 s or more at $n"
+          done
+      - name: sample level tail and per line energy
+        run: |
+          python3 - "$FILM" <<'PY'
+          import array, subprocess, sys
+          F = sys.argv[1]
+          sr = 48000
+          raw = subprocess.run(["ffmpeg","-v","error","-i",F,"-f","s16le","-ac","1","-ar",str(sr),"-"],capture_output=True).stdout
+          a = array.array('h'); a.frombytes(raw[:len(raw)//2*2])
+          n = len(a)
+          print("decoded %.3f s, %d samples at %d Hz mono" % (n/sr, n, sr))
+          for thr in (0,3,30,300,3000):
+              i = -1
+              for j in range(n-1,-1,-1):
+                  if abs(a[j]) > thr:
+                      i = j
+                      break
+              print("last sample above %5d of 32768: %.3f s" % (thr, i/sr if i >= 0 else -1))
+          lines = [(42,108.816,111.548),(43,111.568,114.3),(44,115.321,118.299),(45,118.319,120.955)]
+          print("== rms per measured line window")
+          for ln,s,e in lines:
+              seg = a[int(s*sr):int(e*sr)]
+              rms = (sum(x*x for x in seg)/max(1,len(seg)))**0.5
+              pk = max((abs(x) for x in seg), default=0)
+              print("line %d  %7.3f-%7.3f  rms %8.1f  peak %6d" % (ln,s,e,rms,pk))
+          print("== rms per 0.5 s, 110 s to the end")
+          t = 110.0
+          while t < n/sr:
+              seg = a[int(t*sr):int(min(n,(t+0.5)*sr))]
+              rms = (sum(x*x for x in seg)/max(1,len(seg)))**0.5
+              pk = max((abs(x) for x in seg), default=0)
+              print("%7.2f s  rms %8.1f  peak %6d" % (t,rms,pk))
+              t += 0.5
+          PY
       - name: the voice source for the last scene
+        if: always()
         run: |
           set -uo pipefail
-          for f in public/audio/vo/s08.wav public/audio/vo/vo_natural.wav; do
-            if [ ! -f "$f" ]; then echo "$f missing"; continue; fi
-            echo "== $f"
-            ffprobe -v error -show_entries format=duration -of default=nw=1 "$f"
-            ffmpeg -nostdin -v info -i "$f" -af silencedetect=noise=-45dB:d=0.25 -f null - 2>&1 | grep -E "silence_(start|end)" | tail -8
-          done
+          ls -l public/audio/vo || true
+          python3 - <<'PY'
+          import array, glob, subprocess
+          sr = 48000
+          for f in sorted(glob.glob("public/audio/vo/*.wav")):
+              raw = subprocess.run(["ffmpeg","-v","error","-i",f,"-f","s16le","-ac","1","-ar",str(sr),"-"],capture_output=True).stdout
+              a = array.array('h'); a.frombytes(raw[:len(raw)//2*2])
+              n = len(a)
+              i = -1
+              for j in range(n-1,-1,-1):
+                  if abs(a[j]) > 30:
+                      i = j
+                      break
+              print("%-40s %8.3f s  last non-silent %.3f s" % (f, n/sr, i/sr if i >= 0 else -1))
+              if f.endswith("s08.wav"):
+                  t = 0.0
+                  print("  == rms per 0.5 s across s08")
+                  while t < n/sr:
+                      seg = a[int(t*sr):int(min(n,(t+0.5)*sr))]
+                      rms = (sum(x*x for x in seg)/max(1,len(seg)))**0.5
+                      print("  %7.2f s  rms %8.1f" % (t,rms))
+                      t += 0.5
+          PY
