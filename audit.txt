@@ -1,0 +1,18 @@
+the picture-overlap audit, frames 0 to 1
+
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+Error: Maximum for --concurrency is 4 (number of cores on this system)
+    at resolveConcurrency (file:///home/runner/work/kael-ep1-render/kael-ep1-render/node_modules/@remotion/renderer/dist/esm/index.mjs:19555:11)
+    at internalRenderFramesRaw (file:///home/runner/work/kael-ep1-render/kael-ep1-render/node_modules/@remotion/renderer/dist/esm/index.mjs:23566:31)
+    at file:///home/runner/work/kael-ep1-render/kael-ep1-render/node_modules/@remotion/renderer/dist/esm/index.mjs:19264:20
+    at renderFrames (file:///home/runner/work/kael-ep1-render/kael-ep1-render/node_modules/@remotion/renderer/dist/esm/index.mjs:23758:10)
+    at file:///home/runner/work/kael-ep1-render/kael-ep1-render/tools/audit.mjs:17:7
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+
+Node.js v22.24.0
+exit code: 1
+
+no audit rows were written: the audit pass did not report anything, which is not the same as a clean audit
