@@ -54,14 +54,14 @@ const SLEN = sceneByN(3).end - sceneByN(3).start;
 // The board with the seal is the subject of the opening shot: its own box, fitted, with the bearing kept.
 const BOARD_BOX = boxAt(BOARD, [0.95, 2.35, 0.22]);
 const BOARD_A = fitSubject({ box: BOARD_BOX, fov: 40, from: [-1.80, 1.62, -3.55] });
-const BOARD_B = fitSubject({ box: BOARD_BOX, fov: 44, from: [-1.92, 1.60, -4.10] });
+const BOARD_B = fitSubject({ box: BOARD_BOX, fov: 47, from: [-2.02, 1.58, -4.50] });
 const BOARD_C = fitSubject({ box: BOARD_BOX, fov: 50, from: [-1.30, 1.52, -4.70] });
 const BOARD_D = fitSubject({ box: BOARD_BOX, fov: 50, from: [-1.28, 1.50, -4.66] });
 
 type Key = { t: number; p: V3; l: V3; f: number; ap?: number; fd?: number; cut?: boolean; lin?: boolean };
 const KEYS_RAW: Key[] = [
   // shot 1: macro push-in on the wax seal (line 15)
-  { t: 0.0, p: BOARD_A.p, l: BOARD_A.l, f: 40, ap: 10, fd: BOARD_A.d },
+  { t: 0.0, lin: true, p: BOARD_A.p, l: BOARD_A.l, f: 40, ap: 10, fd: BOARD_A.d },
   { t: vo(16), p: BOARD_B.p, l: BOARD_B.l, f: 44, ap: 10, fd: BOARD_B.d },
   // shot 2: tilt across the three marks (line 16)
   { t: vo(16), cut: true, p: BOARD_C.p, l: BOARD_C.l, f: 50, ap: 10, fd: BOARD_C.d },
