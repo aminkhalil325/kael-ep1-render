@@ -1,0 +1,50 @@
+name: collect-report
+
+# Copies the report out of a finished review run's artifact and puts it in the branch, so the numbers can be
+# read without an authenticated artifact download. It never touches the film: the artifact it asks for is the
+# report, not the episode.
+
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: 'run id whose review-report artifact to collect'
+        required: true
+      dir:
+        description: 'directory to write the report into'
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: render/12851
+
+      - name: the report from that run
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p rep
+          gh run download "${{ inputs.run_id }}" -R "${{ github.repository }}" -n review-report -D rep
+          find rep -type f | head -60
+          du -sh rep
+
+      - name: keep it in the branch
+        run: |
+          set -euo pipefail
+          rm -rf "${{ inputs.dir }}"
+          mkdir -p "${{ inputs.dir }}"
+          cp -R rep/. "${{ inputs.dir }}/"
+          ls -lR "${{ inputs.dir }}" | head -40
+          git config user.name "kael render"
+          git config user.email "render@example.invalid"
+          git add "${{ inputs.dir }}"
+          git commit -m "review report from run ${{ inputs.run_id }}"
+          git push origin HEAD:render/12851
