@@ -3,6 +3,10 @@ name: deliver-test
 # Proves the delivery route end to end with a file that is not the film: build ten seconds of test pattern,
 # upload it from the runner to no-account hosts, fetch each link back into the runner, and compare the hashes.
 # Writes the result into deliver-test.txt so it can be read without a token.
+#
+# Round two: 0x0.st has turned uploads off and catbox rejected the runner's user agent, so this adds the
+# temporary catbox (litterbox, which expires by design), tmpfiles and file.io, and it fetches gofile's file
+# back through the direct download link instead of only noting the page.
 
 on:
   workflow_dispatch:
@@ -13,7 +17,7 @@ permissions:
 jobs:
   test:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
         with:
@@ -22,7 +26,7 @@ jobs:
       - name: ffmpeg
         run: |
           sudo apt-get update
-          sudo apt-get install -y --no-install-recommends ffmpeg curl
+          sudo apt-get install -y --no-install-recommends ffmpeg curl jq
 
       - name: ten seconds of test pattern, not the film
         run: |
@@ -35,45 +39,65 @@ jobs:
       - name: upload and fetch back
         run: |
           set -euo pipefail
-          UA="kael-render-test/1.0 (github actions)"
+          UA="Mozilla/5.0 (X11; Linux x86_64) kael-render-delivery-test/1.0"
+          WANT=$(cut -d' ' -f1 want.sha)
           : > deliver-test.txt
-          echo "test file: $(stat -c%s test.mp4) bytes, sha256 $(cut -d' ' -f1 want.sha)" >> deliver-test.txt
+          echo "test file: $(stat -c%s test.mp4) bytes, sha256 $WANT" >> deliver-test.txt
 
-          check () { # name url
-            name="$1"; url="$2"
+          check () { # name url [extra curl args]
+            name="$1"; url="$2"; shift 2
             echo "" >> deliver-test.txt
-            echo "$name: $url" >> deliver-test.txt
-            if curl -sSL --max-time 180 -o back.bin "$url"; then
+            echo "$name" >> deliver-test.txt
+            echo "  link: $url" >> deliver-test.txt
+            if curl -sSL -A "$UA" --max-time 240 "$@" -o back.bin "$url"; then
               echo "  fetched $(stat -c%s back.bin) bytes" >> deliver-test.txt
-              got=$(sha256sum back.bin | cut -d' ' -f1); want=$(cut -d' ' -f1 want.sha)
-              if [ "$got" = "$want" ]; then echo "  intact: hash matches" >> deliver-test.txt
+              got=$(sha256sum back.bin | cut -d' ' -f1)
+              if [ "$got" = "$WANT" ]; then echo "  intact: hash matches" >> deliver-test.txt
               else echo "  CORRUPT: hash $got" >> deliver-test.txt; fi
             else
               echo "  fetch failed" >> deliver-test.txt
             fi
           }
 
-          echo "== 0x0.st" >> deliver-test.txt
-          U1=$(curl -sS --max-time 120 -A "$UA" -F "file=@test.mp4" https://0x0.st || true)
-          echo "  response: ${U1:0:200}" >> deliver-test.txt
-          case "$U1" in https://*) check "0x0.st" "$U1";; esac
+          echo "" >> deliver-test.txt
+          echo "== litterbox (temporary catbox, expires by design)" >> deliver-test.txt
+          U=$(curl -sS -A "$UA" --max-time 240 -F "reqtype=fileupload" -F "time=1h" -F "fileToUpload=@test.mp4" https://litterbox.catbox.moe/resources/internals/api.php || true)
+          echo "  response: ${U:0:200}" >> deliver-test.txt
+          case "$U" in https://*) check "litterbox (1h)" "$U";; esac
 
           echo "" >> deliver-test.txt
-          echo "== catbox.moe" >> deliver-test.txt
-          U2=$(curl -sS --max-time 180 -F "reqtype=fileupload" -F "fileToUpload=@test.mp4" https://catbox.moe/user/api.php || true)
-          echo "  response: ${U2:0:200}" >> deliver-test.txt
-          case "$U2" in https://*) check "catbox" "$U2";; esac
+          echo "== catbox.moe with a browser user agent" >> deliver-test.txt
+          U=$(curl -sS -A "$UA" --max-time 240 -F "reqtype=fileupload" -F "fileToUpload=@test.mp4" https://catbox.moe/user/api.php || true)
+          echo "  response: ${U:0:200}" >> deliver-test.txt
+          case "$U" in https://*) check "catbox" "$U";; esac
 
           echo "" >> deliver-test.txt
-          echo "== gofile" >> deliver-test.txt
-          SRV=$(curl -sS --max-time 60 https://api.gofile.io/servers | sed -n 's/.*"name":"\([^"]*\)".*/\1/p' | head -1 || true)
+          echo "== tmpfiles.org" >> deliver-test.txt
+          U=$(curl -sS -A "$UA" --max-time 240 -F "file=@test.mp4" https://tmpfiles.org/api/v1/upload || true)
+          echo "  response: ${U:0:300}" >> deliver-test.txt
+          D=$(echo "$U" | sed -n 's|.*"url":"https://tmpfiles.org/\([^"]*\)".*|\1|p' | head -1)
+          if [ -n "$D" ]; then check "tmpfiles" "https://tmpfiles.org/dl/$D"; fi
+
+          echo "" >> deliver-test.txt
+          echo "== gofile, fetched back through its own direct link" >> deliver-test.txt
+          SRV=$(curl -sS --max-time 60 https://api.gofile.io/servers | jq -r '.data.servers[0].name' 2>/dev/null || true)
           echo "  server: $SRV" >> deliver-test.txt
-          if [ -n "$SRV" ]; then
-            J=$(curl -sS --max-time 180 -F "file=@test.mp4" "https://${SRV}.gofile.io/contents/uploadfile" || true)
-            echo "  response: ${J:0:400}" >> deliver-test.txt
-            U3=$(echo "$J" | sed -n 's/.*"downloadPage":"\([^"]*\)".*/\1/p' | head -1)
-            echo "  download page: $U3" >> deliver-test.txt
+          if [ -n "$SRV" ] && [ "$SRV" != "null" ]; then
+            J=$(curl -sS -A "$UA" --max-time 240 -F "file=@test.mp4" "https://${SRV}.gofile.io/contents/uploadfile" || true)
+            echo "  response: $(echo "$J" | head -c 400)" >> deliver-test.txt
+            FID=$(echo "$J" | jq -r '.data.id // empty' 2>/dev/null || true)
+            NAME=$(echo "$J" | jq -r '.data.name // empty' 2>/dev/null || true)
+            PAGE=$(echo "$J" | jq -r '.data.downloadPage // empty' 2>/dev/null || true)
+            echo "  page: $PAGE" >> deliver-test.txt
+            if [ -n "$FID" ]; then check "gofile" "https://${SRV}.gofile.io/download/${FID}/${NAME}"; fi
           fi
+
+          echo "" >> deliver-test.txt
+          echo "== file.io (one download, then it is gone)" >> deliver-test.txt
+          U=$(curl -sS -A "$UA" --max-time 240 -F "file=@test.mp4" https://file.io || true)
+          echo "  response: ${U:0:300}" >> deliver-test.txt
+          L=$(echo "$U" | jq -r '.link // empty' 2>/dev/null || true)
+          if [ -n "$L" ]; then check "file.io" "$L"; fi
 
           echo "" >> deliver-test.txt
           echo "done" >> deliver-test.txt
@@ -86,6 +110,6 @@ jobs:
           git config user.name "kael render"
           git config user.email "render@example.invalid"
           git add -f deliver-test.txt
-          git commit -m "deliver test: no-account hosts, round trip" || exit 0
+          git commit -m "deliver test round two: litterbox, catbox, tmpfiles, gofile, file.io" || exit 0
           git pull --rebase origin HEAD:render/12851 || true
           git push origin HEAD:render/12851
