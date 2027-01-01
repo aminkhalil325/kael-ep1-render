@@ -9,7 +9,7 @@ duration=128.500000
 size=55389998
 
 EBU R128, integrated / loudness range / true peak:
-[Parsed_ebur128_0 @ 0x7f4d48002080] Summary:
+[Parsed_ebur128_0 @ 0x7fe67c002080] Summary:
 
   Integrated loudness:
     I:         -14.4 LUFS
@@ -21,3 +21,7 @@ EBU R128, integrated / loudness range / true peak:
     LRA low:   -16.3 LUFS
     LRA high:  -13.2 LUFS
 
+  True peak:
+    Peak:       -1.6 dBFS
+[out#0/null @ 0x55bfb903de40] video:1566KiB audio:24092KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown
+frame= 3855 fps=429 q=-0.0 Lsize=N/A time=00:02:08.49 bitrate=N/A speed=14.3x elapsed=0:00:08.97    
