@@ -37,7 +37,7 @@ const STUDENT_SPEC: CharSpec = {
   eyes: 'half', mouth: 'smirk', brow: -0.3, look: -0.1, headTilt: -0.08,
 };
 
-type Key = { t: number; p: V3; l: V3; f: number; ap?: number; fd?: number; cut?: boolean };
+type Key = { t: number; p: V3; l: V3; f: number; ap?: number; fd?: number; cut?: boolean; lin?: boolean };
 const herm = (keys: Key[], t: number, get: (k: Key) => number) => {
   let s0 = 0;
   for (let i = 0; i < keys.length; i++) if (keys[i].cut && t >= keys[i].t) s0 = i;
@@ -49,7 +49,9 @@ const herm = (keys: Key[], t: number, get: (k: Key) => number) => {
   let i = s0; while (i < e2 - 1 && t > keys[i + 1].t) i++;
   const a = keys[i], b = keys[Math.min(i + 1, e2 - 1)];
   if (b.t === a.t) return get(b);
-  const u = clamp((t - a.t) / (b.t - a.t)), e = u * u * (3 - 2 * u);
+  // a key marked lin interpolates at a constant rate: an eased push stalls for the first and last fifteen frames
+    // of a long shot, which is a frozen stretch the motion check is right to flag.
+    const u = clamp((t - a.t) / (b.t - a.t)), e = (a.lin || b.lin) ? u : u * u * (3 - 2 * u);
   return get(a) + (get(b) - get(a)) * e;
 };
 export const gCam7 = (t: number) => camOf(KEYS7, t);
@@ -163,7 +165,7 @@ const withMove = (keys: Key[], sceneEnd: number): Key[] => {
     const qualifies = df >= 0.05 || dp >= 0.6 || da >= 8;
     if (qualifies) continue;                  // this shot already moves enough
     if (end - k.t < 0.25) continue;           // too short to push inside without a jump
-    out.push({ ...last, t: end - 1 / 60, f: last.f * 0.88, cut: false });
+    out.push({ ...last, t: end - 1 / 60, f: last.f * 0.88, cut: false, lin: true });
   }
   return out;
 };
