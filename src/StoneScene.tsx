@@ -63,7 +63,10 @@ const KEYS_RAW: Key[] = [
   // shot 4: cut to a near-frontal face of his father (line 33)
   { t: vo(33), cut: true, p: [1.90, 1.40, 0.90], l: [1.50, 1.16, -1.60], f: 48, ap: 11, fd: 2.4 },
   // shot 5: the two of them as he lifts the bag (line 34)
-  { t: vo(34), cut: true, p: [1.62, 1.24, 1.45], l: [1.20, 0.88, -1.25], f: 48, ap: 12, fd: 3.4 },
+  // frame 2700 (local 355) had his head cut by the top of the frame and by the left edge: the lens aimed at his chest
+  // (y 0.88) at 3.4 m, so a 0.73 m head sat high and left of the axis. The aim moves onto the head itself, at
+  // [0.93, 1.50, -1.60], and the lens steps back to 3.6 m, where that head is about 460 px of 1920 and whole.
+  { t: vo(34), cut: true, p: [1.95, 1.35, 1.85], l: [0.93, 1.50, -1.60], f: 46, ap: 12, fd: 3.8 },
   // the same pair from the other side, as his father settles beside him
   { t: vo(34) + 0.9, cut: true, p: [-0.20, 1.08, 1.60], l: [0.79, 0.86, -1.50], f: 44, ap: 11, fd: 3.0 },
   { t: SDUR, p: [-0.28, 1.14, 1.50], l: [0.90, 1.05, -1.50], f: 43, ap: 11, fd: 2.9 },
