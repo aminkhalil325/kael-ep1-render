@@ -153,7 +153,12 @@ jobs:
           mkdir -p out/film
           ffmpeg -v error -i "$MP4" -vsync 0 out/film/f%04d.png
           echo "frames decoded from the film: $(ls out/film | wc -l)"
-          python3 tools/freeze_measure.py out/film ${{ inputs.from }} ${{ inputs.to }} film | tee out/freeze-film.txt
+          {
+            python3 tools/freeze_measure.py out/film ${{ inputs.from }} ${{ inputs.to }} film-native
+            echo
+            echo "the same frames measured at 540 wide, which is the width the review's own check reads the film at"
+            python3 tools/freeze_measure.py out/film ${{ inputs.from }} ${{ inputs.to }} film-540 540
+          } | tee out/freeze-film.txt
 
       - name: keep the film table in the repo
         run: |
