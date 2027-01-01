@@ -16,7 +16,7 @@ tmpfiles
 
 == gofile, fetched back through its own direct link
   server: store-eu-par-9
-  response: {"data":{"code":"LudOsKgD","createTime":1798831019,"downloadPage":"https://gofile.io/d/EaoDOfzP","guestToken":"Ggc5vbdBzgh3C2hz6zGTbVlWKmvcX0zH","id":"a3b568ae-5950-4452-9d92-402c9902e2d0","md5":"428f61b9b920ba96a3de25e9a09ce906","mimetype":"video/mp4","modTime":1798831019,"name":"test.mp4","parentFolder":"962969fb-303b-432d-bbbe-172cbef9e0e3","parentFolderCode":"EaoDOfzP","servers":["store-eu-par
+  response: {"data":{"code":"LudOsKgD","createTime":1798831019,"downloadPage":"https://gofile.io/d/EaoDOfzP","guestToken":"<kept off this file>","id":"a3b568ae-5950-4452-9d92-402c9902e2d0","md5":"428f61b9b920ba96a3de25e9a09ce906","mimetype":"video/mp4","modTime":1798831019,"name":"test.mp4","parentFolder":"962969fb-303b-432d-bbbe-172cbef9e0e3","parentFolderCode":"<omitted>","servers":["store-eu-par
   page: https://gofile.io/d/EaoDOfzP
 
 gofile
