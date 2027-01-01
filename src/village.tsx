@@ -167,8 +167,12 @@ export const Workshop: React.FC<{ p: V3; yaw: number }> = ({ p, yaw }) => {
       <mesh material={stone} position={[0.2, 0.42, 0.2]} rotation={[0, 0.2, 0]} castShadow receiveShadow><boxGeometry args={[1.2, 0.84, 0.9]} /></mesh>
       <mesh material={iron} position={[0.35, 0.95, 0.25]} rotation={[0, 0.5, 0.35]} castShadow><boxGeometry args={[0.5, 0.06, 0.07]} /></mesh>
       <mesh material={beam} position={[0.62, 0.95, 0.32]} rotation={[0, 0.5, 0.35]} castShadow><boxGeometry args={[0.24, 0.06, 0.06]} /></mesh>
-      <mesh material={beam} position={[-1.5, 1.55, 0]} castShadow><boxGeometry args={[0.1, 0.1, 2.2]} /></mesh>
-      {[-0.6, -0.2, 0.2, 0.6].map((k, i) => <mesh key={'t' + i} material={iron} position={[-1.5, 1.2 - i * 0.02, k]} rotation={[0, 0, 0.2]} castShadow><boxGeometry args={[0.05, 0.5, 0.05]} /></mesh>)}
+      {/* the tool rack hung at 1.55 m, which is chest height on a man: it crossed Kael's eyes for the whole of shot
+          1.8 (the rack stands 1.5 m from that lens, between it and his face). A rack is hung at head height or above,
+          so it moves to 2.05 m with shorter pegs, and nothing on it now sits below 1.70 m, which clears the top of a
+          standing head at that distance for the whole of the shot. */}
+      <mesh material={beam} position={[-1.5, 2.05, 0]} castShadow><boxGeometry args={[0.1, 0.1, 2.2]} /></mesh>
+      {[-0.6, -0.2, 0.2, 0.6].map((k, i) => <mesh key={'t' + i} material={iron} position={[-1.5, 1.85 - i * 0.02, k]} rotation={[0, 0, 0.2]} castShadow><boxGeometry args={[0.05, 0.3, 0.05]} /></mesh>)}
     </group>
   );
 };
