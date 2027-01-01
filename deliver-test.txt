@@ -1,13 +1,36 @@
 test file: 162578 bytes, sha256 bce012c60ac29f160ba7b8adffb6195d9e5eef5cb34a73d936f528a20821435b
-== 0x0.st
-  response: uploads disabled because it’s been almost nothing but AI botnet spam for the past few months. will be back with a few changes at some point. no ETA.
 
-== catbox.moe
+== litterbox (temporary catbox, expires by design)
   response: Invalid uploader
 
-== gofile
-  server: store-eu-par-20
-  response: {"data":{"code":"5exo4vYr","createTime":1798830151,"downloadPage":"https://gofile.io/d/OxVLwXes","guestToken":"Imm15wiJWqnrjabXteywV1LGUZRGSKw3","id":"d6d2fe1e-d2ba-4839-ab24-63f809de8694","md5":"428f61b9b920ba96a3de25e9a09ce906","mimetype":"video/mp4","modTime":1798830151,"name":"test.mp4","parentFolder":"d1b32d32-85ff-4970-b2ca-f132d7a9d352","parentFolderCode":"OxVLwXes","servers":["store-eu-par
-  download page: https://gofile.io/d/OxVLwXes
+== catbox.moe with a browser user agent
+  response: Invalid uploader
+
+== tmpfiles.org
+  response: {"status":"success","data":{"url":"https://tmpfiles.org/w3eweK2ZsPNt/test.mp4"}}
+
+tmpfiles
+  link: https://tmpfiles.org/dl/w3eweK2ZsPNt/test.mp4
+  fetched 2946 bytes
+  CORRUPT: hash dbf993ddc0f10f8d1055e89b4519fa79cf9490befa96869d8c182c4326e4a764
+
+== gofile, fetched back through its own direct link
+  server: store-eu-par-9
+  response: {"data":{"code":"LudOsKgD","createTime":1798831019,"downloadPage":"https://gofile.io/d/EaoDOfzP","guestToken":"Ggc5vbdBzgh3C2hz6zGTbVlWKmvcX0zH","id":"a3b568ae-5950-4452-9d92-402c9902e2d0","md5":"428f61b9b920ba96a3de25e9a09ce906","mimetype":"video/mp4","modTime":1798831019,"name":"test.mp4","parentFolder":"962969fb-303b-432d-bbbe-172cbef9e0e3","parentFolderCode":"EaoDOfzP","servers":["store-eu-par
+  page: https://gofile.io/d/EaoDOfzP
+
+gofile
+  link: https://store-eu-par-9.gofile.io/download/a3b568ae-5950-4452-9d92-402c9902e2d0/test.mp4
+  fetched 3407 bytes
+  CORRUPT: hash 585ccf7bd8b0802895258eb3d204b0dd4bd36c3fd25e5f0e6f35323eba56b705
+
+== file.io (one download, then it is gone)
+  response: <html>
+<head><title>301 Moved Permanently</title></head>
+<body>
+<center><h1>301 Moved Permanently</h1></center>
+<hr><center>cloudflare</center>
+</body>
+</html>
 
 done
