@@ -72,7 +72,7 @@ const KEYS_READING: Key[] = [
   // shot 5: near-frontal close-up of his father and Kael (line 12)
   // distance from the painted ink (about 2.1 m at his scale) for a 0.65 fill, not a scene distance: at 2.2 m the two
   // heads filled the frame and lost their tops.
-  { t: vo(12), cut: true, p: [0.20, 1.46, -1.23], l: [-2.40, 1.20, -4.00], f: 46, ap: 11, fd: 3.8 },
+  { t: vo(12), cut: true, p: [0.20, 1.46, -1.23], l: [-2.40, 1.20, -4.00], f: 52, ap: 11, fd: 3.8 },
   // shot 6: his father says the line, looking at the guard, not the lens (line 13)
   // 4.0 m on the same aim: full ink with air, no chin on the frame edge.
   // two-shot of him and his father, solved from both cards instead of aimed by hand: the old key stood 3.1 m from him,
