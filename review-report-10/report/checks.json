@@ -1,0 +1,30 @@
+{
+ "scene": null,
+ "domains": {
+  "animation.frozen": {
+   "passed": true,
+   "failures": [],
+   "info": {
+    "block_threshold": 3.0,
+    "block": 32,
+    "frames": 3855
+   }
+  },
+  "logic.captions": {
+   "passed": false,
+   "failures": [
+    {
+     "shot": "8.2",
+     "frame": 3632,
+     "check": "logic.caption_extra",
+     "message": "caption still on screen with no line running (ink 723, the same block as line 45)"
+    }
+   ],
+   "info": {
+    "extra_unjudged": "7 frame(s) with no cue and a bright caption band: the extra test cannot tell a caption from scenery there, so those frames are judged neither way"
+   }
+  }
+ },
+ "passed": false,
+ "failure_count": 1
+}
