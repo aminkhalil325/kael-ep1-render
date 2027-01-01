@@ -75,7 +75,9 @@ const KEYS_READING: Key[] = [
   { t: vo(12), cut: true, p: [0.20, 1.46, -1.23], l: [-2.40, 1.20, -4.00], f: 46, ap: 11, fd: 3.8 },
   // shot 6: his father says the line, looking at the guard, not the lens (line 13)
   // 4.0 m on the same aim: full ink with air, no chin on the frame edge.
-  { t: vo(13), cut: true, p: [0.33, 1.42, -1.47], l: [-2.50, 1.28, -4.30], f: 44, ap: 11, fd: 4.0 },
+  // two-shot of him and his father, solved from both cards instead of aimed by hand: the old key stood 3.1 m from him,
+  // so his card was larger than the frame and his face sat on the left edge for the whole shot.
+  { t: vo(13), cut: true, p: [-2.01, 1.34, 3.31], l: [-2.30, 0.33, -3.98], f: 37.8, ap: 11, fd: 7.4 },
   // shot 7: Kael did not understand, but he kept the sentence (line 14)
   { t: vo(14), cut: true, p: [-1.50, 1.30, -2.50], l: [-2.00, 1.25, -3.70], f: 42, ap: 11, fd: 1.4 },
   { t: vo(14) + 2.4, p: [-1.44, 1.29, -2.42], l: [-1.55, 1.24, -5.60], f: 43, ap: 11, fd: 1.9 },
