@@ -1,0 +1,158 @@
+name: measure
+
+# Two rows of Gate 4 that were never measured, on the delivered file itself.
+#
+# loudness: EBU R128 integrated loudness, loudness range and true peak, read off the master in the artifact.
+# audit:    tools/audit.mjs over the episode, which is the picture-overlap audit that has never been run on any cut.
+#
+# Neither job touches the picture. Neither copies the film into the repository: only the numbers and the audit's
+# own summary come back, into loudness.txt and audit.txt.
+
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: 'run id whose episode1 artifact to measure'
+        required: true
+      from:
+        description: 'audit: first frame'
+        required: true
+        default: '0'
+      to:
+        description: 'audit: last frame'
+        required: true
+        default: '3854'
+
+permissions:
+  contents: write
+
+jobs:
+  loudness:
+    name: loudness, on the master
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: render/12851
+
+      - name: ffmpeg
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends ffmpeg
+
+      - name: the master, from that run
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p film
+          gh run download "${{ inputs.run_id }}" -R "${{ github.repository }}" -n episode1 -D film
+          MP4=$(find film -name 'episode1_master.mp4' | head -1)
+          test -n "$MP4" || MP4=$(find film -name '*.mp4' | head -1)
+          echo "MP4=$MP4" >> "$GITHUB_ENV"
+          ls -l "$MP4"
+
+      - name: ebur128
+        run: |
+          set -euo pipefail
+          {
+            echo "loudness of the delivered master"
+            echo ""
+            echo "file: $MP4"
+            ffprobe -v error -show_entries format=duration,size -show_entries stream=codec_name,channels,sample_rate \
+              -of default=nw=1 "$MP4"
+            echo ""
+            echo "EBU R128, integrated / loudness range / true peak:"
+            ffmpeg -nostats -hide_banner -i "$MP4" -filter_complex ebur128=peak=true -f null - 2>&1 \
+              | sed -n '/Summary:/,$p' | sed -n '1,12p'
+          } > loudness.txt
+          cat loudness.txt
+
+      - name: keep it in the repo
+        run: |
+          set -euo pipefail
+          git config user.name "kael render"
+          git config user.email "render@example.invalid"
+          git add -f loudness.txt
+          git commit -m "loudness: the delivered master, run ${{ inputs.run_id }}"
+          for i in 1 2 3; do
+            git pull --rebase origin HEAD:render/12851 >/dev/null 2>&1 || true
+            git push origin HEAD:render/12851 && break || sleep 10
+          done
+
+  audit:
+    name: the picture-overlap audit, over the episode
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: render/12851
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: system libraries
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            libnss3 libatk1.0-0 libatk-bridge2.0-0 libcups2 libdrm2 libgbm-dev \
+            libgtk-3-0 libasound2t64 libxkbcommon0 libxcomposite1 libxdamage1 \
+            libxfixes3 libxrandr2 libpango-1.0-0 libcairo2 libatspi2.0-0 || true
+          sudo apt-get install -y --no-install-recommends fonts-noto-core fonts-kacst fonts-dejavu-core || true
+          fc-cache -f || true
+
+      - run: npm ci
+      - run: npx remotion browser ensure
+
+      - name: the audit, frame by frame
+        env:
+          COMP: Episode
+          CONC: '6'
+          AUDIT_OUT: out/audit.jsonl
+        run: |
+          set -euo pipefail
+          mkdir -p out
+          node tools/audit.mjs ${{ inputs.from }} ${{ inputs.to }} | tee out/audit-run.txt
+
+      - name: what it found
+        run: |
+          set -euo pipefail
+          {
+            echo "the picture-overlap audit, frames ${{ inputs.from }} to ${{ inputs.to }}"
+            echo ""
+            cat out/audit-run.txt
+            echo ""
+            if [ -s out/audit.jsonl ]; then
+              echo "rows written: $(wc -l < out/audit.jsonl)"
+              echo ""
+              echo "frames with something to look at, first forty:"
+              grep -v '"hits":\[\],"pairs":\[\]' out/audit.jsonl | head -40
+            else
+              echo "no audit rows were written: the audit pass did not report anything, which is not the same as a clean audit"
+            fi
+          } > audit.txt
+          head -60 audit.txt
+
+      - name: keep it in the repo
+        if: always()
+        run: |
+          set -euo pipefail
+          git config user.name "kael render"
+          git config user.email "render@example.invalid"
+          git add -f audit.txt
+          git commit -m "audit: the picture-overlap audit, frames ${{ inputs.from }}-${{ inputs.to }}" || exit 0
+          for i in 1 2 3; do
+            git pull --rebase origin HEAD:render/12851 >/dev/null 2>&1 || true
+            git push origin HEAD:render/12851 && break || sleep 10
+          done
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: audit
+          path: out/audit.jsonl
+          if-no-files-found: warn
