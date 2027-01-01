@@ -72,10 +72,15 @@ const KEYS_RAW: Key[] = [
   { t: vo(18), cut: true, p: [1.05, 1.18, -3.15], l: [1.86, 0.98, -4.5], f: 44, ap: 11, fd: 1.6 },
   { t: vo(19), p: [1.40, 1.16, -3.00], l: [1.90, 0.98, -4.5], f: 44, ap: 11, fd: 1.6 },
   // shot 5: twelve degree orbit round the lit lantern (line 19)
-  { t: vo(19), cut: true, p: [-0.42, 1.02, -2.55], l: [0.40, 0.52, -3.4], f: 44, ap: 11, fd: 1.4 },
-  { t: (vo(19) + vo(20)) / 2, p: [0.28, 1.03, -2.72], l: [0.40, 0.50, -3.4], f: 44, ap: 11, fd: 1.4 },
-  { t: vo(20), p: [0.95, 1.00, -2.90], l: [0.40, 0.40, -3.4], f: 43, ap: 11, fd: 1.3 },
-  { t: vo(20) + 1.2, p: [0.92, 0.98, -2.88], l: [0.40, 0.34, -3.4], f: 42, ap: 11, fd: 1.2 },
+  // the lantern shot had the lens 1.2 m from the glass at 1.0 m high, so the frame was the lamp and a flat orange
+  // ground behind it: no wall, no hand, nothing that says what the object is. It now stands back at 2.5 m and looks
+  // down over the lantern to the square's wall and the fire student behind it, and it ends on line 19 instead of
+  // running on across line 20, which is about Kael stepping up to the notice and the clerk pointing at its last line.
+  { t: vo(19), cut: true, p: [-0.55, 1.62, -1.55], l: [0.38, 0.72, -3.40], f: 46, ap: 11, fd: 2.6 },
+  { t: vo(20) - 0.05, p: [0.10, 1.60, -1.72], l: [0.38, 0.70, -3.40], f: 46, ap: 11, fd: 2.5 },
+  // line 20: he steps up to the notice, over his shoulder to the board and the clerk
+  { t: vo(20), cut: true, p: [1.90, 1.80, 3.40], l: [0.10, 1.20, -5.00], f: 44, ap: 11, fd: 6.0 },
+  { t: vo(21) - 0.05, p: [1.80, 1.79, 3.20], l: [0.10, 1.18, -5.00], f: 44, ap: 11, fd: 5.8 },
   // shot 6: the clerk's finger on the test line (line 21)
   { t: vo(21), cut: true, p: [-1.15, 1.45, -5.20], l: [-1.90, 1.35, -6.60], f: 42, ap: 11, fd: 1.3 },
   // shot 7: the king's portrait above the guard badge (line 22)
