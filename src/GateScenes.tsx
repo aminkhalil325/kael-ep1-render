@@ -121,9 +121,15 @@ const KEYS8_RAW: Key[] = [
   // The idea is kept and the lens moves to the side: 3.1 m off the guard's right, on his eye line, with Kael's
   // shoulder left at the frame's left edge 2.7 m out and soft, clear of the face for the whole move. The rack pulls
   // from just behind the shoulder to the eye and lands inside line 44, which ends 0.4 s after the cut.
-  { t: 3.4, cut: true, p: [2.60, 1.55, 2.60], l: [0.11, 1.58, 0.70], f: 40, ap: 11, fd: 1.8 },
-  { t: 3.72, p: [2.61, 1.55, 2.57], l: [0.11, 1.58, 0.70], f: 40, ap: 11, fd: 3.1 },
-  { t: 6.4, p: [2.58, 1.55, 2.48], l: [0.11, 1.58, 0.70], f: 40, ap: 11, fd: 3.0 },
+  // the side position was tried and rejected: the guard stands 0.9 m in front of the shut doors, so a lens to
+  // his side at z 2.6 is a metre from a ten-metre wall and the frame came back as a dark mass with no eye in it.
+  // The clear band in this set is z 2.0 to 3.3 - the steps are in front of the doors, the queue starts at 3.6 -
+  // so the lens stays on the gate axis and simply aims at the head instead of at the card's anchor, which is what
+  // put the guard's head on the left edge in the first place. Kael is 1.55 m away and off the right edge, so his
+  // shoulder is the near corner, soft, and it never crosses the face.
+  { t: 3.4, cut: true, p: [0.45, 1.45, 3.30], l: [0.06, 1.50, 1.20], f: 46, ap: 11, fd: 2.6 },
+  { t: 3.72, p: [0.46, 1.45, 3.28], l: [0.06, 1.58, 1.20], f: 46, ap: 11, fd: 2.4 },
+  { t: 6.4, p: [0.44, 1.45, 3.20], l: [0.06, 1.58, 1.20], f: 46, ap: 11, fd: 2.3 },
   // shot 3: long tilt-up from the gate to the gallery (line 45)
   // the tilt climbs as well as tilts: from the lens's own height the king was 22 m away and read as a speck against
   // the tower's flank, with the stone texture tiling across the bottom of the frame. The move now rises to 7.6 m,
