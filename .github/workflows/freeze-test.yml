@@ -1,11 +1,17 @@
 name: freeze-test
 
 # Why this exists: the review reports six frozen stretches in the film (frames 601, 1158, 1175, 1203, 3735, 3832)
-# while the same frames rendered as stills are visibly different pictures. So the motion exists in the scene and is
-# lost somewhere between the scene and the mp4. This renders one range twice - once through the shard render path
-# (remotion render with --frames, the command render.yml uses) and once as stills - and writes a table of per-frame
-# differences: render-path frame to its neighbour, still-path frame to its neighbour, and each pair against each
-# other. Nothing here changes the film; it only measures it.
+# while the same frames rendered as stills are visibly different pictures. This measures where the motion is lost.
+#
+# Two jobs, both optional by input:
+#   freeze  renders a range through the shard render path (remotion render --frames, the command render.yml uses) and
+#           measures how much the picture moves from one frame to the next. Set stills=yes to render the same range as
+#           stills too, and compare the two paths.
+#   film    downloads the episode1 artifact of a given run and measures the film's own decoded frames the same way.
+#           This one renders nothing, so it is cheap: give it a run_id and it will tell you whether the finished film
+#           really is still at those frames.
+#
+# Both write a table into the repo (freeze-test.txt, freeze-film.txt) so it can be read without the artifact.
 
 on:
   workflow_dispatch:
@@ -22,14 +28,20 @@ on:
         description: 'also render the range as stills, yes or no'
         default: 'no'
         required: false
+      run_id:
+        description: 'optional: a run id whose episode1 artifact to measure as well, without rendering anything'
+        default: ''
+        required: false
 
 permissions:
   contents: write
 
 jobs:
   freeze:
+    name: the render path, and optionally the still path
+    if: inputs.run_id == ''
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
         with:
@@ -61,8 +73,7 @@ jobs:
           npx remotion render Episode out/range.mp4 --frames="${{ inputs.from }}-${{ inputs.to }}" --concurrency=1 --gl=swangle
           mkdir -p out/rp
           ffmpeg -v error -i out/range.mp4 -vsync 0 out/rp/f%04d.png
-          ls -l out/rp | head -5
-          echo "frames in the render path: $(ls out/rp | wc -l)"
+          echo "frames decoded from the render path: $(ls out/rp | wc -l)"
 
       - name: the same range as stills
         if: inputs.stills == 'yes'
@@ -73,55 +84,21 @@ jobs:
           done
           echo "frames in the still path: $(ls out/st | wc -l)"
 
-      - name: compare
+      - name: measure
         run: |
-          python3 - <<'PY' | tee out/freeze-test.txt
-          import glob, os
-          import numpy as np
-          from PIL import Image
-
-          BLOCK = 32
-          THRESH = 3.0
-
-          def load(p):
-              return np.asarray(Image.open(p).convert('L'), dtype=float)
-
-          def moving_blocks(a, b):
-              h = (a.shape[0] // BLOCK) * BLOCK
-              w = (a.shape[1] // BLOCK) * BLOCK
-              d = np.abs(a[:h, :w] - b[:h, :w])
-              blocks = d.reshape(h // BLOCK, BLOCK, w // BLOCK, BLOCK).mean(axis=(1, 3))
-              return int((blocks > THRESH).sum()), float(blocks.max())
-
-          rp = sorted(glob.glob('out/rp/*.png'))
-          st = sorted(glob.glob('out/st/*.png'), key=lambda p: int(os.path.basename(p)[1:-4]))
-          print('render-path frames', len(rp), 'still-path frames', len(st))
-          print('the review counts a frame as moving if any 32x32 block changes by more than 3.0')
-
-          print()
-          print('render path, frame to next frame: mean abs difference, blocks over 3.0, largest block change')
-          for i in range(len(rp) - 1):
-              a, b = load(rp[i]), load(rp[i + 1])
-              n, mx = moving_blocks(a, b)
-              print(f'  {i + 1} -> {i + 2}: mean {np.abs(b - a).mean():.3f}  blocks>3 {n}  max {mx:.2f}')
-
-          if st:
-              print()
-              print('still path, frame to next frame:')
-              for i in range(len(st) - 1):
-                  a, b = load(st[i]), load(st[i + 1])
-                  n, mx = moving_blocks(a, b)
-                  print(f'  {os.path.basename(st[i])} -> {os.path.basename(st[i + 1])}: mean {np.abs(b - a).mean():.3f}  blocks>3 {n}  max {mx:.2f}')
-
-              print()
-              print('the same frame from the two paths:')
-              for i in range(min(len(rp), len(st))):
-                  d = np.abs(load(rp[i]) - load(st[i])).mean()
-                  print(f'  {os.path.basename(st[i])}: {d:.3f}')
-          else:
-              print()
-              print('stills skipped (stills input was not yes)')
-          PY
+          set -euo pipefail
+          {
+            echo "range ${{ inputs.from }}-${{ inputs.to }} through the shard render path"
+            python3 tools/freeze_measure.py out/rp 1 999 render-path
+            if [ -d out/st ] && [ -n "$(ls -A out/st 2>/dev/null)" ]; then
+              echo
+              echo "the same range as stills"
+              python3 tools/freeze_measure.py out/st 1 999 still-path
+            else
+              echo
+              echo "stills skipped (stills input was not yes)"
+            fi
+          } | tee out/freeze-test.txt
 
       - name: keep the table in the repo so it can be read without the artifact
         run: |
@@ -129,7 +106,7 @@ jobs:
           git config user.name "kael render"
           git config user.email "render@example.invalid"
           git add freeze-test.txt
-          git commit -m "freeze test: render path against still path for frames ${{ inputs.from }}-${{ inputs.to }}"
+          git commit -m "freeze test: render path for frames ${{ inputs.from }}-${{ inputs.to }}"
           git push origin HEAD:render/12851
 
       - uses: actions/upload-artifact@v4
@@ -137,3 +114,52 @@ jobs:
         with:
           name: freeze-test
           path: out
+
+  film:
+    name: the finished film, measured directly
+    if: inputs.run_id != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: render/12851
+
+      - name: ffmpeg and python imaging
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends ffmpeg || true
+          python3 -m pip install --quiet numpy pillow
+
+      - name: the film, from that run
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p out
+          curl -sL -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" \
+            "${{ github.api_url }}/repos/${{ github.repository }}/actions/runs/${{ inputs.run_id }}/artifacts" -o arts.json
+          URL=$(python3 tools/artifact_url.py arts.json episode1)
+          echo "artifact: $URL"
+          curl -sL -H "Authorization: Bearer $GH_TOKEN" "$URL" -o film.zip
+          python3 -c "import zipfile; zipfile.ZipFile('film.zip').extractall('out')"
+          ls -l out
+
+      - name: measure the film's own frames
+        run: |
+          set -euo pipefail
+          MP4=$(ls out/*.mp4 | head -1)
+          echo "film: $MP4"
+          mkdir -p out/film
+          ffmpeg -v error -i "$MP4" -vsync 0 out/film/f%04d.png
+          echo "frames decoded from the film: $(ls out/film | wc -l)"
+          python3 tools/freeze_measure.py out/film ${{ inputs.from }} ${{ inputs.to }} film | tee out/freeze-film.txt
+
+      - name: keep the film table in the repo
+        run: |
+          cp out/freeze-film.txt freeze-film.txt
+          git config user.name "kael render"
+          git config user.email "render@example.invalid"
+          git add freeze-film.txt
+          git commit -m "freeze test: the film's own frames ${{ inputs.from }}-${{ inputs.to }} from run ${{ inputs.run_id }}"
+          git push origin HEAD:render/12851
