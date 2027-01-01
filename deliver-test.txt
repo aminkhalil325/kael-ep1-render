@@ -1,0 +1,13 @@
+test file: 162578 bytes, sha256 bce012c60ac29f160ba7b8adffb6195d9e5eef5cb34a73d936f528a20821435b
+== 0x0.st
+  response: uploads disabled because it’s been almost nothing but AI botnet spam for the past few months. will be back with a few changes at some point. no ETA.
+
+== catbox.moe
+  response: Invalid uploader
+
+== gofile
+  server: store-eu-par-20
+  response: {"data":{"code":"5exo4vYr","createTime":1798830151,"downloadPage":"https://gofile.io/d/OxVLwXes","guestToken":"Imm15wiJWqnrjabXteywV1LGUZRGSKw3","id":"d6d2fe1e-d2ba-4839-ab24-63f809de8694","md5":"428f61b9b920ba96a3de25e9a09ce906","mimetype":"video/mp4","modTime":1798830151,"name":"test.mp4","parentFolder":"d1b32d32-85ff-4970-b2ca-f132d7a9d352","parentFolderCode":"OxVLwXes","servers":["store-eu-par
+  download page: https://gofile.io/d/OxVLwXes
+
+done
