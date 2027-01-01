@@ -65,12 +65,8 @@ const KEYS_RAW: Key[] = [
   // shot 5: the two of them as he lifts the bag (line 34)
   { t: vo(34), cut: true, p: [1.62, 1.24, 1.45], l: [1.20, 0.88, -1.25], f: 48, ap: 12, fd: 3.4 },
   // the same pair from the other side, as his father settles beside him
-  // frame 2700 (local 358) showed one man filling the left half, cut at the top of the head and at the left edge, with
-  // bare road to his right: at 3.2 m and 44 degrees a head is about 560 px wide, so only one of the pair could ever fit.
-  // The note on this shot says "the same pair from the other side", so the lens steps back to 5.7 m and aims at the
-  // point between them at chest height, where the frame is 2.6 m wide and both of them and the road are inside it.
-  { t: vo(34) + 0.9, cut: true, p: [-1.02, 1.26, 4.17], l: [0.40, 1.10, -1.35], f: 44, ap: 11, fd: 5.7 },
-  { t: SDUR, p: [-1.10, 1.28, 4.05], l: [0.40, 1.12, -1.35], f: 43, ap: 11, fd: 5.5 },
+  { t: vo(34) + 0.9, cut: true, p: [-0.20, 1.08, 1.60], l: [0.79, 0.86, -1.50], f: 44, ap: 11, fd: 3.0 },
+  { t: SDUR, p: [-0.28, 1.14, 1.50], l: [0.90, 1.05, -1.50], f: 43, ap: 11, fd: 2.9 },
 ];
 // Every shot carries a real move, measured rather than assumed. The skill's numbers: a push-in of 5-15 % of field of
 // view, or a dolly of 0.6-1.5 m, or a pan or orbit of 8-25 degrees, and anything under 0.6 m or 8 degrees is rejected.
