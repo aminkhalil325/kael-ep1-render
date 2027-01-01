@@ -111,7 +111,7 @@ jobs:
       - name: the audit, frame by frame
         env:
           COMP: Episode
-          CONC: '6'
+          CONC: '4'
           AUDIT_OUT: out/audit.jsonl
         run: |
           mkdir -p out
