@@ -114,9 +114,16 @@ const KEYS8_RAW: Key[] = [
   // shot 1: macro push-in 10% on the stone in his palm (line 44)
   { t: 0.0, p: [0.52, 1.05, 2.95], l: [0.50, 0.98, 1.75], f: 38, ap: 11, fd: 1.1 },
   { t: 3.2, p: [0.51, 1.02, 2.78], l: [0.50, 0.96, 1.75], f: 36, ap: 11, fd: 1.0 },
-  // shot 2: rack focus up to the guard's eye
-  { t: 3.4, cut: true, p: [0.50, 1.34, 3.15], l: [0.55, 1.22, 0.75], f: 42, ap: 11, fd: 1.6 },
-  { t: 6.4, p: [0.48, 1.33, 3.05], l: [0.55, 1.21, 0.75], f: 42, ap: 11, fd: 1.5 },
+  // shot 2: rack focus up to the guard's eye (line 44)
+  // it was shot from behind Kael: the lens sat at z 3.15 with Kael at z 1.85 and the guard at z 0.70, so the head
+  // filling the frame was Kael's at 1.3 m, larger than the frame and cut on two edges, and the guard's eye was never
+  // reached. Kael and the guard are 1.15 m apart on the same axis, so no lens behind Kael can hold the guard whole.
+  // The idea is kept and the lens moves to the side: 3.1 m off the guard's right, on his eye line, with Kael's
+  // shoulder left at the frame's left edge 2.7 m out and soft, clear of the face for the whole move. The rack pulls
+  // from just behind the shoulder to the eye and lands inside line 44, which ends 0.4 s after the cut.
+  { t: 3.4, cut: true, p: [2.60, 1.55, 2.60], l: [0.11, 1.58, 0.70], f: 40, ap: 11, fd: 1.8 },
+  { t: 3.72, p: [2.61, 1.55, 2.57], l: [0.11, 1.58, 0.70], f: 40, ap: 11, fd: 3.1 },
+  { t: 6.4, p: [2.58, 1.55, 2.48], l: [0.11, 1.58, 0.70], f: 40, ap: 11, fd: 3.0 },
   // shot 3: long tilt-up from the gate to the gallery (line 45)
   // the tilt climbs as well as tilts: from the lens's own height the king was 22 m away and read as a speck against
   // the tower's flank, with the stone texture tiling across the bottom of the frame. The move now rises to 7.6 m,
