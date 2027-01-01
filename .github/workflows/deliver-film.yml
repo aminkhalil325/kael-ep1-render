@@ -1,0 +1,102 @@
+name: deliver-film
+
+# Puts a finished film on a link a person can tap, and makes that link delete itself.
+#
+# It downloads the episode1 artifact of a run, uploads it to gofile with no account (gofile makes a guest account
+# for the upload), then immediately sets an expiry on that folder with the guest token the upload returned. Gofile
+# deletes guest content permanently at its expiry, without a recycle bin, so the film does not stay on a host.
+#
+# The guest token is never printed and never committed: it is used once, in the same step, to set the expiry. The
+# only thing written to the repo is the link, the size, the md5 and the expiry date.
+#
+# Nothing here runs on its own. It is dispatched by hand, for one run id, after the owner has agreed to the link.
+
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: 'run id whose episode1 artifact to publish'
+        required: true
+      days:
+        description: 'how many days the link lives before gofile deletes it'
+        required: true
+        default: '7'
+
+permissions:
+  contents: write
+
+jobs:
+  deliver:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: render/12851
+
+      - name: curl and jq
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends curl jq
+
+      - name: the film, from that run
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p film
+          gh run download "${{ inputs.run_id }}" -R "${{ github.repository }}" -n episode1 -D film
+          MP4=$(find film -name '*.mp4' | head -1)
+          echo "film: $MP4"
+          ls -l "$MP4"
+          echo "MP4=$MP4" >> "$GITHUB_ENV"
+          ffprobe -v error -count_frames -select_streams v:0 \
+            -show_entries stream=nb_read_frames,r_frame_rate,width,height -of default=nw=1 "$MP4" || true
+
+      - name: upload, then make the link delete itself
+        run: |
+          set -euo pipefail
+          UA="Mozilla/5.0 (X11; Linux x86_64) kael-render-deliver/1.0"
+
+          UP=$(curl -sS -A "$UA" --max-time 900 -F "file=@${MP4}" https://upload.gofile.io/uploadfile)
+          PAGE=$(echo "$UP" | jq -r '.data.downloadPage // empty')
+          FOLDER=$(echo "$UP" | jq -r '.data.parentFolder // empty')
+          GUEST=$(echo "$UP" | jq -r '.data.guestToken // empty')
+          SIZE=$(echo "$UP" | jq -r '.data.size // empty')
+          MD5=$(echo "$UP" | jq -r '.data.md5 // empty')
+
+          if [ -z "$PAGE" ] || [ -z "$FOLDER" ] || [ -z "$GUEST" ]; then
+            echo "upload did not return a page, folder and token. The response status was: $(echo "$UP" | jq -r '.status // "unreadable"')"
+            exit 1
+          fi
+
+          EXP=$(( $(date +%s) + ${{ inputs.days }} * 86400 ))
+          SET=$(curl -sS -A "$UA" --max-time 120 -X PUT \
+            "https://api.gofile.io/contents/${FOLDER}/update" \
+            -H "Authorization: Bearer ${GUEST}" \
+            -H "Content-Type: application/json" \
+            -d "{\"attribute\":\"expiry\",\"attributeValue\":${EXP},\"deleteAfterExpiry\":true}")
+          echo "expiry set: $(echo "$SET" | jq -r '.status // "unreadable"')"
+
+          {
+            echo "the film, on a link that deletes itself"
+            echo ""
+            echo "link:    $PAGE"
+            echo "size:    $SIZE bytes"
+            echo "md5:     $MD5"
+            echo "expires: $(date -u -d "@${EXP}" '+%Y-%m-%d %H:%M UTC') (gofile deletes guest content at expiry, permanently)"
+            echo "from:    run ${{ inputs.run_id }}, artifact episode1"
+            echo ""
+            echo "anyone with this link can download the film. It is not private. It is here until the expiry above."
+          } > deliver-film.txt
+          cat deliver-film.txt
+
+      - name: keep the link in the repo, never the token
+        run: |
+          set -euo pipefail
+          git config user.name "kael render"
+          git config user.email "render@example.invalid"
+          git add -f deliver-film.txt
+          git commit -m "deliver: the film on a self-expiring link, run ${{ inputs.run_id }}"
+          git pull --rebase origin HEAD:render/12851 || true
+          git push origin HEAD:render/12851
