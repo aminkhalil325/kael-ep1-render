@@ -107,8 +107,10 @@ const withMove = (keys: Key[], sceneEnd: number): Key[] => {
     out.push(k);
     const opens = i === 0 || !!k.cut;
     if (!opens) continue;
+    // The move runs the whole length of the shot. It used to stop after 1.2 s and hold for the rest, which left the
+    // long shots frozen after a short nudge - the defect the push-in was meant to fix.
     const nextCut = keys.slice(i + 1).find((x) => x.cut);
-    const end = Math.min(nextCut ? nextCut.t : k.t + 1.2, sceneEnd);
+    const end = Math.min(nextCut ? nextCut.t : sceneEnd, sceneEnd);
     const inShot = keys.slice(i, nextCut ? keys.indexOf(nextCut) : keys.length);
     const last = inShot[inShot.length - 1];
     const df = Math.abs(last.f - k.f) / Math.max(k.f, 1);
