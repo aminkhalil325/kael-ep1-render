@@ -465,8 +465,12 @@ export const VillageSceneB: React.FC<{ t: number; frame: number; cast?: SceneCas
   const look = lookV.clone().sub(camV).normalize().multiplyScalar(Math.min(dist, 40)).add(camV);
   const sDist = 300, halfView = Math.tan(((c.f * Math.PI) / 180) / 2) * Math.min(dist, 60);
   const sc = clamp(halfView * 1.7 + 3, 4, 60);
-  const atRock = t >= vo(4) + 0.85 && t < vo(5) + 0.9;
-  const atWell = t >= vo(4) && t < vo(4) + 0.85;
+  // He used to leave the well at vo(4)+0.85, three seconds before the camera did, so the bucket shot filmed an empty
+  // lane with half of him hanging off the left edge (frame 355): measured, he was 30 degrees left of that axis, outside
+  // a 15.3 degree half-frame. He now stays at the well until the bucket shot ends and is at the rock from the cut on,
+  // which is what the next shot's own note says he is.
+  const atRock = t >= BUCKET_CUT;
+  const atWell = t >= vo(4) && t < BUCKET_CUT;
   // [EST] the empty establishing head: the lane is on screen with nobody in it for 0.35 s before he walks in from
   // behind the well. A new place gets its own image before anyone uses it, and this one costs 11 frames of nothing.
   const EST = vo(2) + 0.35;
