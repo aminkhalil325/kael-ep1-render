@@ -1,0 +1,15 @@
+{
+  "repo": "aminkhalil325/kael-ep1-render",
+  "run_id": "53189156768",
+  "commit": "f986db17953a541cea976a93934860bbdad9961a",
+  "branch": "render/12851",
+  "master": "episode1_master.mp4",
+  "master_sha256": "db2d931290aca2d16c0fd24deb670456c42ae90a06b24af6da10d1c4fde32ca0",
+  "master_bytes": 55389998,
+  "duration_seconds": 128.500000,
+  "frames": 3855,
+  "phone_copy": "episode1_phone.mp4",
+  "phone_bytes": 24559567,
+  "phone_sha256": "19be973796d0ad833ee2ade4f4642714ae68f4de8114f952239f1d293cfe3e60",
+  "built": "2027-01-01T20:53:57Z"
+}
