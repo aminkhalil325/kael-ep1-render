@@ -127,14 +127,13 @@ const KEYS8_RAW: Key[] = [
   // so the lens stays on the gate axis and simply aims at the head instead of at the card's anchor, which is what
   // put the guard's head on the left edge in the first place. Kael is 1.55 m away and off the right edge, so his
   // shoulder is the near corner, soft, and it never crosses the face.
-  // INTERIM, NOT THE SHOT THE PARENT ASKED FOR. The two figures stand on the same column: Kael's card is at
-  // (0.50, 1.85) and the guard's at (0.55, 1.20), and both drawn figures sit 0.44 m left of their anchor, so both
-  // heads are at x 0.06 with the guard 0.65 m directly behind Kael. From the clear band in front of the steps the
-  // near head always covers the far one; a lens to the side is a metre from the shut doors. Until the guard is moved
-  // off that column this shot holds a whole, centred head of KAEL, which is a clean frame but not the guard's eye.
-  { t: 3.4, cut: true, p: [0.45, 1.45, 3.30], l: [0.06, 1.56, 1.20], f: 46, ap: 11, fd: 2.2 },
-  { t: 3.72, p: [0.46, 1.45, 3.28], l: [0.06, 1.58, 1.20], f: 46, ap: 11, fd: 2.1 },
-  { t: 6.4, p: [0.44, 1.45, 3.20], l: [0.06, 1.58, 1.20], f: 46, ap: 11, fd: 2.0 },
+  // with the guard off Kael's column his head sits at x 0.96 and Kael's at 0.06, so the clear band in front of the
+  // steps gives a three-quarter view: the guard's head whole at 57 per cent of the width, his eye on the aim, and
+  // Kael cropped out at the left edge, near and soft, never crossing the face. The rack pulls from just behind the
+  // shoulder to the eye and lands by 3.72, inside line 44, which ends at 3.799.
+  { t: 3.4, cut: true, p: [0.50, 1.62, 3.30], l: [0.96, 1.50, 1.20], f: 56, ap: 11, fd: 2.6 },
+  { t: 3.72, p: [0.51, 1.62, 3.28], l: [0.96, 1.58, 1.20], f: 56, ap: 11, fd: 2.3 },
+  { t: 6.4, p: [0.49, 1.62, 3.20], l: [0.96, 1.58, 1.20], f: 56, ap: 11, fd: 2.2 },
   // shot 3: long tilt-up from the gate to the gallery (line 45)
   // the tilt climbs as well as tilts: from the lens's own height the king was 22 m away and read as a speck against
   // the tower's flank, with the stone texture tiling across the bottom of the frame. The move now rises to 7.6 m,
@@ -327,7 +326,10 @@ export const TestScene: React.FC<{ t: number; frame: number }> = ({ t, frame }) 
   const actors: Actor[] = [
     { id: 'kael_8', pos: KAEL, facing: 1, ground: true,
       spec: { ...HERO_KAEL, headDY: (HERO_KAEL.headDY ?? 0) + 0.7 * Math.sin(t * 2.1) + 0.6 * Math.sin(t * 26) * shake, brow: -0.1 + 0.45 * shake, look: 0.4 } },
-    { id: 'guard_8', pos: [GUARD[0], GUARD[1], GUARD[2] + 0.5], facing: -1, ground: true, s: 1.12, spec: { ...GUARD_SPEC, brow: 0.2 + 0.3 * shake } },
+    // the guard stands 0.9 m to Kael's right, not on his column: at x 0.55 both drawn figures landed on x 0.06
+    // (every figure stands 0.44 m left of its card's anchor), so he was 0.65 m directly behind Kael and no lens in
+    // the clear band in front of the steps could show his face. Owner's call, 1 Jan: move the actor, not the set.
+    { id: 'guard_8', pos: [1.45, GUARD[1], GUARD[2] + 0.5], facing: -1, ground: true, s: 1.12, spec: { ...GUARD_SPEC, brow: 0.2 + 0.3 * shake } },
   ];
   setProbeAnchors([...actors, { id: 'king_8', pos: [0.2, 21.45, -3.80] } as any].map((a) => ({ name: a.id, pos: a.pos as number[] })));
 
