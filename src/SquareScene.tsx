@@ -76,11 +76,14 @@ const KEYS_RAW: Key[] = [
   // ground behind it: no wall, no hand, nothing that says what the object is. It now stands back at 2.5 m and looks
   // down over the lantern to the square's wall and the fire student behind it, and it ends on line 19 instead of
   // running on across line 20, which is about Kael stepping up to the notice and the clerk pointing at its last line.
-  { t: vo(19), cut: true, p: [-0.55, 1.62, -1.55], l: [0.38, 0.72, -3.40], f: 46, ap: 11, fd: 2.6 },
-  { t: vo(20) - 0.05, p: [0.10, 1.60, -1.72], l: [0.38, 0.70, -3.40], f: 46, ap: 11, fd: 2.5 },
+  // the lens stands to Kael's left, not beside him: at x -0.55 he was a metre and a half to the right of it and his
+  // coat filled a third of the frame out of focus. Aiming lower puts the lantern above the caption band instead of
+  // under it, so the caption is not written across the blown highlight.
+  { t: vo(19), cut: true, p: [-1.10, 1.45, -1.90], l: [0.30, 0.40, -3.40], f: 44, ap: 11, fd: 2.6 },
+  { t: vo(20) - 0.05, p: [-1.02, 1.44, -2.02], l: [0.30, 0.38, -3.40], f: 44, ap: 11, fd: 2.5 },
   // line 20: he steps up to the notice, over his shoulder to the board and the clerk
-  { t: vo(20), cut: true, p: [1.90, 1.80, 3.40], l: [0.10, 1.20, -5.00], f: 44, ap: 11, fd: 6.0 },
-  { t: vo(21) - 0.05, p: [1.80, 1.79, 3.20], l: [0.10, 1.18, -5.00], f: 44, ap: 11, fd: 5.8 },
+  { t: vo(20), cut: true, p: [1.75, 2.55, 1.90], l: [0.20, 1.15, -4.60], f: 46, ap: 11, fd: 5.5 },
+  { t: vo(21) - 0.05, p: [1.68, 2.52, 1.75], l: [0.20, 1.12, -4.60], f: 46, ap: 11, fd: 5.3 },
   // shot 6: the clerk's finger on the test line (line 21)
   { t: vo(21), cut: true, p: [-1.15, 1.45, -5.20], l: [-1.90, 1.35, -6.60], f: 42, ap: 11, fd: 1.3 },
   // shot 7: the king's portrait above the guard badge (line 22)
