@@ -1,56 +1,46 @@
-render-path frames 17 still-path frames 17
+render-path frames 41 still-path frames 0
+the review counts a frame as moving if any 32x32 block changes by more than 3.0
 
-consecutive frames inside the render path (mean abs pixel difference, 0-255):
-  rp 1 -> 2: 1.329
-  rp 2 -> 3: 1.290
-  rp 3 -> 4: 1.279
-  rp 4 -> 5: 1.266
-  rp 5 -> 6: 1.294
-  rp 6 -> 7: 1.273
-  rp 7 -> 8: 1.256
-  rp 8 -> 9: 1.240
-  rp 9 -> 10: 1.244
-  rp 10 -> 11: 1.204
-  rp 11 -> 12: 1.182
-  rp 12 -> 13: 1.170
-  rp 13 -> 14: 1.143
-  rp 14 -> 15: 1.099
-  rp 15 -> 16: 1.065
-  rp 16 -> 17: 1.054
+render path, frame to next frame: mean abs difference, blocks over 3.0, largest block change
+  1 -> 2: mean 1.260  blocks>3 177  max 21.53
+  2 -> 3: mean 1.231  blocks>3 179  max 13.96
+  3 -> 4: mean 2.401  blocks>3 242  max 120.95
+  4 -> 5: mean 1.275  blocks>3 193  max 22.31
+  5 -> 6: mean 1.310  blocks>3 197  max 18.78
+  6 -> 7: mean 1.314  blocks>3 201  max 20.06
+  7 -> 8: mean 1.318  blocks>3 194  max 15.26
+  8 -> 9: mean 1.301  blocks>3 182  max 14.79
+  9 -> 10: mean 1.333  blocks>3 185  max 14.58
+  10 -> 11: mean 1.322  blocks>3 191  max 14.32
+  11 -> 12: mean 1.332  blocks>3 191  max 14.68
+  12 -> 13: mean 1.323  blocks>3 191  max 14.56
+  13 -> 14: mean 1.331  blocks>3 193  max 14.99
+  14 -> 15: mean 1.303  blocks>3 180  max 14.51
+  15 -> 16: mean 1.289  blocks>3 180  max 14.58
+  16 -> 17: mean 1.283  blocks>3 186  max 14.14
+  17 -> 18: mean 1.290  blocks>3 185  max 13.31
+  18 -> 19: mean 1.262  blocks>3 172  max 13.56
+  19 -> 20: mean 1.250  blocks>3 178  max 13.13
+  20 -> 21: mean 1.238  blocks>3 169  max 13.13
+  21 -> 22: mean 1.231  blocks>3 167  max 12.86
+  22 -> 23: mean 1.200  blocks>3 162  max 12.66
+  23 -> 24: mean 1.173  blocks>3 152  max 12.23
+  24 -> 25: mean 1.142  blocks>3 136  max 12.14
+  25 -> 26: mean 1.127  blocks>3 136  max 11.91
+  26 -> 27: mean 1.082  blocks>3 120  max 11.29
+  27 -> 28: mean 1.043  blocks>3 115  max 11.06
+  28 -> 29: mean 1.004  blocks>3 94  max 10.71
+  29 -> 30: mean 0.970  blocks>3 93  max 10.83
+  30 -> 31: mean 0.928  blocks>3 81  max 10.87
+  31 -> 32: mean 0.882  blocks>3 79  max 11.25
+  32 -> 33: mean 1.635  blocks>3 86  max 121.59
+  33 -> 34: mean 0.795  blocks>3 54  max 9.52
+  34 -> 35: mean 0.711  blocks>3 48  max 8.74
+  35 -> 36: mean 0.670  blocks>3 39  max 11.03
+  36 -> 37: mean 0.630  blocks>3 30  max 7.52
+  37 -> 38: mean 0.544  blocks>3 21  max 7.65
+  38 -> 39: mean 0.446  blocks>3 10  max 5.49
+  39 -> 40: mean 0.367  blocks>3 4  max 4.23
+  40 -> 41: mean 0.868  blocks>3 32  max 126.58
 
-consecutive frames inside the still path:
-  st f601.png -> f602.png: 1.245
-  st f602.png -> f603.png: 1.240
-  st f603.png -> f604.png: 1.231
-  st f604.png -> f605.png: 1.223
-  st f605.png -> f606.png: 1.205
-  st f606.png -> f607.png: 1.192
-  st f607.png -> f608.png: 1.199
-  st f608.png -> f609.png: 1.186
-  st f609.png -> f610.png: 1.193
-  st f610.png -> f611.png: 1.140
-  st f611.png -> f612.png: 1.126
-  st f612.png -> f613.png: 1.098
-  st f613.png -> f614.png: 1.063
-  st f614.png -> f615.png: 1.044
-  st f615.png -> f616.png: 1.007
-  st f616.png -> f617.png: 0.977
-
-the same frame from the two paths, pairwise:
-  f601.png: render-path vs still-path 1.403
-  f602.png: render-path vs still-path 1.399
-  f603.png: render-path vs still-path 1.414
-  f604.png: render-path vs still-path 1.402
-  f605.png: render-path vs still-path 1.432
-  f606.png: render-path vs still-path 1.406
-  f607.png: render-path vs still-path 1.429
-  f608.png: render-path vs still-path 1.404
-  f609.png: render-path vs still-path 1.444
-  f610.png: render-path vs still-path 1.397
-  f611.png: render-path vs still-path 1.412
-  f612.png: render-path vs still-path 1.397
-  f613.png: render-path vs still-path 1.436
-  f614.png: render-path vs still-path 1.391
-  f615.png: render-path vs still-path 1.419
-  f616.png: render-path vs still-path 1.391
-  f617.png: render-path vs still-path 1.439
+stills skipped (stills input was not yes)
