@@ -18,8 +18,15 @@ BLOCK = 32
 THRESH = 3.0
 
 
+WIDTH = 0
+
+
 def load(path):
-    return np.asarray(Image.open(path).convert('L'), dtype=float)
+    im = Image.open(path).convert('L')
+    if WIDTH:
+        h = round(WIDTH * im.height / im.width)
+        im = im.resize((WIDTH, h), Image.BILINEAR)
+    return np.asarray(im, dtype=float)
 
 
 def moving_blocks(a, b):
@@ -34,11 +41,13 @@ def main():
     if len(sys.argv) < 4:
         print('usage: freeze_measure.py <dir> <first> <last> [label]')
         return 1
+    global WIDTH
     dirpath = sys.argv[1]
     first, last = int(sys.argv[2]), int(sys.argv[3])
     label = sys.argv[4] if len(sys.argv) > 4 else dirpath
+    WIDTH = int(sys.argv[5]) if len(sys.argv) > 5 else 0
     frames = sorted(glob.glob(os.path.join(dirpath, '*.png')))
-    print(f'{label}: {len(frames)} frames in {dirpath}')
+    print(f'{label}: {len(frames)} frames in {dirpath}' + (f', measured at width {WIDTH}' if WIDTH else ', measured at native width'))
     print('the review counts a frame as moving if any 32x32 block changes by more than 3.0')
     if len(frames) < 2:
         print('not enough frames to compare')
