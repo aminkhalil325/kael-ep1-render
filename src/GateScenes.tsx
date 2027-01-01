@@ -127,12 +127,14 @@ const KEYS8_RAW: Key[] = [
   // so the lens stays on the gate axis and simply aims at the head instead of at the card's anchor, which is what
   // put the guard's head on the left edge in the first place. Kael is 1.55 m away and off the right edge, so his
   // shoulder is the near corner, soft, and it never crosses the face.
-  // the figure stands at the card's column, not at its anchor, and the guard's column is x 1.04 (the card is
-  // mirrored for a left-facing actor): aiming at 0.06 put Kael's own face in the frame instead. The aim is on the
-  // guard now and the lens opens to 52 so his head is 61 per cent of the width and whole.
-  { t: 3.4, cut: true, p: [0.45, 1.45, 3.30], l: [1.04, 1.50, 1.20], f: 52, ap: 11, fd: 2.6 },
-  { t: 3.72, p: [0.46, 1.45, 3.28], l: [1.04, 1.58, 1.20], f: 52, ap: 11, fd: 2.4 },
-  { t: 6.4, p: [0.44, 1.45, 3.20], l: [1.04, 1.58, 1.20], f: 52, ap: 11, fd: 2.3 },
+  // INTERIM, NOT THE SHOT THE PARENT ASKED FOR. The two figures stand on the same column: Kael's card is at
+  // (0.50, 1.85) and the guard's at (0.55, 1.20), and both drawn figures sit 0.44 m left of their anchor, so both
+  // heads are at x 0.06 with the guard 0.65 m directly behind Kael. From the clear band in front of the steps the
+  // near head always covers the far one; a lens to the side is a metre from the shut doors. Until the guard is moved
+  // off that column this shot holds a whole, centred head of KAEL, which is a clean frame but not the guard's eye.
+  { t: 3.4, cut: true, p: [0.45, 1.45, 3.30], l: [0.06, 1.56, 1.20], f: 46, ap: 11, fd: 2.2 },
+  { t: 3.72, p: [0.46, 1.45, 3.28], l: [0.06, 1.58, 1.20], f: 46, ap: 11, fd: 2.1 },
+  { t: 6.4, p: [0.44, 1.45, 3.20], l: [0.06, 1.58, 1.20], f: 46, ap: 11, fd: 2.0 },
   // shot 3: long tilt-up from the gate to the gallery (line 45)
   // the tilt climbs as well as tilts: from the lens's own height the king was 22 m away and read as a speck against
   // the tower's flank, with the stone texture tiling across the bottom of the frame. The move now rises to 7.6 m,
