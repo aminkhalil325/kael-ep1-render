@@ -1,0 +1,119 @@
+name: freeze-test
+
+# Why this exists: the review reports six frozen stretches in the film (frames 601, 1158, 1175, 1203, 3735, 3832)
+# while the same frames rendered as stills are visibly different pictures. So the motion exists in the scene and is
+# lost somewhere between the scene and the mp4. This renders one range twice - once through the shard render path
+# (remotion render with --frames, the command render.yml uses) and once as stills - and writes a table of per-frame
+# differences: render-path frame to its neighbour, still-path frame to its neighbour, and each pair against each
+# other. Nothing here changes the film; it only measures it.
+
+on:
+  workflow_dispatch:
+    inputs:
+      from:
+        description: 'first frame of the range'
+        default: '601'
+        required: true
+      to:
+        description: 'last frame of the range'
+        default: '617'
+        required: true
+
+jobs:
+  freeze:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: render/12851
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: system libraries, fonts, ffmpeg and python imaging
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            ffmpeg libnss3 libatk1.0-0 libatk-bridge2.0-0 libcups2 libdrm2 libgbm-dev \
+            libgtk-3-0 libasound2t64 libxkbcommon0 libxcomposite1 libxdamage1 \
+            libxfixes3 libxrandr2 libpango-1.0-0 libcairo2 libatspi2.0-0 || true
+          sudo apt-get install -y --no-install-recommends fonts-noto-core fonts-kacst fonts-dejavu-core || true
+          fc-cache -f || true
+          python3 -m pip install --quiet numpy pillow
+
+      - run: npm ci
+
+      - run: npx remotion browser ensure
+
+      - name: the range through the shard render path
+        run: |
+          mkdir -p out
+          npx remotion render Episode out/range.mp4 --frames="${{ inputs.from }}-${{ inputs.to }}" --concurrency=1 --gl=swangle
+          mkdir -p out/rp
+          ffmpeg -v error -i out/range.mp4 -vsync 0 out/rp/f%04d.png
+          ls -l out/rp | head -5
+          echo "frames in the render path: $(ls out/rp | wc -l)"
+
+      - name: the same range as stills
+        run: |
+          mkdir -p out/st
+          for f in $(seq ${{ inputs.from }} ${{ inputs.to }}); do
+            npx remotion still Episode "out/st/f$f.png" --frame="$f" --scale=1 --gl=swangle
+          done
+          echo "frames in the still path: $(ls out/st | wc -l)"
+
+      - name: compare
+        run: |
+          python3 - <<'PY' | tee out/freeze-test.txt
+          import glob, os, sys
+          import numpy as np
+          from PIL import Image
+
+          def load(p):
+              a = np.asarray(Image.open(p).convert('L'), dtype=float)
+              return a
+
+          rp = sorted(glob.glob('out/rp/*.png'))
+          st = sorted(glob.glob('out/st/*.png'), key=lambda p: int(os.path.basename(p)[1:-4]))
+          print('render-path frames', len(rp), 'still-path frames', len(st))
+          if not rp or not st:
+              print('MISSING FRAMES - nothing to compare')
+              sys.exit(0)
+
+          print()
+          print('consecutive frames inside the render path (mean abs pixel difference, 0-255):')
+          for i in range(len(rp) - 1):
+              d = np.abs(load(rp[i + 1]) - load(rp[i])).mean()
+              print(f'  rp {i + 1} -> {i + 2}: {d:.3f}')
+
+          print()
+          print('consecutive frames inside the still path:')
+          for i in range(len(st) - 1):
+              d = np.abs(load(st[i + 1]) - load(st[i])).mean()
+              print(f'  st {os.path.basename(st[i])} -> {os.path.basename(st[i + 1])}: {d:.3f}')
+
+          print()
+          print('the same frame from the two paths, pairwise:')
+          n = min(len(rp), len(st))
+          for i in range(n):
+              d = np.abs(load(rp[i]) - load(st[i])).mean()
+              print(f'  {os.path.basename(st[i])}: render-path vs still-path {d:.3f}')
+          PY
+
+      - name: keep the table in the repo so it can be read without the artifact
+        run: |
+          cp out/freeze-test.txt freeze-test.txt
+          git config user.name "kael render"
+          git config user.email "render@example.invalid"
+          git add freeze-test.txt
+          git commit -m "freeze test: render path against still path for frames ${{ inputs.from }}-${{ inputs.to }}"
+          git push origin HEAD:render/12851
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: freeze-test
+          path: out
