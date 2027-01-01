@@ -1,0 +1,16 @@
+head_in_frame: 433 failure(s) over 420 frames
+  shot 1.1: head 5.5-6.5% of frame, smallest top margin 0.4%
+  shot 1.2: head 54.7-58.4% of frame, smallest top margin 0.3%
+  shot 1.3: head 13.4-59.8% of frame, smallest top margin 0.3%
+  FAIL shot 1.1 frame 1: top of head 0.4% from the top edge, needs 2%
+  FAIL shot 1.1 frame 1: head is 6.5% of frame height, outside 8-60%
+  FAIL shot 1.1 frame 2: top of head 0.4% from the top edge, needs 2%
+  FAIL shot 1.1 frame 2: head is 6.5% of frame height, outside 8-60%
+  FAIL shot 1.1 frame 3: top of head 0.4% from the top edge, needs 2%
+  FAIL shot 1.1 frame 3: head is 6.5% of frame height, outside 8-60%
+  FAIL shot 1.1 frame 4: top of head 0.4% from the top edge, needs 2%
+  FAIL shot 1.1 frame 4: head is 6.5% of frame height, outside 8-60%
+  FAIL shot 1.1 frame 5: top of head 0.4% from the top edge, needs 2%
+  FAIL shot 1.1 frame 5: head is 6.4% of frame height, outside 8-60%
+  FAIL shot 1.1 frame 6: top of head 0.4% from the top edge, needs 2%
+  FAIL shot 1.1 frame 6: head is 6.5% of frame height, outside 8-60%
