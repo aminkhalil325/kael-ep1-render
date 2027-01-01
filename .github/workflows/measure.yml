@@ -153,14 +153,19 @@ jobs:
           test -f audit.txt || echo "the audit step did not write its summary" > audit.txt
           git add -f audit.txt
           git commit -m "audit: the picture-overlap audit, frames ${{ inputs.from }}-${{ inputs.to }}" || exit 0
-          for i in 1 2 3; do
+          for i in 1 2 3 4 5; do
             git pull --rebase origin HEAD:render/12851 >/dev/null 2>&1 || true
-            git push origin HEAD:render/12851 && break || sleep 10
+            if git push origin HEAD:render/12851; then echo "pushed"; break; fi
+            sleep 15
           done
+          git log --oneline -3
 
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: audit
-          path: out/audit.jsonl
+          path: |
+            out/audit-run.txt
+            out/audit.jsonl
+            audit.txt
           if-no-files-found: warn
