@@ -59,8 +59,11 @@ const KEYS_RAW: Key[] = [
   // literal, up and 4 m back: at 2.6 m Kael was a head on the frame edge of a shot about the city
   { t: vo(37) + 0.10, cut: true, p: [0.20, 2.60, 4.60], l: [4.00, 10.5, -150], f: 40, ap: 12, fd: 40 },
   // shot 5: the academy on its hill, three towers (line 38)
-  { t: vo(38), cut: true, p: [0.30, 2.05, 2.45], l: [4.50, 12.4, -150], f: 42, ap: 12, fd: 50 },
-  { t: SDUR, p: [0.20, 2.08, 2.30], l: [4.50, 12.6, -150], f: 40, ap: 12, fd: 48 },
+  // the lens stands past him, not level with him: at z 2.45 his card was three quarters of a metre from the glass and
+  // his face filled the near corner, sliced by two edges. He walks to z -1.3, so the camera sits beyond that and the
+  // shot is the city alone.
+  { t: vo(38), cut: true, p: [0.30, 2.05, -1.95], l: [4.50, 12.4, -150], f: 42, ap: 12, fd: 50 },
+  { t: SDUR, p: [0.20, 2.08, -2.10], l: [4.50, 12.6, -150], f: 40, ap: 12, fd: 48 },
 ];
 // Every shot carries a real move, measured rather than assumed. The skill's numbers: a push-in of 5-15 % of field of
 // view, or a dolly of 0.6-1.5 m, or a pan or orbit of 8-25 degrees, and anything under 0.6 m or 8 degrees is rejected.
