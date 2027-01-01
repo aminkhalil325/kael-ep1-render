@@ -1,0 +1,56 @@
+render-path frames 17 still-path frames 17
+
+consecutive frames inside the render path (mean abs pixel difference, 0-255):
+  rp 1 -> 2: 1.329
+  rp 2 -> 3: 1.290
+  rp 3 -> 4: 1.279
+  rp 4 -> 5: 1.266
+  rp 5 -> 6: 1.294
+  rp 6 -> 7: 1.273
+  rp 7 -> 8: 1.256
+  rp 8 -> 9: 1.240
+  rp 9 -> 10: 1.244
+  rp 10 -> 11: 1.204
+  rp 11 -> 12: 1.182
+  rp 12 -> 13: 1.170
+  rp 13 -> 14: 1.143
+  rp 14 -> 15: 1.099
+  rp 15 -> 16: 1.065
+  rp 16 -> 17: 1.054
+
+consecutive frames inside the still path:
+  st f601.png -> f602.png: 1.245
+  st f602.png -> f603.png: 1.240
+  st f603.png -> f604.png: 1.231
+  st f604.png -> f605.png: 1.223
+  st f605.png -> f606.png: 1.205
+  st f606.png -> f607.png: 1.192
+  st f607.png -> f608.png: 1.199
+  st f608.png -> f609.png: 1.186
+  st f609.png -> f610.png: 1.193
+  st f610.png -> f611.png: 1.140
+  st f611.png -> f612.png: 1.126
+  st f612.png -> f613.png: 1.098
+  st f613.png -> f614.png: 1.063
+  st f614.png -> f615.png: 1.044
+  st f615.png -> f616.png: 1.007
+  st f616.png -> f617.png: 0.977
+
+the same frame from the two paths, pairwise:
+  f601.png: render-path vs still-path 1.403
+  f602.png: render-path vs still-path 1.399
+  f603.png: render-path vs still-path 1.414
+  f604.png: render-path vs still-path 1.402
+  f605.png: render-path vs still-path 1.432
+  f606.png: render-path vs still-path 1.406
+  f607.png: render-path vs still-path 1.429
+  f608.png: render-path vs still-path 1.404
+  f609.png: render-path vs still-path 1.444
+  f610.png: render-path vs still-path 1.397
+  f611.png: render-path vs still-path 1.412
+  f612.png: render-path vs still-path 1.397
+  f613.png: render-path vs still-path 1.436
+  f614.png: render-path vs still-path 1.391
+  f615.png: render-path vs still-path 1.419
+  f616.png: render-path vs still-path 1.391
+  f617.png: render-path vs still-path 1.439
