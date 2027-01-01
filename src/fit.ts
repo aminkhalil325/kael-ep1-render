@@ -82,14 +82,19 @@ export const boxAt = (p: V3, half: [number, number, number]): Box => ({
 export const cardBox = (
   pos: V3, s: number, topRow: number, supportRow: number,
   geom: { CW: number; CH: number; PX: number; FEET: number; CARD_X: number } = { CW: 448, CH: 576, PX: 220, FEET: 432, CARD_X: 128 },
-  halfWidthFrac = 0.22, // half the drawn body's width as a fraction of the card's width: 448 * 0.22 / 220 = 0.45 m
+  halfWidthFrac = 0.28, // half the drawn body's width as a fraction of the card's width: 448 * 0.22 / 220 = 0.45 m
 ): Box => {
   const feet = ((geom.CH - geom.FEET) / geom.PX) * s;
   const top = pos[1] - feet + ((geom.CH - topRow) / geom.PX) * s;
   const base = pos[1] - feet + ((geom.CH - supportRow) / geom.PX) * s;
   // the card is a plane that turns to face the lens, so its depth is a hair, not its width
   const half = (geom.CW * halfWidthFrac / geom.PX) * s, thin = 0.05;
-  return { min: [pos[0] - half, Math.min(base, top), pos[2] - thin], max: [pos[0] + half, Math.max(base, top), pos[2] + thin] };
+  // THE DRAWING IS NOT CENTRED ON THE CARD: the figure stands at column CARD_X of the 448 px card, so the body sits
+  // (CARD_X - CW/2)/PX metres to the left of the card's position - 0.44 m at scale 1. Ignoring that put every fitted
+  // box half a metre to the RIGHT of the figure it was meant to hold, which is why fitted shots came back with a face
+  // cut by the LEFT edge while the fit reported a comfortable margin. Every edge-cut report in this film says "left".
+  const headDx = ((geom.CARD_X - geom.CW / 2) / geom.PX) * s;
+  return { min: [pos[0] + headDx - half, Math.min(base, top), pos[2] - thin], max: [pos[0] + headDx + half, Math.max(base, top), pos[2] + thin] };
 };
 
 type Basis = { f: V3; u: V3; r: V3; tanV: number };
