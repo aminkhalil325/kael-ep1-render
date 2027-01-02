@@ -17,7 +17,7 @@ would settle it. A row that is not measured is an open gate, not a pass.
 | 4 | Closer | under 15 words, last word within 1.2 s of the end | line 45 is 6 words, last word at 121.67 s, film ends 128.50 s | words pass, 6.83 s early | `shots.json` line 45 window, film duration |
 | 5 | Turn position | 50-70% of the film | not measured | not measured: the turn is a reading of his document, not a number in the plan | needs a person to name the turn beat |
 | 6 | Captions | one word at a time, ~66 px, 11 px stroke, white, 60-62% down, clear 0.35 s after | scene 1: one word at a time, 64 px, 14 px black stroke, white, block top at 1300/1920 = 68%; the suite's caption check ran over every frame and named one row (frame 3632, one frame past its line) | close on every number, 6 points lower and 3 px heavier than stated; other scenes' caption components not read | `src/kael/captions.tsx`, review `logic.captions` |
-| 7 | Loudness | about -14 LUFS integrated, true peak under -1 dBTP, LRA 1.8-3.5 LU, effectively mono | not measured | not measured: the film's audio is not in this agent's filesystem | needs a loudness pass on the delivered mp4 (`ffmpeg -af ebur128`) |
+| 7 | Loudness | about -14 LUFS integrated, true peak under -1 dBTP, LRA 1.8-3.5 LU, effectively mono | measured on the master: **-14.4 LUFS** integrated, **LRA 3.1 LU**, **true peak -1.6 dBFS**, 48 kHz stereo AAC, 128.500 s | pass on all three numbers | `ffmpeg -filter_complex ebur128=peak=true` on episode1_master.mp4 from run 53189156768; result in `loudness.txt` |
 | 8 | Picture brightness | interior median 95-110, day exterior 115-140 | not measured | not measured | needs decoded frames of the encode |
 | 9 | Colour | saturation 0.41-0.55, colour strength 20+, shadows violet | not measured | not measured | needs decoded frames of the encode |
 | 10 | Rim light | about 9 px crescent, none under a high sun | not measured | not measured | needs decoded frames of the encode |
@@ -32,15 +32,16 @@ would settle it. A row that is not measured is an open gate, not a pass.
 | 19 | Character proportions | head 35-46% of height, body 0.6 of head width, outline 8 px at an 80 px head | not measured | not measured | needs the character drawing constants read |
 | 20 | Sun shadow | 4096 map, radius 2.5, normal bias 0.02, frustum about +-2.6-12 m | 2048 map, radius 2.5, normal bias 0.02, bias -0.0004, frustum +-`sc` | radius and bias pass, map size half the stated number | every scene's `<directionalLight>` block, e.g. `src/GateScenes.tsx` 284-286 |
 | 21 | Set density | 2-5 thousand scatter pieces in a wide, a photo texture plate on every main surface, carved ground | not measured | not measured | needs the scatter counts read from each set |
-| 22 | Audit | `audit.mjs` over every frame reports 0 flagged, `overlap_check.ts` and `cam_check.ts` clean | not run: `audit.mjs` and `cam_check.ts` are in the repo and have never been run over this cut; `overlap_check.ts` is absent | fails: an unrun audit is not a clean audit | `USAGE_INVENTORY.md`, `RULES.md` Gate 4 tool table |
+| 22 | Audit | `audit.mjs` over every frame reports 0 flagged, `overlap_check.ts` and `cam_check.ts` clean | **attempted twice and it cannot complete on the runner.** It has never produced a single row on any cut, and now the reason is known. First, `audit.mjs` asks Chromium for the angle renderer and the runner cannot create a WebGL context with it at all (`A WebGL context could not be created ... GL_VENDOR = Disabled`), which is why every render workflow here passes `--gl=swangle`. With the software backend (`tools/audit_swangle.mjs`, added for this) it starts rendering and then dies in the font fetch: `A delayRender() "Fetching Inter font ..." was called but was not cleared after 58000ms`. A run over frames 0-3854 was still going after seven hours and was cancelled; of eight chunked runs, one finished and it had produced no rows for the same font reason. `overlap_check.ts` is absent from the repo, and `cam_check.ts` has never been run either | fails: an unrun audit is not a clean audit | the audit's own output from runs 53204775667, 53205344835, 53227624813 (chunk 4), and the cancelled 53207603081; `audit-chunk-4.txt` in the repo |
 
 ## What this means for the gate
 
-Four numbers are measured and met or nearly met: sentence words (3), closer words (4), shot pacing (13), shadow
-radius and bias (20). Five are measured and outside the guide's number: average sentence length (3), closer timing
+Five numbers are measured and met or nearly met: sentence words (3), closer words (4), shot pacing (13), shadow
+radius and bias (20), and loudness (7), which was measured on the delivered master at -14.4 LUFS, LRA 3.1 LU and
+-1.6 dBFS true peak. Five are measured and outside the guide's number: average sentence length (3), closer timing
 (4), fov (12), camera height (12), shadow map size (20). Voice pace (2) was not measured on the encode, and both
-figures available for it sit under the band. Twelve rows are not measured at all, and one of those, the audit (22),
-is a tool that exists in the repo and has never been run over the cut.
+figures available for it sit under the band. Eleven rows are not measured at all, and one of those, the audit (22),
+is not merely unmeasured: it is a tool that cannot finish a pass on this runner, for the two reasons in its row.
 
 None of the six that miss is a defect in the drawing or the animation. Three of them - voice pace, sentence length,
 closer timing - are his own text and his own recorded read, which is master and is not to be changed. The other
