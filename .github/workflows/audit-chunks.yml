@@ -1,0 +1,124 @@
+name: audit-chunks
+
+# The picture-overlap audit in pieces, so a long run cannot lose everything to one timeout.
+#
+# tools/audit.mjs asks Chromium for the angle renderer, which cannot create a WebGL context on the runner; this uses
+# tools/audit_swangle.mjs, the same audit on the software backend, which is the flag every render workflow already uses.
+#
+# Each chunk audits its own frame range, writes its own file and uploads its own artifact, so a chunk that finishes
+# is evidence even if another chunk is still running.
+
+on:
+  workflow_dispatch:
+    inputs:
+      chunks:
+        description: 'how many chunks to split the film into'
+        required: true
+        default: '8'
+
+permissions:
+  contents: write
+
+jobs:
+  audit:
+    name: audit chunk ${{ matrix.i }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      matrix:
+        i: [0, 1, 2, 3, 4, 5, 6, 7]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: render/12851
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: system libraries
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            libnss3 libatk1.0-0 libatk-bridge2.0-0 libcups2 libdrm2 libgbm-dev \
+            libgtk-3-0 libasound2t64 libxkbcommon0 libxcomposite1 libxdamage1 \
+            libxfixes3 libxrandr2 libpango-1.0-0 libcairo2 libatspi2.0-0 || true
+          sudo apt-get install -y --no-install-recommends fonts-noto-core fonts-kacst fonts-dejavu-core || true
+          fc-cache -f || true
+
+      - run: npm ci
+      - run: npx remotion browser ensure
+
+      - name: this chunk's range
+        run: |
+          set -euo pipefail
+          # 3855 frames, split evenly; the last chunk takes the remainder
+          N=${{ inputs.chunks }}
+          TOTAL=3855
+          PER=$(( (TOTAL + N - 1) / N ))
+          FROM=$(( ${{ matrix.i }} * PER ))
+          TO=$(( FROM + PER - 1 ))
+          [ "$TO" -ge "$TOTAL" ] && TO=$(( TOTAL - 1 ))
+          echo "FROM=$FROM" >> "$GITHUB_ENV"
+          echo "TO=$TO" >> "$GITHUB_ENV"
+          echo "chunk ${{ matrix.i }}: frames $FROM to $TO"
+
+      - name: the audit, frame by frame
+        env:
+          COMP: Episode
+          CONC: '4'
+          AUDIT_OUT: out/audit.jsonl
+        run: |
+          mkdir -p out
+          set +e
+          node tools/audit_swangle.mjs "$FROM" "$TO" > out/audit-run.txt 2>&1
+          RC=$?
+          set -e
+          echo "exit code: $RC" >> out/audit-run.txt
+          cat out/audit-run.txt
+
+      - name: what it found
+        run: |
+          set -euo pipefail
+          {
+            echo "the picture-overlap audit, frames $FROM to $TO"
+            echo ""
+            cat out/audit-run.txt
+            echo ""
+            if [ -s out/audit.jsonl ]; then
+              echo "rows written: $(wc -l < out/audit.jsonl)"
+              echo ""
+              echo "frames with something to look at:"
+              grep -v '"hits":\[\],"pairs":\[\]' out/audit.jsonl | head -60
+            else
+              echo "no audit rows were written for this range: that is not a clean audit, it is an audit that did not run"
+            fi
+          } > "audit-chunk-${{ matrix.i }}.txt"
+          head -40 "audit-chunk-${{ matrix.i }}.txt"
+
+      - name: keep this chunk in the repo
+        if: always()
+        run: |
+          set -euo pipefail
+          git config user.name "kael render"
+          git config user.email "render@example.invalid"
+          test -f "audit-chunk-${{ matrix.i }}.txt" || echo "chunk ${{ matrix.i }} wrote nothing" > "audit-chunk-${{ matrix.i }}.txt"
+          git add -f "audit-chunk-${{ matrix.i }}.txt"
+          git commit -m "audit: chunk ${{ matrix.i }}, frames $FROM-$TO" || exit 0
+          for k in 1 2 3 4 5; do
+            git pull --rebase origin HEAD:render/12851 >/dev/null 2>&1 || true
+            if git push origin HEAD:render/12851; then break; fi
+            sleep 15
+          done
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: audit-chunk-${{ matrix.i }}
+          path: |
+            out/audit-run.txt
+            out/audit.jsonl
+            audit-chunk-${{ matrix.i }}.txt
+          if-no-files-found: warn
