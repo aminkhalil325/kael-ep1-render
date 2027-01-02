@@ -1,0 +1,139 @@
+the picture-overlap audit, frames 1928 to 2409
+
+
+💡 Get help for this issue at https://remotion.dev/docs/timeout
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+SymbolicateableError: A delayRender() "Fetching Inter font {"style":"normal","weight":"700","subset":"latin"}. This might be caused by loading too many font variations. Read more: https://www.remotion.dev/docs/troubleshooting/font-loading-errors#render-timeout-when-loading-google-fonts" was called but not cleared after 58000ms. See https://remotion.dev/docs/timeout for help. The delayRender was called: 
+    at delayRenderInternal (http://localhost:3000/bundle.js:133777:18)
+    at delayRender (http://localhost:3000/bundle.js:133864:10)
+    at loadFonts (http://localhost:3000/bundle.js:80914:43)
+    at loadFont (http://localhost:3000/bundle.js:81423:10)
+    at 5239 (http://localhost:3000/bundle.js:95110:15)
+    at __webpack_require__ (http://localhost:3000/bundle.js:151576:42)
+    at http://localhost:3000/bundle.js:151860:11
+    at http://localhost:3000/bundle.js:151864:12
+    ... collapsed 8 duplicate lines matching above lines ...
+    at onTimeout (http://localhost:3000/bundle.js:133824:37) {
+  stackFrame: [
+    {
+      columnNumber: 36,
+      fileName: 'http://localhost:3000/bundle.js',
+      functionName: 'onTimeout',
+      lineNumber: 133823
+    }
+  ],
+  delayRenderCall: [
+    {
+      columnNumber: 18,
+      fileName: 'http://localhost:3000/bundle.js',
+      functionName: 'delayRenderInternal',
+      lineNumber: 133777
+    },
+    {
+      columnNumber: 10,
+      fileName: 'http://localhost:3000/bundle.js',
+      functionName: 'delayRender',
+      lineNumber: 133864
+    },
+    {
+      columnNumber: 43,
+      fileName: 'http://localhost:3000/bundle.js',
+      functionName: 'loadFonts',
+      lineNumber: 80914
+    },
+    {
+      columnNumber: 10,
+      fileName: 'http://localhost:3000/bundle.js',
+      functionName: 'loadFont',
+      lineNumber: 81423
+    },
+    {
+      columnNumber: 15,
+      fileName: 'http://localhost:3000/bundle.js',
+      functionName: '5239',
+      lineNumber: 95110
+    },
+    {
+      columnNumber: 42,
+      fileName: 'http://localhost:3000/bundle.js',
+      functionName: '__webpack_require__',
+      lineNumber: 151576
+    },
+    {
+      columnNumber: 11,
+      fileName: 'http://localhost:3000/bundle.js',
+      functionName: null,
+      lineNumber: 151860
+    },
+    {
+      columnNumber: 12,
+      fileName: 'http://localhost:3000/bundle.js',
+      functionName: null,
+      lineNumber: 151864
+    },
+    {
+      columnNumber: 18,
+      fileName: 'http://localhost:3000/bundle.js',
+      functionName: 'delayRenderInternal',
+      lineNumber: 133777
+    },
+    {
+      columnNumber: 10,
+      fileName: 'http://localhost:3000/bundle.js',
+      functionName: 'delayRender',
+      lineNumber: 133864
+    },
+    {
+      columnNumber: 43,
+      fileName: 'http://localhost:3000/bundle.js',
+      functionName: 'loadFonts',
+      lineNumber: 80914
+    },
+    {
+      columnNumber: 10,
+      fileName: 'http://localhost:3000/bundle.js',
+      functionName: 'loadFont',
+      lineNumber: 81423
+    },
+    {
+      columnNumber: 15,
+      fileName: 'http://localhost:3000/bundle.js',
+      functionName: '5239',
+      lineNumber: 95110
+    },
+    {
+      columnNumber: 42,
+      fileName: 'http://localhost:3000/bundle.js',
+      functionName: '__webpack_require__',
+      lineNumber: 151576
+    },
+    {
+      columnNumber: 11,
+      fileName: 'http://localhost:3000/bundle.js',
+      functionName: null,
+      lineNumber: 151860
+    },
+    {
+      columnNumber: 12,
+      fileName: 'http://localhost:3000/bundle.js',
+      functionName: null,
+      lineNumber: 151864
+    },
+    {
+      columnNumber: 37,
+      fileName: 'http://localhost:3000/bundle.js',
+      functionName: 'onTimeout',
+      lineNumber: 133824
+    }
+  ],
+  frame: 1929,
+  chunk: null
+}
+
+Node.js v22.24.0
+exit code: 1
+
+no audit rows were written for this range: that is not a clean audit, it is an audit that did not run
